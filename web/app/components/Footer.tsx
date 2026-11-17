@@ -26,7 +26,7 @@ export function Footer() {
       },
       {
         name: 'Email',
-        href: 'mailto:hello@cardoncue.com',
+        href: 'mailto:nathanfennel@gmail.com',
         icon: Mail,
       },
     ],

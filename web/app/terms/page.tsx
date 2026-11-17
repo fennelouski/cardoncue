@@ -300,7 +300,7 @@ export default function TermsPage() {
                 24. Contact Information
               </h2>
               <p className="text-gray-600 dark:text-gray-300 mb-4">
-                If you have questions about these Terms, please contact us at hello@cardoncue.com.
+                If you have questions about these Terms, please contact us at nathanfennel@gmail.com.
               </p>
             </div>
           </div>
