@@ -42,11 +42,13 @@ will have that capability. No registration or provisioning change was made.
 
 A saved share card does not enable location. Saving private user-provided or explicitly captured foreground
 coordinates is separate and optional; the per-card and app-wide nearby switches
-are opt-in. For actual monitoring, permission is requested in context and remains
-optional; background region delivery may need the user to grant Always. A
-blocked location or notifications permission never blocks viewing or saving cards.
-The app monitors at most 20 nearest confirmed reminder pins, deduplicates
-entries, and uses a generic lock-screen notification. The location pin is
+are opt-in. System-managed local notifications use
+[UNLocationNotificationTrigger](https://developer.apple.com/documentation/usernotifications/unlocationnotificationtrigger)
+with When In Use authorization, without app-managed background tracking or a
+push server. A blocked permission never blocks saving or viewing cards. The
+app schedules up to 20 confirmed pins and combines overlapping branch pins to
+avoid duplicate notifications. Lock-screen text is generic. Actual delivery
+at a location has not been verified on a device. The location pin is
 separate from legacy map places. Neither MapKit search history nor MapKit
 results are inputs to this flow. No shared directory is built from use,
 search, or travel history.
@@ -71,7 +73,9 @@ nonpublic. No contributor history or precise arrival coordinates should be
 collected beyond the chosen branch pin. Deduplicate against independent,
 authorized data/aliases; require independently confirmed corroboration or manual
 review before promotion. Do not use Apple map data as a durable directory seed.
-No live API, upload or publication was added by this work.
+No live API, upload or publication was added by this work. Before enabling
+contribution, review the App Privacy disclosure against the exact data and
+retention in the authorized implementation.
 
 ## Live link and release checks
 

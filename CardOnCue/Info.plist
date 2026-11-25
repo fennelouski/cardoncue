@@ -10,8 +10,6 @@
 	<string>CardOnCue needs access to your photo library so you can import pictures of your membership and loyalty cards.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>CardOnCue uses your location to find nearby stores for your cards and to remind you when a saved card is ready to use.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>CardOnCue uses your location in the background to notify you when you arrive at a store where you have a saved card.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UILaunchScreen</key>

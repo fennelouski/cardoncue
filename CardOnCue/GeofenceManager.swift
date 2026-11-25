@@ -6,7 +6,7 @@ import Combine
 import CryptoKit
 import WatchConnectivity
 
-/// Manages smart geofence rotation - monitors 20 nearest locations intelligently
+/// Reconciles private pinned reminders with system-owned local location notifications.
 @MainActor
 final class GeofenceManager: NSObject, ObservableObject {
     static let shared = GeofenceManager()
@@ -17,19 +17,18 @@ final class GeofenceManager: NSObject, ObservableObject {
 
     @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
     @Published private(set) var nearbyRemindersEnabled = UserDefaults.standard.bool(forKey: "CardOnCueNearbyRemindersEnabled")
-    private var recentNotifications: [String: Date] = [:]
+    private var reminderRevision = 0
     @Published var isMonitoring = false
-    @Published var currentLocation: CLLocation?
+    var currentLocation: CLLocation? { nil }
 
     // Constants
-    private let maxGeofences = 20 // iOS limit
-    private let significantDistanceThreshold = 5000.0 // 5km - when to refresh geofences
+    private let maxGeofences = 20
+    private let requestPrefix = "cardoncue.private-nearby."
 
     private override init() {
         super.init()
         locationManager.delegate = self
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
-        locationManager.distanceFilter = 100 // Update every 100m
         authorizationStatus = locationManager.authorizationStatus
         configureWatchConnectivity()
     }
@@ -48,21 +47,11 @@ final class GeofenceManager: NSObject, ObservableObject {
         pushCardsToWatch()
     }
 
-    // MARK: - Permission Handling
+    // MARK: - Private, system-managed reminders
 
     func requestLocationPermission() {
-        switch authorizationStatus {
-        case .notDetermined:
+        if authorizationStatus == .notDetermined {
             locationManager.requestWhenInUseAuthorization()
-        case .authorizedWhenInUse:
-            // Optionally upgrade to Always for background monitoring
-            locationManager.requestAlwaysAuthorization()
-        case .authorizedAlways:
-            startMonitoring()
-        case .denied, .restricted:
-            print("⚠️ Location permission denied")
-        @unknown default:
-            break
         }
     }
 
@@ -70,8 +59,11 @@ final class GeofenceManager: NSObject, ObservableObject {
         nearbyRemindersEnabled = true
         UserDefaults.standard.set(true, forKey: "CardOnCueNearbyRemindersEnabled")
         requestLocationPermission()
-        requestNotificationPermission()
-        refreshAfterReminderEdit()
+        let center = UNUserNotificationCenter.current()
+        Task { @MainActor in
+            _ = try? await center.requestAuthorization(options: [.alert, .sound])
+            refreshAfterReminderEdit()
+        }
     }
 
     func disableNearbyReminders() {
@@ -81,165 +73,107 @@ final class GeofenceManager: NSObject, ObservableObject {
     }
 
     func refreshAfterReminderEdit() {
-        guard nearbyRemindersEnabled else { return }
-        guard authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedWhenInUse else { return }
-        if let currentLocation { updateActiveGeofences(near: currentLocation) }
-        else { startMonitoring() }
+        reminderRevision += 1
+        let revision = reminderRevision
+        Task { @MainActor in await reconcileReminders(revision: revision) }
     }
 
-    // MARK: - Monitoring Control
-
     func startMonitoring() {
-        guard nearbyRemindersEnabled, authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedWhenInUse else {
-            print("⚠️ Location permission not granted")
-            return
-        }
-
-        // Start monitoring significant location changes (battery efficient)
-        locationManager.startMonitoringSignificantLocationChanges()
-
-        // Take one initial fix; significant changes and OS region callbacks do the rest.
-        if !isMonitoring { locationManager.requestLocation() }
-
-        isMonitoring = true
-        print("✅ Started location monitoring")
+        // The OS monitors UNLocationNotificationTrigger requests. The app never
+        // starts periodic location updates or asks for Always authorization.
+        refreshAfterReminderEdit()
     }
 
     func stopMonitoring() {
-        locationManager.stopMonitoringSignificantLocationChanges()
-        locationManager.stopUpdatingLocation()
-
-        // Remove all geofences
+        isMonitoring = false
+        // Retire any regions registered by older debug or application versions.
         for region in locationManager.monitoredRegions {
             locationManager.stopMonitoring(for: region)
         }
-        currentLocation = nil
-
-        isMonitoring = false
-        print("🛑 Stopped location monitoring")
+        refreshAfterReminderEdit()
     }
 
-    // MARK: - Smart Geofence Rotation
+    private func reconcileReminders(revision: Int) async {
+        let center = UNUserNotificationCenter.current()
+        let pending = await center.pendingNotificationRequests()
+        let settings = await center.notificationSettings()
+        guard revision == reminderRevision else { return }
 
-    private func updateActiveGeofences(near location: CLLocation) {
-        guard let modelContext = modelContext else {
-            print("⚠️ ModelContext not configured")
+        let registered = pending.filter { $0.identifier.hasPrefix(requestPrefix) }
+        let authorized = authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedWhenInUse
+        let notificationsAllowed = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
+        guard nearbyRemindersEnabled, authorized, notificationsAllowed, let modelContext else {
+            center.removePendingNotificationRequests(withIdentifiers: registered.map(\.identifier))
+            let delivered = await center.deliveredNotifications()
+            if revision == reminderRevision {
+                center.removeDeliveredNotifications(withIdentifiers: delivered.map(\.request.identifier).filter { $0.hasPrefix(requestPrefix) })
+                isMonitoring = false
+            }
             return
         }
 
-        do {
-            // Fetch all active cards and flatten every location they're valid at
-            // (primary + additional brand locations) into geofence targets.
-            let descriptor = FetchDescriptor<CardModel>(
-                predicate: #Predicate { card in
-                    card.archivedAt == nil
-                }
-            )
-            let cards = try modelContext.fetch(descriptor)
-            // Only monitor cards the user hasn't opted out of.
-            // Only new, explicitly user-provided primary coordinates are eligible.
-            // Old locations may lack provenance, so never reuse them automatically.
-            let allTargets = cards.compactMap { card -> CardGeofenceTarget? in
-                guard card.isGeofenceEnabled, card.metadata["reminderLocationSource"] == "userProvided",
-                      let lat = Double(card.metadata["reminderLatitude"] ?? ""),
-                      let lon = Double(card.metadata["reminderLongitude"] ?? ""),
-                      CLLocationCoordinate2DIsValid(CLLocationCoordinate2D(latitude: lat, longitude: lon))
-                else { return nil }
-                return CardGeofenceTarget(cardId: card.id, locationId: "confirmedReminder",
-                                          latitude: lat, longitude: lon, radius: card.locationRadius,
-                                          name: card.metadata["reminderLocationName"] ?? "")
-            }
-
-            // Sort all targets by distance and take the 20 nearest (iOS limit).
-            let nearest = allTargets
-                .map { target -> (CardGeofenceTarget, Double) in
-                    let targetLocation = CLLocation(latitude: target.latitude, longitude: target.longitude)
-                    return (target, location.distance(from: targetLocation))
-                }
-                .sorted { $0.1 < $1.1 }
-                .prefix(maxGeofences)
-                .map { $0.0 }
-
-            // Mark which cards have at least one actively-monitored location.
-            let activeCardIds = Set(nearest.map { $0.cardId })
-            for card in cards {
-                let shouldBeActive = activeCardIds.contains(card.id)
-                if card.isGeofenceActive != shouldBeActive {
-                    card.isGeofenceActive = shouldBeActive
-                }
-            }
-
-            PersistenceHelper.save(modelContext, label: "GeofenceManager.updateActiveGeofences")
-
-            // Update iOS geofences
-            updateIOSGeofences(for: Array(nearest))
-
-            print("✅ Updated geofences: monitoring \(nearest.count) locations")
-
-        } catch {
-            print("❌ Failed to update geofences: \(error)")
+        guard let cards = try? modelContext.fetch(FetchDescriptor<CardModel>()) else { return }
+        // Pin edits are explicit. Keep nearby pins separate from legacy maps or places.
+        let eligible = cards.compactMap { card -> CardGeofenceTarget? in
+            guard card.archivedAt == nil, card.isValid, card.isGeofenceEnabled,
+                  card.metadata["reminderLocationSource"] == "userProvided",
+                  let lat = Double(card.metadata["reminderLatitude"] ?? ""),
+                  let lon = Double(card.metadata["reminderLongitude"] ?? ""),
+                  CLLocationCoordinate2DIsValid(CLLocationCoordinate2D(latitude: lat, longitude: lon))
+            else { return nil }
+            return CardGeofenceTarget(cardId: card.id, locationId: "confirmedReminder",
+                                      latitude: lat, longitude: lon, radius: max(50, min(1000, card.locationRadius)),
+                                      name: "")
+        }.sorted { $0.cardId < $1.cardId }
+        var wanted: [CardGeofenceTarget] = []
+        for target in eligible {
+            guard wanted.count < maxGeofences else { break }
+            let location = CLLocation(latitude: target.latitude, longitude: target.longitude)
+            // Two cards confirmed at the same branch get a single generic reminder.
+            guard !wanted.contains(where: {
+                location.distance(from: CLLocation(latitude: $0.latitude, longitude: $0.longitude)) < 50
+            }) else { continue }
+            wanted.append(target)
         }
-    }
 
-    private func updateIOSGeofences(for targets: [CardGeofenceTarget]) {
-        let wanted = Dictionary(uniqueKeysWithValues: targets.map { ($0.id, $0) })
-        var unchanged = Set<String>()
-        for region in locationManager.monitoredRegions {
-            guard let circular = region as? CLCircularRegion,
-                  let target = wanted[region.identifier],
-                  circular.center.latitude == target.latitude,
-                  circular.center.longitude == target.longitude,
-                  circular.radius == target.radius else {
-                locationManager.stopMonitoring(for: region)
+        let wantedIDs = Set(wanted.map { requestPrefix + $0.cardId })
+        center.removePendingNotificationRequests(withIdentifiers: registered.map(\.identifier).filter { !wantedIDs.contains($0) })
+        let byID = Dictionary(uniqueKeysWithValues: registered.map { ($0.identifier, $0) })
+        var scheduled = false
+        for target in wanted {
+            guard revision == reminderRevision else { return }
+            let identifier = requestPrefix + target.cardId
+            let coord = CLLocationCoordinate2D(latitude: target.latitude, longitude: target.longitude)
+            if let previous = byID[identifier]?.trigger as? UNLocationNotificationTrigger,
+               let old = previous.region as? CLCircularRegion, old.center.latitude == coord.latitude,
+               old.center.longitude == coord.longitude, old.radius == target.radius {
+                scheduled = true
                 continue
             }
-            unchanged.insert(region.identifier)
-        }
-        for target in targets where !unchanged.contains(target.id) {
-            let center = CLLocationCoordinate2D(latitude: target.latitude, longitude: target.longitude)
-            let region = CLCircularRegion(center: center, radius: target.radius, identifier: target.id)
+            let region = CLCircularRegion(center: coord, radius: target.radius, identifier: identifier)
             region.notifyOnEntry = true
             region.notifyOnExit = false
-            locationManager.startMonitoring(for: region)
-        }
-    }
-
-    // MARK: - Notifications
-
-    func requestNotificationPermission() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
-            if granted {
-                print("✅ Notification permission granted")
-            } else {
-                print("⚠️ Notification permission denied")
-            }
-        }
-    }
-
-    private func sendGeofenceNotification(for card: CardModel) {
-        let now = Date()
-        if let last = recentNotifications[card.id], now.timeIntervalSince(last) < 30 * 60 { return }
-        // Keep a short durable cooldown on each opted-in card so relaunches do not spam.
-        if let stamp = card.metadata["reminderLastNoticeAt"], let seconds = TimeInterval(stamp),
-           now.timeIntervalSince1970 - seconds < 30 * 60 { return }
-        recentNotifications = recentNotifications.filter { now.timeIntervalSince($0.value) < 30 * 60 }
-        recentNotifications[card.id] = now
-        let content = UNMutableNotificationContent()
-        content.title = String(localized: "CardOnCue reminder")
-        content.body = String(localized: "A saved card may be useful nearby.")
-        content.sound = .default
-        content.userInfo = ["action": "openCard", "cardId": card.id]
-        let request = UNNotificationRequest(identifier: "geofence_\(card.id)", content: content, trigger: nil)
-        let context = modelContext
-        Task { @MainActor in
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "CardOnCue reminder")
+            content.body = String(localized: "A saved card may be useful nearby.")
+            content.sound = .default
+            content.userInfo = ["action": "openCard", "cardId": target.cardId]
+            let request = UNNotificationRequest(identifier: identifier, content: content,
+                                                trigger: UNLocationNotificationTrigger(region: region, repeats: true))
             do {
-                try await UNUserNotificationCenter.current().add(request)
-                card.setMetadata(String(now.timeIntervalSince1970), for: "reminderLastNoticeAt")
-                try? context?.save()
+                try await center.add(request)
+                if revision == reminderRevision { scheduled = true }
+                else {
+                    // A permission/toggle edit overtook this asynchronous registration.
+                    center.removePendingNotificationRequests(withIdentifiers: [identifier])
+                    refreshAfterReminderEdit()
+                    return
+                }
             } catch {
-                // Failure must not disable normal card access or repeat events rapidly.
+                // Never block card access if a device denies location or caps its requests.
             }
         }
+        if revision == reminderRevision { isMonitoring = scheduled }
     }
 
     private func configureWatchConnectivity() {
@@ -349,52 +283,7 @@ extension GeofenceManager: CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         Task { @MainActor in
             authorizationStatus = manager.authorizationStatus
-
-            if authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedWhenInUse {
-                startMonitoring()
-            }
-        }
-    }
-
-    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let newLocation = locations.last else { return }
-        
-        Task { @MainActor in
-            // Check if user has moved significantly
-            let shouldUpdate: Bool
-            if let current = currentLocation {
-                let distance = newLocation.distance(from: current)
-                shouldUpdate = distance > significantDistanceThreshold
-            } else {
-                shouldUpdate = true // First location
-            }
-
-            currentLocation = newLocation
-
-            if shouldUpdate {
-                print("📍 Significant location change detected, updating geofences...")
-                updateActiveGeofences(near: newLocation)
-            }
-        }
-    }
-
-    nonisolated func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
-        Task { @MainActor in
-            guard nearbyRemindersEnabled, let circularRegion = region as? CLCircularRegion else { return }
-            let pieces = circularRegion.identifier.split(separator: "|")
-            guard pieces.count == 2, pieces[1] == "confirmedReminder" else { return }
-            let cardId = String(pieces[0])
-            guard let card = getCard(for: cardId), card.archivedAt == nil, card.isValid,
-                  card.isGeofenceEnabled, card.metadata["reminderLocationSource"] == "userProvided" else { return }
-            sendGeofenceNotification(for: card)
-        }
-    }
-
-    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
-
-    nonisolated func locationManager(_ manager: CLLocationManager, monitoringDidFailFor region: CLRegion?, withError error: Error) {
-        Task { @MainActor in
-            print("❌ Geofence monitoring failed for \(region?.identifier ?? "unknown"): \(error)")
+            refreshAfterReminderEdit()
         }
     }
 }

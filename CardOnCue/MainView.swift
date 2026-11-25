@@ -48,7 +48,10 @@ struct MainView: View {
         .task { refreshInbox(); branches.setForeground(phase == .active) }
         .onChange(of: phase) { _, value in
             branches.setForeground(value == .active)
-            if value == .active { refreshInbox() }
+            if value == .active {
+                refreshInbox()
+                geofenceManager.refreshAfterReminderEdit()
+            }
         }
         .sheet(item: $selectedDraft, onDismiss: refreshInbox) { draft in
             SharedCardReviewView(draft: draft, didFinish: refreshInbox)
