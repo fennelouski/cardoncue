@@ -1,7 +1,9 @@
 # CardOnCue — App Store Connect Submission Guide
 
-Everything needed to create the App Store Connect record and ship v1.0.
-Last verified against the codebase on **2026-07-21**.
+Historical App Store listing copy and release checklist. For current native
+platform, signing, App Group, and sync boundaries, read
+[Offline Companion and Share](docs/OFFLINE-COMPANION-AND-SHARE.md). Use one
+CardOnCue record with iOS, macOS, and visionOS versions.
 
 ---
 
@@ -9,9 +11,9 @@ Last verified against the codebase on **2026-07-21**.
 
 | Item | Status | Action |
 |---|---|---|
-| `DEVELOPMENT_TEAM` is empty | **Blocker for upload** | `project.yml` sets `DEVELOPMENT_TEAM: ""` for all four targets. Set your real 10-character Team ID (or set it in Xcode → Signing & Capabilities) or the archive cannot be signed for distribution. |
-| Custom backend sync / Sign in with Apple | **Not functional** | There is no live JWT issuer route and no `/v1/cards` route, so the Vercel-backed account sync does not work. **Do not mention accounts, login, or cloud/server sync in the description.** iCloud (CloudKit) device-to-device sync *is* real — see below. |
-| iCloud / CloudKit sync | Works, needs container | `CardOnCueApp.swift` uses SwiftData with `cloudKitDatabase: .automatic` and container `iCloud.com.cardoncue.app`. Enable the iCloud capability + that container on the App ID, or it silently falls back to local-only. |
+| Distribution signing and Share App Group | **Not verified** | Confirm the existing Apple team and release provisioning include the shared inbox App Group on the iOS host and Share extension. |
+| Custom backend sync / Sign in with Apple | **Not functional** | The replacement API route is reachable, but no authenticated end-to-end account sync is verified. **Do not mention accounts, login, or cloud/server sync in the description.** |
+| iCloud / CloudKit sync | **Not enabled** | The existing device-only barcode key cannot decrypt a different device’s mirrored records. Keep the library local until cross-device key recovery and migration are verified. |
 | Apple Watch app | Ships embedded | Bundle ID `com.nathanfennel.CardOnCue.watchkitapp`. Watch apps do **not** get a separate App Store listing; screenshots are optional but recommended. |
 
 ---
@@ -103,9 +105,10 @@ loyalty,membership,barcode,card,wallet,scanner,gym,library,costco,rewards,gift,Q
 ### URLs
 | Field | URL |
 |---|---|
-| Support URL *(required)* | `https://cardoncue.vercel.app/support` |
-| Marketing URL *(optional)* | `https://cardoncue.vercel.app` |
-| Privacy Policy URL *(required)* | `https://cardoncue.vercel.app/privacy` |
+| Support URL *(required)* | `https://cardoncue.nathanfennel.com/support` |
+| Marketing URL *(optional)* | `https://cardoncue.nathanfennel.com` |
+| Privacy Policy URL *(required)* | `https://cardoncue.nathanfennel.com/privacy` |
+| Terms URL | `https://cardoncue.nathanfennel.com/terms` |
 
 All four pages (`/support`, `/privacy`, `/terms`, `/features`) exist and are public.
 

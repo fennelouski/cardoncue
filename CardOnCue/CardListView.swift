@@ -170,6 +170,28 @@ struct CardListView: View {
         return groups
     }
 
+    @ObservedObject private var branches = BranchSuggestionController.shared
+    @State private var reviewBranch: BranchSuggestionController.Suggestion?
+
+    @ViewBuilder
+    private var branchSuggestionBanner: some View {
+        if let offer = branches.suggestion,
+           cards.contains(where: { $0.id == offer.cardID }) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Save a nearby branch?").font(.headline)
+                Text("You recently showed a card. Review the location before saving it privately.").font(.caption)
+                HStack {
+                    Button("Review") { reviewBranch = offer }.buttonStyle(.borderedProminent)
+                    Button("Later") { branches.snooze() }
+                    Button("Dismiss") { branches.dismiss() }
+                }
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.regularMaterial)
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -204,6 +226,23 @@ struct CardListView: View {
                                     Button(action: { showingArchivedCards = true }) {
                                         Image(systemName: "archivebox")
                                             .foregroundColor(.secondary)
+                                    }
+                                }
+                            }
+                            .safeAreaInset(edge: .top, spacing: 0) { branchSuggestionBanner }
+                            .onAppear { branches.setBrowsing(true) }
+                            .onDisappear { branches.setBrowsing(false) }
+                            .sheet(item: $reviewBranch) { offer in
+                                if let card = cards.first(where: { $0.id == offer.cardID }) {
+                                    NavigationStack {
+                                        UserProvidedCardLocationView(
+                                            card: card, didFinish: {
+                                                reviewBranch = nil
+                                                branches.dismiss()
+                                            }, firstOffer: false, suggestedPin: offer.candidate.pin,
+                                            suggestedMerchant: offer.candidate.merchant
+                                        )
+                                        .environmentObject(GeofenceManager.shared)
                                     }
                                 }
                             }

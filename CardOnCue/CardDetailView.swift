@@ -36,12 +36,17 @@ struct CardDetailView: View {
     @State private var editedFullText: String = ""
     @State private var editedOCRSegments: [OCRField] = []
     @State private var isExtractingText: Bool = false
+    @State private var editedAccountNumber = ""
+    @State private var editedMembershipNumber = ""
+    @State private var editedMemberID = ""
+    @State private var editedCardNumber = ""
     @State private var editedPin: String = ""
     @State private var editedCardType: String = ""
     @State private var editedTags: String = ""
     @State private var editedHasExpiry: Bool = false
     @State private var editedExpiry: Date = Date()
     @State private var editedOneTime: Bool = false
+    @State private var showingUserProvidedLocation = false
     @State private var showingDeleteConfirm = false
 
     // Cropped barcode image state
@@ -124,6 +129,12 @@ struct CardDetailView: View {
         } message: {
             Text("Would you like to apply this website URL to all your \(card.brandName) cards?")
         }
+        .sheet(isPresented: $showingUserProvidedLocation) {
+            NavigationStack {
+                UserProvidedCardLocationView(card: card, didFinish: { showingUserProvidedLocation = false }, firstOffer: false)
+                    .environmentObject(GeofenceManager.shared)
+            }
+        }
         .sheet(isPresented: $showingRescan) {
             BarcodeRescanViewForCardModel(card: card) { updatedPayload, updatedType in
                 // Update card with new barcode
@@ -170,6 +181,10 @@ struct CardDetailView: View {
             editedNote = card.metadata["note"] ?? ""
             editedIcon = card.getIcon()
             editedWebsiteUrl = card.metadata["websiteUrl"] ?? ""
+            editedAccountNumber = card.metadata["accountNumber"] ?? ""
+            editedMembershipNumber = card.metadata["membershipNumber"] ?? ""
+            editedMemberID = card.metadata["memberId"] ?? ""
+            editedCardNumber = card.metadata["cardNumber"] ?? ""
             editedPin = card.metadata["pin"] ?? ""
             editedCardType = card.metadata["cardType"] ?? ""
             editedTags = card.tags.joined(separator: ", ")
@@ -334,6 +349,18 @@ struct CardDetailView: View {
         }
         .onAppear {
             loadCroppedBarcodeImage()
+            updateBranchPresentation()
+        }
+        .onChange(of: decryptedPayload) { _, _ in updateBranchPresentation() }
+        .onChange(of: isEditing) { _, _ in updateBranchPresentation() }
+        .onDisappear { BranchSuggestionController.shared.end(cardID: card.id) }
+    }
+
+    private func updateBranchPresentation() {
+        if !isEditing, let decryptedPayload, !decryptedPayload.isEmpty {
+            BranchSuggestionController.shared.begin(cardID: card.id, merchant: card.brandName)
+        } else {
+            BranchSuggestionController.shared.end(cardID: card.id)
         }
     }
 
@@ -530,6 +557,15 @@ struct CardDetailView: View {
                             .lineLimit(3...6)
                     }
 
+                    TextField("Membership number", text: $editedMembershipNumber)
+                        .textFieldStyle(.roundedBorder)
+                    TextField("Account number", text: $editedAccountNumber)
+                        .textFieldStyle(.roundedBorder)
+                    TextField("Member ID", text: $editedMemberID)
+                        .textFieldStyle(.roundedBorder)
+                    TextField("Card number", text: $editedCardNumber)
+                        .textFieldStyle(.roundedBorder)
+
                     VStack(alignment: .leading, spacing: 8) {
                         Text("PIN (Optional)")
                             .font(.caption)
@@ -569,34 +605,14 @@ struct CardDetailView: View {
                     .padding(.top, 4)
                 }
 
-                if let pin = card.metadata["pin"], !pin.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("PIN")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                        HStack(spacing: 8) {
-                            Image(systemName: "lock.fill")
-                                .foregroundColor(.appBlue)
-                                .font(.caption)
-                            Text(pin)
-                                .font(.body)
-                                .fontWeight(.semibold)
-                                .foregroundColor(.primary)
-                            Spacer()
-                            Button(action: {
-                                UIPasteboard.general.string = pin
-                            }) {
-                                HStack(spacing: 4) {
-                                    Image(systemName: "doc.on.doc")
-                                    Text("Copy")
-                                }
-                                .font(.caption)
-                                .foregroundColor(.appBlue)
-                            }
-                        }
-                    }
-                    .padding(.top, 4)
+                if let payload = decryptedPayload, !payload.isEmpty {
+                    CardCopyField(label: "Card code", value: payload)
                 }
+
+                ForEach(CardIdentifierField.savedFields(in: card.metadata)) { field in
+                    CardCopyField(label: field.label, value: field.value)
+                }
+
             }
         }
         .padding()
@@ -656,18 +672,28 @@ struct CardDetailView: View {
                 }
             }
 
-            // Location notifications opt-out
-            Toggle("Location Notifications", isOn: Binding(
-                get: { card.isGeofenceEnabled },
-                set: { newValue in
-                    card.isGeofenceEnabled = newValue
-                    PersistenceHelper.save(modelContext, label: "CardDetailView.geofenceToggle")
-                }
-            ))
-            .tint(.appPrimary)
+            Button {
+                showingUserProvidedLocation = true
+            } label: {
+                Label("Manage Nearby Reminder", systemImage: "location")
+            }
+
+            if card.metadata["reminderLocationSource"] == "userProvided" {
+                Toggle("Location Notifications", isOn: Binding(
+                    get: { card.isGeofenceEnabled },
+                    set: { newValue in
+                        card.isGeofenceEnabled = newValue
+                        if PersistenceHelper.save(modelContext, label: "CardDetailView.geofenceToggle") {
+                            if newValue { GeofenceManager.shared.enableNearbyRemindersFromUserAction() }
+                            else { GeofenceManager.shared.refreshAfterReminderEdit() }
+                        }
+                    }
+                ))
+                .tint(.appPrimary)
+            }
 
             // Geofence radius for the primary location
-            if card.locationLatitude != nil {
+            if card.metadata["reminderLocationSource"] == "userProvided" {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Notification Radius: \(Int(card.locationRadius)) m")
                         .font(.caption)
@@ -1163,6 +1189,11 @@ struct CardDetailView: View {
         }
 
         // Save PIN
+        for (field, value) in [("accountNumber", editedAccountNumber), ("membershipNumber", editedMembershipNumber),
+                               ("memberId", editedMemberID), ("cardNumber", editedCardNumber)] {
+            card.setMetadata(value.isEmpty ? nil : value, for: field)
+        }
+
         if editedPin.isEmpty {
             card.metadata.removeValue(forKey: "pin")
         } else {

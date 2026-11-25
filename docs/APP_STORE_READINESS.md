@@ -11,38 +11,22 @@ ordered roughly by dependency.
 
 ## 1. Signing & capabilities (Xcode → target “CardOnCue” → Signing & Capabilities)
 
-- [ ] **Set the Development Team.** `DEVELOPMENT_TEAM` is currently empty in the
-  project. Select your team so the app can be signed.
-- [ ] **Confirm the bundle identifier.** All identifiers have been standardised on
-  `com.nathanfennel.CardOnCue`:
-  - Main app: `com.nathanfennel.CardOnCue`
-  - Watch app: `com.nathanfennel.CardOnCue.watchkitapp`
-  - App Group: `group.com.nathanfennel.CardOnCue`
-  - CloudKit container: `iCloud.com.nathanfennel.CardOnCue`
-- [ ] **Add the iCloud capability** with **CloudKit** enabled and create the
-  container `iCloud.com.nathanfennel.CardOnCue` in the
-  [CloudKit dashboard](https://icloud.developer.apple.com/). Until this exists,
-  SwiftData stays local-only (the code uses `.automatic`, so it won’t crash —
-  it just won’t sync).
-- [ ] **Add the Push Notifications capability** (CloudKit sync uses silent
-  pushes; the app already declares the `remote-notification` background mode).
-- [ ] **Add the Background Modes capability** and tick **Location updates** and
-  **Remote notifications** (Info.plist already lists them; the capability must
-  also be enabled for the signed build).
-- [ ] **Add the App Groups capability** and create
-  `group.com.nathanfennel.CardOnCue`. `GeofenceManager` writes the last known location to
-  `UserDefaults(suiteName: "group.com.nathanfennel.CardOnCue")`; without the entitlement
-  those writes silently fail (and any future widget can’t read them).
-- [ ] Adding these capabilities generates a `CardOnCue.entitlements` file and
-  wires `CODE_SIGN_ENTITLEMENTS`. Commit it.
+- [ ] Verify the existing developer team can sign the five nested/standalone
+  products: iOS host, iOS Share extension, embedded Watch app, and both
+  native companion platform builds. See [offline/Share details](OFFLINE-COMPANION-AND-SHARE.md).
+- [ ] Verify the single App Store Connect record uses `com.nathanfennel.CardOnCue`
+  on iOS, macOS, and visionOS.
+- [ ] Verify `group.com.nathanfennel.CardOnCue` on both distribution-signed
+  iOS App IDs: `com.nathanfennel.CardOnCue` and `com.nathanfennel.CardOnCue.Share`.
+- [ ] Test accepting an image from Photos alongside the signed versions.
+  Nearby reminders are optional; verify signed-device permissions and behavior.
 
-## 2. CloudKit
+## 2. Cross-device continuity (not claimed in this release)
 
-- [ ] After running the app once with the iCloud entitlement (which creates the
-  schema in the **Development** environment), **deploy the schema to
-  Production** in the CloudKit dashboard before release. Records won’t sync for
-  App Store users otherwise.
-- [ ] Verify sync end-to-end across two devices on the same iCloud account.
+Do not activate or deploy a CloudKit schema on the basis of the checked-in,
+unused iCloud entitlement. The encrypted payload key is device-local.
+A future key migration and reconciliation plan, including existing cards,
+is required before enabling or advertising cross-device sync.
 
 ## 3. Export compliance (encryption)
 
@@ -82,7 +66,7 @@ ordered roughly by dependency.
 
 ## 6. Backend (Vercel)
 
-- [ ] Confirm the production API at `https://cardoncue.vercel.app/api` is stable
+- [ ] Confirm the production API at `https://cardoncue.nathanfennel.com/api` is stable
   (uptime, CORS, rate limiting, error handling). The base URL is now overridable
   via the `API_BASE_URL` Info.plist key per build config if you need staging vs
   prod.

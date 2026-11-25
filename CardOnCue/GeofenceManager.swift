@@ -16,6 +16,8 @@ final class GeofenceManager: NSObject, ObservableObject {
     private let keychainService = KeychainService()
 
     @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
+    @Published private(set) var nearbyRemindersEnabled = UserDefaults.standard.bool(forKey: "CardOnCueNearbyRemindersEnabled")
+    private var recentNotifications: [String: Date] = [:]
     @Published var isMonitoring = false
     @Published var currentLocation: CLLocation?
 
@@ -28,16 +30,14 @@ final class GeofenceManager: NSObject, ObservableObject {
         locationManager.delegate = self
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
         locationManager.distanceFilter = 100 // Update every 100m
-        // Required for region-entry delivery while backgrounded (needs the
-        // "location" UIBackgroundMode, which is declared in Info.plist).
-        locationManager.allowsBackgroundLocationUpdates = true
-        locationManager.pausesLocationUpdatesAutomatically = false
         authorizationStatus = locationManager.authorizationStatus
         configureWatchConnectivity()
     }
 
     func configure(modelContext: ModelContext) {
         self.modelContext = modelContext
+        if nearbyRemindersEnabled { startMonitoring() }
+        else { stopMonitoring() }
         syncCardsToWatch()
     }
 
@@ -66,10 +66,31 @@ final class GeofenceManager: NSObject, ObservableObject {
         }
     }
 
+    func enableNearbyRemindersFromUserAction() {
+        nearbyRemindersEnabled = true
+        UserDefaults.standard.set(true, forKey: "CardOnCueNearbyRemindersEnabled")
+        requestLocationPermission()
+        requestNotificationPermission()
+        refreshAfterReminderEdit()
+    }
+
+    func disableNearbyReminders() {
+        nearbyRemindersEnabled = false
+        UserDefaults.standard.set(false, forKey: "CardOnCueNearbyRemindersEnabled")
+        stopMonitoring()
+    }
+
+    func refreshAfterReminderEdit() {
+        guard nearbyRemindersEnabled else { return }
+        guard authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedWhenInUse else { return }
+        if let currentLocation { updateActiveGeofences(near: currentLocation) }
+        else { startMonitoring() }
+    }
+
     // MARK: - Monitoring Control
 
     func startMonitoring() {
-        guard authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedWhenInUse else {
+        guard nearbyRemindersEnabled, authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedWhenInUse else {
             print("⚠️ Location permission not granted")
             return
         }
@@ -77,8 +98,8 @@ final class GeofenceManager: NSObject, ObservableObject {
         // Start monitoring significant location changes (battery efficient)
         locationManager.startMonitoringSignificantLocationChanges()
 
-        // Also get current location updates
-        locationManager.startUpdatingLocation()
+        // Take one initial fix; significant changes and OS region callbacks do the rest.
+        if !isMonitoring { locationManager.requestLocation() }
 
         isMonitoring = true
         print("✅ Started location monitoring")
@@ -92,6 +113,7 @@ final class GeofenceManager: NSObject, ObservableObject {
         for region in locationManager.monitoredRegions {
             locationManager.stopMonitoring(for: region)
         }
+        currentLocation = nil
 
         isMonitoring = false
         print("🛑 Stopped location monitoring")
@@ -115,7 +137,18 @@ final class GeofenceManager: NSObject, ObservableObject {
             )
             let cards = try modelContext.fetch(descriptor)
             // Only monitor cards the user hasn't opted out of.
-            let allTargets = cards.filter { $0.isGeofenceEnabled }.flatMap { $0.geofenceTargets }
+            // Only new, explicitly user-provided primary coordinates are eligible.
+            // Old locations may lack provenance, so never reuse them automatically.
+            let allTargets = cards.compactMap { card -> CardGeofenceTarget? in
+                guard card.isGeofenceEnabled, card.metadata["reminderLocationSource"] == "userProvided",
+                      let lat = Double(card.metadata["reminderLatitude"] ?? ""),
+                      let lon = Double(card.metadata["reminderLongitude"] ?? ""),
+                      CLLocationCoordinate2DIsValid(CLLocationCoordinate2D(latitude: lat, longitude: lon))
+                else { return nil }
+                return CardGeofenceTarget(cardId: card.id, locationId: "confirmedReminder",
+                                          latitude: lat, longitude: lon, radius: card.locationRadius,
+                                          name: card.metadata["reminderLocationName"] ?? "")
+            }
 
             // Sort all targets by distance and take the 20 nearest (iOS limit).
             let nearest = allTargets
@@ -149,25 +182,25 @@ final class GeofenceManager: NSObject, ObservableObject {
     }
 
     private func updateIOSGeofences(for targets: [CardGeofenceTarget]) {
-        // Remove all existing geofences
+        let wanted = Dictionary(uniqueKeysWithValues: targets.map { ($0.id, $0) })
+        var unchanged = Set<String>()
         for region in locationManager.monitoredRegions {
-            locationManager.stopMonitoring(for: region)
+            guard let circular = region as? CLCircularRegion,
+                  let target = wanted[region.identifier],
+                  circular.center.latitude == target.latitude,
+                  circular.center.longitude == target.longitude,
+                  circular.radius == target.radius else {
+                locationManager.stopMonitoring(for: region)
+                continue
+            }
+            unchanged.insert(region.identifier)
         }
-
-        // Add new geofences. Identifier encodes "<cardId>|<locationId>".
-        for target in targets {
+        for target in targets where !unchanged.contains(target.id) {
             let center = CLLocationCoordinate2D(latitude: target.latitude, longitude: target.longitude)
-            let region = CLCircularRegion(
-                center: center,
-                radius: target.radius,
-                identifier: target.id
-            )
-
+            let region = CLCircularRegion(center: center, radius: target.radius, identifier: target.id)
             region.notifyOnEntry = true
-            region.notifyOnExit = false // Only notify on entry
-
+            region.notifyOnExit = false
             locationManager.startMonitoring(for: region)
-            print("📍 Monitoring geofence for: \(target.name)")
         }
     }
 
@@ -184,51 +217,27 @@ final class GeofenceManager: NSObject, ObservableObject {
     }
 
     private func sendGeofenceNotification(for card: CardModel) {
-        // Decrypt payload for watchOS display
-        var decryptedPayload: String?
-        do {
-            if let masterKey = try keychainService.getMasterKey() {
-                decryptedPayload = try card.decryptPayload(masterKey: masterKey)
-            }
-        } catch {
-            print("⚠️ Failed to decrypt payload for notification: \(error)")
-        }
-        
+        let now = Date()
+        if let last = recentNotifications[card.id], now.timeIntervalSince(last) < 30 * 60 { return }
+        // Keep a short durable cooldown on each opted-in card so relaunches do not spam.
+        if let stamp = card.metadata["reminderLastNoticeAt"], let seconds = TimeInterval(stamp),
+           now.timeIntervalSince1970 - seconds < 30 * 60 { return }
+        recentNotifications = recentNotifications.filter { now.timeIntervalSince($0.value) < 30 * 60 }
+        recentNotifications[card.id] = now
         let content = UNMutableNotificationContent()
-        content.title = "📍 You're near \(card.locationName ?? card.name)"
-        content.body = "Your card is ready to use"
+        content.title = String(localized: "CardOnCue reminder")
+        content.body = String(localized: "A saved card may be useful nearby.")
         content.sound = .default
-        content.categoryIdentifier = "GEOFENCE_CARD"
-        
-        // Build userInfo with barcode data for watchOS
-        var userInfo: [String: Any] = [
-            "action": "startLiveActivity",
-            "cardId": card.id,
-            "cardName": card.name,
-            "barcodeType": card.barcodeType.rawValue,
-            "locationName": card.locationName ?? "",
-            "availableCardsCount": 1
-        ]
-        
-        // Include decrypted payload if available (for watchOS barcode display)
-        if let payload = decryptedPayload {
-            userInfo["payload"] = payload
-        }
-
-        content.userInfo = userInfo
-
-        let request = UNNotificationRequest(
-            identifier: "geofence_\(card.id)_\(Date().timeIntervalSince1970)",
-            content: content,
-            trigger: nil
-        )
-
-        let cardName = card.name
-        UNUserNotificationCenter.current().add(request) { error in
-            if let error = error {
-                print("❌ Failed to send notification: \(error)")
-            } else {
-                print("✅ Sent geofence notification for: \(cardName)")
+        content.userInfo = ["action": "openCard", "cardId": card.id]
+        let request = UNNotificationRequest(identifier: "geofence_\(card.id)", content: content, trigger: nil)
+        let context = modelContext
+        Task { @MainActor in
+            do {
+                try await UNUserNotificationCenter.current().add(request)
+                card.setMetadata(String(now.timeIntervalSince1970), for: "reminderLastNoticeAt")
+                try? context?.save()
+            } catch {
+                // Failure must not disable normal card access or repeat events rapidly.
             }
         }
     }
@@ -350,14 +359,6 @@ extension GeofenceManager: CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let newLocation = locations.last else { return }
         
-        // Save location to UserDefaults for widget access (App Group)
-        if let userDefaults = UserDefaults(suiteName: "group.com.cardoncue.app") {
-            userDefaults.set(newLocation.coordinate.latitude, forKey: "lastKnownLatitude")
-            userDefaults.set(newLocation.coordinate.longitude, forKey: "lastKnownLongitude")
-            userDefaults.set(Date().timeIntervalSince1970, forKey: "lastLocationUpdate")
-            userDefaults.synchronize()
-        }
-        
         Task { @MainActor in
             // Check if user has moved significantly
             let shouldUpdate: Bool
@@ -379,43 +380,17 @@ extension GeofenceManager: CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
         Task { @MainActor in
-            guard let circularRegion = region as? CLCircularRegion else { return }
-            let cardId = String(circularRegion.identifier.split(separator: "|").first ?? Substring(circularRegion.identifier))
-            guard let card = getCard(for: cardId) else { return }
-
-            print("✅ Entered geofence for: \(card.name)")
-
-            // Send notification for user visibility
+            guard nearbyRemindersEnabled, let circularRegion = region as? CLCircularRegion else { return }
+            let pieces = circularRegion.identifier.split(separator: "|")
+            guard pieces.count == 2, pieces[1] == "confirmedReminder" else { return }
+            let cardId = String(pieces[0])
+            guard let card = getCard(for: cardId), card.archivedAt == nil, card.isValid,
+                  card.isGeofenceEnabled, card.metadata["reminderLocationSource"] == "userProvided" else { return }
             sendGeofenceNotification(for: card)
-
-            // ALSO post directly to NotificationCenter to trigger automatic Live Activity
-            NotificationCenter.default.post(
-                name: NSNotification.Name("StartLiveActivityFromGeofence"),
-                object: nil,
-                userInfo: [
-                    "cardId": card.id,
-                    "locationName": card.locationName ?? "",
-                    "availableCardsCount": 1
-                ]
-            )
-            print("📡 Posted geofence event to NotificationCenter for automatic Live Activity")
-
-            // Update last used timestamp (optional)
-            card.metadata["lastGeofenceEntry"] = ISO8601DateFormatter().string(from: Date())
-            card.updatedAt = Date()
-            if let modelContext { PersistenceHelper.save(modelContext, label: "GeofenceManager.didEnterRegion") }
         }
     }
 
-    nonisolated func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
-        Task { @MainActor in
-            guard let circularRegion = region as? CLCircularRegion else { return }
-            let cardId = String(circularRegion.identifier.split(separator: "|").first ?? Substring(circularRegion.identifier))
-            guard let card = getCard(for: cardId) else { return }
-
-            print("🚶 Exited geofence for: \(card.name)")
-        }
-    }
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
 
     nonisolated func locationManager(_ manager: CLLocationManager, monitoringDidFailFor region: CLRegion?, withError error: Error) {
         Task { @MainActor in

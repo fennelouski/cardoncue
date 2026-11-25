@@ -40,3 +40,6 @@ tsconfig.tsbuildinfo
 # Editor
 .idea/
 *.swp
+
+# Local offline companion verification logs and build products
+.offline-verification/

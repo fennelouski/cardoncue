@@ -1,0 +1,89 @@
+# Offline CardOnCue on iPhone, Mac, and Vision
+
+## App and storage
+
+Keep the existing `com.nathanfennel.CardOnCue` record, add macOS and visionOS
+platform versions to that record when authorized, and use the same bundle ID
+on the three production app targets. The iOS app remains the card presentation
+surface. The Mac and Vision companion views are native management surfaces:
+add, edit, search, archive, restore, and copy one saved field at a time. Editing
+does not change an existing card's identity, opaque ciphertext, images, or
+unrelated metadata. New cards have encrypted codes in the existing format.
+
+There is no new network prerequisite for card management. Existing iOS SwiftData
+schema, default store location, and keychain service are unchanged. The master
+key remains device-only and must never be overwritten during recovery; first
+key creation uses keychain add, and a read error is not treated as absence.
+Mac and Vision intentionally use device-local SwiftData. The former project's
+CloudKit entitlement file was not referenced by the iOS build; it is still not
+activated by this branch. Enabling CloudKit alone would synchronize ciphertext
+without a usable key. Before promising a cross-device library, design and
+verify key transfer/recovery and migrations with existing records and conflicts.
+No server sync, account, or automatic remote merge was enabled by this work.
+
+## Share sheet
+
+In Photos or another supported app: share one image, select CardOnCue, and
+confirm adding it. Open CardOnCue and tap **Review shared card**. Barcode and
+OCR run on-device. Edit the merchant/code/format/member ID, type a code if none
+was found, and save. **Later** retains the staged image; **Discard Image**
+requires confirmation. An encrypted card and its import ID are committed
+before cleanup; retry after interrupted cleanup does not duplicate the card.
+The source image is not uploaded or automatically retained with the saved card.
+The inbox is limited, strips original metadata and source filenames, and writes
+images atomically under iOS file protection.
+
+The App Group `group.com.nathanfennel.CardOnCue` must be available to the exact
+host and share extension App IDs in developer provisioning. A simulator build
+or matching entitlement files do not prove that a signed distribution build
+will have that capability. No registration or provisioning change was made.
+
+## Reminder and branch boundaries
+
+A saved share card does not enable location. Saving private user-provided
+coordinates is separate and optional; the per-card and app-wide nearby switches
+are opt-in. For actual monitoring, permission is requested in context and remains
+optional; background region delivery may need the user to grant Always. A
+blocked location or notifications permission never blocks viewing or saving cards.
+The app monitors at most 20 nearest confirmed reminder pins, deduplicates
+entries, and uses a generic lock-screen notification. The location pin is
+separate from legacy map places. Neither MapKit search history nor MapKit
+results are inputs to this flow. No shared directory is built from use,
+search, or travel history.
+
+**Suggest branch locations** is off until explicitly enabled. When foreground
+and eligible, it makes at most one fresh location request in a short session.
+A suggestion requires exactly one distinct card and 2–45 seconds of card
+presentation, with a fix no worse than 35 metres. There is no claim that a
+barcode was scanned. A suggestion only appears after returning to the library
+and waiting at least 30 seconds. No automatic sheet interrupts card display.
+A user can review/edit the pin and save it separately as a private
+location, dismiss it for 24 hours, snooze it for four hours, or turn off
+suggestions. The pending coordinate is held in memory, expires after 24 hours,
+and does not survive a restart.
+
+Shared contribution is intentionally separate and unavailable in this build.
+The staged `UnverifiedContribution` data contract requires separate affirmative
+consent and carries exactly merchant and user-confirmed coordinates. A future
+authorized transport must reject extra keys and unknown merchant identities, apply
+abuse controls with minimally retained audit metadata, and keep submissions
+nonpublic. No contributor history or precise arrival coordinates should be
+collected beyond the chosen branch pin. Deduplicate against independent,
+authorized data/aliases; require independently confirmed corroboration or manual
+review before promotion. Do not use Apple map data as a durable directory seed.
+No live API, upload or publication was added by this work.
+
+## Live link and release checks
+
+The native default now points directly to `https://cardoncue.nathanfennel.com/api`.
+On November 25, 2026, read-only GETs to support, privacy and terms returned
+HTTP 200, and the Vercel hostname redirected to the replacement. The brands
+snapshot route returned JSON HTTP 401 without credentials, showing the route
+is reachable, not that authenticated server behavior works.
+
+Build and offline fixture checks are not an App Store release. Remaining
+review gates include native App Store icons/screenshots, release signing /
+shared App Group verification, actual App Store record platform configuration,
+UI verification of manual edits/Copy on all targets, and a real Photos
+share handoff and denied/allowed reminder test on iOS. No App Store action,
+backend deployment, or production card-library modification was performed.

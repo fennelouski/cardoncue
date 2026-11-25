@@ -36,8 +36,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let userInfo = response.notification.request.content.userInfo
 
-        // Note: userInfo carries the decrypted card `payload` (see GeofenceManager), so we
-        // never log the dictionary itself — only the non-sensitive action for debugging.
+        // Never log the notification payload.
         #if DEBUG
         print("📱 Notification tapped (action: \(userInfo["action"] as? String ?? "none"))")
         #endif

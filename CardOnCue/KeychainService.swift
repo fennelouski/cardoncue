@@ -41,25 +41,27 @@ class KeychainService {
 
     /// Get or generate master encryption key
     func getMasterKey() throws -> SymmetricKey? {
-        // Try to retrieve existing key
-        if let keyData = try? getData(for: .masterKey) {
-            return SymmetricKey(data: keyData)
-        }
-
-        // Generate new key if none exists
-        return nil
+        guard let keyData = try getData(for: .masterKey) else { return nil }
+        guard keyData.count == 32 else { throw KeychainError.unexpectedData }
+        return SymmetricKey(data: keyData)
     }
 
-    /// Generate and store a new master key
+    /// First writer wins; never replace a key that may already protect saved cards.
     @discardableResult
     func generateAndStoreMasterKey() throws -> SymmetricKey {
-        // Generate 256-bit key
+        if let existing = try getMasterKey() { return existing }
         let key = SymmetricKey(size: .bits256)
-
-        // Store in Keychain
-        try storeData(key.dataRepresentation, for: .masterKey)
-
-        print("✅ Generated and stored new master key")
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrAccount as String: KeychainKey.masterKey.rawValue,
+            kSecAttrService as String: serviceName,
+            kSecValueData as String: key.dataRepresentation,
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+            kSecUseDataProtectionKeychain as String: true
+        ]
+        let status = SecItemAdd(query as CFDictionary, nil)
+        if status == errSecDuplicateItem, let winner = try getMasterKey() { return winner }
+        guard status == errSecSuccess else { throw KeychainError.unhandledError(status: status) }
         return key
     }
 

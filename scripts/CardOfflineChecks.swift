@@ -1,0 +1,118 @@
+import CoreGraphics
+import CryptoKit
+import Foundation
+import ImageIO
+import SwiftData
+import UniformTypeIdentifiers
+
+@main
+struct CardOfflineChecks {
+    enum Failure: Error { case checkFailed(String) }
+
+    @MainActor
+    static func main() throws {
+        let arguments = CommandLine.arguments
+        let folder = URL(fileURLWithPath: arguments[2], isDirectory: true)
+        let schema = Schema([CardModel.self, CardLocation.self, SavedLocation.self])
+        let config = ModelConfiguration(schema: schema, url: folder.appendingPathComponent("CardOnCue.store"), cloudKitDatabase: .none)
+        let container = try ModelContainer(for: schema, configurations: [config])
+        let context = container.mainContext
+        let key = SymmetricKey(data: Data(repeating: 91, count: 32)) // synthetic test key only
+        let wrongKey = SymmetricKey(data: Data(repeating: 99, count: 32))
+        if arguments[1] == "write" {
+            var draft = CompanionCardDraft()
+            draft.name = "Fixture card"
+            draft.code = "00012003"
+            draft.accountNumber = "00009000"
+            draft.membershipNumber = "0008"
+            let saved = try draft.save(in: context, editing: nil) { key }
+            try expect(saved.payloadEncrypted != Data(draft.code.utf8), "encrypted local payload")
+            saved.metadata["unrelatedExistingField"] = "keep"
+            try context.save()
+        } else if arguments[1] == "edit" {
+            let cards = try context.fetch(FetchDescriptor<CardModel>())
+            try expect(cards.count == 1, "reopen persisted store")
+            let card = cards[0]
+            try expect(card.decryptPayload(masterKey: key) == "00012003", "original code")
+            try expect((try? card.decryptPayload(masterKey: wrongKey)) == nil, "wrong key rejected")
+            let ciphertext = card.payloadEncrypted
+            let originalID = card.id
+            var draft = CompanionCardDraft(card: card, readableCode: nil)
+            try expect(!draft.canEditCode, "cannot replace inaccessible ciphertext")
+            draft.name = "Updated card"
+            draft.notes = "Manual edit while offline"
+            try draft.save(in: context, editing: card) { throw Failure.checkFailed("unavailable key must not be read for metadata-only edit") }
+            try expect(card.id == originalID && card.payloadEncrypted == ciphertext, "same card and preserved ciphertext")
+        } else {
+            let card = try context.fetch(FetchDescriptor<CardModel>())[0]
+            try expect(card.name == "Updated card", "name edit survived process exit")
+            try expect(card.metadata["note"] == "Manual edit while offline", "note survived")
+            try expect(card.metadata["unrelatedExistingField"] == "keep", "unknown metadata preserved")
+            let fields = CardIdentifierField.savedFields(in: card.metadata)
+            try expect(fields.first(where: { $0.id == "membershipNumber" })?.value == "0008", "exact membership number")
+            try expect(fields.first(where: { $0.id == "accountNumber" })?.value == "00009000", "exact account number")
+            try expect(card.decryptPayload(masterKey: key) == "00012003", "original code still decrypts")
+            try branchChecks()
+            try inboxChecks(folder)
+        }
+        print("PASS \(arguments[1])")
+    }
+
+    static func expect(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
+        if try !value() { throw Failure.checkFailed(name) }
+    }
+
+    static func branchChecks() throws {
+        let now = Date(timeIntervalSince1970: 1000)
+        let pin = BranchPresentationSession.Pin(latitude: 52, longitude: 4, accuracy: 12, capturedAt: now.addingTimeInterval(2))
+        var single = BranchPresentationSession()
+        single.begin(cardID: "local", merchant: "Fixture merchant", at: now)
+        single.receiveForegroundPin(pin, receivedAt: now.addingTimeInterval(2))
+        single.end(cardID: "local", at: now.addingTimeInterval(10))
+        try expect(single.candidate(now: now.addingTimeInterval(15), isOrdinaryForegroundBrowsing: true) == nil, "never ask immediately")
+        try expect(single.candidate(now: now.addingTimeInterval(50), isOrdinaryForegroundBrowsing: false) == nil, "never ask outside browsing")
+        try expect(single.candidate(now: now.addingTimeInterval(50), isOrdinaryForegroundBrowsing: true) != nil, "one short presentation")
+        var multiple = single
+        multiple.begin(cardID: "another", merchant: "Other merchant", at: now.addingTimeInterval(13))
+        multiple.end(cardID: "another", at: now.addingTimeInterval(20))
+        try expect(multiple.candidate(now: now.addingTimeInterval(80), isOrdinaryForegroundBrowsing: true) == nil, "multiple cards")
+        var denied = BranchPresentationSession()
+        denied.begin(cardID: "local", merchant: "Fixture merchant", at: now)
+        denied.end(cardID: "local", at: now.addingTimeInterval(8))
+        try expect(denied.candidate(now: now.addingTimeInterval(50), isOrdinaryForegroundBrowsing: true) == nil, "denied/unavailable location")
+        var long = BranchPresentationSession()
+        long.begin(cardID: "local", merchant: "Fixture merchant", at: now)
+        long.receiveForegroundPin(pin, receivedAt: now.addingTimeInterval(2))
+        long.end(cardID: "local", at: now.addingTimeInterval(70))
+        try expect(long.candidate(now: now.addingTimeInterval(110), isOrdinaryForegroundBrowsing: true) == nil, "long appearance")
+        single.invalidate()
+        try expect(single.candidate(now: now.addingTimeInterval(50), isOrdinaryForegroundBrowsing: true) == nil, "background invalidation")
+        typealias Packet = BranchPresentationSession.UnverifiedContribution
+        try expect(Packet(confirmedMerchant: "Test", confirmedLatitude: 52, confirmedLongitude: 4, explicitConsent: false) == nil, "mandatory distinct contribution consent")
+        let consented = Packet(confirmedMerchant: "Test", confirmedLatitude: 52, confirmedLongitude: 4, explicitConsent: true)!
+        let fields = try JSONSerialization.jsonObject(with: JSONEncoder().encode(consented)) as! [String: Any]
+        try expect(Set(fields.keys) == ["merchant", "latitude", "longitude"], "no card or telemetry data in packet")
+    }
+
+    static func inboxChecks(_ folder: URL) throws {
+        let sample = folder.appendingPathComponent("private-original-name.png")
+        let context = CGContext(data: nil, width: 12, height: 12, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+        context.setFillColor(red: 1, green: 0, blue: 0, alpha: 1); context.fill(CGRect(x: 0, y: 0, width: 12, height: 12))
+        let png = CGImageDestinationCreateWithURL(sample as CFURL, UTType.png.identifier as CFString, 1, nil)!
+        CGImageDestinationAddImage(png, context.makeImage()!, nil)
+        try expect(CGImageDestinationFinalize(png), "make synthetic PNG")
+        let inbox = SharedCardInbox(directory: folder.appendingPathComponent("Inbox"))
+        let staged = try inbox.stage(attachment: sample)
+        try expect(staged.url.lastPathComponent == staged.id.uuidString + ".jpg", "staged path avoids source filename")
+        try expect(inbox.items() == [staged], "durable staged image readable by second inbox instance")
+        let decoder = CGImageSourceCreateWithURL(staged.url as CFURL, nil)!
+        let properties = CGImageSourceCopyPropertiesAtIndex(decoder, 0, nil) as! [String: Any]
+        try expect(properties[kCGImagePropertyGPSDictionary as String] == nil, "no embedded GPS metadata")
+        let bad = folder.appendingPathComponent("invalid.png")
+        try Data([0x01, 0x02, 0x03]).write(to: bad)
+        try expect((try? inbox.stage(attachment: bad)) == nil, "reject invalid image")
+        try inbox.remove(staged)
+        try expect(inbox.items().isEmpty, "explicit removal")
+    }
+}

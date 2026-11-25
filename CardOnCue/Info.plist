@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>API_BASE_URL</key>
-	<string>https://cardoncue.vercel.app/api</string>
+	<string>https://cardoncue.nathanfennel.com/api</string>
 	<key>NSCameraUsageDescription</key>
 	<string>CardOnCue needs access to your camera to scan barcodes on your membership and loyalty cards. Your photos are never saved.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -12,10 +12,6 @@
 	<string>CardOnCue uses your location to find nearby stores for your cards and to remind you when a saved card is ready to use.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>CardOnCue uses your location in the background to notify you when you arrive at a store where you have a saved card.</string>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>location</string>
-	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UILaunchScreen</key>

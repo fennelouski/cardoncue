@@ -129,7 +129,7 @@ class APIClient {
     }
 
     /// Production base URL, used as a safe fallback for an invalid override.
-    static let defaultBaseURL = "https://cardoncue.vercel.app/api"
+    static let defaultBaseURL = "https://cardoncue.nathanfennel.com/api"
 
     init(baseURL: String, keychainService: KeychainService) {
         // Never crash on a malformed base URL; fall back to the known-good default.

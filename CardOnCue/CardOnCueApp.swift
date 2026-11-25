@@ -58,7 +58,8 @@ struct CardOnCueApp: App {
                 ])
                 let localConfiguration = ModelConfiguration(
                     schema: schema,
-                    isStoredInMemoryOnly: false
+                    isStoredInMemoryOnly: false,
+                    cloudKitDatabase: .none
                 )
 
                 modelContainer = try ModelContainer(

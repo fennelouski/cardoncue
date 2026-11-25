@@ -3,15 +3,18 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		02C326357EE6EF8DAFF1B83D /* WatchBarcodeImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B3E9CC92CD359CCE739A20 /* WatchBarcodeImageView.swift */; };
+		05C19A885571D598813DA322 /* CardOnCueCompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1FC7FA685B5BD81EF950E4 /* CardOnCueCompanionApp.swift */; };
 		0A0A202E7EBDA3B422D5579A /* BarcodeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DBC2369A35FCEE5D1DFE7E6 /* BarcodeType.swift */; };
 		0A3093F93C73C8A05C1E90DD /* CameraPermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4AB9A3E803F2A45C3EEF91 /* CameraPermissionManager.swift */; };
+		0D14F0F8D28594D97F803768 /* BranchPresentationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5625CDB3306407BD1CFBD040 /* BranchPresentationSession.swift */; };
 		0D1782590D7484A0820D07D7 /* Network.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA26D39560DAB3283B5E498 /* Network.swift */; };
 		0E611F9B1F1FAEF336CEAB21 /* CardDataParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334A437789120201E165EDB8 /* CardDataParser.swift */; };
+		0EC102CCE1ED4C09DEDD6774 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 676101172AABC554E89EDAE4 /* ShareViewController.swift */; };
 		1082738660F19B36D46D8DDB /* WatchAppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87A9EEF1E0135B32D8A92E2 /* WatchAppColors.swift */; };
 		1308D851E10BDD5342DDD50F /* StorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFD80F0C53F1039B9BB9D104 /* StorageService.swift */; };
 		16B562BA91B324C184F6E421 /* SavedLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C58F522E185E493BA527369E /* SavedLocation.swift */; };
@@ -20,50 +23,66 @@
 		1F42BF65CC8D9361C9128CF8 /* Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F6AFEC3601BD3738C80A29 /* Location.swift */; };
 		26555077EDC6AD222151F4A5 /* DrawingTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0EE6124D9CF274461C9A3F1 /* DrawingTools.swift */; };
 		2D661BDEBB9EE047F73CDA6D /* DrawingPadSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C87642FC54B09C4095BAAC15 /* DrawingPadSettingsView.swift */; };
+		2F84CB2100C624DEFB2B208B /* OCRData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7EB80C574DE1821E83D1E74 /* OCRData.swift */; };
+		301EAEAAAFC4918F2549E5AE /* CardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCE93D779A2B5D10C49EAB1 /* CardModel.swift */; };
+		319B0821AA22D87A8131A5FF /* SavedLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C58F522E185E493BA527369E /* SavedLocation.swift */; };
 		331A68C4BAB1C41FE24DE70C /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE87D01EE38614D078379113 /* EmptyStateView.swift */; };
 		33C65E5460D9F19B39E8F556 /* DrawingPadHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 643136C170BE1C07C2EAAC8C /* DrawingPadHaptics.swift */; };
 		35D0BEF7CFFF3134A5948528 /* MembershipIconResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007FF75D18CDDE9482D6CB90 /* MembershipIconResolver.swift */; };
 		362FE5657615F80D653A532D /* CardLocationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28DC91F4E616D6D7EFD36949 /* CardLocationsView.swift */; };
-		144A232B7229A6E8149AC109 /* AddLocationsOnMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BB523715576E7B22EC0D19 /* AddLocationsOnMapView.swift */; };
 		37A6A19D72E052B16134390F /* GeofenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F81221F3F9D7ADDA2699905 /* GeofenceManager.swift */; };
+		3C9C5E5D88DEF0DD1185FC90 /* CompanionCardDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = C375F8662CCCC479ACF3ABD3 /* CompanionCardDraft.swift */; };
+		3DD995AF0C33E6D13B978BAA /* OCRData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7EB80C574DE1821E83D1E74 /* OCRData.swift */; };
 		3E5CE9A84530B509231C2623 /* IconSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E547A49B563DB378CC25A8 /* IconSelectionView.swift */; };
+		402E1648366354DCF56EE851 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */; };
+		434643D1C99BB2F63B0E78D1 /* LinearBarcodeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */; };
 		44BAEFA2695F760FFBC8DF12 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58717726551F2801E364383A /* ContentView.swift */; };
+		4747B0B53FE74FAB78180F5A /* CardIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7B7F76D53E0163B53279B6 /* CardIcon.swift */; };
 		48312CCE647AD0F32D1DF2CD /* WatchNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178316BE5A8320947DD5CF4E /* WatchNotificationManager.swift */; };
+		4CBDA678565AF0A45A64EF2F /* CardCopyField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98170ACD826BA9F19C4A8E5 /* CardCopyField.swift */; };
 		4EE2E99FB12F57598609F1AA /* OCRFieldRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A58C43F6EC54E51FC4A3C91 /* OCRFieldRow.swift */; };
 		4FC85110FBF3DDC4D9E5EC47 /* RapidSaveService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21603A38A3B4D599B263DC91 /* RapidSaveService.swift */; };
+		502B04065C5EF85F5967A3CD /* CompanionLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347F6473AEFB12DC879D2422 /* CompanionLibraryView.swift */; };
 		51B6F9A602B7BA47F95E3EB9 /* OCRData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7EB80C574DE1821E83D1E74 /* OCRData.swift */; };
+		53B69602546B8EAC385869D2 /* BarcodeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7575561BC8C1F0D68611B369 /* BarcodeType.swift */; };
 		552A24EF1F79B6A04DF126E6 /* OnboardingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A3318942B2C28EB4E863C7 /* OnboardingService.swift */; };
 		5A10CFC341CD6C5408768E0D /* WatchBarcodeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DC707B8ED857962020D5C8 /* WatchBarcodeRenderer.swift */; };
 		5B08A47F95CBAB86C0CFF123 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABB61694DAAC3BB4C25A6C13 /* Assets.xcassets */; };
 		5B7746313CC9BFE6F472F8F6 /* LocationPermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F9355AA6292D771E3C670C /* LocationPermissionView.swift */; };
+		5F5178D6E0DBEEDF0C0DA800 /* LinearBarcodeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */; };
 		5F7DF3C267FE04A36362568E /* LocationSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E8C6490938862FC2B75D5E /* LocationSearchService.swift */; };
+		5FA2EA2C600F4A31A890BCEA /* CardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCE93D779A2B5D10C49EAB1 /* CardModel.swift */; };
 		601FA54BF9C0ED2EF87DD938 /* APIClientEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = D985E45CAD719FB034DD0FC9 /* APIClientEnvironment.swift */; };
 		618A3164EA88E5D936935848 /* BatchLocationBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9176C634A2324D36E0525340 /* BatchLocationBadge.swift */; };
 		62DF345BCEBD8F2F66102537 /* FeatureRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77BF330BAA377AECE54D5E8F /* FeatureRow.swift */; };
+		6650E9F0817FE96ACCC6EB4F /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */; };
+		67621F38404B41EE39220848 /* CardLibraryUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE939032802F831D61CA007B /* CardLibraryUITests.swift */; };
 		695A1151C8A1C32F7FF7D9E3 /* brand_registry_snapshot.json in Resources */ = {isa = PBXBuildFile; fileRef = AD403BB3B1757FD29FA2612A /* brand_registry_snapshot.json */; };
 		6DDD11A5B51660DF0F379B79 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8867038AC4CCE1F6960B0BC2 /* AppDelegate.swift */; };
 		6F22B8AB8A590C94C90F9AAE /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E689CF3FDE82C8283958E33 /* Card.swift */; };
+		72623C6410162D9B19EF626D /* CardIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7B7F76D53E0163B53279B6 /* CardIcon.swift */; };
 		73F4A5BBAAEF6352D09B654F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 470CBC9EEAD7ADD38BCF21DE /* Localizable.strings */; };
 		7487FF7FACC8C06348CA9070 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B136A3ACB99C94790E77E721 /* APIClient.swift */; };
-		1F25260AD160614CF7ACA31B /* CardUsageFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D482070A90C1A601857BC60C /* CardUsageFooterView.swift */; };
 		77597BAFC0D160F8D404D2BE /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96BBC988E4433EC684EA52B8 /* OnboardingView.swift */; };
 		79CED62F4A7F1F5E1213E1E7 /* CardOnCueUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCF7F704A96224CB23A33D9 /* CardOnCueUITests.swift */; };
 		7AB6B1ECB70B1D3884DC0B78 /* BarcodeDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A95594807A829CFA2F2BF0AD /* BarcodeDisplayView.swift */; };
 		7B228C4673529573BAD26A36 /* PhotoImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CD0BAE8B6183AABBA8CFDD /* PhotoImportService.swift */; };
 		7B380704A98628A097F1C33E /* ConfidenceMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 186FF01F09AFD46BE6193037 /* ConfidenceMeter.swift */; };
 		7D48E7C11EC7B638D41B69DE /* ArchivedCardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39691BCF572993401A7A45A /* ArchivedCardsView.swift */; };
-		A1F0C0DE0000000000000001 /* MasonryLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000002 /* MasonryLayout.swift */; };
-		A1F0C0DE0000000000000003 /* CardCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000004 /* CardCellView.swift */; };
-		A1F0C0DE0000000000000005 /* CardCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000006 /* CardCategory.swift */; };
-		A1F0C0DE0000000000000007 /* AnimatedGradientBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000008 /* AnimatedGradientBackground.swift */; };
 		8044FF28B913432CCB7E21E2 /* OCRExtractionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9F4766EB84E8A9F4FC0272 /* OCRExtractionTests.swift */; };
 		80A197C6950D276B7B254C04 /* CardModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC571B7D4A2CD0B1411BB20 /* CardModelTests.swift */; };
+		8395A736B9AE717A99D85961 /* CardCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6D255B6A14307D4DAEBEA8 /* CardCellView.swift */; };
+		839F960F7611095B1E212495 /* AddLocationsOnMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C012019B73CE461337A141 /* AddLocationsOnMapView.swift */; };
 		83C8305617C44F9668A218D2 /* BrandLogoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E0EA242CA84336C9824C9C /* BrandLogoService.swift */; };
 		868DE566ED30130E51DB9F62 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */; };
+		87EA8B4F85197563425C371E /* CompanionLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347F6473AEFB12DC879D2422 /* CompanionLibraryView.swift */; };
 		8855FD31EF8FD709B0CFA324 /* BarcodeQualityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EEA307738C59C562519D23 /* BarcodeQualityService.swift */; };
+		89015CA9B9D741FECB072AAB /* CompanionCardDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = C375F8662CCCC479ACF3ABD3 /* CompanionCardDraft.swift */; };
 		8B1533AF1DB183060D4E6454 /* CardListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42380183E05A9FBCB3120C6 /* CardListView.swift */; };
 		8C1F7A5783A1CCE86FA5B9AA /* CardOnCueApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51503CEB261161B228C2C594 /* CardOnCueApp.swift */; };
 		8E4DE86CE0A15B1FC6C2DA42 /* CardOnCueUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 189FA4FB36884B61D25703D6 /* CardOnCueUITestsLaunchTests.swift */; };
+		8E66237767C7209969349FDF /* CardOnCueCompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1FC7FA685B5BD81EF950E4 /* CardOnCueCompanionApp.swift */; };
+		8FABEA6F7FF388D05B306C30 /* AnimatedGradientBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459753F3F6F21BB670E2BAFA /* AnimatedGradientBackground.swift */; };
 		90BA33493B99EF4285FA2FB9 /* BarcodeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7575561BC8C1F0D68611B369 /* BarcodeType.swift */; };
 		9146687BF2341EC894BEAA0B /* CardOnCue Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 975A5FEED983FECBD9A059B8 /* CardOnCue Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		930C346736115F1748985E03 /* ManualEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AD2DDE34A702A843F6E8040 /* ManualEntryView.swift */; };
@@ -72,35 +91,48 @@
 		9CF41FBECF10B5D0EE9D4120 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A88347F45C20F4D2C57CDD /* BarcodeScannerView.swift */; };
 		A2FE68464688D9754B7C515C /* BarcodeImageCropper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB917918451A80A707FDFEA /* BarcodeImageCropper.swift */; };
 		A43A2DF1917083FFA2A3BBF6 /* AddCardFlowEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A790F509F0A2E15899D401 /* AddCardFlowEnvironment.swift */; };
+		A598C2AA5160607E6BB3638A /* CardCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC13C741FC5B408DE261894A /* CardCategory.swift */; };
 		A9E1BBCD277DCA303FD83F6C /* AddCardSwipeableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D5BF8FA7538F42E90B1D5E /* AddCardSwipeableView.swift */; };
 		ACA0EC1605654E226DE1AEF5 /* CardOnCueWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE86996120C8B02FFAB805D4 /* CardOnCueWatchApp.swift */; };
+		AE9D9E7F8AC984856569977A /* CardProcessingMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530CF2B721C5B3FDA5471C0C /* CardProcessingMetadata.swift */; };
 		AF1D9F253ADF802A5CD475AB /* CardServerSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 502D1F3AD445EF96AF48CB66 /* CardServerSync.swift */; };
 		B22C4B3E86DAAE0F2A865490 /* CardIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7B7F76D53E0163B53279B6 /* CardIcon.swift */; };
 		B7B31C48BAE739AB27CF7886 /* OCRSegmentDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D9486BBE8935E02690AFDC /* OCRSegmentDetector.swift */; };
 		B867BD70E6556F37501A1B30 /* LocationSearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = B620D35B64596A5F81CB2462 /* LocationSearchField.swift */; };
 		B8EC78F3CB2EE5BD7522C052 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F4DD3822F228D018F9ADCCF /* MainView.swift */; };
 		B94458C6AAEC2AB0D3E64B40 /* CardImageStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10294E4FEA8699DFEE0D563A /* CardImageStorageService.swift */; };
+		BCDDDD5D75A830E174745B42 /* SharedCardReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D89AA19E49A022E203ECC2C /* SharedCardReviewView.swift */; };
+		BEF3BA49AA4FB9DDFAB8A18F /* BarcodeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7575561BC8C1F0D68611B369 /* BarcodeType.swift */; };
 		C2C5FF00A171F116575F53DB /* BrandRegistrySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6FCCF02155C9CE462CC433 /* BrandRegistrySnapshot.swift */; };
 		C48F3A9612C45E4EFF89F62E /* ScannedCardReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BFBA6B9958544C449BAABA /* ScannedCardReviewView.swift */; };
 		C4FE6C43E3A05C0944E857C8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853D9248CC90D503A1926F0E /* ContentView.swift */; };
 		C54F3FE8EF7D179AEE5CEE2A /* QRCodeGenerator in Frameworks */ = {isa = PBXBuildFile; productRef = 3A4BCC802D517198C9BFC350 /* QRCodeGenerator */; };
+		C567D141462667AD80D429DF /* CardCopyField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98170ACD826BA9F19C4A8E5 /* CardCopyField.swift */; };
 		C9A1B95089B1C7871191937C /* BatchLocationPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 333280C5C1B8A48B9D2C6753 /* BatchLocationPickerSheet.swift */; };
 		CAE28E62D886F6293A690679 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3A63E2964A14B7130056FC /* AppColors.swift */; };
+		CD266C33851B133C7168C177 /* SharedCardInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E35D8F7CFE61B406933FEF /* SharedCardInbox.swift */; };
 		D4A5A94308D1E3AEDBF74DBE /* LocationCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF814D5C3D35DC2EA28429E2 /* LocationCacheService.swift */; };
 		D82D5C765B903DC252368436 /* PersistenceHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C37D4D2CCF50A73636EDDF0 /* PersistenceHelper.swift */; };
+		DA363CBD05DA2FF3611132C1 /* CardProcessingMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530CF2B721C5B3FDA5471C0C /* CardProcessingMetadata.swift */; };
+		DBA8031B675E0FEE5CB0E2C0 /* CardCopyField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98170ACD826BA9F19C4A8E5 /* CardCopyField.swift */; };
+		DD84BF50FF0442FB819B3D12 /* MasonryLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5808AEC1E81F77A740F0461A /* MasonryLayout.swift */; };
 		DF976C02B2E8AD90F224E056 /* RapidScanningState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E44698902D69AABCD60105F6 /* RapidScanningState.swift */; };
 		E007A8110F63514CDB9799EA /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = E36EC12F63B12F28C8E3B107 /* Item.swift */; };
+		E0788E9C44E2FBC6BC09D473 /* CardProcessingMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530CF2B721C5B3FDA5471C0C /* CardProcessingMetadata.swift */; };
 		E67974EA5E45928B8196C109 /* IconSelectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AB3A9AF5FAC17F84E42BC73 /* IconSelectionSheet.swift */; };
 		E7BB34F0781A82C56D3274C3 /* DrawingPadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F203612E1E177E7A244A120 /* DrawingPadView.swift */; };
+		EC9DD450EAEC287331864EEB /* CardUsageFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D677E4D802B9A73C7405DA /* CardUsageFooterView.swift */; };
 		EEDD3343AD049615026E6104 /* PhotoLibraryImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5F8405D48F8D6641F394B8 /* PhotoLibraryImportView.swift */; };
 		EFE1CD535CDB82573DD3730C /* IconCropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9CAFA2E6CCF42AA0B0C50D /* IconCropView.swift */; };
+		F1E1B83937BDD4782CC1CEB0 /* CardOnCue Share.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 79E023BCB090533983D497D1 /* CardOnCue Share.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F213B7FE84CED02916930E24 /* CardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCE93D779A2B5D10C49EAB1 /* CardModel.swift */; };
+		F317B244DAC764FE50FD5425 /* BranchSuggestionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2930D8E713817D4C735DC84C /* BranchSuggestionController.swift */; };
 		F3293B8617BBBC66310A5504 /* AutoPopulatedTextFieldStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F630E95A6C37A3E9755F187 /* AutoPopulatedTextFieldStyle.swift */; };
 		F506CB6533330250045CF17E /* BarcodeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C3B0A251DE6E634FAA0418 /* BarcodeService.swift */; };
-		A1F0C0DE0000000000000101 /* LinearBarcodeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000100 /* LinearBarcodeRenderer.swift */; };
-		A1F0C0DE0000000000000102 /* LinearBarcodeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000100 /* LinearBarcodeRenderer.swift */; };
 		F639D34FBFBBDCA5D410009F /* NotificationEducationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01D3DEF31255334C60FB24C6 /* NotificationEducationView.swift */; };
 		F8E5C545733F81EC4FB1CDE9 /* CameraPermissionPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8822C9FD89264E18159BFF5 /* CameraPermissionPromptView.swift */; };
+		F954091557A016EAF48E1D9E /* SavedLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C58F522E185E493BA527369E /* SavedLocation.swift */; };
+		F9D07F80C48B05B1D3B7CD30 /* SharedCardInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E35D8F7CFE61B406933FEF /* SharedCardInbox.swift */; };
 		FA0A435EEA3EAB65351D9B10 /* BrandDomainResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFE7771C2D5891DE4169F7 /* BrandDomainResolver.swift */; };
 		FBBA2E780E9653433A81ECD4 /* CardImageProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8FE82F7545B11015F0AD7F /* CardImageProcessor.swift */; };
 		FC070687F5BDE1E28D6BA14B /* CardIconService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1F7FAD025EA658C143FDD5 /* CardIconService.swift */; };
@@ -108,6 +140,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		4FEF4027F7B741EAACCD3C4C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 870B0520418244ED11C9F670 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 432747888425BFB1B0A18549;
+			remoteInfo = "CardOnCue Share";
+		};
 		56C6269DCFE582FBF1D6726F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 870B0520418244ED11C9F670 /* Project object */;
@@ -122,6 +161,13 @@
 			remoteGlobalIDString = 4BD7016FA96DBAD217037426;
 			remoteInfo = CardOnCue;
 		};
+		9551110E9816FA18443B1DFB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 870B0520418244ED11C9F670 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 764885CAB89C60B4180EC6AD;
+			remoteInfo = "CardOnCue Vision";
+		};
 		C20A2D4B299E75F3299C6F72 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 870B0520418244ED11C9F670 /* Project object */;
@@ -132,6 +178,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		65CA552013B85F72969727A3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F1E1B83937BDD4782CC1CEB0 /* CardOnCue Share.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C6A2BEADA43C6E67E7E2D710 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -148,7 +205,6 @@
 /* Begin PBXFileReference section */
 		007FF75D18CDDE9482D6CB90 /* MembershipIconResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MembershipIconResolver.swift; sourceTree = "<group>"; };
 		01C3B0A251DE6E634FAA0418 /* BarcodeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeService.swift; sourceTree = "<group>"; };
-		A1F0C0DE0000000000000100 /* LinearBarcodeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinearBarcodeRenderer.swift; sourceTree = "<group>"; };
 		01D3DEF31255334C60FB24C6 /* NotificationEducationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationEducationView.swift; sourceTree = "<group>"; };
 		02D9486BBE8935E02690AFDC /* OCRSegmentDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRSegmentDetector.swift; sourceTree = "<group>"; };
 		03107BB7F43C835F76B9ED9D /* my */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = my; path = my.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -157,6 +213,7 @@
 		04BB1E3E442124A0E8301F11 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0563E1AF81CDC9538A382D37 /* zh-TW */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-TW"; path = "zh-TW.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		08312BFDFC2802950F6CC599 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		0B6D255B6A14307D4DAEBEA8 /* CardCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCellView.swift; sourceTree = "<group>"; };
 		0B6FCCF02155C9CE462CC433 /* BrandRegistrySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandRegistrySnapshot.swift; sourceTree = "<group>"; };
 		0BA26D39560DAB3283B5E498 /* Network.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
 		0C37D4D2CCF50A73636EDDF0 /* PersistenceHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceHelper.swift; sourceTree = "<group>"; };
@@ -176,15 +233,18 @@
 		1C4521F402AB13B20E1B5C26 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1F81221F3F9D7ADDA2699905 /* GeofenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeofenceManager.swift; sourceTree = "<group>"; };
 		21603A38A3B4D599B263DC91 /* RapidSaveService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RapidSaveService.swift; sourceTree = "<group>"; };
+		21C012019B73CE461337A141 /* AddLocationsOnMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLocationsOnMapView.swift; sourceTree = "<group>"; };
 		22E547A49B563DB378CC25A8 /* IconSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconSelectionView.swift; sourceTree = "<group>"; };
 		23EF3B61DCB36C5193326AB6 /* de-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-CH"; path = "de-CH.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		27A45790050F2B9FF07BE9AE /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/Localizable.strings; sourceTree = "<group>"; };
 		27F2074FBDD180A70A076FD8 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		28D677E4D802B9A73C7405DA /* CardUsageFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardUsageFooterView.swift; sourceTree = "<group>"; };
 		28DC91F4E616D6D7EFD36949 /* CardLocationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardLocationsView.swift; sourceTree = "<group>"; };
-		D5BB523715576E7B22EC0D19 /* AddLocationsOnMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLocationsOnMapView.swift; sourceTree = "<group>"; };
+		2930D8E713817D4C735DC84C /* BranchSuggestionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchSuggestionController.swift; sourceTree = "<group>"; };
 		2A5F8405D48F8D6641F394B8 /* PhotoLibraryImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryImportView.swift; sourceTree = "<group>"; };
 		2BEFBF794C3AD47D62F98E1E /* en-US */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-US"; path = "en-US.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		2D621109257252C4A6067D1B /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		2D89AA19E49A022E203ECC2C /* SharedCardReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCardReviewView.swift; sourceTree = "<group>"; };
 		2DBC2369A35FCEE5D1DFE7E6 /* BarcodeType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeType.swift; sourceTree = "<group>"; };
 		2DCE93D779A2B5D10C49EAB1 /* CardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardModel.swift; sourceTree = "<group>"; };
 		2E23050A66A78F0FE1E538E1 /* CardDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailView.swift; sourceTree = "<group>"; };
@@ -198,12 +258,15 @@
 		334A437789120201E165EDB8 /* CardDataParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDataParser.swift; sourceTree = "<group>"; };
 		3361F96FEEAE3FD07CDD3407 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/Localizable.strings; sourceTree = "<group>"; };
 		336CB211598689D1C81BE5D3 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		347F6473AEFB12DC879D2422 /* CompanionLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionLibraryView.swift; sourceTree = "<group>"; };
 		3ACB9C90938097C830D34FD6 /* AutoSaveToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoSaveToast.swift; sourceTree = "<group>"; };
 		3D608A8BE949A87C9290CF30 /* en-AU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-AU"; path = "en-AU.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		3D93ABF4380F40E56B677701 /* fr-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-CH"; path = "fr-CH.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		3FA30531CF87F71D832AA0EC /* en-NZ */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-NZ"; path = "en-NZ.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		4077159993BCA9C24DD05EC7 /* zh-HK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-HK"; path = "zh-HK.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		43D1DB7647C573C5ACE27960 /* CardOnCue Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "CardOnCue Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		44DC707B8ED857962020D5C8 /* WatchBarcodeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBarcodeRenderer.swift; sourceTree = "<group>"; };
+		459753F3F6F21BB670E2BAFA /* AnimatedGradientBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedGradientBackground.swift; sourceTree = "<group>"; };
 		46E0A68D2CE66C72BCEFDA6A /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		498FDB292399D9DB3418B4B3 /* fr-BE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-BE"; path = "fr-BE.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		4A9F4766EB84E8A9F4FC0272 /* OCRExtractionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRExtractionTests.swift; sourceTree = "<group>"; };
@@ -215,7 +278,10 @@
 		50A88347F45C20F4D2C57CDD /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		5133E6FC090C254D7F661E7C /* si */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = si; path = si.lproj/Localizable.strings; sourceTree = "<group>"; };
 		51503CEB261161B228C2C594 /* CardOnCueApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardOnCueApp.swift; sourceTree = "<group>"; };
+		530CF2B721C5B3FDA5471C0C /* CardProcessingMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProcessingMetadata.swift; sourceTree = "<group>"; };
 		53CB4C5A1CE6E9EF74779451 /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ta; path = ta.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5625CDB3306407BD1CFBD040 /* BranchPresentationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchPresentationSession.swift; sourceTree = "<group>"; };
+		5808AEC1E81F77A740F0461A /* MasonryLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasonryLayout.swift; sourceTree = "<group>"; };
 		58717726551F2801E364383A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		58BA925B783781A090E258F2 /* ml */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ml; path = ml.lproj/Localizable.strings; sourceTree = "<group>"; };
 		5A770219CAE18E39F9B1BCB7 /* yue-CN */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "yue-CN"; path = "yue-CN.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -228,11 +294,13 @@
 		63D706B09AB0B64C9BB0B628 /* mk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mk; path = mk.lproj/Localizable.strings; sourceTree = "<group>"; };
 		643136C170BE1C07C2EAAC8C /* DrawingPadHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingPadHaptics.swift; sourceTree = "<group>"; };
 		65A53E09CE26B45373F39972 /* nn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nn; path = nn.lproj/Localizable.strings; sourceTree = "<group>"; };
+		676101172AABC554E89EDAE4 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		67698B0BC5E66B694336A8F1 /* hi-Latn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "hi-Latn"; path = "hi-Latn.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinearBarcodeRenderer.swift; sourceTree = "<group>"; };
 		69F86B0DCC34EA9AB2EB6CF6 /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/Localizable.strings; sourceTree = "<group>"; };
 		6AD2DDE34A702A843F6E8040 /* ManualEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualEntryView.swift; sourceTree = "<group>"; };
 		6E265FE4097EC5117DE506ED /* be */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = be; path = be.lproj/Localizable.strings; sourceTree = "<group>"; };
-		6EA014EE5BD7A439269EA927 /* CardOnCueUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CardOnCueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6EA014EE5BD7A439269EA927 /* CardOnCueUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CardOnCueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		71D62637EB20C46DECA66002 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
 		741D83F257640C389B8AAA99 /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/Localizable.strings; sourceTree = "<group>"; };
 		741F319DDE25518E4CE6D081 /* es-US */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-US"; path = "es-US.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -240,7 +308,8 @@
 		76BFBA6B9958544C449BAABA /* ScannedCardReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannedCardReviewView.swift; sourceTree = "<group>"; };
 		77BF330BAA377AECE54D5E8F /* FeatureRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureRow.swift; sourceTree = "<group>"; };
 		79833D04FF5AD4E7B039C304 /* ug */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ug; path = ug.lproj/Localizable.strings; sourceTree = "<group>"; };
-		79BEA75F5CF1884B215D3389 /* CardOnCueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CardOnCueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		79BEA75F5CF1884B215D3389 /* CardOnCueTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CardOnCueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		79E023BCB090533983D497D1 /* CardOnCue Share.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "CardOnCue Share.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A0A137BE73184773FDB75E3 /* VisionOCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionOCRService.swift; sourceTree = "<group>"; };
 		7AB3A9AF5FAC17F84E42BC73 /* IconSelectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconSelectionSheet.swift; sourceTree = "<group>"; };
 		7CFFE584A6398B9C6E60CCE6 /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -254,10 +323,12 @@
 		84A790F509F0A2E15899D401 /* AddCardFlowEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardFlowEnvironment.swift; sourceTree = "<group>"; };
 		853D9248CC90D503A1926F0E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		85A97188D63795A7AC0FB2F5 /* tl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tl; path = tl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		87E35D8F7CFE61B406933FEF /* SharedCardInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCardInbox.swift; sourceTree = "<group>"; };
 		8867038AC4CCE1F6960B0BC2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8B3A63E2964A14B7130056FC /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		8BCFE7771C2D5891DE4169F7 /* BrandDomainResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandDomainResolver.swift; sourceTree = "<group>"; };
 		8C820E0B1CD67FC024AC18EF /* it-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "it-CH"; path = "it-CH.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		8F043C06A07F50AC18044359 /* CardOnCue Vision UI Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "CardOnCue Vision UI Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		9058AA938365C9A0C0DA0EE8 /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/Localizable.strings; sourceTree = "<group>"; };
 		91632298C60CBA64E450A029 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -281,23 +352,21 @@
 		AE1E3FB9C453D331E45179B8 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AE86996120C8B02FFAB805D4 /* CardOnCueWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardOnCueWatchApp.swift; sourceTree = "<group>"; };
 		B136A3ACB99C94790E77E721 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
-		D482070A90C1A601857BC60C /* CardUsageFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardUsageFooterView.swift; sourceTree = "<group>"; };
 		B1F6AFEC3601BD3738C80A29 /* Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
 		B2C0A35C520542D9C49A41C3 /* en-GB */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-GB"; path = "en-GB.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		B620D35B64596A5F81CB2462 /* LocationSearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSearchField.swift; sourceTree = "<group>"; };
 		B63043F08D5A45CECBBD3CEF /* gl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = gl; path = gl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B7B5DF1FF9C48775DE2DB97E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B7E8C6490938862FC2B75D5E /* LocationSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSearchService.swift; sourceTree = "<group>"; };
+		BC13C741FC5B408DE261894A /* CardCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCategory.swift; sourceTree = "<group>"; };
 		BD12933F3F645DE5120FEF5E /* zh-CN */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-CN"; path = "zh-CN.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		BD266F04B2971E836AE62FAF /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BD7136BF166F0C1CFE202094 /* zu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zu; path = zu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BE939032802F831D61CA007B /* CardLibraryUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardLibraryUITests.swift; sourceTree = "<group>"; };
 		C0EE6124D9CF274461C9A3F1 /* DrawingTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingTools.swift; sourceTree = "<group>"; };
 		C1A902DA45D10D4561424A1C /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/Localizable.strings; sourceTree = "<group>"; };
+		C375F8662CCCC479ACF3ABD3 /* CompanionCardDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCardDraft.swift; sourceTree = "<group>"; };
 		C39691BCF572993401A7A45A /* ArchivedCardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchivedCardsView.swift; sourceTree = "<group>"; };
-		A1F0C0DE0000000000000002 /* MasonryLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasonryLayout.swift; sourceTree = "<group>"; };
-		A1F0C0DE0000000000000004 /* CardCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCellView.swift; sourceTree = "<group>"; };
-		A1F0C0DE0000000000000006 /* CardCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCategory.swift; sourceTree = "<group>"; };
-		A1F0C0DE0000000000000008 /* AnimatedGradientBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedGradientBackground.swift; sourceTree = "<group>"; };
 		C58F522E185E493BA527369E /* SavedLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedLocation.swift; sourceTree = "<group>"; };
 		C6F23357A147BFE6FB0700E9 /* km */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = km; path = km.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C87642FC54B09C4095BAAC15 /* DrawingPadSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingPadSettingsView.swift; sourceTree = "<group>"; };
@@ -305,6 +374,7 @@
 		C8B647B5C927086308153275 /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ca; path = ca.lproj/Localizable.strings; sourceTree = "<group>"; };
 		CC8FE82F7545B11015F0AD7F /* CardImageProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardImageProcessor.swift; sourceTree = "<group>"; };
 		CEC9B9C53F0E6879CBD04325 /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fil; path = fil.lproj/Localizable.strings; sourceTree = "<group>"; };
+		CF1FC7FA685B5BD81EF950E4 /* CardOnCueCompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardOnCueCompanionApp.swift; sourceTree = "<group>"; };
 		CF814D5C3D35DC2EA28429E2 /* LocationCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationCacheService.swift; sourceTree = "<group>"; };
 		D356CD07E3E38B7414529032 /* CardOnCueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardOnCueTests.swift; sourceTree = "<group>"; };
 		D4BE04FE32056A8436EFF24B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -325,12 +395,15 @@
 		E76B5F631100FE3EEC618E80 /* en-CA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-CA"; path = "en-CA.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		E94FD402FAF53243F84A9893 /* no */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = no; path = no.lproj/Localizable.strings; sourceTree = "<group>"; };
 		EA67DE482F2C669D62080C80 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/Localizable.strings; sourceTree = "<group>"; };
-		EA91E3F7AEC160D0E9422DC5 /* CardOnCue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CardOnCue.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA91E3F7AEC160D0E9422DC5 /* CardOnCue.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CardOnCue.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EBF5AC972831869ED978876D /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		EE4724B6EC7582AAD4E2CF6D /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/Localizable.strings; sourceTree = "<group>"; };
+		F13BB3AA2A28B31E230BA69F /* CardOnCueShareInbox.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CardOnCueShareInbox.entitlements; sourceTree = "<group>"; };
 		F1EEA307738C59C562519D23 /* BarcodeQualityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeQualityService.swift; sourceTree = "<group>"; };
 		F42380183E05A9FBCB3120C6 /* CardListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardListView.swift; sourceTree = "<group>"; };
+		F98170ACD826BA9F19C4A8E5 /* CardCopyField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCopyField.swift; sourceTree = "<group>"; };
 		FA4AB9A3E803F2A45C3EEF91 /* CameraPermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPermissionManager.swift; sourceTree = "<group>"; };
+		FDDBB31AA9018D2D7636DF29 /* CardOnCue Vision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "CardOnCue Vision.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE87D01EE38614D078379113 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -346,38 +419,55 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2F3C2179C6854964EF5AF31A /* CardOnCueCompanionUITests */ = {
+			isa = PBXGroup;
+			children = (
+				BE939032802F831D61CA007B /* CardLibraryUITests.swift */,
+			);
+			path = CardOnCueCompanionUITests;
+			sourceTree = "<group>";
+		};
+		3AC761F8FCB9FE439202DDF9 /* CardOnCueShare */ = {
+			isa = PBXGroup;
+			children = (
+				676101172AABC554E89EDAE4 /* ShareViewController.swift */,
+			);
+			path = CardOnCueShare;
+			sourceTree = "<group>";
+		};
 		7BB1B169106CCE6F81B52CFB /* CardOnCue */ = {
 			isa = PBXGroup;
 			children = (
 				84A790F509F0A2E15899D401 /* AddCardFlowEnvironment.swift */,
 				0CB8CE976710F6AD10DC47E9 /* AddCardOptionsSheet.swift */,
 				A9D5BF8FA7538F42E90B1D5E /* AddCardSwipeableView.swift */,
+				21C012019B73CE461337A141 /* AddLocationsOnMapView.swift */,
+				459753F3F6F21BB670E2BAFA /* AnimatedGradientBackground.swift */,
 				B136A3ACB99C94790E77E721 /* APIClient.swift */,
-				D482070A90C1A601857BC60C /* CardUsageFooterView.swift */,
 				D985E45CAD719FB034DD0FC9 /* APIClientEnvironment.swift */,
 				8B3A63E2964A14B7130056FC /* AppColors.swift */,
 				8867038AC4CCE1F6960B0BC2 /* AppDelegate.swift */,
 				C39691BCF572993401A7A45A /* ArchivedCardsView.swift */,
-				A1F0C0DE0000000000000002 /* MasonryLayout.swift */,
-				A1F0C0DE0000000000000004 /* CardCellView.swift */,
-				A1F0C0DE0000000000000006 /* CardCategory.swift */,
-				A1F0C0DE0000000000000008 /* AnimatedGradientBackground.swift */,
 				ABB61694DAAC3BB4C25A6C13 /* Assets.xcassets */,
 				5F630E95A6C37A3E9755F187 /* AutoPopulatedTextFieldStyle.swift */,
 				3ACB9C90938097C830D34FD6 /* AutoSaveToast.swift */,
 				5EB917918451A80A707FDFEA /* BarcodeImageCropper.swift */,
 				50A88347F45C20F4D2C57CDD /* BarcodeScannerView.swift */,
 				01C3B0A251DE6E634FAA0418 /* BarcodeService.swift */,
-				A1F0C0DE0000000000000100 /* LinearBarcodeRenderer.swift */,
 				7575561BC8C1F0D68611B369 /* BarcodeType.swift */,
 				9176C634A2324D36E0525340 /* BatchLocationBadge.swift */,
 				333280C5C1B8A48B9D2C6753 /* BatchLocationPickerSheet.swift */,
+				5625CDB3306407BD1CFBD040 /* BranchPresentationSession.swift */,
+				2930D8E713817D4C735DC84C /* BranchSuggestionController.swift */,
 				8BCFE7771C2D5891DE4169F7 /* BrandDomainResolver.swift */,
 				E3E0EA242CA84336C9824C9C /* BrandLogoService.swift */,
 				0B6FCCF02155C9CE462CC433 /* BrandRegistrySnapshot.swift */,
 				FA4AB9A3E803F2A45C3EEF91 /* CameraPermissionManager.swift */,
 				C8822C9FD89264E18159BFF5 /* CameraPermissionPromptView.swift */,
 				7E689CF3FDE82C8283958E33 /* Card.swift */,
+				BC13C741FC5B408DE261894A /* CardCategory.swift */,
+				0B6D255B6A14307D4DAEBEA8 /* CardCellView.swift */,
+				F98170ACD826BA9F19C4A8E5 /* CardCopyField.swift */,
 				334A437789120201E165EDB8 /* CardDataParser.swift */,
 				2E23050A66A78F0FE1E538E1 /* CardDetailView.swift */,
 				0D7B7F76D53E0163B53279B6 /* CardIcon.swift */,
@@ -386,11 +476,13 @@
 				10294E4FEA8699DFEE0D563A /* CardImageStorageService.swift */,
 				F42380183E05A9FBCB3120C6 /* CardListView.swift */,
 				28DC91F4E616D6D7EFD36949 /* CardLocationsView.swift */,
-				D5BB523715576E7B22EC0D19 /* AddLocationsOnMapView.swift */,
 				2DCE93D779A2B5D10C49EAB1 /* CardModel.swift */,
 				8425858FAD9005E285259E1C /* CardOnCue.entitlements */,
 				51503CEB261161B228C2C594 /* CardOnCueApp.swift */,
+				F13BB3AA2A28B31E230BA69F /* CardOnCueShareInbox.entitlements */,
+				530CF2B721C5B3FDA5471C0C /* CardProcessingMetadata.swift */,
 				502D1F3AD445EF96AF48CB66 /* CardServerSync.swift */,
+				28D677E4D802B9A73C7405DA /* CardUsageFooterView.swift */,
 				186FF01F09AFD46BE6193037 /* ConfidenceMeter.swift */,
 				58717726551F2801E364383A /* ContentView.swift */,
 				643136C170BE1C07C2EAAC8C /* DrawingPadHaptics.swift */,
@@ -406,6 +498,7 @@
 				D4BE04FE32056A8436EFF24B /* Info.plist */,
 				E36EC12F63B12F28C8E3B107 /* Item.swift */,
 				8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */,
+				689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */,
 				470CBC9EEAD7ADD38BCF21DE /* Localizable.strings */,
 				B1F6AFEC3601BD3738C80A29 /* Location.swift */,
 				CF814D5C3D35DC2EA28429E2 /* LocationCacheService.swift */,
@@ -414,6 +507,7 @@
 				B7E8C6490938862FC2B75D5E /* LocationSearchService.swift */,
 				7F4DD3822F228D018F9ADCCF /* MainView.swift */,
 				6AD2DDE34A702A843F6E8040 /* ManualEntryView.swift */,
+				5808AEC1E81F77A740F0461A /* MasonryLayout.swift */,
 				007FF75D18CDDE9482D6CB90 /* MembershipIconResolver.swift */,
 				0BA26D39560DAB3283B5E498 /* Network.swift */,
 				01D3DEF31255334C60FB24C6 /* NotificationEducationView.swift */,
@@ -429,6 +523,8 @@
 				E44698902D69AABCD60105F6 /* RapidScanningState.swift */,
 				C58F522E185E493BA527369E /* SavedLocation.swift */,
 				76BFBA6B9958544C449BAABA /* ScannedCardReviewView.swift */,
+				87E35D8F7CFE61B406933FEF /* SharedCardInbox.swift */,
+				2D89AA19E49A022E203ECC2C /* SharedCardReviewView.swift */,
 				DFD80F0C53F1039B9BB9D104 /* StorageService.swift */,
 				7A0A137BE73184773FDB75E3 /* VisionOCRService.swift */,
 				D4BBB140F52A726CCA3C7676 /* Resources */,
@@ -440,6 +536,10 @@
 		8037291A0B3D1CC03C5DA822 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				43D1DB7647C573C5ACE27960 /* CardOnCue Mac.app */,
+				79E023BCB090533983D497D1 /* CardOnCue Share.appex */,
+				8F043C06A07F50AC18044359 /* CardOnCue Vision UI Tests.xctest */,
+				FDDBB31AA9018D2D7636DF29 /* CardOnCue Vision.app */,
 				975A5FEED983FECBD9A059B8 /* CardOnCue Watch App.app */,
 				EA91E3F7AEC160D0E9422DC5 /* CardOnCue.app */,
 				79BEA75F5CF1884B215D3389 /* CardOnCueTests.xctest */,
@@ -454,6 +554,16 @@
 				F1EEA307738C59C562519D23 /* BarcodeQualityService.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		97500D3628A3A38352B4061E /* CardOnCueCompanion */ = {
+			isa = PBXGroup;
+			children = (
+				CF1FC7FA685B5BD81EF950E4 /* CardOnCueCompanionApp.swift */,
+				C375F8662CCCC479ACF3ABD3 /* CompanionCardDraft.swift */,
+				347F6473AEFB12DC879D2422 /* CompanionLibraryView.swift */,
+			);
+			path = CardOnCueCompanion;
 			sourceTree = "<group>";
 		};
 		BAA4710CCB0CF6840B35CCC7 /* CardOnCue Watch App */ = {
@@ -485,6 +595,9 @@
 			children = (
 				7BB1B169106CCE6F81B52CFB /* CardOnCue */,
 				BAA4710CCB0CF6840B35CCC7 /* CardOnCue Watch App */,
+				97500D3628A3A38352B4061E /* CardOnCueCompanion */,
+				2F3C2179C6854964EF5AF31A /* CardOnCueCompanionUITests */,
+				3AC761F8FCB9FE439202DDF9 /* CardOnCueShare */,
 				F48E4DADAC4862B00E3C407B /* CardOnCueTests */,
 				E188F01011BC016E72BD721B /* CardOnCueUITests */,
 				8037291A0B3D1CC03C5DA822 /* Products */,
@@ -532,6 +645,24 @@
 			productReference = 975A5FEED983FECBD9A059B8 /* CardOnCue Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
+		1E35D627B731787F847ED711 /* CardOnCue Vision UI Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0898E547C50F7C2ADB949D19 /* Build configuration list for PBXNativeTarget "CardOnCue Vision UI Tests" */;
+			buildPhases = (
+				1E219BA4BABAD12258213F21 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A76F59229508A935F9F2085E /* PBXTargetDependency */,
+			);
+			name = "CardOnCue Vision UI Tests";
+			packageProductDependencies = (
+			);
+			productName = "CardOnCue Vision UI Tests";
+			productReference = 8F043C06A07F50AC18044359 /* CardOnCue Vision UI Tests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		3F026D40DCBE795246104A3F /* CardOnCueTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1E5A8A67B4EE203EACDB179D /* Build configuration list for PBXNativeTarget "CardOnCueTests" */;
@@ -550,24 +681,77 @@
 			productReference = 79BEA75F5CF1884B215D3389 /* CardOnCueTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		432747888425BFB1B0A18549 /* CardOnCue Share */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2AD7E6C3608BB636861A3D1 /* Build configuration list for PBXNativeTarget "CardOnCue Share" */;
+			buildPhases = (
+				8B9E3DEFE1A022BD18FDE661 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "CardOnCue Share";
+			packageProductDependencies = (
+			);
+			productName = "CardOnCue Share";
+			productReference = 79E023BCB090533983D497D1 /* CardOnCue Share.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		4BD7016FA96DBAD217037426 /* CardOnCue */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B4122CDA6E4ED5C6754CEC3B /* Build configuration list for PBXNativeTarget "CardOnCue" */;
 			buildPhases = (
 				9281FA3316F29F3D10B7534B /* Sources */,
 				33E60FBA8153D5F5F65F4EF2 /* Resources */,
+				65CA552013B85F72969727A3 /* Embed Foundation Extensions */,
 				C6A2BEADA43C6E67E7E2D710 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				4728E849EC2964FBC4C222B1 /* PBXTargetDependency */,
+				BB5FAAC7756D9F7805253A6A /* PBXTargetDependency */,
 			);
 			name = CardOnCue;
 			packageProductDependencies = (
 			);
 			productName = CardOnCue;
 			productReference = EA91E3F7AEC160D0E9422DC5 /* CardOnCue.app */;
+			productType = "com.apple.product-type.application";
+		};
+		764885CAB89C60B4180EC6AD /* CardOnCue Vision */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 42A9333E968C2E894788430F /* Build configuration list for PBXNativeTarget "CardOnCue Vision" */;
+			buildPhases = (
+				9A3ABE23DA4DBF978FEB4CC9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "CardOnCue Vision";
+			packageProductDependencies = (
+			);
+			productName = "CardOnCue Vision";
+			productReference = FDDBB31AA9018D2D7636DF29 /* CardOnCue Vision.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BEC9CFD1A58B59467F9596CC /* CardOnCue Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B8E57ECAC8B40848B0187CE /* Build configuration list for PBXNativeTarget "CardOnCue Mac" */;
+			buildPhases = (
+				61C33623C8E7D9B622896D3B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "CardOnCue Mac";
+			packageProductDependencies = (
+			);
+			productName = "CardOnCue Mac";
+			productReference = 43D1DB7647C573C5ACE27960 /* CardOnCue Mac.app */;
 			productType = "com.apple.product-type.application";
 		};
 		C97E7F59B525E44500238205 /* CardOnCueUITests */ = {
@@ -595,16 +779,33 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2650;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					09BFA6ED21C7DD528F490471 = {
+						DevelopmentTeam = EJLR2RPSV2;
 						ProvisioningStyle = Automatic;
+					};
+					1E35D627B731787F847ED711 = {
+						TestTargetID = 764885CAB89C60B4180EC6AD;
 					};
 					3F026D40DCBE795246104A3F = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					432747888425BFB1B0A18549 = {
+						DevelopmentTeam = EJLR2RPSV2;
+						ProvisioningStyle = Automatic;
+					};
 					4BD7016FA96DBAD217037426 = {
+						DevelopmentTeam = EJLR2RPSV2;
+						ProvisioningStyle = Automatic;
+					};
+					764885CAB89C60B4180EC6AD = {
+						DevelopmentTeam = EJLR2RPSV2;
+						ProvisioningStyle = Automatic;
+					};
+					BEC9CFD1A58B59467F9596CC = {
+						DevelopmentTeam = EJLR2RPSV2;
 						ProvisioningStyle = Automatic;
 					};
 					C97E7F59B525E44500238205 = {
@@ -711,10 +912,15 @@
 			packageReferences = (
 				353B1F0E82D8664478F1C3B0 /* XCRemoteSwiftPackageReference "swift-qrcode-generator" */,
 			);
+			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				4BD7016FA96DBAD217037426 /* CardOnCue */,
+				BEC9CFD1A58B59467F9596CC /* CardOnCue Mac */,
+				432747888425BFB1B0A18549 /* CardOnCue Share */,
+				764885CAB89C60B4180EC6AD /* CardOnCue Vision */,
+				1E35D627B731787F847ED711 /* CardOnCue Vision UI Tests */,
 				09BFA6ED21C7DD528F490471 /* CardOnCue Watch App */,
 				3F026D40DCBE795246104A3F /* CardOnCueTests */,
 				C97E7F59B525E44500238205 /* CardOnCueUITests */,
@@ -736,39 +942,75 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1E219BA4BABAD12258213F21 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67621F38404B41EE39220848 /* CardLibraryUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		61C33623C8E7D9B622896D3B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53B69602546B8EAC385869D2 /* BarcodeType.swift in Sources */,
+				C567D141462667AD80D429DF /* CardCopyField.swift in Sources */,
+				72623C6410162D9B19EF626D /* CardIcon.swift in Sources */,
+				5FA2EA2C600F4A31A890BCEA /* CardModel.swift in Sources */,
+				8E66237767C7209969349FDF /* CardOnCueCompanionApp.swift in Sources */,
+				AE9D9E7F8AC984856569977A /* CardProcessingMetadata.swift in Sources */,
+				89015CA9B9D741FECB072AAB /* CompanionCardDraft.swift in Sources */,
+				87EA8B4F85197563425C371E /* CompanionLibraryView.swift in Sources */,
+				402E1648366354DCF56EE851 /* KeychainService.swift in Sources */,
+				2F84CB2100C624DEFB2B208B /* OCRData.swift in Sources */,
+				F954091557A016EAF48E1D9E /* SavedLocation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B9E3DEFE1A022BD18FDE661 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0EC102CCE1ED4C09DEDD6774 /* ShareViewController.swift in Sources */,
+				F9D07F80C48B05B1D3B7CD30 /* SharedCardInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9281FA3316F29F3D10B7534B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				7487FF7FACC8C06348CA9070 /* APIClient.swift in Sources */,
-				1F25260AD160614CF7ACA31B /* CardUsageFooterView.swift in Sources */,
 				601FA54BF9C0ED2EF87DD938 /* APIClientEnvironment.swift in Sources */,
 				A43A2DF1917083FFA2A3BBF6 /* AddCardFlowEnvironment.swift in Sources */,
 				99D47AD3F37B66D9AFF62C3D /* AddCardOptionsSheet.swift in Sources */,
 				A9E1BBCD277DCA303FD83F6C /* AddCardSwipeableView.swift in Sources */,
+				839F960F7611095B1E212495 /* AddLocationsOnMapView.swift in Sources */,
+				8FABEA6F7FF388D05B306C30 /* AnimatedGradientBackground.swift in Sources */,
 				CAE28E62D886F6293A690679 /* AppColors.swift in Sources */,
 				6DDD11A5B51660DF0F379B79 /* AppDelegate.swift in Sources */,
 				7D48E7C11EC7B638D41B69DE /* ArchivedCardsView.swift in Sources */,
-				A1F0C0DE0000000000000001 /* MasonryLayout.swift in Sources */,
-				A1F0C0DE0000000000000003 /* CardCellView.swift in Sources */,
-				A1F0C0DE0000000000000005 /* CardCategory.swift in Sources */,
-				A1F0C0DE0000000000000007 /* AnimatedGradientBackground.swift in Sources */,
 				F3293B8617BBBC66310A5504 /* AutoPopulatedTextFieldStyle.swift in Sources */,
 				1EE98AC3E24BCD1D1F73389F /* AutoSaveToast.swift in Sources */,
 				A2FE68464688D9754B7C515C /* BarcodeImageCropper.swift in Sources */,
 				8855FD31EF8FD709B0CFA324 /* BarcodeQualityService.swift in Sources */,
 				9CF41FBECF10B5D0EE9D4120 /* BarcodeScannerView.swift in Sources */,
 				F506CB6533330250045CF17E /* BarcodeService.swift in Sources */,
-				A1F0C0DE0000000000000101 /* LinearBarcodeRenderer.swift in Sources */,
 				90BA33493B99EF4285FA2FB9 /* BarcodeType.swift in Sources */,
 				618A3164EA88E5D936935848 /* BatchLocationBadge.swift in Sources */,
 				C9A1B95089B1C7871191937C /* BatchLocationPickerSheet.swift in Sources */,
+				0D14F0F8D28594D97F803768 /* BranchPresentationSession.swift in Sources */,
+				F317B244DAC764FE50FD5425 /* BranchSuggestionController.swift in Sources */,
 				FA0A435EEA3EAB65351D9B10 /* BrandDomainResolver.swift in Sources */,
 				83C8305617C44F9668A218D2 /* BrandLogoService.swift in Sources */,
 				C2C5FF00A171F116575F53DB /* BrandRegistrySnapshot.swift in Sources */,
 				0A3093F93C73C8A05C1E90DD /* CameraPermissionManager.swift in Sources */,
 				F8E5C545733F81EC4FB1CDE9 /* CameraPermissionPromptView.swift in Sources */,
 				6F22B8AB8A590C94C90F9AAE /* Card.swift in Sources */,
+				A598C2AA5160607E6BB3638A /* CardCategory.swift in Sources */,
+				8395A736B9AE717A99D85961 /* CardCellView.swift in Sources */,
+				4CBDA678565AF0A45A64EF2F /* CardCopyField.swift in Sources */,
 				0E611F9B1F1FAEF336CEAB21 /* CardDataParser.swift in Sources */,
 				195A04929DD6A66C6C61DFBC /* CardDetailView.swift in Sources */,
 				B22C4B3E86DAAE0F2A865490 /* CardIcon.swift in Sources */,
@@ -777,10 +1019,11 @@
 				B94458C6AAEC2AB0D3E64B40 /* CardImageStorageService.swift in Sources */,
 				8B1533AF1DB183060D4E6454 /* CardListView.swift in Sources */,
 				362FE5657615F80D653A532D /* CardLocationsView.swift in Sources */,
-				144A232B7229A6E8149AC109 /* AddLocationsOnMapView.swift in Sources */,
 				F213B7FE84CED02916930E24 /* CardModel.swift in Sources */,
 				8C1F7A5783A1CCE86FA5B9AA /* CardOnCueApp.swift in Sources */,
+				E0788E9C44E2FBC6BC09D473 /* CardProcessingMetadata.swift in Sources */,
 				AF1D9F253ADF802A5CD475AB /* CardServerSync.swift in Sources */,
+				EC9DD450EAEC287331864EEB /* CardUsageFooterView.swift in Sources */,
 				7B380704A98628A097F1C33E /* ConfidenceMeter.swift in Sources */,
 				44BAEFA2695F760FFBC8DF12 /* ContentView.swift in Sources */,
 				33C65E5460D9F19B39E8F556 /* DrawingPadHaptics.swift in Sources */,
@@ -795,6 +1038,7 @@
 				3E5CE9A84530B509231C2623 /* IconSelectionView.swift in Sources */,
 				E007A8110F63514CDB9799EA /* Item.swift in Sources */,
 				868DE566ED30130E51DB9F62 /* KeychainService.swift in Sources */,
+				5F5178D6E0DBEEDF0C0DA800 /* LinearBarcodeRenderer.swift in Sources */,
 				1F42BF65CC8D9361C9128CF8 /* Location.swift in Sources */,
 				D4A5A94308D1E3AEDBF74DBE /* LocationCacheService.swift in Sources */,
 				5B7746313CC9BFE6F472F8F6 /* LocationPermissionView.swift in Sources */,
@@ -802,6 +1046,7 @@
 				5F7DF3C267FE04A36362568E /* LocationSearchService.swift in Sources */,
 				B8EC78F3CB2EE5BD7522C052 /* MainView.swift in Sources */,
 				930C346736115F1748985E03 /* ManualEntryView.swift in Sources */,
+				DD84BF50FF0442FB819B3D12 /* MasonryLayout.swift in Sources */,
 				35D0BEF7CFFF3134A5948528 /* MembershipIconResolver.swift in Sources */,
 				0D1782590D7484A0820D07D7 /* Network.swift in Sources */,
 				F639D34FBFBBDCA5D410009F /* NotificationEducationView.swift in Sources */,
@@ -817,8 +1062,28 @@
 				DF976C02B2E8AD90F224E056 /* RapidScanningState.swift in Sources */,
 				16B562BA91B324C184F6E421 /* SavedLocation.swift in Sources */,
 				C48F3A9612C45E4EFF89F62E /* ScannedCardReviewView.swift in Sources */,
+				CD266C33851B133C7168C177 /* SharedCardInbox.swift in Sources */,
+				BCDDDD5D75A830E174745B42 /* SharedCardReviewView.swift in Sources */,
 				1308D851E10BDD5342DDD50F /* StorageService.swift in Sources */,
 				FEF61ACE482483C24BD2BBA0 /* VisionOCRService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A3ABE23DA4DBF978FEB4CC9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BEF3BA49AA4FB9DDFAB8A18F /* BarcodeType.swift in Sources */,
+				DBA8031B675E0FEE5CB0E2C0 /* CardCopyField.swift in Sources */,
+				4747B0B53FE74FAB78180F5A /* CardIcon.swift in Sources */,
+				301EAEAAAFC4918F2549E5AE /* CardModel.swift in Sources */,
+				05C19A885571D598813DA322 /* CardOnCueCompanionApp.swift in Sources */,
+				DA363CBD05DA2FF3611132C1 /* CardProcessingMetadata.swift in Sources */,
+				3C9C5E5D88DEF0DD1185FC90 /* CompanionCardDraft.swift in Sources */,
+				502B04065C5EF85F5967A3CD /* CompanionLibraryView.swift in Sources */,
+				6650E9F0817FE96ACCC6EB4F /* KeychainService.swift in Sources */,
+				3DD995AF0C33E6D13B978BAA /* OCRData.swift in Sources */,
+				319B0821AA22D87A8131A5FF /* SavedLocation.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -830,10 +1095,10 @@
 				0A0A202E7EBDA3B422D5579A /* BarcodeType.swift in Sources */,
 				ACA0EC1605654E226DE1AEF5 /* CardOnCueWatchApp.swift in Sources */,
 				C4FE6C43E3A05C0944E857C8 /* ContentView.swift in Sources */,
+				434643D1C99BB2F63B0E78D1 /* LinearBarcodeRenderer.swift in Sources */,
 				1082738660F19B36D46D8DDB /* WatchAppColors.swift in Sources */,
 				02C326357EE6EF8DAFF1B83D /* WatchBarcodeImageView.swift in Sources */,
 				5A10CFC341CD6C5408768E0D /* WatchBarcodeRenderer.swift in Sources */,
-				A1F0C0DE0000000000000102 /* LinearBarcodeRenderer.swift in Sources */,
 				48312CCE647AD0F32D1DF2CD /* WatchNotificationManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -870,10 +1135,20 @@
 			target = 09BFA6ED21C7DD528F490471 /* CardOnCue Watch App */;
 			targetProxy = C20A2D4B299E75F3299C6F72 /* PBXContainerItemProxy */;
 		};
+		A76F59229508A935F9F2085E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 764885CAB89C60B4180EC6AD /* CardOnCue Vision */;
+			targetProxy = 9551110E9816FA18443B1DFB /* PBXContainerItemProxy */;
+		};
 		A7D44CE42C9B56004A6C1C91 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 4BD7016FA96DBAD217037426 /* CardOnCue */;
 			targetProxy = 56C6269DCFE582FBF1D6726F /* PBXContainerItemProxy */;
+		};
+		BB5FAAC7756D9F7805253A6A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 432747888425BFB1B0A18549 /* CardOnCue Share */;
+			targetProxy = 4FEF4027F7B741EAACCD3C4C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -973,6 +1248,27 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		0E495B0F577803A405B60A73 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = CardOnCue/CardOnCueShareInbox.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CardOnCueShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.CardOnCue.Share;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		197C44013A8C1EF3F8FDD398 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1029,6 +1325,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -1039,6 +1336,29 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				XROS_DEPLOYMENT_TARGET = 1.0;
+			};
+			name = Debug;
+		};
+		298468DDBB1B4A6D478CEEAB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CardOnCue;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nathanfennel.CardOnCue$(CARDONCUE_COMPANION_BUNDLE_SUFFIX)";
+				PRODUCT_NAME = CardOnCue;
+				SDKROOT = macosx;
 			};
 			name = Debug;
 		};
@@ -1092,6 +1412,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -1101,6 +1422,29 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.9;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				XROS_DEPLOYMENT_TARGET = 1.0;
+			};
+			name = Release;
+		};
+		780B19779C1BAF6197563A18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CardOnCue;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nathanfennel.CardOnCue$(CARDONCUE_COMPANION_BUNDLE_SUFFIX)";
+				PRODUCT_NAME = CardOnCue;
+				SDKROOT = macosx;
 			};
 			name = Release;
 		};
@@ -1164,10 +1508,28 @@
 			};
 			name = Debug;
 		};
+		9D97802FDA166FE617DAAD76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.CardOnCue.VisionUITests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_TARGET_NAME = "CardOnCue Vision";
+			};
+			name = Debug;
+		};
 		AF0AA2D9A2762F850D09B968 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CardOnCue/CardOnCueShareInbox.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = EJLR2RPSV2;
@@ -1204,6 +1566,25 @@
 				TEST_TARGET_NAME = CardOnCue;
 			};
 			name = Release;
+		};
+		B561A8281A36A97B24C0B279 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CardOnCue;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nathanfennel.CardOnCue$(CARDONCUE_COMPANION_BUNDLE_SUFFIX)";
+				PRODUCT_NAME = CardOnCue;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Debug;
 		};
 		B9057EEF734CFC7E6000FE93 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1247,10 +1628,68 @@
 			};
 			name = Release;
 		};
+		C5BE8C3E6ABC1F75D1536F15 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = CardOnCue/CardOnCueShareInbox.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CardOnCueShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.CardOnCue.Share;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DCCB5D4C55C75D834909537B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CardOnCue;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nathanfennel.CardOnCue$(CARDONCUE_COMPANION_BUNDLE_SUFFIX)";
+				PRODUCT_NAME = CardOnCue;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Release;
+		};
+		E12DB19D834E56C8965FA9F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.CardOnCue.VisionUITests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_TARGET_NAME = "CardOnCue Vision";
+			};
+			name = Release;
+		};
 		FA4919260FD729E1BA695433 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CardOnCue/CardOnCueShareInbox.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = EJLR2RPSV2;
@@ -1273,6 +1712,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0898E547C50F7C2ADB949D19 /* Build configuration list for PBXNativeTarget "CardOnCue Vision UI Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D97802FDA166FE617DAAD76 /* Debug */,
+				E12DB19D834E56C8965FA9F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		1E5A8A67B4EE203EACDB179D /* Build configuration list for PBXNativeTarget "CardOnCueTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1291,11 +1739,38 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		42A9333E968C2E894788430F /* Build configuration list for PBXNativeTarget "CardOnCue Vision" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B561A8281A36A97B24C0B279 /* Debug */,
+				DCCB5D4C55C75D834909537B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		90FC94625F1947F5579B9D48 /* Build configuration list for PBXNativeTarget "CardOnCue Watch App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				91718BFD7FC87C782CFF14F0 /* Debug */,
 				BD0E3ED0CFE34CC7CD9F5B46 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9B8E57ECAC8B40848B0187CE /* Build configuration list for PBXNativeTarget "CardOnCue Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				298468DDBB1B4A6D478CEEAB /* Debug */,
+				780B19779C1BAF6197563A18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A2AD7E6C3608BB636861A3D1 /* Build configuration list for PBXNativeTarget "CardOnCue Share" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5BE8C3E6ABC1F75D1536F15 /* Debug */,
+				0E495B0F577803A405B60A73 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
