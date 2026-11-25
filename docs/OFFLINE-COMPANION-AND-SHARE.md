@@ -40,7 +40,7 @@ will have that capability. No registration or provisioning change was made.
 
 ## Reminder and branch boundaries
 
-A saved share card does not enable location. Saving private user-provided
+A saved share card does not enable location. Saving private user-provided or explicitly captured foreground
 coordinates is separate and optional; the per-card and app-wide nearby switches
 are opt-in. For actual monitoring, permission is requested in context and remains
 optional; background region delivery may need the user to grant Always. A

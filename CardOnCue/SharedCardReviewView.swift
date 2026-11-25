@@ -156,6 +156,7 @@ struct UserProvidedCardLocationView: View {
     @State private var latitude = ""
     @State private var longitude = ""
     @State private var nearby = false
+    @StateObject private var capture = CapturedReminderPin()
     @State private var error = false
 
     private var coordinate: CLLocationCoordinate2D? {
@@ -172,6 +173,9 @@ struct UserProvidedCardLocationView: View {
                 TextField("Location name", text: $name)
                 TextField("Latitude", text: $latitude).keyboardType(.numbersAndPunctuation)
                 TextField("Longitude", text: $longitude).keyboardType(.numbersAndPunctuation)
+                Button("Use Current Location") { capture.request() }.disabled(capture.busy)
+                if capture.busy { ProgressView("Finding your location…") }
+                if let message = capture.message { Text(message).foregroundStyle(.secondary) }
                 Toggle("Remind me when nearby", isOn: $nearby)
             } header: {
                 Text("Add your own location")
@@ -185,6 +189,12 @@ struct UserProvidedCardLocationView: View {
             }
         }
         .navigationTitle(firstOffer ? "Card Saved" : "Card Reminder Location")
+        .onReceive(capture.$point) { point in
+            guard let point else { return }
+            latitude = String(point.latitude)
+            longitude = String(point.longitude)
+        }
+        .onDisappear { capture.cancel() }
         .onAppear {
             name = suggestedMerchant ?? card.metadata["reminderLocationName"] ?? card.locationName ?? card.name
             if let suggestedPin {
@@ -218,5 +228,84 @@ struct UserProvidedCardLocationView: View {
             }
         }
         .alert("Couldn’t save the location", isPresented: $error) { Button("OK", role: .cancel) {} }
+    }
+}
+
+@MainActor
+private final class CapturedReminderPin: NSObject, ObservableObject, CLLocationManagerDelegate {
+    @Published private(set) var point: CLLocationCoordinate2D?
+    @Published private(set) var busy = false
+    @Published private(set) var message: String?
+    private let manager = CLLocationManager()
+    private var requestedAt: Date?
+    private var awaitingPermission = false
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
+    }
+
+    func request() {
+        message = nil
+        switch manager.authorizationStatus {
+        case .notDetermined:
+            busy = true
+            awaitingPermission = true
+            manager.requestWhenInUseAuthorization()
+        case .authorizedAlways, .authorizedWhenInUse:
+            start()
+        default:
+            message = String(localized: "Location isn’t available. You can still enter the coordinates.")
+        }
+    }
+
+    func cancel() {
+        manager.stopUpdatingLocation()
+        requestedAt = nil
+        awaitingPermission = false
+        busy = false
+    }
+
+    private func start() {
+        busy = true
+        awaitingPermission = false
+        requestedAt = Date()
+        manager.requestLocation()
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        Task { @MainActor in
+            guard self.awaitingPermission else { return }
+            switch self.manager.authorizationStatus {
+            case .authorizedAlways, .authorizedWhenInUse: self.start()
+            case .denied, .restricted: self.cancel(); self.request()
+            default: break
+            }
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let fix = locations.last else { return }
+        let coordinate = fix.coordinate
+        let date = fix.timestamp
+        let accuracy = fix.horizontalAccuracy
+        Task { @MainActor in
+            guard let start = self.requestedAt else { return }
+            self.cancel()
+            guard date >= start, (0...65).contains(accuracy), CLLocationCoordinate2DIsValid(coordinate) else {
+                self.message = String(localized: "The location wasn’t precise enough. Try again or enter the coordinates.")
+                return
+            }
+            self.point = coordinate
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        Task { @MainActor in
+            guard self.requestedAt != nil else { return }
+            self.cancel()
+            self.message = String(localized: "Couldn’t get this location. You can still enter the coordinates.")
+        }
     }
 }
