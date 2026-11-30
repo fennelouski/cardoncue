@@ -44,3 +44,34 @@ The deterministic server tests cover validators, immutable byte hashes, unknown 
 The CardOnCue iPhone/iPad, Mac and visionOS source uses the same native reader and style policy. On launch it requests the fixed NL/CardOnCue manifest from the existing first-party origin, at most once every six hours. It rejects redirects, oversized responses, unknown scope/schema, path/hash/size mismatches, non-increasing revisions and conflicting aliases. It keeps the last valid revision offline and never sends a card name or number to the catalog. Built-in Albert Heijn/Lidl accents and system symbols work before the first publication; these are app styling, not copied wordmarks or official fonts. Their palette direction is based on the merchant's own [Albert Heijn](https://www.ah.nl/klimaat) and [Lidl](https://corporate.lidl.nl/) material. Unknown cards keep a neutral/category treatment. Existing local icon selections remain usable where their assets are available. Approved-asset metadata is projected but the app does not fetch or display catalog logo assets yet.
 
 Run `NODE=/path/to/node bash scripts/check-brand-catalog-wire.sh` to exercise the actual Swift reader against JS-generated manifest/artifact bytes (the empty baseline and a non-merchant test fixture). Production still requires an authorized validated export against the existing database, reviewed rows, and an explicit deployment/read-back; there is no second database.
+
+## Serving reviewed artwork
+
+The native pilot's logo loader expects an anonymous same-origin raster response at
+`https://cardoncue.nathanfennel.com/api/catalog/v1/assets/<asset>.png`
+(or JPEG/WebP). It does not follow redirects or fetch issuer/provider URLs.
+The server serves only digest-verified, at-most-256-KiB raster bytes explicitly
+referenced by the **current** reviewed catalog and only during the reference's
+validity window. Prior snapshots remain immutable but do not authorize serving
+withdrawn artwork. The separate server-side `approved-artwork.json` registry
+stores basename keys mapped to `{base64, sha256}`; the native target never
+includes that registry. Do not add an entry without first verifying a real
+decode, recording issuer source/provenance, permission, reviewed date/scope and
+expiry, and matching to a verified canonical ID. Example format is exercised
+with a synthetic image only in the test suite. Keep the registry and catalog
+reference in one backend revision.
+
+Existing app builds read the NL manifest only. An issuer's location and alias
+scope are different: genuinely unambiguous reviewed issuer labels may be global
+aliases if the corresponding public projection explicitly approves that scope,
+but don't assign a US scoped alias to NL or infer issuer from a generic label.
+Chuck E. Cheese's published trademark policy expressly requires prior written
+commercial authorization. The Elitch Gardens press kit and park guide establish
+identity, not app redistribution permission. Don't treat a generic Louisville
+card label as Louisville Public Library, Colorado without more evidence.
+
+On deploy, verify the published manifest revision and SHA-256 of its snapshot;
+fetch each current asset path with the same unauthenticated HTTPS request the
+app uses, verify no redirect, supported image content type, digest, real image
+decode and mobile-size appearance. The checked-in registry stays empty pending
+eligible assets. No catalog/DB mutation is implied by adding the serving route.
