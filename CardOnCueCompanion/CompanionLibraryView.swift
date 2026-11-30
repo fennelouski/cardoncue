@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct CompanionLibraryView: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     @Environment(\.modelContext) private var context
     @Query(sort: \CardModel.name) private var cards: [CardModel]
     @State private var selection: PersistentIdentifier?
@@ -9,6 +10,11 @@ struct CompanionLibraryView: View {
     @State private var showArchived = false
     @State private var editor: Editor?
     @State private var saveError = false
+    var cloudActivity: CardCloudSync.Activity
+    var syncAvailable: Bool
+    @Binding var syncEnabled: Bool
+    @State private var showingSettings = false
+    private var isRestoringCards: Bool { syncAvailable && syncEnabled && cloudActivity == .idle }
 
     private let keychain = KeychainService()
 
@@ -29,7 +35,11 @@ struct CompanionLibraryView: View {
         NavigationSplitView {
             List(selection: $selection) {
                 ForEach(filtered) { card in
-                    Label(card.name, systemImage: "creditcard").tag(card.persistentModelID)
+                    HStack(spacing: 8) {
+                        CardCueMerchantGlyph(card: card, size: 26)
+                        Text(card.name).font(card.cueBrandStyle?.titleFont(.body) ?? .body)
+                    }
+                    .tag(card.persistentModelID)
                 }
             }
             .navigationTitle("Cards")
@@ -44,6 +54,15 @@ struct CompanionLibraryView: View {
                     Label("Add Card", systemImage: "plus")
                 }
                 .keyboardShortcut("n", modifiers: .command)
+                Button { showingSettings = true } label: {
+                    HStack(spacing: 6) {
+                        if syncAvailable && syncEnabled && cloudActivity.needsAttention {
+                            Image(systemName: "exclamationmark.icloud").foregroundStyle(.secondary)
+                        }
+                        Image(systemName: "gearshape")
+                    }
+                }
+                .accessibilityLabel("Settings")
             }
         } detail: {
             if let card = filtered.first(where: { $0.persistentModelID == selection }) {
@@ -51,10 +70,44 @@ struct CompanionLibraryView: View {
                                     edit: { code in editor = Editor(card: card, draft: CompanionCardDraft(card: card, readableCode: code)) },
                                     archive: { archive(card) })
                     .id(card.persistentModelID)
+            } else if isRestoringCards && cards.isEmpty {
+                ProgressView().accessibilityLabel("Loading cards")
+            } else if filtered.isEmpty && !query.isEmpty {
+                CardCueEmptyState(kind: .search, title: "No cards match.",
+                                  message: "Try a merchant name or clear the search.",
+                                  button: "Clear search", action: { query = "" })
+            } else if filtered.isEmpty && showArchived {
+                CardCueEmptyState(kind: .archive, title: "Nothing tucked away.",
+                                  message: "Archived cards will show up here.",
+                                  button: "Back to cards", action: { showArchived = false })
+            } else if filtered.isEmpty {
+                CardCueEmptyState(kind: .library, title: "Room for your first card.",
+                                  button: "Add a card", action: {
+                                      editor = Editor(card: nil, draft: CompanionCardDraft())
+                                  })
             } else {
-                ContentUnavailableView("No card selected", systemImage: "creditcard",
-                                       description: Text("Choose a card, or add one to this device."))
+                ContentUnavailableView("Choose a card", systemImage: "creditcard")
             }
+        }
+        .sheet(isPresented: $showingSettings) {
+            NavigationStack {
+                Form {
+                    NavigationLink {
+                        CardCueSyncSettings(activity: cloudActivity, available: syncAvailable, enabled: $syncEnabled)
+                    } label: {
+                        Label("iCloud", systemImage: "icloud")
+                    }
+                }
+                .navigationTitle("Settings")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { showingSettings = false }
+                    }
+                }
+            }
+            #if os(macOS)
+            .frame(minWidth: 390, minHeight: 260)
+            #endif
         }
         .sheet(item: $editor) { item in
             CompanionCardEditor(draft: item.draft, card: item.card, keychain: keychain) { card in
@@ -82,6 +135,7 @@ struct CompanionLibraryView: View {
 }
 
 private struct CompanionCardDetail: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
     let keychain: KeychainService
     let edit: (String?) -> Void
@@ -94,6 +148,12 @@ private struct CompanionCardDetail: View {
 
     var body: some View {
         Form {
+            if let style = card.cueBrandStyle {
+                HStack(spacing: 12) {
+                    CardCueMerchantGlyph(card: card, size: 45)
+                    Text(card.name).font(style.titleFont(.title2)).accessibilityAddTraits(.isHeader)
+                }
+            }
             Section("Identifiers") {
                 if let code, !code.isEmpty {
                     CardCopyField(label: "Card code", value: code)
@@ -132,6 +192,7 @@ private struct CompanionCardEditor: View {
     let keychain: KeychainService
     let saved: (CardModel) -> Void
     @State private var saveError = false
+    var isRestoringCards = false
 
     var body: some View {
         NavigationStack {

@@ -13,9 +13,11 @@ struct CardLocationsView: View {
     let networkName: String
 
     @State private var locations: [NetworkLocationWithDistance] = []
-    @State private var isLoading = false
+    @State private var isLoading = true
+    @State private var showingAddLocation = false
     @State private var errorMessage: String?
     @State private var userLocation: CLLocation?
+    @State private var merchantDirectory: AlbertHeijnDirectory.Snapshot?
 
     private let locationManager = CLLocationManager()
 
@@ -25,7 +27,9 @@ struct CardLocationsView: View {
                 Color.appBackground
                     .ignoresSafeArea()
 
-                if isLoading {
+                if networkId == AlbertHeijnDirectory.networkID {
+                    albertHeijnDirectory
+                } else if isLoading {
                     VStack(spacing: 16) {
                         ProgressView()
                             .scaleEffect(1.5)
@@ -53,17 +57,16 @@ struct CardLocationsView: View {
                         .tint(.appBlue)
                     }
                 } else if locations.isEmpty {
-                    VStack(spacing: 16) {
-                        Image(systemName: "mappin.slash")
-                            .font(.system(size: 48))
-                            .foregroundColor(.appLightGray)
-                        Text("No Locations Found")
-                            .font(.headline)
-                        Text("We couldn't find any \(networkName) locations nearby.")
-                            .font(.subheadline)
-                            .foregroundColor(.appLightGray)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 32)
+                    CardCueEmptyState(kind: .locations, title: "No verified stores yet.",
+                                      message: "You can still save a place where you use this card.",
+                                      button: "Add a location", action: { showingAddLocation = true })
+                    .sheet(isPresented: $showingAddLocation) {
+                        NavigationStack {
+                            UserProvidedCardLocationView(card: card, didFinish: {
+                                showingAddLocation = false
+                            }, firstOffer: false)
+                            .environmentObject(GeofenceManager.shared)
+                        }
                     }
                 } else {
                     ScrollView {
@@ -125,8 +128,38 @@ struct CardLocationsView: View {
                 }
             }
             .onAppear {
+                guard networkId != AlbertHeijnDirectory.networkID else { return }
                 getUserLocation()
                 fetchLocations()
+            }
+            .task(id: networkId) {
+                if networkId == AlbertHeijnDirectory.networkID {
+                    merchantDirectory = await AlbertHeijnDirectory.fetchSnapshot()
+                }
+            }
+        }
+    }
+
+    private var albertHeijnDirectory: some View {
+        let branches = merchantDirectory?.branches ?? AlbertHeijnDirectory.branches
+        let title = merchantDirectory?.coverage == .complete ? "Albert Heijn stores"
+            : merchantDirectory?.coverage == .partial ? "Verified stores (partial list)"
+            : "Example stores in Zoetermeer"
+
+        return List {
+            Section {
+                ForEach(branches) { branch in
+                    Link(destination: branch.url) {
+                        Label(branch.label, systemImage: "mappin.circle")
+                    }
+                }
+                Link("Find all stores on Albert Heijn’s website", destination: AlbertHeijnDirectory.storeFinder)
+            } header: {
+                Text(title)
+            }
+            Section("AH Bonuskaart") {
+                Text("You can use your Bonuskaart at AH To Go, but regular Bonus offers don’t apply there.")
+                Link("Albert Heijn’s card information", destination: AlbertHeijnDirectory.cardRules)
             }
         }
     }
@@ -139,7 +172,8 @@ struct CardLocationsView: View {
 
     private func fetchLocations() {
         guard let apiClient = apiClient else {
-            errorMessage = "API client not available"
+            errorMessage = String(localized: "Store lookup isn’t available. Try again when you’re connected.")
+            isLoading = false
             return
         }
 
@@ -376,4 +410,108 @@ struct NetworkLocationWithDistance: Identifiable {
     let radiusMeters: Double
     let notes: String?
     let distance: Double?
+}
+
+// Offline starter directory. Only public merchant metadata, never card data.
+enum AlbertHeijnDirectory {
+    struct Branch: Identifiable {
+        let id: String
+        let label: String
+        let url: URL
+    }
+
+    enum Coverage: String, Decodable { case sample, partial, complete }
+
+    struct Snapshot {
+        let coverage: Coverage
+        let branches: [Branch]
+    }
+
+    private struct WireDirectory: Decodable {
+        struct Row: Decodable {
+            let id: String
+            let label: String
+            let sourceURL: URL
+        }
+
+        let schemaVersion: Int
+        let merchantID: String
+        let market: String
+        let programID: String
+        let coverage: Coverage
+        let branches: [Row]
+    }
+
+    private final class RejectRedirects: NSObject, URLSessionTaskDelegate {
+        func urlSession(_ session: URLSession, task: URLSessionTask,
+                        willPerformHTTPRedirection response: HTTPURLResponse,
+                        newRequest request: URLRequest,
+                        completionHandler: @escaping (URLRequest?) -> Void) {
+            completionHandler(nil)
+        }
+    }
+
+    static let networkID = "albert-heijn"
+    static let endpoint = URL(string: "https://cardoncue.nathanfennel.com/api/v1/networks/albert-heijn/merchant-directory")!
+    static let storeFinder = URL(string: "https://www.ah.nl/winkels")!
+    static let cardRules = URL(string: "https://www.ah.nl/privacy/winkelen")!
+    static let branches = [
+        Branch(id: "1246", label: "AH Broekwegzijde 150", url: URL(string: "https://www.ah.nl/winkels/nederland/zoetermeer/broekwegzijde-150/1246")!),
+        Branch(id: "1042", label: "AH Samanthagang 64", url: URL(string: "https://www.ah.nl/winkels/nederland/zoetermeer/samanthagang-64/1042")!),
+        Branch(id: "1629", label: "AH XL Westwaarts 41", url: URL(string: "https://www.ah.nl/winkels/nederland/zoetermeer/westwaarts-41/1629")!)
+    ]
+
+    static func decodeSnapshot(_ data: Data) -> Snapshot? {
+        guard data.count <= 800_000,
+              let directory = try? JSONDecoder().decode(WireDirectory.self, from: data),
+              directory.schemaVersion == 1, directory.merchantID == networkID,
+              directory.market == "NL", directory.programID == "ah-bonuskaart",
+              !directory.branches.isEmpty, directory.branches.count <= 2_000 else { return nil }
+
+        var ids = Set<String>()
+        var verified = [Branch]()
+        for row in directory.branches {
+            let url = row.sourceURL
+            guard !row.id.isEmpty, row.id.utf8.count <= 12,
+                  row.id.utf8.allSatisfy({ (48...57).contains($0) }),
+                  !row.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  row.label.utf8.count <= 180, ids.insert(row.id).inserted,
+                  url.scheme == "https", url.host == "www.ah.nl",
+                  url.user == nil, url.password == nil, url.port == nil,
+                  url.query == nil, url.fragment == nil,
+                  (url.path.hasPrefix("/winkels/nederland/") || url.path == "/winkel/\(row.id)"),
+                  url.lastPathComponent == row.id else { return nil }
+            verified.append(Branch(id: row.id, label: row.label, url: url))
+        }
+
+        return Snapshot(coverage: directory.coverage, branches: verified)
+    }
+
+    static func fetchSnapshot() async -> Snapshot? {
+        let config = URLSessionConfiguration.ephemeral
+        config.httpShouldSetCookies = false
+        config.httpCookieStorage = nil
+        config.urlCredentialStorage = nil
+        config.timeoutIntervalForRequest = 8
+        config.timeoutIntervalForResource = 10
+        let session = URLSession(configuration: config, delegate: RejectRedirects(), delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
+        do {
+            // Exactly one public program URL. Never include a saved card field,
+            // user location, login, cookie, query string or request body.
+            let (data, response) = try await session.data(from: endpoint)
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200,
+                  http.url == endpoint, http.mimeType == "application/json" else { return nil }
+            return decodeSnapshot(data)
+        } catch {
+            return nil
+        }
+    }
+
+    static func matches(_ name: String) -> Bool {
+        let value = name.lowercased()
+            .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
+            .joined(separator: " ")
+        return ["albert heijn", "albert heijn bonuskaart", "ah bonuskaart", "bonuskaart albert heijn"].contains(value)
+    }
 }

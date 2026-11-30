@@ -132,7 +132,7 @@ extension CardModel {
     }
 
     /// Color theme for the card: its first category's tint, else a stable hue.
-    var themeTint: Color {
-        categories.first?.tint ?? CardCategory.stableTint(for: groupKey)
+    @MainActor var themeTint: Color {
+        cueBrandStyle?.accent ?? categories.first?.tint ?? CardCategory.stableTint(for: groupKey)
     }
 }

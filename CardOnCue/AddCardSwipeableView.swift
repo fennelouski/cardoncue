@@ -1,5 +1,10 @@
 import SwiftUI
 
+enum AddCardMethod: String, Identifiable {
+    case camera, photo, manual
+    var id: Self { self }
+}
+
 struct AddCardSwipeableView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var currentPage: Int
@@ -8,12 +13,17 @@ struct AddCardSwipeableView: View {
 
     var canScan: Bool
 
-    init(canScan: Bool) {
+    init(canScan: Bool, initialMethod: AddCardMethod? = nil) {
         self.canScan = canScan
         let savedTab = UserDefaults.standard.integer(forKey: AddCardFlowMetrics.lastTabUserDefaultsKey)
-        let maxTab = canScan ? 2 : 1
-        let clampedTab = min(max(savedTab, 0), maxTab)
-        _currentPage = State(initialValue: clampedTab)
+        let page: Int
+        switch initialMethod {
+        case .camera: page = 0
+        case .photo: page = canScan ? 1 : 0
+        case .manual: page = canScan ? 2 : 1
+        case nil: page = min(max(savedTab, 0), canScan ? 2 : 1)
+        }
+        _currentPage = State(initialValue: page)
     }
 
     private var photosPageIndex: Int {
@@ -55,7 +65,10 @@ struct AddCardSwipeableView: View {
             TabView(selection: $currentPage) {
                 if canScan {
                     #if !os(visionOS)
-                    BarcodeScannerView(rapidState: rapidState)
+                    Group {
+                        if isScanPage { BarcodeScannerView(rapidState: rapidState) }
+                        else { Color.appBackground }
+                    }
                         .tag(0)
                     #endif
                 }
@@ -102,6 +115,13 @@ struct AddCardSwipeableView: View {
                 .frame(width: AddCardFlowMetrics.navigationRowHeight, height: AddCardFlowMetrics.navigationRowHeight)
 
                 Spacer()
+                CueJourneyCard(stage: isScanPage ? .scan : (currentPage == photosPageIndex ? .photo : .manual),
+                               width: 42)
+                    .frame(height: 40)
+                Spacer()
+                Color.clear.frame(width: AddCardFlowMetrics.navigationRowHeight,
+                                  height: AddCardFlowMetrics.navigationRowHeight)
+                    .accessibilityHidden(true)
             }
 
             addCardSegmentControl

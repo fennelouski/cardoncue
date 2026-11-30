@@ -1,4 +1,6 @@
 import Foundation
+import Combine
+import CryptoKit
 import SwiftUI
 
 /// Represents different types of icons that can be used for cards
@@ -125,3 +127,294 @@ extension CardIcon: Codable {
     }
 }
 
+
+// Public merchant styling, independent of barcode data and private card metadata.
+// Keep this as a small bundled fallback until the shared, reviewed catalog publishes it.
+struct CardCueBrandStyle: Equatable, Sendable {
+    let merchantID: String
+    let glyph: String
+    let accentRGB: UInt32
+    let typeDesign: TypeDesign
+
+    enum TypeDesign: Equatable, Sendable { case standard, rounded, serif, monospaced }
+
+    var accent: Color {
+        Color(red: Double((accentRGB >> 16) & 255) / 255,
+              green: Double((accentRGB >> 8) & 255) / 255,
+              blue: Double(accentRGB & 255) / 255)
+    }
+
+    func titleFont(_ textStyle: Font.TextStyle) -> Font {
+        let design: Font.Design
+        switch typeDesign {
+        case .standard: design = .default
+        case .rounded: design = .rounded
+        case .serif: design = .serif
+        case .monospaced: design = .monospaced
+        }
+        return .system(textStyle, design: design, weight: .semibold)
+    }
+
+    static func match(_ name: String) -> Self? {
+        let locale = Locale(identifier: "en_US_POSIX")
+        let key = name.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: locale)
+            .lowercased(with: locale)
+            .split { !$0.isLetter && !$0.isNumber }
+            .joined(separator: " ")
+        switch key {
+        case "albert heijn", "albert heijn bonuskaart", "ah bonuskaart", "albert heijn bonus", "ah bonus",
+            "albert heijn to go", "ah to go":
+            return .init(merchantID: "albert-heijn", glyph: "cart.fill", accentRGB: 0x0079B5, typeDesign: .rounded)
+        case "lidl", "lidl plus", "lidl plus card", "lidl plus kaart":
+            return .init(merchantID: "lidl", glyph: "basket.fill", accentRGB: 0x0055A4, typeDesign: .standard)
+        default:
+            return nil
+        }
+    }
+}
+
+extension CardModel {
+    @MainActor var cueBrandStyle: CardCueBrandStyle? {
+        // Local resolution: never transmit card text. Do not guess from a saved location.
+        let label = metadata["brandName"].flatMap { $0.isEmpty ? nil : $0 } ?? name
+        return CardCueBrandCatalog.shared.style(label) ?? CardCueBrandStyle.match(label)
+    }
+
+    var cueIdentifyingSymbol: String {
+        switch barcodeType {
+        case .qr: return "qrcode"
+        case .code128, .ean13, .upcA: return "barcode"
+        case .pdf417: return "doc.text"
+        case .aztec: return "square.grid.2x2"
+        case .code39, .itf: return "barcode.viewfinder"
+        }
+    }
+}
+
+struct CardCueMerchantGlyph: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
+    let card: CardModel
+    let size: CGFloat
+
+    var body: some View {
+        let style = card.cueBrandStyle
+        let accent = style?.accent ?? .secondary
+        RoundedRectangle(cornerRadius: size * 0.23)
+            .fill(accent.opacity(0.15))
+            .overlay {
+                Image(systemName: style?.glyph ?? card.cueIdentifyingSymbol)
+                    .font(.system(size: size * 0.47, weight: .semibold))
+                    .foregroundStyle(.primary)
+            }
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Consumes public, versioned catalog data. No per-card network requests, no assets
+/// downloaded on sight, and no access to CloudKit, personal cards, or contacts.
+enum CardCueCatalogWire {
+    static let manifestPath = "/api/catalog/v1/manifest.json"
+    static let maxSize = 512 * 1024
+    static let origin = URL(string: "https://cardoncue.nathanfennel.com")!
+
+    struct Manifest: Codable {
+        let schemaVersion: Int
+        let revision: Int
+        let market: String
+        let profile: String
+        let reviewedOn: String
+        let artifactPath: String
+        let size: Int
+        let sha256: String
+        let etag: String
+
+        var isValid: Bool {
+            let hex = CharacterSet(charactersIn: "abcdef0123456789")
+            return schemaVersion == 1 && revision > 0 && market == "NL" && profile == "cardoncue"
+                && (1...CardCueCatalogWire.maxSize).contains(size)
+                && sha256.utf8.count == 64 && sha256.unicodeScalars.allSatisfy(hex.contains)
+                && artifactPath == "/api/catalog/v1/snapshots/cardoncue/NL/\(sha256).json"
+                && etag == "\"\(sha256)\""
+        }
+    }
+
+    struct Payload: Decodable {
+        let schemaVersion: Int
+        let market: String
+        let profile: String
+        let brands: [Brand]
+    }
+
+    struct Alias: Decodable {
+        let label: String
+        let market: String?
+    }
+
+    struct Brand: Decodable {
+        let id: String
+        let displayName: String
+        let aliases: [Alias]
+        let appearance: Appearance?
+    }
+
+    struct Appearance: Decodable {
+        struct Accent: Decodable { let background: String; let foreground: String }
+        let accent: Accent?
+        let glyphRole: String?
+        let typographyToken: String?
+    }
+
+    struct Index {
+        let scoped: [String: Brand]
+        let global: [String: Brand]
+
+        func style(_ name: String) -> CardCueBrandStyle? {
+            let key = CardCueCatalogWire.normalized(name)
+            guard let brand = scoped[key] ?? global[key], let appearance = brand.appearance,
+                  let hex = appearance.accent?.background,
+                  let accent = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+            let glyph: String
+            switch appearance.glyphRole {
+            case "shopping-bag": glyph = "bag.fill"
+            case "gift": glyph = "gift.fill"
+            case "book": glyph = "book.closed.fill"
+            case "coffee": glyph = "cup.and.saucer.fill"
+            case "ticket": glyph = "ticket.fill"
+            default: glyph = "creditcard.fill"
+            }
+            let type: CardCueBrandStyle.TypeDesign
+            switch appearance.typographyToken {
+            case "system-rounded": type = .rounded
+            case "system-serif": type = .serif
+            case "system-monospace": type = .monospaced
+            default: type = .standard
+            }
+            return .init(merchantID: brand.id, glyph: glyph, accentRGB: accent, typeDesign: type)
+        }
+    }
+
+    static func read(_ manifest: Manifest, bytes: Data) -> Index? {
+        guard manifest.isValid, bytes.count == manifest.size else { return nil }
+        let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        guard digest == manifest.sha256,
+              let decoded = try? JSONDecoder().decode(Payload.self, from: bytes),
+              decoded.schemaVersion == manifest.schemaVersion,
+              decoded.market == manifest.market, decoded.profile == manifest.profile,
+              decoded.brands.count <= 4_000 else { return nil }
+        var ids: Set<UUID> = []
+        var scoped: [String: Brand] = [:]
+        var global: [String: Brand] = [:]
+        for row in decoded.brands {
+            guard let id = UUID(uuidString: row.id), ids.insert(id).inserted,
+                  !row.displayName.isEmpty, row.displayName.count <= 100, row.aliases.count <= 100 else { return nil }
+            if let accent = row.appearance?.accent {
+                let valid = { (value: String) in value.count == 7 && value.first == "#"
+                    && UInt32(value.dropFirst(), radix: 16) != nil }
+                guard valid(accent.background), valid(accent.foreground) else { return nil }
+            }
+            for alias in row.aliases {
+                let key = normalized(alias.label)
+                guard !key.isEmpty, key.count <= 100 else { return nil }
+                if alias.market == manifest.market {
+                    guard scoped[key]?.id == nil || scoped[key]?.id == row.id else { return nil }
+                    scoped[key] = row
+                } else if alias.market == nil {
+                    guard global[key]?.id == nil || global[key]?.id == row.id else { return nil }
+                    global[key] = row
+                } else { return nil }
+            }
+        }
+        return Index(scoped: scoped, global: global)
+    }
+
+    static func normalized(_ value: String) -> String {
+        value.precomposedStringWithCompatibilityMapping.lowercased(with: Locale(identifier: "en_US_POSIX"))
+            .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+}
+
+private final class CueCatalogNoRedirects: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest) async -> URLRequest? { nil }
+}
+
+@MainActor
+final class CardCueBrandCatalog: ObservableObject {
+    static let shared = CardCueBrandCatalog()
+    private static let storageKey = "CardCueBrandCatalog.validated.v1.NL"
+    private static let attemptKey = "CardCueBrandCatalog.lastAttempt.v1.NL"
+
+    private struct Cache: Codable {
+        let manifest: CardCueCatalogWire.Manifest
+        let bytes: Data
+    }
+
+    @Published private var index: CardCueCatalogWire.Index?
+    private var installed: CardCueCatalogWire.Manifest?
+    private var checking = false
+    private let defaults: UserDefaults
+    private let session: URLSession
+
+    private init() {
+        defaults = .standard
+        let config = URLSessionConfiguration.ephemeral
+        config.httpCookieStorage = nil
+        config.httpShouldSetCookies = false
+        config.urlCredentialStorage = nil
+        config.urlCache = nil
+        config.timeoutIntervalForRequest = 8
+        config.timeoutIntervalForResource = 15
+        session = URLSession(configuration: config, delegate: CueCatalogNoRedirects(), delegateQueue: nil)
+
+        if let serialized = defaults.data(forKey: Self.storageKey),
+           serialized.count <= CardCueCatalogWire.maxSize * 2,
+           let cache = try? JSONDecoder().decode(Cache.self, from: serialized),
+           let parsed = CardCueCatalogWire.read(cache.manifest, bytes: cache.bytes) {
+            installed = cache.manifest
+            index = parsed
+        }
+    }
+
+    func style(_ label: String) -> CardCueBrandStyle? { index?.style(label) }
+
+    func refreshIfDue() async {
+        guard !checking else { return }
+        if let last = defaults.object(forKey: Self.attemptKey) as? Date,
+           (0..<(6 * 3_600)).contains(Date().timeIntervalSince(last)) { return }
+        checking = true
+        defer { checking = false }
+        defaults.set(Date(), forKey: Self.attemptKey)
+        do {
+            let manifestBytes = try await fetch(CardCueCatalogWire.manifestPath, limit: 8_192)
+            let incoming = try JSONDecoder().decode(CardCueCatalogWire.Manifest.self, from: manifestBytes)
+            guard incoming.isValid, incoming.revision > (installed?.revision ?? 0) else { return }
+            let payloadBytes = try await fetch(incoming.artifactPath, limit: incoming.size)
+            guard let parsed = CardCueCatalogWire.read(incoming, bytes: payloadBytes) else { return }
+            let serialized = try JSONEncoder().encode(Cache(manifest: incoming, bytes: payloadBytes))
+            defaults.set(serialized, forKey: Self.storageKey)
+            installed = incoming
+            index = parsed
+        } catch {
+            // The cached (or bundled) design remains usable. Never interrupt a scan.
+        }
+    }
+
+    private func fetch(_ path: String, limit: Int) async throws -> Data {
+        guard let url = URL(string: path, relativeTo: CardCueCatalogWire.origin)?.absoluteURL,
+              url.host == CardCueCatalogWire.origin.host, url.scheme == "https", url.query == nil else {
+            throw URLError(.badURL)
+        }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        let (stream, response) = try await session.bytes(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == url,
+              http.expectedContentLength <= Int64(limit) else { throw URLError(.badServerResponse) }
+        var data = Data()
+        for try await byte in stream {
+            guard data.count < limit else { throw URLError(.dataLengthExceedsMaximum) }
+            data.append(byte)
+        }
+        return data
+    }
+}

@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct ManualEntryView: View {
+    @Environment(\.onCueCardSaved) private var onCueCardSaved
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(\.isInAddCardFlow) private var isInAddCardFlow
@@ -37,24 +38,14 @@ struct ManualEntryView: View {
 
                 ScrollView {
                     VStack(spacing: 24) {
-                        // Header
-                        VStack(spacing: 8) {
-                            Image(systemName: "keyboard")
-                                .font(.system(size: 48))
-                                .foregroundColor(.appBlue)
-
-                            Text("Add Card Manually")
-                                .font(.title2)
-                                .fontWeight(.bold)
-                                .foregroundColor(.appBlue)
-
-                            Text("Enter your card details below")
-                                .font(.subheadline)
-                                .foregroundColor(.appLightGray)
-                        }
-                        .padding(.top, isInAddCardFlow
-                            ? AddCardFlowMetrics.headerHeight(hasModeSelector: false) + 16
-                            : 16)
+                        // In the add flow, the card graphic in the toolbar is the header icon.
+                        Text("Enter manually")
+                            .font(.title2.bold())
+                            .foregroundStyle(.primary)
+                            .accessibilityAddTraits(.isHeader)
+                            .padding(.top, isInAddCardFlow
+                                ? AddCardFlowMetrics.headerHeight(hasModeSelector: false) + 48
+                                : 20)
 
                         // Form
                         VStack(spacing: 20) {
@@ -323,15 +314,19 @@ struct ManualEntryView: View {
                 }
 
                 // Save to SwiftData
-                await MainActor.run {
+                try await MainActor.run {
                     modelContext.insert(card)
-                    PersistenceHelper.save(modelContext, label: "ManualEntryView.save")
+                    guard PersistenceHelper.save(modelContext, label: "ManualEntryView.save") else {
+                        modelContext.delete(card)
+                        throw CardCueSaveError()
+                    }
                 }
 
                 // Success! Dismiss the view
                 await MainActor.run {
                     isLoading = false
-                    dismiss()
+                    if let onCueCardSaved { onCueCardSaved(card) }
+                    else { dismiss() }
                 }
 
             } catch {

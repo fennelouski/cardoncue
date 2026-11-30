@@ -10,10 +10,12 @@ struct AddedPlaceInfo {
 }
 
 struct CardDetailView: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     @Environment(\.modelContext) private var modelContext
     @Environment(\.apiClient) private var apiClient
     @Environment(\.dismiss) private var dismiss
     let card: CardModel
+    var justSaved = false
     
     @State private var brightness: Double = 1.0
     @State private var priorBrightness: CGFloat?
@@ -60,7 +62,16 @@ struct CardDetailView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-                // Title at top of content
+                if justSaved {
+                    HStack(spacing: 0) {
+                        CueJourneyCard(stage: .saved, width: 50)
+                            .frame(width: 69, height: 42)
+                        Text("Card saved")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .foregroundStyle(.primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
                 titleSection
                 
                 barcodeSection
@@ -208,14 +219,15 @@ struct CardDetailView: View {
             }
         }
         .sheet(isPresented: $showingIconSelection) {
-            IconSelectionSheet(card: card, selectedIcon: $editedIcon)
-                .onDisappear {
-                    // Update card icon immediately when user selects one
-                    if let icon = editedIcon {
-                        card.setIcon(icon)
-                        PersistenceHelper.save(modelContext, label: "CardDetailView.icon")
-                    }
+            IconSelectionSheet(card: card, selectedIcon: Binding(
+                get: { editedIcon },
+                set: { selected in
+                    editedIcon = selected
+                    card.setIcon(selected)
+                    card.setMetadata(selected == nil ? nil : "user", for: "cueIconSource")
+                    PersistenceHelper.save(modelContext, label: "CardDetailView.icon")
                 }
+            ))
         }
         .sheet(isPresented: $showingLocations) {
             if let selected = selectedNetworkForLocations {
@@ -237,7 +249,7 @@ struct CardDetailView: View {
                         showingIconSelection = true
                     }
                 }) {
-                    CardIconDisplay(icon: card.getIcon() ?? CardIcon.sfSymbol(barcodeIcon(for: card.barcodeType)), size: 50)
+                    CueCardMark(card: card, size: 50)
                         .overlay(
                             Group {
                                 if isEditing {
@@ -255,9 +267,8 @@ struct CardDetailView: View {
                 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(card.name)
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.primary)
+                        .font(card.cueBrandStyle?.titleFont(.largeTitle) ?? .largeTitle.bold())
+                        .foregroundStyle(.primary)
                     
                     if let personName = card.metadata["personName"], !personName.isEmpty {
                         Text("For: \(personName)")
@@ -278,9 +289,15 @@ struct CardDetailView: View {
                 }
             }
         }
+        .padding(card.cueBrandStyle == nil ? 0 : 12)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            if let style = card.cueBrandStyle {
+                RoundedRectangle(cornerRadius: 14).fill(style.accent.opacity(0.10))
+            }
+        }
     }
-    
+
     private func barcodeIcon(for type: BarcodeType) -> String {
         switch type {
         case .qr:
@@ -754,28 +771,14 @@ struct CardDetailView: View {
             let hasNetworks = !networks.isEmpty
 
             if !hasLocation && !hasNetworks {
-                VStack(spacing: 12) {
-                    Text("No locations found")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-
-                    Button(action: {
-                        showingAddPlace = true
-                    }) {
-                        HStack {
-                            Image(systemName: "plus.circle.fill")
-                            Text("Add a Place")
-                        }
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(Color.appBlue)
-                        .cornerRadius(8)
+                VStack(alignment: .leading, spacing: 7) {
+                    HStack(spacing: 2) {
+                        CardCueArt(kind: .locations).scaleEffect(0.42).frame(width: 54, height: 39)
+                        Text("No verified stores yet.").font(.subheadline.weight(.semibold))
                     }
+                    Button("Add a location") { showingUserProvidedLocation = true }
+                        .frame(minHeight: 44)
                 }
-                .padding(.vertical, 8)
             } else {
                 // Show location name first if it exists
                 if let locationName = card.locationName, !locationName.isEmpty {
@@ -1120,15 +1123,15 @@ struct CardDetailView: View {
         let cardNetworkIds = card.networkIds
         
         await MainActor.run {
-            if cardNetworkIds.isEmpty {
-                // Try to match by card name
-                networks = curatedNetworks.filter { network in
-                    network.matches(card.name)
+            let isAlbertHeijn = AlbertHeijnDirectory.matches(card.name)
+                || card.metadata["networkId"] == AlbertHeijnDirectory.networkID
+            networks = curatedNetworks.filter { network in
+                if network.id == AlbertHeijnDirectory.networkID {
+                    return isAlbertHeijn || cardNetworkIds.contains(network.id)
                 }
-            } else {
-                networks = curatedNetworks.filter { network in
-                    cardNetworkIds.contains(network.id)
-                }
+                return cardNetworkIds.isEmpty
+                    ? network.matches(card.name)
+                    : cardNetworkIds.contains(network.id)
             }
         }
     }
@@ -1136,6 +1139,15 @@ struct CardDetailView: View {
     private func loadCuratedNetworks() -> [Network] {
         // Load from curated networks JSON or use hardcoded common ones
         return [
+            Network(
+                id: AlbertHeijnDirectory.networkID,
+                name: "Albert Heijn",
+                canonicalNames: ["Albert Heijn", "AH Bonuskaart", "Albert Heijn Bonuskaart"],
+                category: .grocery,
+                isLargeArea: false,
+                defaultRadiusMeters: 100,
+                tags: ["membership", "grocery"]
+            ),
             Network(
                 id: "costco",
                 name: "Costco Wholesale",

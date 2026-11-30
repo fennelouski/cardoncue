@@ -24,11 +24,9 @@ struct ArchivedCardsView: View {
         NavigationStack {
             Group {
                 if archivedCards.isEmpty {
-                    ContentUnavailableView(
-                        "No Archived Cards",
-                        systemImage: "archivebox",
-                        description: Text("Cards you remove will appear here so you can restore them.")
-                    )
+                    CardCueEmptyState(kind: .archive, title: "Nothing tucked away.",
+                                      message: "Archived cards will show up here.",
+                                      button: "Back to cards", action: { dismiss() })
                 } else {
                     List {
                         ForEach(archivedCards) { card in

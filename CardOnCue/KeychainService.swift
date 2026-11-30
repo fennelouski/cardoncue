@@ -4,7 +4,21 @@ import CryptoKit
 
 /// Keychain service for secure storage of encryption keys and tokens
 class KeychainService {
-    private let serviceName = "app.cardoncue.CardOnCue"
+    private let serviceName =
+        ProcessInfo.processInfo.arguments.contains("--cardoncue-icloud-preview") && KeychainService.isDebug
+        ? "app.cardoncue.CardOnCue.iCloudPreview" : "app.cardoncue.CardOnCue"
+
+    private static let previewKeyCreated = "CardCloudSync.preview.localKeyCreated.v1"
+
+    private var isPreview: Bool { serviceName == "app.cardoncue.CardOnCue.iCloudPreview" }
+
+    private static var isDebug: Bool {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }
 
     enum KeychainError: LocalizedError {
         case unexpectedData
@@ -49,7 +63,14 @@ class KeychainService {
     /// First writer wins; never replace a key that may already protect saved cards.
     @discardableResult
     func generateAndStoreMasterKey() throws -> SymmetricKey {
-        if let existing = try getMasterKey() { return existing }
+        if let existing = try getMasterKey() {
+            if isPreview { UserDefaults.standard.set(true, forKey: Self.previewKeyCreated) }
+            return existing
+        }
+        // A missing preview key is not permission to replace the original key.
+        if isPreview && UserDefaults.standard.bool(forKey: Self.previewKeyCreated) {
+            throw KeychainError.itemNotFound
+        }
         let key = SymmetricKey(size: .bits256)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -60,8 +81,12 @@ class KeychainService {
             kSecUseDataProtectionKeychain as String: true
         ]
         let status = SecItemAdd(query as CFDictionary, nil)
-        if status == errSecDuplicateItem, let winner = try getMasterKey() { return winner }
+        if status == errSecDuplicateItem, let winner = try getMasterKey() {
+            if isPreview { UserDefaults.standard.set(true, forKey: Self.previewKeyCreated) }
+            return winner
+        }
         guard status == errSecSuccess else { throw KeychainError.unhandledError(status: status) }
+        if isPreview { UserDefaults.standard.set(true, forKey: Self.previewKeyCreated) }
         return key
     }
 

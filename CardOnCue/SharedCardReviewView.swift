@@ -23,9 +23,15 @@ struct SharedCardReviewView: View {
     var body: some View {
         NavigationStack {
             if let savedCard {
-                UserProvidedCardLocationView(card: savedCard, didFinish: finish)
+                CardDetailView(card: savedCard, justSaved: true)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button("Done", action: finish) }
+                    }
             } else {
                 Form {
+                    CueJourneyCard(stage: .review, width: 60)
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
                     if let image {
                         Section {
                             Image(uiImage: image)
@@ -122,9 +128,12 @@ struct SharedCardReviewView: View {
             }
             var metadata = ["sharedImportID": draft.id.uuidString, "geofenceEnabled": "false"]
             if !memberID.isEmpty { metadata["memberId"] = memberID }
+            let confirmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            let networkIDs = AlbertHeijnDirectory.matches(confirmedName) ? [AlbertHeijnDirectory.networkID] : []
             let card = try CardModel.createWithEncryptedPayload(
-                userId: AppUser.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines),
-                barcodeType: type, payload: code, masterKey: key, metadata: metadata
+                userId: AppUser.id, name: confirmedName,
+                barcodeType: type, payload: code, masterKey: key,
+                networkIds: networkIDs, metadata: metadata
             )
             context.insert(card)
             do { try context.save() }

@@ -87,3 +87,34 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Short first-run and empty-state copy */
+"Your cards, ready to scan." = "Je kaarten, klaar om te scannen.";
+"Add a card" = "Kaart toevoegen";
+"Not now" = "Niet nu";
+"Scan a card" = "Kaart scannen";
+"Choose a photo" = "Kies een foto";
+"Enter manually" = "Handmatig invoeren";
+"Room for your first card." = "Ruimte voor je eerste kaart.";
+"Scan one, pick a photo, or type the number." = "Scan een kaart, kies een foto of typ het nummer.";
+"No cards match." = "Geen kaarten gevonden.";
+"Try a merchant name or clear the search." = "Zoek op winkelnaam of wis je zoekopdracht.";
+"Clear search" = "Zoekopdracht wissen";
+"Nothing tucked away." = "Hier is nog niets opgeborgen.";
+"Archived cards will show up here." = "Gearchiveerde kaarten verschijnen hier.";
+"Back to cards" = "Terug naar je kaarten";
+"No verified stores yet." = "Nog geen bevestigde winkels.";
+"You can still save a place where you use this card." = "Je kunt zelf een plek toevoegen waar je deze kaart gebruikt.";
+"Add a location" = "Locatie toevoegen";
+"Looking for your cards…" = "Je kaarten ophalen…";
+"Card saved" = "Kaart opgeslagen";
+"Find a card" = "Zoek een kaart";
+"Review card" = "Controleer je kaart";
+"Loading cards" = "Kaarten laden";
+"Sync cards with iCloud" = "Kaarten synchroniseren met iCloud";
+"This preview syncs test cards. Turning sync off keeps them on this device." = "Deze testversie synchroniseert testkaarten. Schakel synchronisatie uit om ze op dit apparaat te bewaren.";
+"Cards are saved on this device. iCloud sync isn’t available in this build." = "Kaarten staan op dit apparaat. Synchronisatie met iCloud is niet beschikbaar in deze versie.";
+"Settings, iCloud needs attention" = "Instellingen, iCloud heeft aandacht nodig";
+"Checking iCloud" = "iCloud controleren";
+"Waiting for iCloud" = "Wachten op iCloud";
+"Replay onboarding" = "Introductie opnieuw afspelen";

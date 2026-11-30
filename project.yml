@@ -28,6 +28,8 @@ targets:
     type: application
     platform: iOS
     sources:
+      - path: CardCloudSync
+        excludes: ["*.entitlements"]
       - path: CardOnCue
         excludes:
           - "*.md"
@@ -53,6 +55,7 @@ targets:
           - "@executable_path/Frameworks"
       configs:
         Debug:
+          CODE_SIGN_ENTITLEMENTS: CardCloudSync/CardOnCuePreviewMobile.entitlements
           SWIFT_OPTIMIZATION_LEVEL: "-Onone"
         Release:
           SWIFT_OPTIMIZATION_LEVEL: "-O"
@@ -126,6 +129,8 @@ targets:
     type: application
     platform: macOS
     sources: &companionSources
+      - path: CardCloudSync
+        excludes: ["*.entitlements"]
       - path: CardOnCueCompanion
       - path: CardOnCue/CardModel.swift
       - path: CardOnCue/CardProcessingMetadata.swift
@@ -135,6 +140,7 @@ targets:
       - path: CardOnCue/SavedLocation.swift
       - path: CardOnCue/KeychainService.swift
       - path: CardOnCue/CardCopyField.swift
+      - path: CardOnCue/EmptyStateView.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.CardOnCue$(CARDONCUE_COMPANION_BUNDLE_SUFFIX)
@@ -146,6 +152,9 @@ targets:
         DEVELOPMENT_TEAM: EJLR2RPSV2
         ENABLE_APP_SANDBOX: YES
         ENABLE_HARDENED_RUNTIME: YES
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: CardCloudSync/CardOnCuePreviewCompanion.entitlements
     scheme: {}
 
   CardOnCue Vision:
@@ -161,6 +170,9 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: CardOnCue
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: EJLR2RPSV2
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: CardCloudSync/CardOnCuePreviewCompanion.entitlements
     scheme:
       testTargets: [CardOnCue Vision UI Tests]
 

@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct ScannedCardReviewView: View {
+    @Environment(\.onCueCardSaved) private var onCueCardSaved
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(\.apiClient) private var apiClient
@@ -86,10 +87,12 @@ struct ScannedCardReviewView: View {
                     VStack(spacing: 24) {
                         // Barcode display header
                         VStack(spacing: 12) {
-                            Text("Barcode Scanned!")
-                                .font(.title2)
-                                .fontWeight(.bold)
-                                .foregroundColor(.appBlue)
+                            HStack(spacing: 8) {
+                                CueJourneyCard(stage: .review, width: 47)
+                                Text("Review card")
+                                    .font(.title2.bold())
+                                    .accessibilityAddTraits(.isHeader)
+                            }
 
                             // Barcode/QR code image
                             if let barcodeImage = barcodeImage {
@@ -485,7 +488,8 @@ struct ScannedCardReviewView: View {
                 if let image = capturedImage {
                     processImage(image)
                     performOCR(image)
-                    performTemplateMatching(image)
+                    // Card capture and OCR stay on device. Do not send the
+                    // captured card's identifiers for automatic matching.
                 }
             }
         }
@@ -805,6 +809,8 @@ struct ScannedCardReviewView: View {
                     .filter { !$0.isEmpty }
 
                 let trimmedCardName = cardName.trimmingCharacters(in: .whitespacesAndNewlines)
+                let merchantNetworkIDs = AlbertHeijnDirectory.matches(trimmedCardName)
+                    ? [AlbertHeijnDirectory.networkID] : []
                 let trimmedLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
 
                 // Perform OCR first to get website URL and other data
@@ -849,7 +855,8 @@ struct ScannedCardReviewView: View {
                     websiteUrl: websiteUrl,
                     existingIcon: extractedIcon,
                     cachedLocationIcon: cachedLocationIcon,
-                    modelContext: modelContext
+                    modelContext: modelContext,
+                    allowRemoteLookup: false
                 )
 
                 // Create card with encrypted payload
@@ -860,6 +867,7 @@ struct ScannedCardReviewView: View {
                     payload: barcodeNumber,
                     masterKey: key,
                     tags: tagArray,
+                    networkIds: merchantNetworkIDs,
                     validTo: hasExpiryDate ? expiryDate : nil,
                     oneTime: isOneTime,
                     iconName: cardIcon.type == .sfSymbol ? cardIcon.value : "creditcard.fill"
@@ -964,18 +972,23 @@ struct ScannedCardReviewView: View {
                 }
 
                 // Save to SwiftData
-                await MainActor.run {
+                try await MainActor.run {
                     modelContext.insert(card)
-                    PersistenceHelper.save(modelContext, label: "ScannedCardReviewView.saveCard")
+                    guard PersistenceHelper.save(modelContext, label: "ScannedCardReviewView.saveCard") else {
+                        modelContext.delete(card)
+                        throw CardCueSaveError()
+                    }
                 }
 
                 // Success! Dismiss and call completion
                 await MainActor.run {
                     isLoading = false
-                    if dismissesOnSave {
-                        dismiss()
+                    if dismissesOnSave, let onCueCardSaved {
+                        onCueCardSaved(card)
+                    } else {
+                        if dismissesOnSave { dismiss() }
+                        onSave()
                     }
-                    onSave()
                 }
 
             } catch {

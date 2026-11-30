@@ -69,7 +69,7 @@ struct PhotoLibraryImportView: View {
                 maxSelectionCount: PhotoImportService.maxSelectionCount,
                 matching: .images
             )
-            .onChange(of: isActive) { _, active in
+            .onChange(of: isActive, initial: true) { _, active in
                 if active {
                     maybeAutoPresentPicker()
                 }

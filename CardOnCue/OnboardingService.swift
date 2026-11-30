@@ -6,16 +6,27 @@ import Combine
 class OnboardingService: ObservableObject {
     @Published var hasCompletedOnboarding: Bool = false
 
+    #if DEBUG
+    static var motionQA: Bool {
+        ProcessInfo.processInfo.arguments.contains("--qa-cardoncue-motion")
+    }
+    #else
+    static let motionQA = false
+    #endif
+
     private let onboardingCompletedKey = "hasCompletedOnboarding"
 
     init() {
         // Load onboarding status from UserDefaults
+        guard !Self.motionQA else { return }
         hasCompletedOnboarding = UserDefaults.standard.bool(forKey: onboardingCompletedKey)
     }
 
     /// Mark onboarding as completed
     func completeOnboarding() {
+        guard !hasCompletedOnboarding else { return }
         hasCompletedOnboarding = true
+        guard !Self.motionQA else { return }
         UserDefaults.standard.set(true, forKey: onboardingCompletedKey)
         UserDefaults.standard.synchronize()
     }

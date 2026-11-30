@@ -56,9 +56,19 @@ struct CardListView: View {
     private var cards: [CardModel]
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Binding var requestFirstCard: AddCardMethod?
+    var isRestoringCards = false
+    var cloudWarning = false
+    var onSettings: () -> Void = {}
 
     @StateObject private var cameraPermission = CameraPermissionManager()
-    @State private var showingAddCardView = false
+    @State private var showingMethodPicker = false
+    @State private var pendingMethod: AddCardMethod?
+    @State private var activeMethod: AddCardMethod?
+    @State private var newlySavedCard: CardModel?
+    @State private var showSavedCard = false
+    @State private var query = ""
     @State private var showingArchivedCards = false
 
     @AppStorage("cardSortOption") private var sortOption: CardSortOption = .recentlyAdded
@@ -129,7 +139,11 @@ struct CardListView: View {
     // Group order is stable (alphabetical, "Other" last); within-group order
     // follows the chosen sort.
     private var groupedCards: [(key: String, title: String, cards: [CardModel])] {
-        let sorted = sortedCards(cards)
+        let matchingCards = cards.filter {
+            query.isEmpty || $0.name.localizedStandardContains(query) ||
+                $0.tags.contains { $0.localizedStandardContains(query) }
+        }
+        let sorted = sortedCards(matchingCards)
         switch groupOption {
         case .none:
             return sorted.isEmpty ? [] : [(key: "all", title: "", cards: sorted)]
@@ -192,19 +206,45 @@ struct CardListView: View {
         }
     }
 
+    private var canScan: Bool {
+        isCameraAvailable && cameraPermission.permissionStatus != .denied
+            && cameraPermission.permissionStatus != .restricted
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
-                AnimatedGradientBackground()
+                if !cards.isEmpty && !reduceMotion { AnimatedGradientBackground() }
+                else { Color(uiColor: .systemBackground).ignoresSafeArea() }
 
                 Group {
                     if cards.isEmpty {
-                        EmptyStateView(
-                            onAddCard: { showingAddCardView = true },
-                            canScan: isCameraAvailable && cameraPermission.permissionStatus != .denied
-                        )
+                        Group {
+                            if isRestoringCards {
+                                ProgressView().accessibilityLabel("Loading cards")
+                            } else {
+                                CardCueEmptyState(kind: .library, title: "Room for your first card.",
+                                                  message: "Scan one, pick a photo, or type the number.",
+                                                  button: "Add a card", action: { showingMethodPicker = true })
+                            }
+                        }
+                        .navigationTitle("Cards")
+                        .toolbar {
+                            ToolbarItem(placement: .navigationBarLeading) {
+                                Button("Archived cards", systemImage: "archivebox") { showingArchivedCards = true }
+                            }
+                        }
                     } else {
-                        cardGrid
+                        Group {
+                            if groupedCards.isEmpty {
+                                CardCueEmptyState(kind: .search, title: "No cards match.",
+                                                  message: "Try a merchant name or clear the search.",
+                                                  button: "Clear search", action: { query = "" })
+                            } else {
+                                cardGrid
+                            }
+                        }
+                            .searchable(text: $query, prompt: "Find a card")
                             .navigationTitle(NSLocalizedString("my_cards", comment: "My Cards navigation title"))
                             .navigationBarTitleDisplayMode(.large)
                             .toolbar {
@@ -217,7 +257,7 @@ struct CardListView: View {
                                     sortGroupMenu
                                 }
                                 ToolbarItem(placement: .navigationBarTrailing) {
-                                    Button(action: { showingAddCardView = true }) {
+                                    Button(action: { showingMethodPicker = true }) {
                                         Image(systemName: "plus")
                                             .foregroundColor(.appPrimary)
                                     }
@@ -249,11 +289,52 @@ struct CardListView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showingAddCardView) {
-                AddCardSwipeableView(
-                    canScan: isCameraAvailable && cameraPermission.permissionStatus != .denied
-                )
-                .presentationDragIndicator(.visible)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: onSettings) {
+                        HStack(spacing: 6) {
+                            if cloudWarning {
+                                Image(systemName: "exclamationmark.icloud")
+                                    .foregroundStyle(.secondary)
+                            }
+                            Image(systemName: "gearshape")
+                        }
+                    }
+                    .accessibilityLabel(cloudWarning ? "Settings, iCloud needs attention" : "Settings")
+                    .accessibilityIdentifier("cards.settings")
+                }
+            }
+            .onChange(of: requestFirstCard, initial: true) { _, requested in
+                guard let requested else { return }
+                requestFirstCard = nil
+                activeMethod = requested
+            }
+            .sheet(isPresented: $showingMethodPicker, onDismiss: {
+                activeMethod = pendingMethod
+                pendingMethod = nil
+            }) {
+                FirstCardMethodPicker(canScan: canScan) { method in
+                    pendingMethod = method
+                    showingMethodPicker = false
+                }
+            }
+            .sheet(item: $activeMethod, onDismiss: {
+                showSavedCard = newlySavedCard != nil
+            }) { method in
+                AddCardSwipeableView(canScan: canScan, initialMethod: method)
+                    .environment(\.onCueCardSaved, { card in
+                        newlySavedCard = card
+                        activeMethod = nil
+                    })
+                    .presentationDragIndicator(.visible)
+            }
+            .navigationDestination(isPresented: $showSavedCard) {
+                if let card = newlySavedCard {
+                    CardDetailView(card: card, justSaved: true)
+                }
+            }
+            .onChange(of: showSavedCard) { _, presented in
+                if !presented { newlySavedCard = nil }
             }
             .sheet(isPresented: $showingArchivedCards) {
                 ArchivedCardsView()
@@ -356,26 +437,18 @@ struct CardListView: View {
 /// Compact single-line-per-card row used by the iPad "List" layout. Mirrors the
 /// data shown by `CardCellView` but in a horizontal, list-friendly arrangement.
 struct CardRowView: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
     var onArchive: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(Color.appLightGray.opacity(0.25))
-                    .frame(width: 44, height: 44)
-
-                CardIconDisplay(
-                    icon: card.getIcon() ?? CardIcon.sfSymbol(barcodeIcon(for: card.barcodeType)),
-                    size: card.getIcon()?.type == .image ? 42 : 28
-                )
-            }
+            CueCardMark(card: card, size: 44)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.name)
-                    .font(.headline)
-                    .foregroundColor(.appBlue)
+                    .font(card.cueBrandStyle?.titleFont(.headline) ?? .headline)
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
 
                 Text(subtitle)
@@ -491,7 +564,7 @@ struct BrandSectionHeader: View {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: CardModel.self, configurations: config)
 
-        return CardListView()
+        return CardListView(requestFirstCard: .constant(nil))
             .modelContainer(container)
     } catch {
         return Text("Failed to create preview: \(error.localizedDescription)")

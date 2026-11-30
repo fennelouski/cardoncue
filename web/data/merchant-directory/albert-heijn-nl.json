@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "merchantID": "albert-heijn",
+  "market": "NL",
+  "programID": "ah-bonuskaart",
+  "coverage": "sample",
+  "sourceCheckedOn": "2026-11-30",
+  "branches": [
+    {"id":"1246","label":"AH Broekwegzijde 150","city":"Zoetermeer","sourceURL":"https://www.ah.nl/winkels/nederland/zoetermeer/broekwegzijde-150/1246","format":"supermarket"},
+    {"id":"1042","label":"AH Samanthagang 64","city":"Zoetermeer","sourceURL":"https://www.ah.nl/winkels/nederland/zoetermeer/samanthagang-64/1042","format":"supermarket"},
+    {"id":"1629","label":"AH XL Westwaarts 41","city":"Zoetermeer","sourceURL":"https://www.ah.nl/winkels/nederland/zoetermeer/westwaarts-41/1629","format":"xl"}
+  ],
+  "rules": [
+    {"format":"supermarket","cardAccepted":true,"ordinaryBonusOffers":true,"sourceURL":"https://www.ah.nl/privacy/winkelen"},
+    {"format":"xl","cardAccepted":true,"ordinaryBonusOffers":true,"sourceURL":"https://www.ah.nl/privacy/winkelen"},
+    {"format":"to-go","cardAccepted":true,"ordinaryBonusOffers":false,"sourceURL":"https://www.ah.nl/privacy/winkelen"}
+  ]
+}

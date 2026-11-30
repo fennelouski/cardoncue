@@ -10,22 +10,14 @@
 import SwiftUI
 
 struct CardCellView: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
     var onArchive: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.appLightGray.opacity(0.25))
-                        .frame(width: 52, height: 52)
-
-                    CardIconDisplay(
-                        icon: card.getIcon() ?? CardIcon.sfSymbol(barcodeIcon(for: card.barcodeType)),
-                        size: card.getIcon()?.type == .image ? 50 : 34
-                    )
-                }
+                CueCardMark(card: card, size: 52)
 
                 Spacer(minLength: 8)
 
@@ -33,8 +25,8 @@ struct CardCellView: View {
             }
 
             Text(card.name)
-                .font(.headline)
-                .foregroundColor(.appBlue)
+                .font(card.cueBrandStyle?.titleFont(.headline) ?? .headline)
+                .foregroundStyle(.primary)
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -121,6 +113,36 @@ struct CardCellView: View {
             return "square.grid.2x2"
         case .code39, .itf:
             return "barcode"
+        }
+    }
+}
+
+/// A merchant tint and recognizable glyph when no usable saved asset is available.
+/// A user's chosen symbol or locally accessible image takes priority.
+struct CueCardMark: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
+    let card: CardModel
+    let size: CGFloat
+
+    var body: some View {
+        if let icon = card.getIcon(), showsSavedIcon(icon) {
+            CardIconDisplay(icon: icon, size: size)
+                .frame(width: size, height: size)
+                .accessibilityHidden(true)
+        } else {
+            CardCueMerchantGlyph(card: card, size: size)
+        }
+    }
+
+    private func showsSavedIcon(_ icon: CardIcon) -> Bool {
+        switch icon.type {
+        case .automatic: return false
+        case .sfSymbol: return card.cueBrandStyle == nil || icon.colorHex != nil || icon.backgroundColorHex != nil || card.metadata["cueIconSource"] == "user"
+        case .text, .emoji: return !icon.value.isEmpty
+        case .image, .drawing:
+            let url = icon.value.hasPrefix("/") ? URL(fileURLWithPath: icon.value) : URL(string: icon.value)
+            guard let url, url.isFileURL else { return false }
+            return FileManager.default.fileExists(atPath: url.path)
         }
     }
 }

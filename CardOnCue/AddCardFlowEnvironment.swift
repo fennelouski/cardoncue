@@ -2,11 +2,20 @@ import SwiftUI
 
 // MARK: - Add Card Flow Environment
 
+private struct CueCardSavedKey: EnvironmentKey {
+    static let defaultValue: (@MainActor (CardModel) -> Void)? = nil
+}
+
 private struct IsInAddCardFlowKey: EnvironmentKey {
     static let defaultValue = false
 }
 
 extension EnvironmentValues {
+    var onCueCardSaved: (@MainActor (CardModel) -> Void)? {
+        get { self[CueCardSavedKey.self] }
+        set { self[CueCardSavedKey.self] = newValue }
+    }
+
     var isInAddCardFlow: Bool {
         get { self[IsInAddCardFlowKey.self] }
         set { self[IsInAddCardFlowKey.self] = newValue }
@@ -30,4 +39,8 @@ enum AddCardFlowMetrics {
         }
         return height
     }
+}
+
+struct CardCueSaveError: LocalizedError {
+    var errorDescription: String? { String(localized: "Card wasn’t saved. Your edits are still here. Try again.") }
 }

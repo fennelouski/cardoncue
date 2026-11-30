@@ -15,7 +15,8 @@ actor MembershipIconResolver {
         websiteUrl: String? = nil,
         existingIcon: CardIcon? = nil,
         cachedLocationIcon: CardIcon? = nil,
-        modelContext: ModelContext? = nil
+        modelContext: ModelContext? = nil,
+        allowRemoteLookup: Bool = false
     ) async -> CardIcon {
         if let existingIcon, isUserProvidedIcon(existingIcon) {
             return existingIcon
@@ -35,29 +36,29 @@ actor MembershipIconResolver {
             return reused
         }
 
-        if let registryIcon = await resolveFromBundledRegistry(
-            cardName: cardName,
-            locationName: locationName
-        ) {
-            return registryIcon
-        }
+        if allowRemoteLookup {
+            if let registryIcon = await resolveFromBundledRegistry(
+                cardName: cardName, locationName: locationName
+            ) {
+                return registryIcon
+            }
+            if let apiIcon = await resolveFromAPI(
+                cardName: cardName,
+                locationName: locationName,
+                websiteUrl: websiteUrl
+            ) {
+                return apiIcon
+            }
 
-        if let apiIcon = await resolveFromAPI(
-            cardName: cardName,
-            locationName: locationName,
-            websiteUrl: websiteUrl
-        ) {
-            return apiIcon
-        }
+            if let websiteUrl,
+               let faviconIcon = await CardIconService.shared.fetchIconFromURL(websiteUrl) {
+                return faviconIcon
+            }
 
-        if let websiteUrl,
-           let faviconIcon = await CardIconService.shared.fetchIconFromURL(websiteUrl) {
-            return faviconIcon
-        }
-
-        let brandName = CardModel.extractBrandName(from: cardName, locationName: locationName)
-        if let domainIcon = await BrandLogoService.shared.fetchLogoIcon(for: brandName) {
-            return domainIcon
+            let brandName = CardModel.extractBrandName(from: cardName, locationName: locationName)
+            if let domainIcon = await BrandLogoService.shared.fetchLogoIcon(for: brandName) {
+                return domainIcon
+            }
         }
 
         let iconName = await CardIconService.shared.assignIconForCard(

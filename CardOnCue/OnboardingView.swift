@@ -1,248 +1,186 @@
 import SwiftUI
 
-// PreferenceKey to track scroll offset
-struct ScrollOffsetPreferenceKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = nextValue()
-    }
-}
-
 struct OnboardingView: View {
-    @EnvironmentObject var onboardingService: OnboardingService
-    @State private var currentPage = 0
-    @State private var scrollOffset: CGFloat = 0
-
-    private let pages = [
-        OnboardingPage(
-            title: NSLocalizedString("welcome_title", comment: "Welcome screen title"),
-            subtitle: NSLocalizedString("welcome_subtitle", comment: "Welcome screen subtitle"),
-            description: NSLocalizedString("welcome_description", comment: "Welcome screen description"),
-            systemImage: "AppLogo",
-            color: .appPrimary,
-            isCustomImage: true
-        ),
-        OnboardingPage(
-            title: NSLocalizedString("scan_store_title", comment: "Scan & Store screen title"),
-            subtitle: NSLocalizedString("scan_store_subtitle", comment: "Scan & Store screen subtitle"),
-            description: NSLocalizedString("scan_store_description", comment: "Scan & Store screen description"),
-            systemImage: "camera.viewfinder",
-            color: .appBlue,
-            isCustomImage: false
-        ),
-        OnboardingPage(
-            title: NSLocalizedString("location_aware_title", comment: "Location Aware screen title"),
-            subtitle: NSLocalizedString("location_aware_subtitle", comment: "Location Aware screen subtitle"),
-            description: NSLocalizedString("location_aware_description", comment: "Location Aware screen description"),
-            systemImage: "location.circle.fill",
-            color: .appGreen,
-            isCustomImage: false
-        ),
-        OnboardingPage(
-            title: NSLocalizedString("privacy_first_title", comment: "Privacy First screen title"),
-            subtitle: NSLocalizedString("privacy_first_subtitle", comment: "Privacy First screen subtitle"),
-            description: NSLocalizedString("privacy_first_description", comment: "Privacy First screen description"),
-            systemImage: "hand.raised.fill",
-            color: .appBlue,
-            isCustomImage: false
-        )
-    ]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AccessibilityFocusState private var focusTitle: Bool
+    @State private var choosing = false
+    let canScan: Bool
+    let onChoose: (AddCardMethod) -> Void
+    let onSkip: () -> Void
 
     var body: some View {
-        ZStack {
-            Color.appBackground
-                .ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                // Page content with gradient overlays
-                ZStack {
-                    TabView(selection: $currentPage) {
-                        ForEach(0..<pages.count, id: \.self) { index in
-                            OnboardingPageView(
-                                page: pages[index]
-                            )
-                            .tag(index)
-                        }
-                    }
-                    .tabViewStyle(.page(indexDisplayMode: .never))
-                    .onPreferenceChange(ScrollOffsetPreferenceKey.self) { value in
-                        scrollOffset = value
-                    }
-
-                    // Top gradient fade
-                    VStack {
-                        LinearGradient(
-                            gradient: Gradient(colors: [
-                                Color.appBackground.opacity(1.0),
-                                Color.appBackground.opacity(0.0)
-                            ]),
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                        .frame(height: 60)
-                        .allowsHitTesting(false)
-
-                        Spacer()
-                    }
-
-                    // Bottom gradient fade
-                    VStack {
-                        Spacer()
-
-                        LinearGradient(
-                            gradient: Gradient(colors: [
-                                Color.appBackground.opacity(0.0),
-                                Color.appBackground.opacity(1.0)
-                            ]),
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                        .frame(height: 80)
-                        .allowsHitTesting(false)
-                    }
-                }
-
-                Spacer(minLength: 0)
-
-                // Navigation buttons
-                VStack(spacing: 16) {
-                    // Main action button (Next or Get Started)
-                    Button(action: {
-                        if currentPage < pages.count - 1 {
-                            withAnimation {
-                                currentPage += 1
+        GeometryReader { geometry in
+            ScrollView {
+                VStack(spacing: choosing ? 16 : 25) {
+                    HStack {
+                        if choosing {
+                            Button {
+                                changeStep(false)
+                            } label: {
+                                Label("Back", systemImage: "chevron.backward")
+                                    .font(.subheadline.weight(.semibold))
+                                    .frame(minHeight: 44)
                             }
+                            .accessibilityIdentifier("welcome.back")
                         } else {
-                            completeOnboarding()
+                            Text("CardOnCue")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .frame(minHeight: 44)
                         }
-                    }) {
-                        Text(currentPage < pages.count - 1
-                            ? NSLocalizedString("next_button", comment: "Next button")
-                            : NSLocalizedString("get_started", comment: "Get Started button"))
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                            .background(Color.appPrimary)
-                            .cornerRadius(12)
+                        Spacer()
                     }
-                    .padding(.horizontal, 24)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
 
-                    // Skip button (fades out on last page)
-                    Button(action: {
-                        completeOnboarding()
-                    }) {
-                        Text(NSLocalizedString("skip_button", comment: "Skip button"))
-                            .font(.subheadline)
-                            .foregroundColor(.appLightGray)
-                    }
-                    .opacity(currentPage < pages.count - 1 ? 1 : 0)
-                    .animation(.easeOut(duration: 0.3), value: currentPage)
-                }
-                .padding(.top, 16)
-                .padding(.bottom, 16)
+                    Spacer(minLength: 0)
+                    CueJourneyCard(stage: choosing ? .methodPicker : .welcome, width: choosing ? 136 : 174)
+                        .frame(height: choosing ? 144 : 211)
+                    Spacer(minLength: 0)
 
-                // Page indicator at the bottom
-                HStack(spacing: 8) {
-                    ForEach(0..<pages.count, id: \.self) { index in
-                        Circle()
-                            .fill(currentPage == index ? pages[index].color : Color.appLightGray)
-                            .frame(width: 8, height: 8)
-                    }
-                }
-                .padding(.bottom, 24)
-            }
-        }
-    }
+                    Text(choosing ? LocalizedStringKey("Add a card") : LocalizedStringKey("Your cards, ready to scan."))
+                        .font(.largeTitle.bold())
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($focusTitle)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentTransition(.opacity)
 
-    private func completeOnboarding() {
-        withAnimation {
-            onboardingService.completeOnboarding()
-        }
-    }
-}
+                    Group {
+                        if choosing {
+                            CueMethodOptions(canScan: canScan, select: onChoose)
+                                .transition(.opacity)
+                        } else {
+                            VStack(spacing: 6) {
+                                Button {
+                                    changeStep(true)
+                                } label: {
+                                    Text("Add a card")
+                                        .font(.headline)
+                                        .frame(maxWidth: .infinity, minHeight: 44)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(CardCueArt.cobalt)
+                                .accessibilityIdentifier("welcome.addCard")
 
-
-struct OnboardingPage {
-    let title: String
-    let subtitle: String
-    let description: String
-    let systemImage: String
-    let color: Color
-    let isCustomImage: Bool
-}
-
-struct OnboardingPageView: View {
-    let page: OnboardingPage
-
-    var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 0) {
-                // GeometryReader to track scroll offset
-                GeometryReader { geometry in
-                    Color.clear.preference(
-                        key: ScrollOffsetPreferenceKey.self,
-                        value: geometry.frame(in: .named("scroll")).minY
-                    )
-                }
-                .frame(height: 0)
-
-                VStack(spacing: 32) {
-                    // Top spacing to account for sign-in button area
-                    Spacer(minLength: 60)
-
-                    // Icon
-                    if page.isCustomImage {
-                        Image(page.systemImage)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 120, height: 120)
-                            .cornerRadius(20)
-                    } else {
-                        ZStack {
-                            Circle()
-                                .fill(page.color.opacity(0.1))
-                                .frame(width: 120, height: 120)
-
-                            Image(systemName: page.systemImage)
-                                .font(.system(size: 48))
-                                .foregroundColor(page.color)
+                                Button("Not now", action: onSkip)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .frame(minHeight: 44)
+                                    .accessibilityIdentifier("welcome.notNow")
+                            }
+                            .transition(.opacity)
                         }
                     }
-
-                    // Content
-                    VStack(spacing: 16) {
-                        Text(page.title)
-                            .font(.title)
-                            .fontWeight(.bold)
-                            .foregroundColor(.appBlue)
-                            .multilineTextAlignment(.center)
-
-                        Text(page.subtitle)
-                            .font(.title2)
-                            .foregroundColor(.appGreen)
-                            .multilineTextAlignment(.center)
-
-                        Text(page.description)
-                            .font(.body)
-                            .foregroundColor(.appLightGray)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 32)
-                            .lineSpacing(4)
-                    }
-
-                    Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 24)
+                .padding(.bottom, 22)
+                .frame(maxWidth: 420)
+                .frame(minHeight: geometry.size.height)
                 .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .coordinateSpace(name: "scroll")
+        .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+    }
+
+    private func changeStep(_ showMethods: Bool) {
+        if reduceMotion {
+            choosing = showMethods
+        } else {
+            withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { choosing = showMethods }
+        }
+        focusTitle = true
     }
 }
 
-#Preview {
-    OnboardingView()
-        .environmentObject(OnboardingService())
+struct FirstCardMethodPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    let canScan: Bool
+    let select: (AddCardMethod) -> Void
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 10) {
+                    CueJourneyCard(stage: .methodPicker, width: 92)
+                        .frame(height: 77)
+                    CueMethodOptions(canScan: canScan, select: select)
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 14)
+            }
+            .navigationTitle("Add a card")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+        }
+        .presentationDragIndicator(.visible)
+        .presentationDetents([.height(canScan ? 368 : 314), .large])
+    }
+}
+
+private struct CueMethodOptions: View {
+    let canScan: Bool
+    let select: (AddCardMethod) -> Void
+
+    var body: some View {
+        VStack(spacing: 8) {
+            if canScan { row("Scan a card", icon: "viewfinder", method: .camera, tint: CardCueArt.cobalt, index: 0) }
+            row("Choose a photo", icon: "photo.on.rectangle", method: .photo, tint: .teal, index: 1)
+            row("Enter manually", icon: "keyboard", method: .manual, tint: .indigo, index: 2)
+        }
+    }
+
+    private func row(_ title: LocalizedStringKey, icon: String, method: AddCardMethod, tint: Color, index: Int) -> some View {
+        Button {
+            select(method)
+        } label: {
+            HStack(spacing: 12) {
+                CueMethodIcon(symbol: icon, tint: tint, index: index)
+                Text(title).frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.forward")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+            .font(.body.weight(.semibold))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .frame(minHeight: 50)
+            .background(tint.opacity(method == .camera ? 0.13 : 0.07), in: RoundedRectangle(cornerRadius: 13))
+            .foregroundStyle(.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("addCard.method.\(method.rawValue)")
+    }
+}
+
+private struct CueMethodIcon: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
+    let symbol: String
+    let tint: Color
+    let index: Int
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.system(size: 17, weight: .semibold))
+            .frame(width: 36, height: 36)
+            .background(tint.opacity(0.15), in: RoundedRectangle(cornerRadius: 9))
+            .scaleEffect(appeared || reduceMotion ? 1 : 0.83)
+            .opacity(appeared || reduceMotion ? 1 : 0.72)
+            .accessibilityHidden(true)
+            .task {
+                guard !appeared else { return }
+                if !reduceMotion {
+                    try? await Task.sleep(for: .milliseconds(55 + index * 34))
+                    guard !Task.isCancelled else { return }
+                    withAnimation(.spring(response: 0.32, dampingFraction: 0.73)) { appeared = true }
+                } else {
+                    appeared = true
+                }
+            }
+    }
 }

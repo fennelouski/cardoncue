@@ -11,6 +11,8 @@ export default authMiddleware({
     '/terms',
     '/android',
     '/api/v1/search',
+    '/api/catalog/v1/manifest.json',
+    '/api/catalog/v1/snapshots/cardoncue/NL/(.*)',
     '/api/v1/place/(.*)',
     '/api/v1/networks/(.*)',
     '/api/v1/region-refresh',
