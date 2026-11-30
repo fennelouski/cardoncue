@@ -262,8 +262,11 @@ struct CardListView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color(uiColor: cards.isEmpty ? .systemBackground : .systemGroupedBackground)
-                    .ignoresSafeArea()
+                if cards.isEmpty {
+                    Color(uiColor: .systemBackground).ignoresSafeArea()
+                } else {
+                    AnimatedGradientBackground().accessibilityHidden(true)
+                }
 
                 Group {
                     if cards.isEmpty {
@@ -453,37 +456,71 @@ struct CardListView: View {
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 20) {
                 ForEach(groupedCards, id: \.key) { group in
-                    VStack(alignment: .leading, spacing: 9) {
-                        if !group.title.isEmpty {
-                            BrandSectionHeader(brandName: group.title, cardCount: group.cards.count)
+                    if groupOption == .brand, group.title != otherLabel,
+                       let style = group.cards.first?.cueBrandStyle {
+                        issuerWallet(title: group.title, brand: style, cards: group.cards, hints: hints, roomy: roomy)
+                            .padding(.horizontal)
+                    } else {
+                        VStack(alignment: .leading, spacing: 9) {
+                            if !group.title.isEmpty {
+                                BrandSectionHeader(brandName: group.title, cardCount: group.cards.count)
+                                    .padding(.horizontal)
+                            }
+                            if effectiveLayoutStyle == .list {
+                                VStack(spacing: 10) {
+                                    ForEach(group.cards) { card in
+                                        NavigationLink(destination: CardDetailView(card: card)) {
+                                            CardRowView(card: card, locationHint: hints[card.id]) { archive(card) }
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
                                 .padding(.horizontal)
-                        }
-                        if effectiveLayoutStyle == .list {
-                            VStack(spacing: 10) {
-                                ForEach(group.cards) { card in
-                                    NavigationLink(destination: CardDetailView(card: card)) {
-                                        CardRowView(card: card, locationHint: hints[card.id]) { archive(card) }
+                            } else {
+                                MasonryLayout(columns: masonryColumns, spacing: 12) {
+                                    ForEach(group.cards) { card in
+                                        NavigationLink(destination: CardDetailView(card: card)) {
+                                            CardCellView(card: card, roomy: roomy, locationHint: hints[card.id]) { archive(card) }
+                                        }
+                                        .buttonStyle(CueLibraryPressStyle())
                                     }
-                                    .buttonStyle(.plain)
                                 }
+                                .padding(.horizontal)
                             }
-                            .padding(.horizontal)
-                        } else {
-                            MasonryLayout(columns: masonryColumns, spacing: 12) {
-                                ForEach(group.cards) { card in
-                                    NavigationLink(destination: CardDetailView(card: card)) {
-                                        CardCellView(card: card, roomy: roomy, locationHint: hints[card.id]) { archive(card) }
-                                    }
-                                    .buttonStyle(CueLibraryPressStyle())
-                                }
-                            }
-                            .padding(.horizontal)
                         }
                     }
                 }
             }
             .padding(.vertical)
         }
+    }
+
+    private func issuerWallet(title: String, brand: CardCueBrandStyle, cards: [CardModel],
+                              hints: [String: String], roomy: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            CueIssuerHeading(brand: brand, title: title, count: cards.count, roomy: roomy)
+                .padding(.horizontal, 16)
+                .padding(.vertical, roomy ? 15 : 11)
+
+            ForEach(cards) { card in
+                Divider().overlay(.white.opacity(0.2)).padding(.horizontal, 16)
+                NavigationLink {
+                    CardDetailView(card: card)
+                } label: {
+                    CueIssuerPassRow(card: card, brand: brand, locationHint: hints[card.id], roomy: roomy)
+                }
+                .buttonStyle(CueLibraryPressStyle())
+                .contextMenu {
+                    Button(role: .destructive) { archive(card) } label: {
+                        Label(NSLocalizedString("archive", value: "Archive", comment: "Archive card action"),
+                              systemImage: "archivebox")
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background { CuePassArtwork(brand: brand, includesWatermark: false) }
+        .clipShape(.rect(cornerRadius: 16))
     }
 
     private func openNotificationCard(id: String) {

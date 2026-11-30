@@ -136,6 +136,7 @@ struct CardCueBrandStyle: Equatable, Sendable {
     let glyph: String
     let accentRGB: UInt32
     let typeDesign: TypeDesign
+    var reviewedAsset: CardCueCatalogWire.ReviewedAsset? = nil
 
     enum TypeDesign: Equatable, Sendable { case standard, rounded, serif, monospaced }
 
@@ -301,6 +302,32 @@ enum CardCueCatalogWire {
         let displayName: String
         let aliases: [Alias]
         let appearance: Appearance?
+        let asset: ReviewedAsset?
+    }
+
+    /// Only publisher-reviewed, expiring first-party assets. No issuer hotlinks,
+    /// logos inferred from user-saved text, or credentials in asset requests.
+    struct ReviewedAsset: Decodable, Equatable, Hashable, Sendable {
+        let url: String
+        let checkedOn: String
+        let expiresOn: String
+        let attribution: String?
+
+        func path(today: Date = Date()) -> String? {
+            var format = Date.ISO8601FormatStyle()
+            format = format.year().month().day().dateSeparator(.dash)
+            guard let checked = try? format.parse(checkedOn), let expiry = try? format.parse(expiresOn),
+                  checked.formatted(format) == checkedOn, expiry.formatted(format) == expiresOn,
+                  checked <= today, expiry > today,
+                  let parts = URLComponents(string: url), parts.scheme == "https",
+                  parts.host == CardCueCatalogWire.origin.host,
+                  parts.user == nil, parts.password == nil, parts.port == nil,
+                  parts.query == nil, parts.fragment == nil else { return nil }
+            let path = parts.percentEncodedPath
+            guard path.range(of: #"^/api/catalog/v1/assets/[A-Za-z0-9_-]{1,96}\.(?:png|webp|jpe?g)$"#,
+                             options: .regularExpression) != nil else { return nil }
+            return path
+        }
     }
 
     struct Appearance: Decodable {
@@ -316,27 +343,30 @@ enum CardCueCatalogWire {
 
         func style(_ name: String) -> CardCueBrandStyle? {
             let key = CardCueCatalogWire.normalized(name)
-            guard let brand = scoped[key] ?? global[key], let appearance = brand.appearance,
-                  let hex = appearance.accent?.background,
-                  let accent = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+            guard let brand = scoped[key] ?? global[key] else { return nil }
+            let appearance = brand.appearance
+            let fallback = CardCueBrandStyle.match(brand.displayName)
+            let accent = appearance?.accent.flatMap { UInt32($0.background.dropFirst(), radix: 16) }
+                ?? fallback?.accentRGB ?? 0x476483
             let glyph: String
-            switch appearance.glyphRole {
+            switch appearance?.glyphRole {
             case "shopping-bag": glyph = "bag.fill"
             case "gift": glyph = "gift.fill"
             case "book": glyph = "book.closed.fill"
             case "coffee": glyph = "cup.and.saucer.fill"
             case "ticket": glyph = "ticket.fill"
             case "game-controller": glyph = "gamecontroller.fill"
-            default: glyph = "creditcard.fill"
+            default: glyph = fallback?.glyph ?? "creditcard.fill"
             }
             let type: CardCueBrandStyle.TypeDesign
-            switch appearance.typographyToken {
+            switch appearance?.typographyToken {
             case "system-rounded": type = .rounded
             case "system-serif": type = .serif
             case "system-monospace": type = .monospaced
-            default: type = .standard
+            default: type = fallback?.typeDesign ?? .standard
             }
-            return .init(merchantID: brand.id, displayName: brand.displayName, glyph: glyph, accentRGB: accent, typeDesign: type)
+            return .init(merchantID: brand.id, displayName: brand.displayName, glyph: glyph,
+                         accentRGB: accent, typeDesign: type, reviewedAsset: brand.asset)
         }
     }
 
@@ -401,9 +431,11 @@ final class CardCueBrandCatalog: ObservableObject {
     private var checking = false
     private let defaults: UserDefaults
     private let session: URLSession
+    private let artworkCache = NSCache<NSString, NSData>()
 
     private init() {
         defaults = .standard
+        artworkCache.totalCostLimit = 4 * 1024 * 1024
         let config = URLSessionConfiguration.ephemeral
         config.httpCookieStorage = nil
         config.httpShouldSetCookies = false
@@ -446,16 +478,27 @@ final class CardCueBrandCatalog: ObservableObject {
         }
     }
 
-    private func fetch(_ path: String, limit: Int) async throws -> Data {
+    func reviewedArtwork(for asset: CardCueCatalogWire.ReviewedAsset) async -> Data? {
+        guard let path = asset.path() else { return nil }
+        let key = "\(path)|\(asset.checkedOn)|\(asset.expiresOn)" as NSString
+        if let data = artworkCache.object(forKey: key) { return data as Data }
+        guard let bytes = try? await fetch(path, limit: 256 * 1024, accept: "image/png,image/jpeg,image/webp"),
+              !Task.isCancelled, asset.path() == path else { return nil }
+        artworkCache.setObject(bytes as NSData, forKey: key, cost: bytes.count)
+        return bytes
+    }
+
+    private func fetch(_ path: String, limit: Int, accept: String = "application/json") async throws -> Data {
         guard let url = URL(string: path, relativeTo: CardCueCatalogWire.origin)?.absoluteURL,
               url.host == CardCueCatalogWire.origin.host, url.scheme == "https", url.query == nil else {
             throw URLError(.badURL)
         }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue(accept, forHTTPHeaderField: "Accept")
         let (stream, response) = try await session.bytes(for: request)
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == url,
-              http.expectedContentLength <= Int64(limit) else { throw URLError(.badServerResponse) }
+              http.expectedContentLength <= Int64(limit),
+              accept == "application/json" || http.mimeType.map({ ["image/png", "image/jpeg", "image/webp"].contains($0) }) == true else { throw URLError(.badServerResponse) }
         var data = Data()
         for try await byte in stream {
             guard data.count < limit else { throw URLError(.dataLengthExceedsMaximum) }

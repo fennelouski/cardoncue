@@ -98,8 +98,11 @@ final class CardOnCueUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Chuck E. Cheese"].waitForExistence(timeout: 8))
         XCTAssertTrue(app.staticTexts["Elitch Gardens"].exists)
-        XCTAssertTrue(app.staticTexts["Chuck E Cheese Fun Pass Gift"].exists)
-        XCTAssertTrue(app.staticTexts["Alex’s Elitch Garden’s Pass"].exists)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "Elitch Gardens").count, 1)
+        XCTAssertTrue(app.staticTexts["Fun Pass Gift"].exists)
+        XCTAssertTrue(app.staticTexts["Alex"].exists)
+        XCTAssertTrue(app.staticTexts["Morgan"].exists)
+        XCTAssertFalse(app.staticTexts["Alex’s Elitch Garden’s Pass"].exists)
         XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Example Avenue")).firstMatch.exists)
         XCTAssertFalse(app.staticTexts["Code 128"].exists)
         attachScreen(app, "My Cards – three sample passes")

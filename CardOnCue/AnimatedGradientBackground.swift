@@ -11,6 +11,7 @@ import SwiftUI
 
 struct AnimatedGradientBackground: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     private let blobColors: [Color] = [.appBlue, .appGreen, .appBeige, .appPrimary]
 
@@ -18,10 +19,10 @@ struct AnimatedGradientBackground: View {
         GeometryReader { geo in
             ZStack {
                 Color.appBackground
-                if reduceMotion {
+                if reduceMotion || scenePhase != .active {
                     blobs(in: geo.size, t: 0) // frozen: honors Reduce Motion
                 } else {
-                    TimelineView(.animation) { timeline in
+                    TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
                         blobs(in: geo.size, t: timeline.date.timeIntervalSinceReferenceDate)
                     }
                 }
