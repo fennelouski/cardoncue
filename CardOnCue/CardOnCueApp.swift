@@ -30,7 +30,24 @@ struct CardOnCueApp: App {
                 let schema = Schema([CardModel.self, CardLocation.self, SavedLocation.self])
                 let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true,
                                                        cloudKitDatabase: .none)
-                return try ModelContainer(for: schema, configurations: [configuration])
+                let container = try ModelContainer(for: schema, configurations: [configuration])
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("--qa-cardoncue-wallet-fixture") {
+                    let gift = CardModel(userId: "qa", name: "Chuck E Cheese Fun Pass Gift",
+                                         barcodeType: .code128, payloadEncrypted: Data())
+                    gift.locationName = "Chuck E Cheese, 100 Example Road, Example, CO 80000"
+                    gift.setIcon(.sfSymbol("creditcard.fill", color: .cyan))
+                    container.mainContext.insert(gift)
+                    for name in ["Alex", "Morgan"] {
+                        let pass = CardModel(userId: "qa", name: "\(name)’s Elitch Garden’s Pass",
+                                             barcodeType: .code128, payloadEncrypted: Data(),
+                                             metadata: ["personName": name, "brandName": "Elitch Gardens, 200 Example Avenue, Denver, CO 80000"],
+                                             iconName: "creditcard.fill")
+                        container.mainContext.insert(pass)
+                    }
+                }
+                #endif
+                return container
             }
             return try CardCloudSync.localContainer()
         }

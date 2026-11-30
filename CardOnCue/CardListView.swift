@@ -57,7 +57,6 @@ struct CardListView: View {
     private var cards: [CardModel]
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var requestFirstCard: AddCardMethod?
     var isRestoringCards = false
     var cloudWarning = false
@@ -143,7 +142,8 @@ struct CardListView: View {
     private var groupedCards: [(key: String, title: String, cards: [CardModel])] {
         let matchingCards = cards.filter {
             query.isEmpty || $0.name.localizedStandardContains(query) ||
-                $0.tags.contains { $0.localizedStandardContains(query) }
+                $0.tags.contains { $0.localizedStandardContains(query) } ||
+                ($0.cueBrandStyle?.displayName.localizedStandardContains(query) ?? false)
         }
         let sorted = sortedCards(matchingCards)
         switch groupOption {
@@ -158,21 +158,64 @@ struct CardListView: View {
 
     private func brandGroups(_ sorted: [CardModel]) -> [(key: String, title: String, cards: [CardModel])] {
         let grouped = Dictionary(grouping: sorted) { card in
-            card.cueBrandStyle.map { "cue:" + $0.merchantID } ?? card.groupKey
+            libraryBrandKey(for: card)
         }
         var groups = grouped.map { (key, cards) -> (key: String, title: String, cards: [CardModel]) in
-            let title = cards.first?.cueBrandStyle?.displayName
-                ?? cards.first(where: { $0.brandName != "Other" })?.brandName
-                ?? cards.first?.brandName
-                ?? "Other"
+            let title = cards.first.map(libraryBrandName(for:)) ?? otherLabel
             return (key, title, cards)
         }
         groups.sort { lhs, rhs in
-            if lhs.title == "Other" { return false }
-            if rhs.title == "Other" { return true }
+            if lhs.title == otherLabel { return false }
+            if rhs.title == otherLabel { return true }
             return lhs.title.localizedCaseInsensitiveCompare(rhs.title) == .orderedAscending
         }
         return groups
+    }
+
+    private func libraryBrandKey(for card: CardModel) -> String {
+        if let style = card.cueBrandStyle { return "cue:" + style.merchantID }
+        if let networkID = card.metadata["networkId"], !networkID.isEmpty { return networkID }
+        if let networkID = card.networkIds.first, !networkID.isEmpty { return networkID }
+        return libraryBrandName(for: card).lowercased()
+    }
+
+    private func branchHintCandidates(for card: CardModel) -> String? {
+        // These passes should not read as tied to a particular street address.
+        switch card.cueBrandStyle?.merchantID {
+        case "elitch-gardens", "chuck-e-cheese": return nil
+        default: break
+        }
+        guard let raw = card.locationName?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !raw.isEmpty else { return nil }
+        let pieces = raw.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+        let brandName = libraryBrandName(for: card)
+        let label = pieces.first ?? raw
+        let firstDistinct = label.localizedCaseInsensitiveCompare(brandName) == .orderedSame
+            ? pieces.dropFirst().first : label
+        guard let firstDistinct, !firstDistinct.isEmpty, firstDistinct.count <= 32 else { return nil }
+        return firstDistinct
+    }
+
+    private var branchHints: [String: String] {
+        let candidates = cards.compactMap { card -> (brand: String, id: String, label: String)? in
+            guard let label = branchHintCandidates(for: card) else { return nil }
+            return (libraryBrandKey(for: card), card.id, label)
+        }
+        return Dictionary(grouping: candidates, by: \.brand).values.reduce(into: [:]) { result, entries in
+            guard Set(entries.map { $0.label.lowercased() }).count > 1 else { return }
+            for entry in entries { result[entry.id] = entry.label }
+        }
+    }
+
+    private func libraryBrandName(for card: CardModel) -> String {
+        if let style = card.cueBrandStyle { return style.displayName }
+        if let explicit = card.metadata["brandName"], !explicit.isEmpty,
+           !explicit.contains(",") {
+            return explicit
+        }
+        // Grouping by brand is not grouping by street address.
+        let title = CardModel.extractBrandName(from: card.name, locationName: nil)
+        return title == "Other" ? otherLabel : title
     }
 
     private func categoryGroups(_ sorted: [CardModel]) -> [(key: String, title: String, cards: [CardModel])] {
@@ -219,8 +262,8 @@ struct CardListView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                if !cards.isEmpty && !reduceMotion { AnimatedGradientBackground() }
-                else { Color(uiColor: .systemBackground).ignoresSafeArea() }
+                Color(uiColor: cards.isEmpty ? .systemBackground : .systemGroupedBackground)
+                    .ignoresSafeArea()
 
                 Group {
                     if cards.isEmpty {
@@ -405,33 +448,37 @@ struct CardListView: View {
     }
 
     private var cardGrid: some View {
-        ScrollView {
+        let hints = branchHints
+        let roomy = !isRegularWidth && cards.count <= 4
+        return ScrollView {
             LazyVStack(alignment: .leading, spacing: 20) {
                 ForEach(groupedCards, id: \.key) { group in
-                    if !group.title.isEmpty {
-                        BrandSectionHeader(brandName: group.title, cardCount: group.cards.count)
+                    VStack(alignment: .leading, spacing: 9) {
+                        if !group.title.isEmpty {
+                            BrandSectionHeader(brandName: group.title, cardCount: group.cards.count)
+                                .padding(.horizontal)
+                        }
+                        if effectiveLayoutStyle == .list {
+                            VStack(spacing: 10) {
+                                ForEach(group.cards) { card in
+                                    NavigationLink(destination: CardDetailView(card: card)) {
+                                        CardRowView(card: card, locationHint: hints[card.id]) { archive(card) }
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
                             .padding(.horizontal)
-                    }
-                    if effectiveLayoutStyle == .list {
-                        VStack(spacing: 10) {
-                            ForEach(group.cards) { card in
-                                NavigationLink(destination: CardDetailView(card: card)) {
-                                    CardRowView(card: card) { archive(card) }
+                        } else {
+                            MasonryLayout(columns: masonryColumns, spacing: 12) {
+                                ForEach(group.cards) { card in
+                                    NavigationLink(destination: CardDetailView(card: card)) {
+                                        CardCellView(card: card, roomy: roomy, locationHint: hints[card.id]) { archive(card) }
+                                    }
+                                    .buttonStyle(CueLibraryPressStyle())
                                 }
-                                .buttonStyle(.plain)
                             }
+                            .padding(.horizontal)
                         }
-                        .padding(.horizontal)
-                    } else {
-                        MasonryLayout(columns: masonryColumns, spacing: 12) {
-                            ForEach(group.cards) { card in
-                                NavigationLink(destination: CardDetailView(card: card)) {
-                                    CardCellView(card: card) { archive(card) }
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                        .padding(.horizontal)
                     }
                 }
             }
@@ -455,6 +502,17 @@ struct CardListView: View {
     }
 }
 
+private struct CueLibraryPressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
+            .opacity(configuration.isPressed ? 0.91 : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: configuration.isPressed)
+    }
+}
+
 // MARK: - Card Row (list layout)
 
 /// Compact single-line-per-card row used by the iPad "List" layout. Mirrors the
@@ -462,6 +520,7 @@ struct CardListView: View {
 struct CardRowView: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
+    var locationHint: String? = nil
     var onArchive: () -> Void
 
     var body: some View {
@@ -474,10 +533,9 @@ struct CardRowView: View {
                     .foregroundStyle(.primary)
                     .lineLimit(1)
 
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundColor(.appLightGray)
-                    .lineLimit(1)
+                ForEach(Array([card.cardholderName, locationHint].compactMap { $0 }.enumerated()), id: \.offset) { _, label in
+                    Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
 
                 if let expiryInfo = card.expiryInfo {
                     Text(expiryInfo)
@@ -538,30 +596,7 @@ struct CardRowView: View {
         }
     }
 
-    private var subtitle: String {
-        if let cardholder = card.cardholderName {
-            return cardholder
-        } else if let locationName = card.locationName, !locationName.isEmpty {
-            return locationName
-        } else {
-            return card.barcodeType.displayName
-        }
-    }
 
-    private func barcodeIcon(for type: BarcodeType) -> String {
-        switch type {
-        case .qr:
-            return "qrcode"
-        case .code128, .ean13, .upcA:
-            return "barcode"
-        case .pdf417:
-            return "doc.text"
-        case .aztec:
-            return "square.grid.2x2"
-        case .code39, .itf:
-            return "barcode"
-        }
-    }
 }
 
 // MARK: - Brand Section Header
@@ -573,11 +608,15 @@ struct BrandSectionHeader: View {
         HStack(spacing: 8) {
             Text(brandName)
                 .font(.headline)
-                .foregroundColor(.primary)
+                .foregroundStyle(.primary)
+                .accessibilityAddTraits(.isHeader)
 
-            Text("(\(cardCount))")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
+            Spacer(minLength: 4)
+
+            Text(cardCount, format: .number)
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .accessibilityLabel(Text("\(cardCount) cards"))
         }
     }
 }

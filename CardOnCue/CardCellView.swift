@@ -12,53 +12,63 @@ import SwiftUI
 struct CardCellView: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
+    var roomy = false
+    var locationHint: String? = nil
     var onArchive: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top) {
-                CueCardMark(card: card, size: 52)
+        let brand = card.cueBrandStyle
+        let stacks = dynamicTypeSize.isAccessibilitySize
+        let layout = stacks
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 14))
+        let titleStyle: Font.TextStyle = roomy ? .title2 : .headline
 
-                Spacer(minLength: 8)
+        layout {
+            CueCardMark(card: card, size: roomy ? 56 : 48, onDarkCard: brand != nil)
 
-                trailingBadges
+            VStack(alignment: .leading, spacing: 4) {
+                Text(card.name)
+                    .font(brand?.titleFont(titleStyle) ?? .system(titleStyle, weight: .semibold))
+                    .lineLimit(stacks || roomy ? nil : 2)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                ForEach(Array([card.cardholderName, locationHint].compactMap { $0 }.enumerated()), id: \.offset) { _, label in
+                    Text(label)
+                        .font(.subheadline)
+                        .foregroundStyle(brand == nil ? Color.secondary : Color.white.opacity(0.83))
+                        .lineLimit(stacks || roomy ? nil : 1)
+                }
+
+                if let expiryInfo = card.expiryInfo {
+                    Text(expiryInfo)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(brand == nil ? Color.primary : Color.white)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text(card.name)
-                .font(card.cueBrandStyle?.titleFont(.headline) ?? .headline)
-                .foregroundStyle(.primary)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text(subtitle)
-                .font(.caption)
-                .foregroundColor(.appLightGray)
-                .lineLimit(1)
-
-            if let expiryInfo = card.expiryInfo {
-                Text(expiryInfo)
-                    .font(.caption)
-                    .foregroundColor(card.isExpired ? .red : .appGreen)
-                    .lineLimit(1)
+            trailingBadges
+        }
+        .foregroundStyle(brand == nil ? Color.primary : Color.white)
+        .padding(roomy ? 20 : 16)
+        .frame(minHeight: roomy ? 116 : 84)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            if let brand {
+                CuePassArtwork(brand: brand)
+            } else {
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(.background)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 16)
+                            .strokeBorder(card.themeTint.opacity(0.40), lineWidth: 1)
+                    }
             }
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(
-                    LinearGradient(
-                        colors: [card.themeTint.opacity(0.20), card.themeTint.opacity(0.04)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .background(RoundedRectangle(cornerRadius: 16).fill(Color.appBackground))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(card.themeTint.opacity(0.30), lineWidth: 1)
-        )
+        .contentShape(.rect(cornerRadius: 16))
         .contextMenu {
             Button(role: .destructive, action: onArchive) {
                 Label(
@@ -90,30 +100,29 @@ struct CardCellView: View {
         }
     }
 
-    /// Same subtitle precedence as the old row: cardholder → location → type.
-    private var subtitle: String {
-        if let cardholder = card.cardholderName {
-            return cardholder
-        } else if let locationName = card.locationName, !locationName.isEmpty {
-            return locationName
-        } else {
-            return card.barcodeType.displayName
-        }
-    }
+}
 
-    private func barcodeIcon(for type: BarcodeType) -> String {
-        switch type {
-        case .qr:
-            return "qrcode"
-        case .code128, .ean13, .upcA:
-            return "barcode"
-        case .pdf417:
-            return "doc.text"
-        case .aztec:
-            return "square.grid.2x2"
-        case .code39, .itf:
-            return "barcode"
-        }
+/// The card face borrows from a printed pass, not an issuer's official artwork.
+private struct CuePassArtwork: View {
+    let brand: CardCueBrandStyle
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: 16)
+            .fill(brand.panelAccent)
+            .overlay {
+                LinearGradient(colors: [.black.opacity(0.20), .black.opacity(0.01)],
+                               startPoint: .leading, endPoint: .trailing)
+            }
+            .overlay(alignment: .trailing) {
+                Image(systemName: brand.glyph)
+                    .font(.system(size: 103, weight: .regular))
+                    .rotationEffect(.degrees(-17))
+                    .foregroundStyle(.white.opacity(0.085))
+                    .offset(x: 13, y: 11)
+                    .accessibilityHidden(true)
+            }
+            .clipShape(.rect(cornerRadius: 16))
+            .accessibilityHidden(true)
     }
 }
 
@@ -123,6 +132,7 @@ struct CueCardMark: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
     let size: CGFloat
+    var onDarkCard = false
 
     var body: some View {
         if let icon = card.getIcon(), showsSavedIcon(icon) {
@@ -130,14 +140,21 @@ struct CueCardMark: View {
                 .frame(width: size, height: size)
                 .accessibilityHidden(true)
         } else {
-            CardCueMerchantGlyph(card: card, size: size)
+            CardCueMerchantGlyph(card: card, size: size, onDarkCard: onDarkCard)
         }
     }
 
     private func showsSavedIcon(_ icon: CardIcon) -> Bool {
         switch icon.type {
         case .automatic: return false
-        case .sfSymbol: return card.cueBrandStyle == nil || icon.colorHex != nil || icon.backgroundColorHex != nil || card.metadata["cueIconSource"] == "user"
+        case .sfSymbol:
+            if card.metadata["cueIconSource"] == "user" || card.cueBrandStyle == nil { return true }
+            // Imported cards can still have a tinted generic credit-card icon.
+            // Prefer the issuer's mark; never write over the saved icon.
+            if ["creditcard", "creditcard.fill", "wallet.pass", "wallet.pass.fill"].contains(icon.value) {
+                return false
+            }
+            return icon.colorHex != nil || icon.backgroundColorHex != nil
         case .text, .emoji: return !icon.value.isEmpty
         case .image, .drawing:
             let url = icon.value.hasPrefix("/") ? URL(fileURLWithPath: icon.value) : URL(string: icon.value)

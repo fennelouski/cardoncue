@@ -90,6 +90,22 @@ final class CardOnCueUITests: XCTestCase {
     }
 
     @MainActor
+    func testSmallWalletUsesBrandNamesWithoutAddresses() {
+        let app = XCUIApplication()
+        app.launchArguments += ["--qa-cardoncue-motion", "--qa-cardoncue-returning",
+                                "--qa-cardoncue-wallet-fixture"]
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["Chuck E. Cheese"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Elitch Gardens"].exists)
+        XCTAssertTrue(app.staticTexts["Chuck E Cheese Fun Pass Gift"].exists)
+        XCTAssertTrue(app.staticTexts["Alex’s Elitch Garden’s Pass"].exists)
+        XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Example Avenue")).firstMatch.exists)
+        XCTAssertFalse(app.staticTexts["Code 128"].exists)
+        attachScreen(app, "My Cards – three sample passes")
+    }
+
+    @MainActor
     private func attachScreen(_ app: XCUIApplication, _ name: String) {
         let image = XCTAttachment(screenshot: app.screenshot())
         image.name = name

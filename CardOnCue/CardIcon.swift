@@ -145,6 +145,17 @@ struct CardCueBrandStyle: Equatable, Sendable {
               blue: Double(accentRGB & 255) / 255)
     }
 
+    var panelAccent: Color {
+        let r = Double((accentRGB >> 16) & 255) / 255
+        let g = Double((accentRGB >> 8) & 255) / 255
+        let b = Double(accentRGB & 255) / 255
+        // Preserve hue but cap the brightest channel so even a white catalog
+        // accent stays readable behind white copy and the decorative watermark.
+        let peak = max(r, g, b)
+        let scale = peak > 0 ? min(0.55, 0.33 / peak) : 1
+        return Color(red: r * scale, green: g * scale, blue: b * scale)
+    }
+
     func titleFont(_ textStyle: Font.TextStyle) -> Font {
         let design: Font.Design
         switch typeDesign {
@@ -210,7 +221,7 @@ extension CardModel {
         if let style = CardCueBrandCatalog.shared.style(label) ?? CardCueBrandStyle.match(label) {
             return style
         }
-        return CardCueBrandStyle.match(name)
+        return CardCueBrandCatalog.shared.style(name) ?? CardCueBrandStyle.match(name)
     }
 
     var cueIdentifyingSymbol: String {
@@ -228,16 +239,17 @@ struct CardCueMerchantGlyph: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
     let size: CGFloat
+    var onDarkCard = false
 
     var body: some View {
         let style = card.cueBrandStyle
         let accent = style?.accent ?? .secondary
         RoundedRectangle(cornerRadius: size * 0.23)
-            .fill(accent.opacity(0.15))
+            .fill(onDarkCard ? Color.white.opacity(0.18) : accent.opacity(0.15))
             .overlay {
                 Image(systemName: style?.glyph ?? card.cueIdentifyingSymbol)
                     .font(.system(size: size * 0.47, weight: .semibold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(onDarkCard ? Color.white : Color.primary)
             }
             .frame(width: size, height: size)
             .accessibilityHidden(true)
