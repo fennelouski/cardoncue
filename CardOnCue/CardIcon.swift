@@ -188,6 +188,12 @@ struct CardCueBrandStyle: Equatable, Sendable {
              "elitch gardens season pass":
             return .init(merchantID: "elitch-gardens", displayName: "Elitch Gardens",
                          glyph: "ticket.fill", accentRGB: 0x20658A, typeDesign: .rounded)
+        case "louisville public library colorado", "louisville public library co":
+            return .init(merchantID: "louisville-public-library-co", displayName: "Louisville Public Library",
+                         glyph: "book.closed.fill", accentRGB: 0x33736B, typeDesign: .standard)
+        case "high plains library district", "erie community library":
+            return .init(merchantID: "high-plains-library-district", displayName: "High Plains Library District",
+                         glyph: "book.closed.fill", accentRGB: 0x254E73, typeDesign: .standard)
         case "louisville library", "louisville library card":
             return .init(merchantID: "louisville-library-label", displayName: "Louisville Library",
                          glyph: "book.closed.fill", accentRGB: 0x33736B, typeDesign: .standard)

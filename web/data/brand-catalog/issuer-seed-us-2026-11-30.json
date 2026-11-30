@@ -27,24 +27,12 @@
       "provenance": ["https://elitchgardens.com/season-passes/", "https://elitchgardens.com/contact/"],
       "asset": null,
       "status": "ready_for_canonical_upsert"
-    },
-    {
-      "canonicalName": "louisvillepubliclibrary",
-      "displayName": "Louisville Public Library",
-      "category": "library",
-      "website": "https://www.louisvilleco.gov/library",
-      "programURL": "https://www.louisvilleco.gov/library/my-library-account/get-a-library-card/",
-      "issuerLocation": "Louisville, Colorado",
-      "aliases": ["Louisville Public Library"],
-      "appearance": { "accent": { "background": "#33736B", "foreground": "#FFFFFF" }, "glyphRole": "book", "typographyToken": "system" },
-      "provenance": ["https://www.louisvilleco.gov/library", "https://www.louisvilleco.gov/library/my-library-account/get-a-library-card/"],
-      "asset": null,
-      "status": "hold_card_link_until_location_confirmed"
     }
   ],
   "notes": [
     "The colors are CardOnCue accents and system fonts/symbols, not a claim to reproduce original logos or proprietary typefaces.",
     "Private user labels are not part of this seed. No barcodes, values, expiry dates or personal fields.",
-    "Match canonical registry rows by normalized name and verified official domain before creating new entries; preserve existing UUIDs and assets."
+    "Match canonical registry rows by normalized name and verified official domain before creating new entries; preserve existing UUIDs and assets.",
+    "The Colorado library seed is the sole researched entry for Louisville Public Library; do not automatically bind unqualified personal labels."
   ]
 }

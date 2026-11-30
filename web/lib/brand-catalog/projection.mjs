@@ -77,7 +77,7 @@ export function projectBrandCatalog(rows, options) {
   const ids = new Set();
   const owners = new Map();
   const brands = rows.map(row => {
-    only(row, ['id', 'displayName', 'domain', 'aliases', 'appearance', 'asset'], 'brand');
+    only(row, ['id', 'displayName', 'domain', 'aliases', 'appearance', 'asset', 'publishDisplayNameAlias'], 'brand');
     check(typeof row.id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(row.id) && !ids.has(row.id), 'invalid or duplicate canonical ID');
     ids.add(row.id);
     const displayName = label(row.displayName);
@@ -95,7 +95,14 @@ export function projectBrandCatalog(rows, options) {
       if (record.market !== null && record.market !== market) continue;
       aliases.add(JSON.stringify({ label: key, market: record.market }));
     }
-    aliases.add(JSON.stringify({ label: normalizeBrandAlias(displayName), market }));
+    check(row.publishDisplayNameAlias === undefined || typeof row.publishDisplayNameAlias === 'boolean', 'invalid display alias policy');
+    if (row.publishDisplayNameAlias !== false) {
+      aliases.add(JSON.stringify({ label: normalizeBrandAlias(displayName), market }));
+    } else {
+      check(aliases.size > 0 &&
+        ![...aliases].some(value => normalizeBrandAlias(displayName) === JSON.parse(value).label),
+      'qualified aliases required when display name is ambiguous');
+    }
     result.aliases = [...aliases].sort(sorted).map(value => JSON.parse(value));
     for (const alias of result.aliases) {
       const key = JSON.stringify(alias);

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "market": "US",
+  "region": "US-CO",
+  "reviewedOn": "2026-11-30",
+  "status": "reviewed_seed_not_installed",
+  "issuers": [
+    {
+      "canonicalName": "louisvillepubliclibrary",
+      "displayName": "Louisville Public Library",
+      "category": "library",
+      "website": "https://www.louisvilleco.gov/library",
+      "programURL": "https://www.louisvilleco.gov/library/my-library-account/get-a-library-card/",
+      "issuerLocation": "Louisville, Colorado",
+      "aliases": [
+        "Louisville Public Library Colorado",
+        "Louisville Public Library CO"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#33736B",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://www.louisvilleco.gov/library/my-library-account/get-a-library-card/",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": false
+    },
+    {
+      "canonicalName": "highplainslibrarydistrict",
+      "displayName": "High Plains Library District",
+      "category": "library",
+      "website": "https://www.mylibrary.us/",
+      "programURL": "https://www.mylibrary.us/card/",
+      "issuerLocation": "Weld and surrounding counties, Colorado",
+      "aliases": [
+        "High Plains Library District",
+        "Erie Community Library"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#254E73",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://www.mylibrary.us/card/",
+        "https://colorado.countingopinions.com/memberlist_details.php",
+        "https://www.mylibrary.us/erie/"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": true
+    },
+    {
+      "canonicalName": "boulderpubliclibrarydistrict",
+      "displayName": "Boulder Public Library District",
+      "category": "library",
+      "website": "https://boulderlibrary.org/",
+      "programURL": "https://ask.boulderlibrary.org/faq/321193",
+      "issuerLocation": "Boulder, Colorado",
+      "aliases": [
+        "Boulder Public Library District",
+        "Boulder Public Library"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#315B43",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://ask.boulderlibrary.org/faq/321193",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": true
+    },
+    {
+      "canonicalName": "longmontpubliclibrary",
+      "displayName": "Longmont Public Library",
+      "category": "library",
+      "website": "https://longmontcolorado.gov/library/",
+      "programURL": "https://longmontcolorado.gov/library/library-cards/",
+      "issuerLocation": "Longmont, Colorado",
+      "aliases": [
+        "Longmont Public Library"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#713D63",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://longmontcolorado.gov/library/library-cards/",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": true
+    },
+    {
+      "canonicalName": "lafayettepubliclibraryco",
+      "displayName": "Lafayette Public Library",
+      "category": "library",
+      "website": "https://www.lafayetteco.gov/1583/Library-Cards",
+      "programURL": "https://www.lafayetteco.gov/1583/Library-Cards",
+      "issuerLocation": "Lafayette, Colorado",
+      "aliases": [
+        "Lafayette Public Library Colorado",
+        "Lafayette Public Library CO"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#364E70",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://www.lafayetteco.gov/1583/Library-Cards",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": false
+    },
+    {
+      "canonicalName": "denverpubliclibrary",
+      "displayName": "Denver Public Library",
+      "category": "library",
+      "website": "https://www.denverlibrary.org/",
+      "programURL": "https://www.denverlibrary.org/index.php/library-card",
+      "issuerLocation": "Denver, Colorado",
+      "aliases": [
+        "Denver Public Library"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#234F80",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://www.denverlibrary.org/index.php/library-card",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": true
+    },
+    {
+      "canonicalName": "broomfieldlibrary",
+      "displayName": "Broomfield Library",
+      "category": "library",
+      "website": "https://www.broomfield.org/927/How-to-Obtain-a-Library-Card",
+      "programURL": "https://www.broomfield.org/927/How-to-Obtain-a-Library-Card",
+      "issuerLocation": "Broomfield, Colorado",
+      "aliases": [
+        "Broomfield Library",
+        "Broomfield Eisenhower Public Library"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#77452C",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://www.broomfield.org/927/How-to-Obtain-a-Library-Card",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": true
+    },
+    {
+      "canonicalName": "arapahoelibrarydistrict",
+      "displayName": "Arapahoe Libraries",
+      "category": "library",
+      "website": "https://arapahoelibraries.org/",
+      "programURL": "https://arapahoelibraries.org/get-a-card/",
+      "issuerLocation": "Arapahoe County, Colorado",
+      "aliases": [
+        "Arapahoe Libraries",
+        "Arapahoe Library District"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#3A624A",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://arapahoelibraries.org/get-a-card/",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": true
+    },
+    {
+      "canonicalName": "jeffersoncountypubliclibraryco",
+      "displayName": "Jefferson County Public Library",
+      "category": "library",
+      "website": "https://jeffcolibrary.org/",
+      "programURL": "https://jeffcolibrary.org/faq/checkouts-renewals-returns/",
+      "issuerLocation": "Jefferson County, Colorado",
+      "aliases": [
+        "Jefferson County Public Library Colorado",
+        "Jefferson County Public Library CO"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#4D4976",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://jeffcolibrary.org/faq/checkouts-renewals-returns/",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": false
+    },
+    {
+      "canonicalName": "pikespeaklibrarydistrict",
+      "displayName": "Pikes Peak Library District",
+      "category": "library",
+      "website": "https://ppld.org/",
+      "programURL": "https://ppld.org/library-card",
+      "issuerLocation": "El Paso County, Colorado",
+      "aliases": [
+        "Pikes Peak Library District"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#864225",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://ppld.org/library-card",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": true
+    },
+    {
+      "canonicalName": "clearviewlibrarydistrict",
+      "displayName": "Clearview Library District",
+      "category": "library",
+      "website": "https://clearviewlibrary.org/",
+      "programURL": "https://clearviewlibrary.org/card",
+      "issuerLocation": "Windsor and Severance, Colorado",
+      "aliases": [
+        "Clearview Library District Colorado",
+        "Clearview Library District CO"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#2D5D5B",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://clearviewlibrary.org/card",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": false
+    },
+    {
+      "canonicalName": "lovelandpubliclibraryco",
+      "displayName": "Loveland Public Library",
+      "category": "library",
+      "website": "https://www.lovelandpubliclibrary.org/",
+      "programURL": "https://www.lovelandpubliclibrary.org/information/library-basics/get-a-library-card",
+      "issuerLocation": "Loveland, Colorado",
+      "aliases": [
+        "Loveland Public Library Colorado",
+        "Loveland Public Library CO"
+      ],
+      "appearance": {
+        "accent": {
+          "background": "#64466D",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "book",
+        "typographyToken": "system"
+      },
+      "provenance": [
+        "https://www.lovelandpubliclibrary.org/information/library-basics/get-a-library-card",
+        "https://colorado.countingopinions.com/memberlist_details.php"
+      ],
+      "asset": null,
+      "status": "ready_for_canonical_upsert",
+      "publishDisplayNameAlias": false
+    }
+  ],
+  "notes": [
+    "One row per issuer; branches are not issuers unless independently verified. Erie Community Library is a district branch.",
+    "Catalog aliases are exact; ambiguous public library names deliberately require Colorado qualification and may not be promoted to global aliases. Reciprocal borrowing never implies a common issuer.",
+    "Book glyph, accents, and fonts are CardOnCue components; no third-party logos, fonts or card images are hosted. No personal card data is present.",
+    "Before any live upsert resolve canonical identity via normalized name, official domain and location; reuse existing UUIDs and do not replace existing assets. This batch is not statewide exhaustive."
+  ]
+}
