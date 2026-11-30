@@ -17,6 +17,8 @@ export default authMiddleware({
     '/api/v1/networks/(.*)',
     '/api/v1/region-refresh',
     '/api/contact',
+    // Dedicated server-to-server authentication; no browser session is accepted.
+    '/api/internal/website-brands',
     '/api/android-request',
   ],
 })

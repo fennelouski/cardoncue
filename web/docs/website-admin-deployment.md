@@ -1,0 +1,5 @@
+# CardOnCue in the website admin
+
+The new brand screen lives at https://nathanfennel.com/admin/cardoncue. It uses the website's own NextAuth login and full admin role. It lists and edits existing brand identity fields by canonical ID. It does not move records, change logins in the native app, or touch card data. The internal bridge is limited to those brand operations. Clerk still guards unrelated legacy screens.
+
+Deploy the CardOnCue internal bridge before the main website change. Give both production project environments the same new, randomly generated 32-byte secret as sensitive `CARDONCUE_BRAND_BRIDGE_SECRET`. Do not put it in Git, the client, or a public environment variable. The two projects retain their existing hostnames and database configuration. Check the unsigned bridge returns 401, then check the new website page signed out, as a non-admin, and as an admin using the existing website account. Only then set `CARDONCUE_WEBSITE_ADMIN_ENABLED=1` for CardOnCue and redeploy to redirect its old brand page. Removing that setting restores the old URL without DB changes.
