@@ -271,7 +271,7 @@ export default function SupportPage() {
                   Contact Support
                 </a>
                 <a
-                  href="mailto:hello@cardoncue.com"
+                  href="mailto:nathanfennel@gmail.com"
                   className="btn-secondary"
                 >
                   Email Us Directly

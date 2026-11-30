@@ -40,6 +40,7 @@ struct CardCueArt: View {
                 tile(pale)
                     .overlay { symbol("plus") }
                     .offset(x: atRest ? -8 : 0, y: atRest ? -6 : 2)
+                    .modifier(CueBreathe(lift: 3.5, expansion: 0.032))
             case .search:
                 tile(pale).overlay { symbol("barcode").offset(x: 5) }
                 symbol("magnifyingglass")
@@ -223,6 +224,7 @@ struct CueJourneyCard: View {
                 .shadow(color: CardCueArt.cobalt.opacity(tall ? 0.28 : 0), radius: width * 0.08, x: 0, y: width * 0.04)
                 .rotationEffect(.degrees(open ? 0 : -8))
                 .offset(y: open ? -width * 0.09 * backSpread : width * 0.09)
+                .modifier(CueBreathe(lift: tall ? 3.5 : 1.45, expansion: tall ? 0.018 : 0.035))
         }
         .frame(width: width * (tall ? 1.35 : 1.10), height: width * 0.83)
         .accessibilityHidden(true)
@@ -296,5 +298,50 @@ struct CardCueSyncSettings: View {
         case .accountChanged: return Text("Paused because your Apple Account changed")
         case .conflicts(let count): return Text("\(count) conflicts kept on this device")
         }
+    }
+}
+
+/// Deliberate idle motion on artwork, not on controls, text, or scannable codes.
+private struct CueBreathe: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    let lift: CGFloat
+    let expansion: CGFloat
+
+    func body(content: Content) -> some View {
+        if reduceMotion || scenePhase != .active {
+            content
+        } else {
+            TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+                let phase = CGFloat((1 - cos(timeline.date.timeIntervalSinceReferenceDate * 2 * .pi / 3.6)) / 2)
+                content
+                    .scaleEffect(1 + phase * expansion)
+                    .offset(y: -phase * lift)
+            }
+        }
+    }
+}
+
+struct CueLivingAddGlyph: View {
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 6)
+                .fill(CardCueArt.cobalt.opacity(0.19))
+                .frame(width: 25, height: 16)
+                .rotationEffect(.degrees(-12))
+                .offset(x: -2, y: 2)
+            RoundedRectangle(cornerRadius: 6)
+                .fill(CardCueArt.cobalt)
+                .frame(width: 25, height: 16)
+                .overlay {
+                    Image(systemName: "plus")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(.white)
+                }
+                .modifier(CueBreathe(lift: 2.5, expansion: 0.052))
+                .offset(x: 2, y: -1)
+        }
+        .frame(width: 34, height: 32)
+        .accessibilityHidden(true)
     }
 }

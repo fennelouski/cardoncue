@@ -68,6 +68,7 @@ struct CardListView: View {
     @State private var activeMethod: AddCardMethod?
     @State private var newlySavedCard: CardModel?
     @State private var showSavedCard = false
+    @State private var notificationCard: CardModel?
     @State private var query = ""
     @State private var showingArchivedCards = false
 
@@ -258,9 +259,10 @@ struct CardListView: View {
                                 }
                                 ToolbarItem(placement: .navigationBarTrailing) {
                                     Button(action: { showingMethodPicker = true }) {
-                                        Image(systemName: "plus")
-                                            .foregroundColor(.appPrimary)
+                                        CueLivingAddGlyph()
                                     }
+                                    .accessibilityLabel("Add a card")
+                                    .accessibilityIdentifier("cards.add")
                                 }
                                 ToolbarItem(placement: .navigationBarLeading) {
                                     Button(action: { showingArchivedCards = true }) {
@@ -328,6 +330,9 @@ struct CardListView: View {
                     })
                     .presentationDragIndicator(.visible)
             }
+            .navigationDestination(item: $notificationCard) { card in
+                CardDetailView(card: card)
+            }
             .navigationDestination(isPresented: $showSavedCard) {
                 if let card = newlySavedCard {
                     CardDetailView(card: card, justSaved: true)
@@ -342,9 +347,15 @@ struct CardListView: View {
         }
         .onAppear {
             GeofenceManager.shared.syncCardsToWatch()
+            if let id = AppDelegate.shared?.pendingCardId { openNotificationCard(id: id) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OpenCardFromNotification"))) { note in
+            if let id = note.userInfo?["cardId"] as? String { openNotificationCard(id: id) }
         }
         .onChange(of: cards.map(\.updatedAt)) {
             GeofenceManager.shared.syncCardsToWatch()
+            GeofenceManager.shared.refreshAfterReminderEdit()
+            if let id = AppDelegate.shared?.pendingCardId { openNotificationCard(id: id) }
         }
     }
 
@@ -422,6 +433,14 @@ struct CardListView: View {
             }
             .padding(.vertical)
         }
+    }
+
+    private func openNotificationCard(id: String) {
+        guard let card = cards.first(where: { $0.id == id }) else { return }
+        AppDelegate.shared?.clearPendingAction()
+        showingMethodPicker = false
+        activeMethod = nil
+        notificationCard = card
     }
 
     private func archive(_ card: CardModel) {

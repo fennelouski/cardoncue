@@ -491,10 +491,10 @@ exports[`Privacy Page matches the snapshot 1`] = `
             class="list-disc pl-6 text-gray-600 dark:text-gray-300 mb-4"
           >
             <li>
-              Email: privacy@cardoncue.com
+              Email: nathanfennel@gmail.com
             </li>
             <li>
-              General support: hello@cardoncue.com
+              General support: nathanfennel@gmail.com
             </li>
             <li>
               We aim to acknowledge requests promptly and respond within legally required timelines
@@ -517,7 +517,7 @@ exports[`Privacy Page matches the snapshot 1`] = `
             class="list-disc pl-6 text-gray-600 dark:text-gray-300 mb-4"
           >
             <li>
-              Email: privacy@cardoncue.com
+              Email: nathanfennel@gmail.com
             </li>
             <li>
               Company: CardOnCue
@@ -608,7 +608,7 @@ exports[`Privacy Page matches the snapshot 1`] = `
             </a>
             <a
               class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 transition-colors duration-200"
-              href="mailto:hello@cardoncue.com"
+              href="mailto:nathanfennel@gmail.com"
             >
               <span
                 class="sr-only"

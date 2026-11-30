@@ -18,7 +18,10 @@ class OnboardingService: ObservableObject {
 
     init() {
         // Load onboarding status from UserDefaults
-        guard !Self.motionQA else { return }
+        if Self.motionQA {
+            hasCompletedOnboarding = ProcessInfo.processInfo.arguments.contains("--qa-cardoncue-returning")
+            return
+        }
         hasCompletedOnboarding = UserDefaults.standard.bool(forKey: onboardingCompletedKey)
     }
 

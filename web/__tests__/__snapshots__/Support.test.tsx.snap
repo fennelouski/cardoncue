@@ -471,7 +471,7 @@ exports[`Support Page matches the snapshot 1`] = `
             </a>
             <a
               class="btn-secondary"
-              href="mailto:hello@cardoncue.com"
+              href="mailto:nathanfennel@gmail.com"
             >
               Email Us Directly
             </a>
@@ -565,7 +565,7 @@ exports[`Support Page matches the snapshot 1`] = `
             </a>
             <a
               class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 transition-colors duration-200"
-              href="mailto:hello@cardoncue.com"
+              href="mailto:nathanfennel@gmail.com"
             >
               <span
                 class="sr-only"

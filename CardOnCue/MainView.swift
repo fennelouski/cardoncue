@@ -106,47 +106,10 @@ struct MainView: View {
             replayAfterSettings = false
             showOnboardingReplay = true
         }) {
-            NavigationStack {
-                Form {
-                    NavigationLink {
-                        CardCueSyncSettings(activity: cloudActivity, available: syncAvailable, enabled: $syncEnabled)
-                    } label: {
-                        Label("iCloud", systemImage: "icloud")
-                    }
-                    .accessibilityIdentifier("settings.iCloud")
-                    Button {
-                        replayAfterSettings = true
-                        showReminderSettings = false
-                    } label: {
-                        Label("Replay onboarding", systemImage: "play.rectangle")
-                    }
-                    .accessibilityIdentifier("settings.replayOnboarding")
-                    Section {
-                        Toggle("Nearby reminders", isOn: Binding(
-                            get: { geofenceManager.nearbyRemindersEnabled },
-                            set: { enabled in
-                                if enabled { geofenceManager.enableNearbyRemindersFromUserAction() }
-                                else { geofenceManager.disableNearbyReminders() }
-                            }
-                        ))
-                        if geofenceManager.nearbyRemindersEnabled {
-                            Button("Manage Reminder Permissions") {
-                                geofenceManager.enableNearbyRemindersFromUserAction()
-                            }
-                        }
-                    } footer: {
-                        Text("Reminders use locations you confirm on cards. The notification does not show the card or merchant name.")
-                    }
-                    Section {
-                        Toggle("Suggest branch locations", isOn: Binding(
-                            get: { branches.enabled }, set: { branches.setEnabled($0) }
-                        ))
-                    } footer: {
-                        Text("While you show a card, CardOnCue can make one location check to suggest a branch later. Nothing is contributed to anyone else.")
-                    }
-                }
-                .navigationTitle("Settings")
-                .toolbar { Button("Done") { showReminderSettings = false } }
+            SettingsView(cloudActivity: cloudActivity, syncAvailable: syncAvailable,
+                         syncEnabled: $syncEnabled) {
+                replayAfterSettings = true
+                showReminderSettings = false
             }
         }
     }

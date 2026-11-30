@@ -211,8 +211,8 @@ export default function PrivacyPage() {
                 such as your account email, region, and request type.
               </p>
               <ul className="list-disc pl-6 text-gray-600 dark:text-gray-300 mb-4">
-                <li>Email: privacy@cardoncue.com</li>
-                <li>General support: hello@cardoncue.com</li>
+                <li>Email: nathanfennel@gmail.com</li>
+                <li>General support: nathanfennel@gmail.com</li>
                 <li>We aim to acknowledge requests promptly and respond within legally required timelines</li>
                 <li>We may request additional information to verify identity before fulfilling certain requests</li>
               </ul>
@@ -224,7 +224,7 @@ export default function PrivacyPage() {
                 If you have questions about this policy or our data practices, contact:
               </p>
               <ul className="list-disc pl-6 text-gray-600 dark:text-gray-300 mb-4">
-                <li>Email: privacy@cardoncue.com</li>
+                <li>Email: nathanfennel@gmail.com</li>
                 <li>Company: CardOnCue</li>
                 <li>Address: [Company Address]</li>
               </ul>
