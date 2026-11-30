@@ -16,6 +16,8 @@ struct PhotoLibraryImportView: View {
     @Environment(\.isInAddCardFlow) private var isInAddCardFlow
 
     var isActive: Bool = false
+    var completionImportOptions: AnyView? = nil
+    var onSummaryVisibilityChanged: (Bool) -> Void = { _ in }
 
     @State private var selectedItems: [PhotosPickerItem] = []
     @State private var phase: PhotoImportPhase = .idle
@@ -38,12 +40,12 @@ struct PhotoLibraryImportView: View {
 
                 VStack(spacing: 24) {
                     content
-                    Spacer()
+                    if !isProcessingPhotos && !isShowingSummary {
+                        Spacer()
+                    }
                 }
-                .padding(.top, isInAddCardFlow
-                    ? AddCardFlowMetrics.headerHeight(hasModeSelector: false) + 16
-                    : 60)
-                .padding(.horizontal, 24)
+                .padding(.top, contentTopPadding)
+                .padding(.horizontal, isProcessingPhotos ? 0 : 24)
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -69,6 +71,9 @@ struct PhotoLibraryImportView: View {
                 maxSelectionCount: PhotoImportService.maxSelectionCount,
                 matching: .images
             )
+            .onChange(of: isShowingSummary, initial: true) { _, visible in
+                onSummaryVisibilityChanged(visible)
+            }
             .onChange(of: isActive, initial: true) { _, active in
                 if active {
                     maybeAutoPresentPicker()
@@ -112,6 +117,26 @@ struct PhotoLibraryImportView: View {
         }
     }
 
+    private var isProcessingPhotos: Bool {
+        if case .processing = phase { return true }
+        return false
+    }
+
+    private var isShowingSummary: Bool {
+        if case .summary = phase { return true }
+        return false
+    }
+
+    private var contentTopPadding: CGFloat {
+        guard isInAddCardFlow else {
+            if isProcessingPhotos { return 0 }
+            return isShowingSummary ? 24 : 60
+        }
+        let header = AddCardFlowMetrics.headerHeight(hasModeSelector: false)
+        let removedSegmentHeight = AddCardFlowMetrics.segmentRowHeight + AddCardFlowMetrics.rowSpacing + 8
+        return header + 16 - (isShowingSummary && completionImportOptions != nil ? removedSegmentHeight : 0)
+    }
+
     @ViewBuilder
     private var content: some View {
         switch phase {
@@ -120,7 +145,7 @@ struct PhotoLibraryImportView: View {
         case .loading:
             loadingContent(message: NSLocalizedString("photo_import_loading", comment: "Loading selected photos"))
         case .processing(let current, let total):
-            loadingContent(
+            CardImageProcessingView(
                 message: String(
                     format: NSLocalizedString("photo_import_processing", comment: "Processing photos progress"),
                     current,
@@ -188,67 +213,97 @@ struct PhotoLibraryImportView: View {
     }
 
     private func summaryContent(autoSaved: Int, reviewed: Int, failed: Int) -> some View {
-        VStack(spacing: 24) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
-                .foregroundColor(.appGreen)
+        let imported = autoSaved + reviewed
+        return ScrollView {
+            VStack(spacing: 24) {
+                HStack(alignment: .center, spacing: 14) {
+                    Image(systemName: imported > 0 ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+                        .font(.title)
+                        .foregroundStyle(imported > 0 ? Color.appGreen : Color.orange)
+                        .accessibilityHidden(true)
 
-            Text(NSLocalizedString("photo_import_summary_title", comment: "Import summary title"))
-                .font(.title2)
-                .fontWeight(.bold)
-                .foregroundColor(.appBlue)
-
-            VStack(alignment: .leading, spacing: 12) {
-                summaryRow(
-                    label: NSLocalizedString("photo_import_summary_auto_saved", comment: "Auto-saved count"),
-                    value: autoSaved
-                )
-                summaryRow(
-                    label: NSLocalizedString("photo_import_summary_reviewed", comment: "Reviewed count"),
-                    value: reviewed
-                )
-                summaryRow(
-                    label: NSLocalizedString("photo_import_summary_failed", comment: "Failed count"),
-                    value: failed
-                )
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
-            .background(Color.appBlue.opacity(0.06))
-            .cornerRadius(12)
-
-            VStack(spacing: 12) {
-                Button(action: resetForAnotherImport) {
-                    Text(NSLocalizedString("photo_import_import_more", comment: "Import more photos"))
-                        .font(.headline)
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .background(Color.appPrimary)
-                        .cornerRadius(12)
-                }
-
-                if failed > 0 {
-                    Button(action: { showingManualEntry = true }) {
-                        Text(NSLocalizedString("photo_import_enter_failed_manually", comment: "Enter failed manually"))
-                            .font(.subheadline)
-                            .foregroundColor(.appBlue)
+                    if imported > 0 {
+                        Text(NSLocalizedString("photo_import_summary_title", comment: "Import summary title"))
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                    } else {
+                        Text("No cards imported")
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
                     }
                 }
+                .foregroundStyle(Color.appBlue)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
-                Button(action: { dismiss() }) {
-                    Text(NSLocalizedString("photo_import_done", comment: "Done importing"))
-                        .font(.subheadline)
-                        .foregroundColor(.appBlue)
+                if imported > 0 || failed > 0 {
+                    VStack(alignment: .leading, spacing: 10) {
+                        if autoSaved > 0 {
+                            summaryRow(
+                                label: NSLocalizedString("photo_import_summary_auto_saved", comment: "Auto-saved count"),
+                                value: autoSaved
+                            )
+                        }
+                        if reviewed > 0 {
+                            summaryRow(
+                                label: NSLocalizedString("photo_import_summary_reviewed", comment: "Reviewed count"),
+                                value: reviewed
+                            )
+                        }
+                        if failed > 0 {
+                            summaryRow(
+                                label: NSLocalizedString("photo_import_summary_failed", comment: "Failed count"),
+                                value: failed
+                            )
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .background(Color.appPrimary.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+                }
+
+                VStack(spacing: 12) {
+                    completionImportOptions
+
+                    Button(action: resetForAnotherImport) {
+                        Label(
+                            NSLocalizedString("photo_import_import_more", comment: "Import more photos"),
+                            systemImage: "photo.on.rectangle.angled"
+                        )
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Color.appPrimary, in: RoundedRectangle(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
+
+                    if failed > 0 && completionImportOptions == nil {
+                        Button(action: { showingManualEntry = true }) {
+                            Text(NSLocalizedString("photo_import_enter_failed_manually", comment: "Enter failed manually"))
+                                .font(.subheadline)
+                                .foregroundStyle(Color.appBlue)
+                        }
+                    }
+
+                    Button(action: { dismiss() }) {
+                        Text(NSLocalizedString("photo_import_done", comment: "Done importing"))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.appBlue)
+                            .frame(minHeight: 44)
+                    }
                 }
             }
+            .frame(maxWidth: 500)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
         }
+        .scrollBounceBehavior(.basedOnSize)
     }
 
     private func summaryRow(label: String, value: Int) -> some View {
         HStack {
             Text(label)
-                .foregroundColor(.appLightGray)
+                .foregroundStyle(.secondary)
             Spacer()
             Text("\(value)")
                 .fontWeight(.semibold)

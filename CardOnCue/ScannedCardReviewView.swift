@@ -379,7 +379,6 @@ struct ScannedCardReviewView: View {
                             CardImagePreviewSection(
                                 originalImage: capturedImage,
                                 processedImage: processedImage,
-                                isProcessing: isProcessingImage,
                                 useProcessedImage: $useProcessedImage,
                                 showingPreview: $showingImagePreview
                             )
@@ -432,13 +431,22 @@ struct ScannedCardReviewView: View {
                         .padding(.bottom, 24)
                     }
                 }
+                .opacity(isProcessingImage ? 0 : 1)
+                .allowsHitTesting(!isProcessingImage)
+                .accessibilityHidden(isProcessingImage)
+
+                if isProcessingImage {
+                    CardImageProcessingView(message: "Processing image…", image: capturedImage)
+                }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button("Cancel") {
                         dismiss()
-                        onSave()
+                        // Photo batches finish through the sheet dismissal.
+                        // Don't count a cancelled review as a saved card.
+                        if dismissesOnSave { onSave() }
                     }
                     .foregroundColor(.appBlue)
                 }
@@ -1008,12 +1016,125 @@ struct ScannedCardReviewView: View {
     }
 }
 
+// MARK: - Card Image Processing
+
+struct CardImageProcessingView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+
+    let message: String
+    var image: UIImage? = nil
+
+    var body: some View {
+        GeometryReader { proxy in
+            let width = min(max(proxy.size.width - 64, 72), max(proxy.size.height * 0.62, 72), 330)
+            ScrollView {
+                VStack(spacing: 22) {
+                    ScanArtwork(
+                        image: image,
+                        width: width,
+                        isAnimated: !reduceMotion && scenePhase == .active
+                    )
+                    .accessibilityHidden(true)
+
+                    Text(message)
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 24)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            ZStack {
+                Color.appBackground
+                RadialGradient(
+                    colors: [.appPrimary.opacity(0.24), .clear],
+                    center: .center,
+                    startRadius: 24,
+                    endRadius: 360
+                )
+            }
+            .ignoresSafeArea()
+        }
+    }
+}
+
+private struct ScanArtwork: View {
+    let image: UIImage?
+    let width: CGFloat
+    let isAnimated: Bool
+
+    var body: some View {
+        let height = width * 0.64
+        let face = RoundedRectangle(cornerRadius: 20)
+        ZStack {
+            face
+                .fill(Color.appPrimary.opacity(0.12))
+                .frame(width: width * 0.82, height: height)
+                .rotationEffect(.degrees(-12))
+                .offset(x: -width * 0.055, y: -height * 0.06)
+
+            face
+                .strokeBorder(Color.appPrimary.opacity(0.35), lineWidth: 1)
+                .frame(width: width * 0.9, height: height)
+                .rotationEffect(.degrees(10))
+                .offset(x: width * 0.05, y: -height * 0.06)
+
+            ZStack {
+                face.fill(Color.appBackground)
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .padding(12)
+                } else {
+                    Image(systemName: "text.viewfinder")
+                        .font(.system(size: width * 0.19, weight: .light))
+                        .foregroundStyle(Color.appBlue)
+                }
+
+                TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !isAnimated)) { context in
+                    let seconds = context.date.timeIntervalSinceReferenceDate
+                    let position = isAnimated ? (1 + sin(seconds * 2.8)) / 2 : 0.5
+                    ZStack {
+                        Rectangle()
+                            .fill(.linearGradient(
+                                colors: [.clear, .appPrimary.opacity(0.32), .clear],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            ))
+                            .frame(height: 28)
+                        Rectangle()
+                            .fill(.linearGradient(
+                                colors: [.clear, .appPrimary, .clear],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            ))
+                            .frame(height: 2)
+                    }
+                    .offset(y: (position - 0.5) * max(height - 24, 0))
+                }
+            }
+            .frame(width: width, height: height)
+            .clipShape(face)
+            .overlay(face.strokeBorder(Color.appPrimary.opacity(0.65), lineWidth: 1))
+            .shadow(color: .black.opacity(0.15), radius: 18, x: 0, y: 10)
+        }
+        .frame(width: width, height: height + 24)
+    }
+}
+
 // MARK: - Card Image Preview Section
 
 struct CardImagePreviewSection: View {
     let originalImage: UIImage
     let processedImage: ProcessedCardImage?
-    let isProcessing: Bool
     @Binding var useProcessedImage: Bool
     @Binding var showingPreview: Bool
     
@@ -1026,30 +1147,20 @@ struct CardImagePreviewSection: View {
                         .fill(Color.white)
                         .frame(height: 200)
 
-                    if isProcessing {
-                        VStack(spacing: 8) {
-                            ProgressView()
-                            Text("Processing image...")
-                                .font(.caption)
-                                .foregroundColor(.appLightGray)
-                        }
-                    } else {
-                        let displayImage = useProcessedImage && processedImage?.processed != nil
-                            ? processedImage?.processed
-                            : originalImage
+                    let displayImage = useProcessedImage && processedImage?.processed != nil
+                        ? processedImage?.processed
+                        : originalImage
 
-                        if let image = displayImage {
-                            Image(uiImage: image)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(maxHeight: 200)
-                                .cornerRadius(12)
-                        }
+                    if let image = displayImage {
+                        Image(uiImage: image)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(maxHeight: 200)
+                            .cornerRadius(12)
                     }
                 }
             }
             .buttonStyle(.plain)
-            .disabled(isProcessing)
             
             // Toggle between original and processed
             if let processed = processedImage, processed.isProcessed {

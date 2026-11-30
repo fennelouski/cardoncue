@@ -190,8 +190,16 @@ struct LocationSearchField: View {
                         }
                     }
                 }
-                .background(Color.white)
-                .cornerRadius(12)
+                // The row labels use semantic primary/secondary colors. Keep
+                // the surface in that same appearance instead of forcing white.
+                .background(Color(uiColor: .secondarySystemGroupedBackground),
+                            in: RoundedRectangle(cornerRadius: 12))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(Color(uiColor: .separator), lineWidth: 1)
+                        .allowsHitTesting(false)
+                }
                 .shadow(color: Color.black.opacity(0.1), radius: 8, y: 4)
                 .padding(.top, 4)
                 .transition(.opacity.combined(with: .scale(scale: 0.95, anchor: .top)))

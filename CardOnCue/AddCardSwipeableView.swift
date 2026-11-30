@@ -10,6 +10,7 @@ struct AddCardSwipeableView: View {
     @State private var currentPage: Int
     @State private var rapidState = RapidScanningState()
     @State private var showingBatchLocationPicker = false
+    @State private var showingPhotoSummary = false
 
     var canScan: Bool
 
@@ -73,8 +74,12 @@ struct AddCardSwipeableView: View {
                     #endif
                 }
 
-                PhotoLibraryImportView(isActive: currentPage == photosPageIndex)
-                    .tag(photosPageIndex)
+                PhotoLibraryImportView(
+                    isActive: currentPage == photosPageIndex,
+                    completionImportOptions: AnyView(addCardSegmentControl),
+                    onSummaryVisibilityChanged: { showingPhotoSummary = $0 }
+                )
+                .tag(photosPageIndex)
 
                 ManualEntryView()
                     .tag(manualPageIndex)
@@ -124,7 +129,9 @@ struct AddCardSwipeableView: View {
                     .accessibilityHidden(true)
             }
 
-            addCardSegmentControl
+            if currentPage != photosPageIndex || !showingPhotoSummary {
+                addCardSegmentControl
+            }
 
             if isScanPage {
                 HStack(spacing: 8) {
