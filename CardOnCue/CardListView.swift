@@ -49,6 +49,7 @@ enum CardLayoutStyle: String, CaseIterable, Identifiable {
 }
 
 struct CardListView: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     @Environment(\.modelContext) private var modelContext
     @Query(filter: #Predicate<CardModel> { card in
         card.archivedAt == nil
@@ -156,9 +157,12 @@ struct CardListView: View {
     }
 
     private func brandGroups(_ sorted: [CardModel]) -> [(key: String, title: String, cards: [CardModel])] {
-        let grouped = Dictionary(grouping: sorted) { $0.groupKey }
+        let grouped = Dictionary(grouping: sorted) { card in
+            card.cueBrandStyle.map { "cue:" + $0.merchantID } ?? card.groupKey
+        }
         var groups = grouped.map { (key, cards) -> (key: String, title: String, cards: [CardModel]) in
-            let title = cards.first(where: { $0.brandName != "Other" })?.brandName
+            let title = cards.first?.cueBrandStyle?.displayName
+                ?? cards.first(where: { $0.brandName != "Other" })?.brandName
                 ?? cards.first?.brandName
                 ?? "Other"
             return (key, title, cards)

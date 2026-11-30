@@ -132,6 +132,7 @@ extension CardIcon: Codable {
 // Keep this as a small bundled fallback until the shared, reviewed catalog publishes it.
 struct CardCueBrandStyle: Equatable, Sendable {
     let merchantID: String
+    let displayName: String
     let glyph: String
     let accentRGB: UInt32
     let typeDesign: TypeDesign
@@ -157,16 +158,39 @@ struct CardCueBrandStyle: Equatable, Sendable {
 
     static func match(_ name: String) -> Self? {
         let locale = Locale(identifier: "en_US_POSIX")
-        let key = name.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: locale)
-            .lowercased(with: locale)
-            .split { !$0.isLetter && !$0.isNumber }
-            .joined(separator: " ")
+        // A saved label can begin with a person's possessive. Drop it only
+        // for the local exact-alias comparison; never alter the saved title.
+        let plainName = name.replacingOccurrences(
+            of: #"^\s*[\p{L}][\p{L} .-]{0,45}['’]s\s+"#,
+            with: "", options: [.regularExpression, .caseInsensitive]
+        )
+        func key(_ value: String) -> String {
+            value.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: locale)
+                .lowercased(with: locale)
+                .split { !$0.isLetter && !$0.isNumber }
+                .joined(separator: " ")
+        }
+        return matchKey(key(name)) ?? matchKey(key(plainName))
+    }
+
+    private static func matchKey(_ key: String) -> Self? {
         switch key {
         case "albert heijn", "albert heijn bonuskaart", "ah bonuskaart", "albert heijn bonus", "ah bonus",
             "albert heijn to go", "ah to go":
-            return .init(merchantID: "albert-heijn", glyph: "cart.fill", accentRGB: 0x0079B5, typeDesign: .rounded)
+            return .init(merchantID: "albert-heijn", displayName: "Albert Heijn", glyph: "cart.fill", accentRGB: 0x0079B5, typeDesign: .rounded)
         case "lidl", "lidl plus", "lidl plus card", "lidl plus kaart":
-            return .init(merchantID: "lidl", glyph: "basket.fill", accentRGB: 0x0055A4, typeDesign: .standard)
+            return .init(merchantID: "lidl", displayName: "Lidl", glyph: "basket.fill", accentRGB: 0x0055A4, typeDesign: .standard)
+        case "chuck e cheese", "chuck e cheese fun gift", "chuck e cheese fun pass",
+             "chuck e cheese fun pass gift", "chuck e cheese play pass":
+            return .init(merchantID: "chuck-e-cheese", displayName: "Chuck E. Cheese",
+                         glyph: "gamecontroller.fill", accentRGB: 0x6B459F, typeDesign: .rounded)
+        case "elitch gardens", "elitch gardens pass", "elitch garden s pass",
+             "elitch gardens season pass":
+            return .init(merchantID: "elitch-gardens", displayName: "Elitch Gardens",
+                         glyph: "ticket.fill", accentRGB: 0x20658A, typeDesign: .rounded)
+        case "louisville library", "louisville library card":
+            return .init(merchantID: "louisville-library-label", displayName: "Louisville Library",
+                         glyph: "book.closed.fill", accentRGB: 0x33736B, typeDesign: .standard)
         default:
             return nil
         }
@@ -177,7 +201,10 @@ extension CardModel {
     @MainActor var cueBrandStyle: CardCueBrandStyle? {
         // Local resolution: never transmit card text. Do not guess from a saved location.
         let label = metadata["brandName"].flatMap { $0.isEmpty ? nil : $0 } ?? name
-        return CardCueBrandCatalog.shared.style(label) ?? CardCueBrandStyle.match(label)
+        if let style = CardCueBrandCatalog.shared.style(label) ?? CardCueBrandStyle.match(label) {
+            return style
+        }
+        return CardCueBrandStyle.match(name)
     }
 
     var cueIdentifyingSymbol: String {
@@ -281,6 +308,7 @@ enum CardCueCatalogWire {
             case "book": glyph = "book.closed.fill"
             case "coffee": glyph = "cup.and.saucer.fill"
             case "ticket": glyph = "ticket.fill"
+            case "game-controller": glyph = "gamecontroller.fill"
             default: glyph = "creditcard.fill"
             }
             let type: CardCueBrandStyle.TypeDesign
@@ -290,7 +318,7 @@ enum CardCueCatalogWire {
             case "system-monospace": type = .monospaced
             default: type = .standard
             }
-            return .init(merchantID: brand.id, glyph: glyph, accentRGB: accent, typeDesign: type)
+            return .init(merchantID: brand.id, displayName: brand.displayName, glyph: glyph, accentRGB: accent, typeDesign: type)
         }
     }
 

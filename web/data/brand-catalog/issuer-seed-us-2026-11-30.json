@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "market": "US",
+  "reviewedOn": "2026-11-30",
+  "status": "reviewed_seed_not_installed",
+  "issuers": [
+    {
+      "canonicalName": "chuckecheese",
+      "displayName": "Chuck E. Cheese",
+      "category": "entertainment",
+      "website": "https://www.chuckecheese.com",
+      "programURL": "https://www.chuckecheese.com/faq/funpass-and-membership-faqs/",
+      "aliases": ["Chuck E. Cheese", "Chuck E Cheese", "Chuck E Cheese Fun Pass", "Chuck E Cheese Fun Pass Gift", "Chuck E Cheese Play Pass"],
+      "appearance": { "accent": { "background": "#6B459F", "foreground": "#FFFFFF" }, "glyphRole": "game-controller", "typographyToken": "system-rounded" },
+      "provenance": ["https://www.chuckecheese.com/faq/funpass-and-membership-faqs/", "https://www.chuckecheese.com/funpass/benefit-guide/"],
+      "asset": null,
+      "status": "ready_for_canonical_upsert"
+    },
+    {
+      "canonicalName": "elitchgardens",
+      "displayName": "Elitch Gardens",
+      "category": "theme_park",
+      "website": "https://elitchgardens.com",
+      "programURL": "https://elitchgardens.com/season-passes/",
+      "aliases": ["Elitch Gardens", "Elitch Gardens Pass", "Elitch Gardens Season Pass", "Elitch Garden’s Pass"],
+      "appearance": { "accent": { "background": "#20658A", "foreground": "#FFFFFF" }, "glyphRole": "ticket", "typographyToken": "system-rounded" },
+      "provenance": ["https://elitchgardens.com/season-passes/", "https://elitchgardens.com/contact/"],
+      "asset": null,
+      "status": "ready_for_canonical_upsert"
+    },
+    {
+      "canonicalName": "louisvillepubliclibrary",
+      "displayName": "Louisville Public Library",
+      "category": "library",
+      "website": "https://www.louisvilleco.gov/library",
+      "programURL": "https://www.louisvilleco.gov/library/my-library-account/get-a-library-card/",
+      "issuerLocation": "Louisville, Colorado",
+      "aliases": ["Louisville Public Library"],
+      "appearance": { "accent": { "background": "#33736B", "foreground": "#FFFFFF" }, "glyphRole": "book", "typographyToken": "system" },
+      "provenance": ["https://www.louisvilleco.gov/library", "https://www.louisvilleco.gov/library/my-library-account/get-a-library-card/"],
+      "asset": null,
+      "status": "hold_card_link_until_location_confirmed"
+    }
+  ],
+  "notes": [
+    "The colors are CardOnCue accents and system fonts/symbols, not a claim to reproduce original logos or proprietary typefaces.",
+    "Private user labels are not part of this seed. No barcodes, values, expiry dates or personal fields.",
+    "Match canonical registry rows by normalized name and verified official domain before creating new entries; preserve existing UUIDs and assets."
+  ]
+}

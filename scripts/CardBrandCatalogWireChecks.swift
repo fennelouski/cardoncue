@@ -35,6 +35,13 @@ struct CatalogWireChecks {
         precondition(CardCueBrandStyle.match("AH Bonuskaart")?.merchantID == "albert-heijn")
         precondition(CardCueBrandStyle.match("Lidl Plus")?.merchantID == "lidl")
         precondition(CardCueBrandStyle.match("Lidl Plaza Gym") == nil)
+        precondition(CardCueBrandStyle.match("Chuck E. Cheese Fun Pass Gift")?.glyph == "gamecontroller.fill")
+        precondition(CardCueBrandStyle.match("Elitch Garden’s Pass")?.merchantID == "elitch-gardens")
+        precondition(CardCueBrandStyle.match("Owner’s Elitch Garden’s Pass")?.displayName == "Elitch Gardens")
+        precondition(CardCueBrandStyle.match("Owner's Elitch Gardens Pass")?.merchantID == "elitch-gardens")
+        precondition(CardCueBrandStyle.match("Owner’s Louisville Library")?.glyph == "book.closed.fill")
+        precondition(CardCueBrandStyle.match("Other Louisville Library Chapter 123") == nil)
+        precondition(CardCueBrandStyle.match("Elitch Gardens Unknown Card") == nil)
         print("PASS server-generated fixture + baseline decoded, strict matching, styling, tamper/size rejection, offline fallback")
     }
 }

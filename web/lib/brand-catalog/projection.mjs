@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { normalizeBrandAlias } from './aliases.mjs';
 
-const glyphs = new Set(['shopping-bag', 'gift', 'book', 'coffee', 'ticket']);
+const glyphs = new Set(['shopping-bag', 'gift', 'book', 'coffee', 'ticket', 'game-controller']);
 const typography = new Set(['system', 'system-rounded', 'system-serif', 'system-monospace']);
 const requiredHost = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
 const sorted = (a, b) => a < b ? -1 : a > b ? 1 : 0;
