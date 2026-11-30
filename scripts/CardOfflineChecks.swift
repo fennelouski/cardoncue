@@ -28,6 +28,16 @@ struct CardOfflineChecks {
             let saved = try draft.save(in: context, editing: nil) { key }
             try expect(saved.payloadEncrypted != Data(draft.code.utf8), "encrypted local payload")
             saved.metadata["unrelatedExistingField"] = "keep"
+            saved.locationName = "Central"
+            saved.locationLatitude = 52.07
+            saved.locationLongitude = 4.5
+            let central = CardLocation(latitude: 52.07, longitude: 4.5, name: "Central", address: "One Main St")
+            let north = CardLocation(latitude: 52.08, longitude: 4.5, name: "Library", address: "Two Main St")
+            let south = CardLocation(latitude: 52.06, longitude: 4.5, name: "Library", address: "Three Main St")
+            for place in [central, north, south] { context.insert(place) }
+            saved.locations = [central, north, south]
+            saved.addNamedPlace(" Bookmobile ")
+            saved.addNamedPlace("bookmobile")
             try context.save()
         } else if arguments[1] == "edit" {
             let cards = try context.fetch(FetchDescriptor<CardModel>())
@@ -52,6 +62,13 @@ struct CardOfflineChecks {
             try expect(fields.first(where: { $0.id == "membershipNumber" })?.value == "0008", "exact membership number")
             try expect(fields.first(where: { $0.id == "accountNumber" })?.value == "00009000", "exact account number")
             try expect(card.decryptPayload(masterKey: key) == "00012003", "original code still decrypts")
+            let places = card.savedPlaceRows
+            try expect(places.map(\.name) == ["Central", "Library", "Library", "Bookmobile"],
+                       "all places survive two process exits, including two branches with the same name")
+            try expect(places.first?.address == "One Main St", "deduplicated primary retains address")
+            try expect(Set(places.compactMap(\.address)) == ["One Main St", "Two Main St", "Three Main St"],
+                       "different physical branches are not merged")
+            try expect(!card.geofenceTargets.contains { $0.name == "Bookmobile" }, "name-only place is not geofenced")
             try branchChecks()
             try inboxChecks(folder)
         }

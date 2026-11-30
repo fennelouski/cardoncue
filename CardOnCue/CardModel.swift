@@ -470,6 +470,47 @@ extension CardModel {
         }
     }
 
+    /// Name-only places are valid wallet entries but cannot trigger a geofence.
+    var namedPlaces: [String] {
+        guard let raw = metadata["namedPlaces"], let data = raw.data(using: .utf8) else { return [] }
+        return (try? JSONDecoder().decode([String].self, from: data)) ?? []
+    }
+
+    /// One readable row per saved place; older cards still have a standalone primary.
+    var savedPlaceRows: [SavedCardPlaceRow] {
+        var rows: [SavedCardPlaceRow] = []
+        let primary = SavedCardPlaceRow(
+            id: "primary", name: locationName ?? "", address: metadata["locationAddress"],
+            latitude: locationLatitude, longitude: locationLongitude
+        )
+        for location in (locations ?? []).sorted(by: {
+            let order = $0.name.localizedStandardCompare($1.name)
+            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+        }) {
+            let row = SavedCardPlaceRow(id: "saved-\(location.id)", name: location.name, address: location.address,
+                                        latitude: location.latitude, longitude: location.longitude)
+            if !rows.contains(where: { $0.id == row.id || $0.matches(row) }) { rows.append(row) }
+        }
+        if let index = rows.firstIndex(where: { $0.matches(primary) }) {
+            rows.insert(rows.remove(at: index), at: 0)
+        } else if !primary.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            rows.insert(primary, at: 0)
+        }
+        for name in namedPlaces {
+            let row = SavedCardPlaceRow(id: "named-\(name)", name: name, address: nil, latitude: nil, longitude: nil)
+            if !rows.contains(where: { $0.matches(row) }) { rows.append(row) }
+        }
+        return rows
+    }
+
+    func addNamedPlace(_ name: String) {
+        let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty, !savedPlaceRows.contains(where: { $0.name.caseInsensitiveCompare(title) == .orderedSame }),
+              let data = try? JSONEncoder().encode(namedPlaces + [title]),
+              let json = String(data: data, encoding: .utf8) else { return }
+        setMetadata(json, for: "namedPlaces")
+    }
+
     /// All geofence-able locations for this card: the primary location (if set)
     /// plus any additional brand locations.
     var geofenceTargets: [CardGeofenceTarget] {
@@ -495,6 +536,24 @@ extension CardModel {
             ))
         }
         return targets
+    }
+}
+
+struct SavedCardPlaceRow: Identifiable {
+    let id: String
+    let name: String
+    let address: String?
+    let latitude: Double?
+    let longitude: Double?
+
+    func matches(_ other: Self) -> Bool {
+        if let latitude, let longitude, let otherLatitude = other.latitude, let otherLongitude = other.longitude {
+            return abs(latitude - otherLatitude) < 0.000001 && abs(longitude - otherLongitude) < 0.000001
+        }
+        let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !title.isEmpty && title.caseInsensitiveCompare(
+            other.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        ) == .orderedSame
     }
 }
 

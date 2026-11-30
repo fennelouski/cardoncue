@@ -16,6 +16,7 @@ class LocationSearchService: NSObject, ObservableObject {
     @Published var selectedCachedLocation: SavedLocation?  // Track when a cached location is selected
     @Published var isLoadingDetails = false
 
+    private var selectionID = UUID()
     private let completer: MKLocalSearchCompleter
     private var cancellables = Set<AnyCancellable>()
     var modelContext: ModelContext?
@@ -46,9 +47,8 @@ class LocationSearchService: NSObject, ObservableObject {
             .store(in: &cancellables)
     }
 
-    func selectLocation(_ completion: MKLocalSearchCompletion) -> String {
-        // Clear cached location since this is a new search result
-        selectedCachedLocation = nil
+    func selectLocation(_ completion: MKLocalSearchCompletion, onResolved: ((Bool) -> Void)? = nil) -> String {
+        clearSelection()
 
         // Return the full location name
         let title = completion.title
@@ -57,13 +57,25 @@ class LocationSearchService: NSObject, ObservableObject {
         let fullName = subtitle.isEmpty ? title : "\(title), \(subtitle)"
 
         // Perform MKLocalSearch to get full details including coordinates
-        fetchLocationDetails(for: completion)
+        fetchLocationDetails(for: completion, onResolved: onResolved)
 
         return fullName
     }
 
+    func clearSelection() {
+        selectionID = UUID()
+        isLoadingDetails = false
+        selectedCoordinate = nil
+        selectedAddress = nil
+        selectedPhoneNumber = nil
+        selectedWebsite = nil
+        selectedEmail = nil
+        selectedCachedLocation = nil
+    }
+
     /// Fetch full location details including coordinates
-    private func fetchLocationDetails(for completion: MKLocalSearchCompletion) {
+    private func fetchLocationDetails(for completion: MKLocalSearchCompletion, onResolved: ((Bool) -> Void)?) {
+        let requestID = selectionID
         isLoadingDetails = true
 
         let searchRequest = MKLocalSearch.Request(completion: completion)
@@ -71,15 +83,16 @@ class LocationSearchService: NSObject, ObservableObject {
 
         search.start { [weak self] response, error in
             DispatchQueue.main.async {
+                guard self?.selectionID == requestID else { return }
                 self?.isLoadingDetails = false
 
-                guard let response = response, error == nil else {
+                guard let mapItem = response?.mapItems.first, error == nil else {
+                    onResolved?(false)
                     print("Error fetching location details: \(error?.localizedDescription ?? "Unknown")")
                     return
                 }
 
-                // Get the first result (usually the most relevant)
-                if let mapItem = response.mapItems.first {
+                do {
                     self?.selectedCoordinate = mapItem.placemark.coordinate
 
                     // Build full address string
@@ -105,6 +118,7 @@ class LocationSearchService: NSObject, ObservableObject {
                     // Email is not directly available from MKMapItem
                     self?.selectedEmail = nil
                 }
+                onResolved?(true)
             }
         }
     }
@@ -129,6 +143,7 @@ class LocationSearchService: NSObject, ObservableObject {
 
     /// Select a cached location
     func selectCachedLocation(_ location: SavedLocation) -> String {
+        clearSelection()
         // Store the selected cached location for icon reuse
         selectedCachedLocation = location
 

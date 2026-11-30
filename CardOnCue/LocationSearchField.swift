@@ -17,6 +17,7 @@ struct LocationSearchField: View {
     var placeholder: String = "Search for a location"
     var isAutoPopulated: Bool = false
     var modelContext: ModelContext? = nil
+    var resolving: Binding<Bool>? = nil
 
     // Internal bindings with defaults
     private var latitudeBinding: Binding<Double?> {
@@ -50,7 +51,17 @@ struct LocationSearchField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Text field
-            TextField(placeholder, text: $locationName)
+            TextField(placeholder, text: Binding(
+                get: { locationName },
+                set: { updated in
+                    if updated != locationName {
+                        locationSearchService.clearSelection()
+                        resolving?.wrappedValue = false
+                        applySelection()
+                    }
+                    locationName = updated
+                }
+            ))
                 .textFieldStyle(
                     LocationTextFieldStyle(
                         isAutoPopulated: isAutoPopulated,
@@ -214,22 +225,14 @@ struct LocationSearchField: View {
     }
 
     private func selectSuggestion(_ suggestion: MKLocalSearchCompletion) {
-        locationName = locationSearchService.selectLocation(suggestion)
+        resolving?.wrappedValue = true
+        locationName = locationSearchService.selectLocation(suggestion) { _ in
+            applySelection()
+            resolving?.wrappedValue = false
+        }
+        applySelection()
         showingSuggestions = false
         isFocused = false
-
-        // Wait briefly for location details to be fetched, then update bindings
-        // The MKLocalSearch call is asynchronous, so we observe the published properties
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            if let coordinate = locationSearchService.selectedCoordinate {
-                latitudeBinding.wrappedValue = coordinate.latitude
-                longitudeBinding.wrappedValue = coordinate.longitude
-            }
-            addressBinding.wrappedValue = locationSearchService.selectedAddress
-            phoneNumberBinding.wrappedValue = locationSearchService.selectedPhoneNumber
-            websiteBinding.wrappedValue = locationSearchService.selectedWebsite
-            emailBinding.wrappedValue = locationSearchService.selectedEmail
-        }
     }
 
     private func selectCachedLocation(_ location: SavedLocation) {
@@ -237,11 +240,13 @@ struct LocationSearchField: View {
         showingSuggestions = false
         isFocused = false
 
-        // Update bindings immediately (cached locations have all data already)
-        if let coordinate = locationSearchService.selectedCoordinate {
-            latitudeBinding.wrappedValue = coordinate.latitude
-            longitudeBinding.wrappedValue = coordinate.longitude
-        }
+        resolving?.wrappedValue = false
+        applySelection()
+    }
+
+    private func applySelection() {
+        latitudeBinding.wrappedValue = locationSearchService.selectedCoordinate?.latitude
+        longitudeBinding.wrappedValue = locationSearchService.selectedCoordinate?.longitude
         addressBinding.wrappedValue = locationSearchService.selectedAddress
         phoneNumberBinding.wrappedValue = locationSearchService.selectedPhoneNumber
         websiteBinding.wrappedValue = locationSearchService.selectedWebsite

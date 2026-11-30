@@ -125,3 +125,48 @@ struct CardModelTests {
         #expect(remaining.isEmpty, "Card should be gone after permanent delete")
     }
 }
+
+extension CardModelTests {
+    @MainActor @Test func allSavedPlacesAreAvailableAfterReopening() throws {
+        let schema = Schema([CardModel.self, CardLocation.self])
+        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        let container = try ModelContainer(for: schema, configurations: [configuration])
+        let writer = ModelContext(container)
+        let card = try CardModel.createWithEncryptedPayload(
+            userId: "u", name: "Library", barcodeType: .qr, payload: "x",
+            masterKey: SymmetricKey(size: .bits256)
+        )
+        card.locationName = "Central"
+        card.locationLatitude = 52.07
+        card.locationLongitude = 4.5
+        writer.insert(card)
+        let central = CardLocation(latitude: 52.07, longitude: 4.5, name: "Central", address: "One Main St")
+        let north = CardLocation(latitude: 52.08, longitude: 4.5, name: "North")
+        let south = CardLocation(latitude: 52.06, longitude: 4.5, name: "South")
+        [central, north, south].forEach { writer.insert($0) }
+        card.locations = [central, north, south]
+        card.addNamedPlace(" Bookmobile ")
+        card.addNamedPlace("bookmobile")
+        try writer.save()
+
+        let reader = ModelContext(container)
+        let persisted = try #require(try reader.fetch(FetchDescriptor<CardModel>()).first)
+        #expect(persisted.savedPlaceRows.map(\.name) == ["Central", "North", "South", "Bookmobile"])
+        #expect(persisted.savedPlaceRows.first?.address == "One Main St")
+        #expect(!persisted.geofenceTargets.contains { $0.name == "Bookmobile" })
+    }
+
+    @Test func legacyPrimaryAndSameNameDifferentBranchesRemainVisible() throws {
+        let card = try CardModel.createWithEncryptedPayload(
+            userId: "u", name: "Library", barcodeType: .qr, payload: "x",
+            masterKey: SymmetricKey(size: .bits256)
+        )
+        card.locationName = "Legacy branch"
+        card.locations = [
+            CardLocation(latitude: 52.07, longitude: 4.5, name: "Library", address: "One Main St"),
+            CardLocation(latitude: 52.08, longitude: 4.5, name: "Library", address: "Two Main St")
+        ]
+        #expect(card.savedPlaceRows.map(\.name) == ["Legacy branch", "Library", "Library"])
+        #expect(Set(card.savedPlaceRows.compactMap(\.address)) == ["One Main St", "Two Main St"])
+    }
+}

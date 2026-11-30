@@ -32,6 +32,8 @@ struct AddLocationsOnMapView: View {
     @State private var camera: MapCameraPosition = .userLocation(fallback: .automatic)
     @State private var pending: [PendingPin] = []
     @State private var searchText: String = ""
+    @State private var saveFailed = false
+    @State private var lookupFailed = false
     @FocusState private var searchFocused: Bool
 
     var body: some View {
@@ -49,6 +51,9 @@ struct AddLocationsOnMapView: View {
                 }
             }
             .onAppear { search.modelContext = modelContext }
+            .alert("Couldn’t save your places", isPresented: $saveFailed) { Button("OK", role: .cancel) {} }
+            .alert("Couldn’t find that place", isPresented: $lookupFailed) { Button("OK", role: .cancel) {} }
+                message: { Text("Search again or tap the map to drop a pin.") }
         }
     }
 
@@ -167,7 +172,7 @@ struct AddLocationsOnMapView: View {
                 }
             }
             HStack {
-                Text("\(pending.count) added")
+                Text(search.isLoadingDetails ? "Finding place…" : "\(pending.count) ready to save")
                     .font(.subheadline).foregroundColor(.secondary)
                 Spacer()
                 Button {
@@ -180,7 +185,7 @@ struct AddLocationsOnMapView: View {
                         .background(pending.isEmpty ? Color.gray : Color.appBlue)
                         .cornerRadius(10)
                 }
-                .disabled(pending.isEmpty)
+                .disabled(pending.isEmpty || search.isLoadingDetails)
             }
             .padding(.horizontal)
             .padding(.bottom, 8)
@@ -213,13 +218,15 @@ struct AddLocationsOnMapView: View {
     }
 
     private func selectSuggestion(_ suggestion: MKLocalSearchCompletion) {
-        let name = search.selectLocation(suggestion)
+        let name = suggestion.title
         searchText = ""
         search.searchQuery = ""
         searchFocused = false
-        // MKLocalSearch resolves coordinates asynchronously; mirror LocationSearchField's delay.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            guard let coord = search.selectedCoordinate else { return }
+        _ = search.selectLocation(suggestion) { resolved in
+            guard resolved, let coord = search.selectedCoordinate else {
+                lookupFailed = true
+                return
+            }
             pending.append(PendingPin(name: name, address: search.selectedAddress,
                                       latitude: coord.latitude, longitude: coord.longitude))
             camera = .region(MKCoordinateRegion(center: coord,
@@ -229,15 +236,20 @@ struct AddLocationsOnMapView: View {
 
     private func saveAll() {
         guard !pending.isEmpty else { return }
-        let saved = pending
+        var saved: [PendingPin] = []
 
-        for (index, pin) in saved.enumerated() {
+        for pin in pending {
+            let candidate = SavedCardPlaceRow(id: "", name: pin.name, address: pin.address,
+                                              latitude: pin.latitude, longitude: pin.longitude)
+            guard !card.savedPlaceRows.contains(where: { $0.latitude != nil && $0.longitude != nil && $0.matches(candidate) })
+            else { continue }
+            saved.append(pin)
             let loc = CardLocation(latitude: pin.latitude, longitude: pin.longitude,
                                    name: pin.name, address: pin.address)
             modelContext.insert(loc)
-            loc.card = card
+            card.locations = (card.locations ?? []) + [loc]
             // First location on a card with no primary becomes the primary.
-            if index == 0, card.locationLatitude == nil {
+            if card.locationLatitude == nil, card.locationName?.isEmpty != false {
                 card.locationName = pin.name
                 card.locationLatitude = pin.latitude
                 card.locationLongitude = pin.longitude
@@ -245,10 +257,14 @@ struct AddLocationsOnMapView: View {
             }
         }
         card.updatedAt = Date()
-        PersistenceHelper.save(modelContext, label: "AddLocationsOnMapView.saveAll")
+        guard PersistenceHelper.save(modelContext, label: "AddLocationsOnMapView.saveAll") else {
+            modelContext.rollback()
+            saveFailed = true
+            return
+        }
 
         // Best-effort submit to the crowdsource pipeline (non-fatal; mirrors AddPlaceViewForCardModel).
-        if let client = apiClient {
+        if !saved.isEmpty, let client = apiClient {
             Task {
                 do {
                     let serverCardId = try await CardServerSync.ensureServerCardId(

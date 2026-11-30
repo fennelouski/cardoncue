@@ -2,13 +2,6 @@ import SwiftUI
 import SwiftData
 import CryptoKit
 
-struct AddedPlaceInfo {
-    let name: String
-    let latitude: Double?
-    let longitude: Double?
-    let address: String?
-}
-
 struct CardDetailView: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     @Environment(\.modelContext) private var modelContext
@@ -162,27 +155,8 @@ struct CardDetailView: View {
             AddLocationsOnMapView(card: card)
         }
         .sheet(isPresented: $showingAddPlace) {
-            AddPlaceViewForCardModel(card: card) { place in
-                editedLocationName = place.name
-                if let lat = place.latitude, let lon = place.longitude {
-                    let newLoc = CardLocation(
-                        latitude: lat,
-                        longitude: lon,
-                        name: place.name,
-                        address: place.address
-                    )
-                    if card.locations == nil {
-                        card.locations = []
-                    }
-                    newLoc.card = card
-                    card.locations?.append(newLoc)
-                    modelContext.insert(newLoc)
-                    card.updatedAt = Date()
-                    PersistenceHelper.save(modelContext, label: "CardDetailView.addPlace")
-                }
-                Task {
-                    await checkDatabaseForPlace(place.name)
-                }
+            AddPlaceViewForCardModel(card: card) { name in
+                Task { await checkDatabaseForPlace(name) }
             }
         }
         .onAppear {
@@ -767,45 +741,39 @@ struct CardDetailView: View {
                 .cornerRadius(8)
             }
 
-            let hasLocation = !(card.locationName ?? "").isEmpty
+            let savedPlaces = card.savedPlaceRows
+            let hasLocation = !savedPlaces.isEmpty
             let hasNetworks = !networks.isEmpty
 
             if !hasLocation && !hasNetworks {
                 VStack(alignment: .leading, spacing: 7) {
                     HStack(spacing: 2) {
                         CardCueArt(kind: .locations).scaleEffect(0.42).frame(width: 54, height: 39)
-                        Text("No verified stores yet.").font(.subheadline.weight(.semibold))
+                        Text("No places saved yet.").font(.subheadline.weight(.semibold))
                     }
-                    Button("Add a location") { showingUserProvidedLocation = true }
-                        .frame(minHeight: 44)
                 }
             } else {
-                // Show location name first if it exists
-                if let locationName = card.locationName, !locationName.isEmpty {
-                    HStack(spacing: 12) {
+                ForEach(savedPlaces) { place in
+                    HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "mappin.circle.fill")
-                            .foregroundColor(.appBlue)
+                            .foregroundStyle(Color.appBlue)
                             .font(.title3)
                             .frame(width: 30)
-
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(locationName)
-                                .font(.body)
-                                .foregroundColor(.primary)
-
-                            Text("Location")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(place.name).foregroundStyle(.primary)
+                            if let address = place.address, !address.isEmpty,
+                               place.name.range(of: address, options: .caseInsensitive) == nil {
+                                Text(address).font(.caption).foregroundStyle(.secondary)
+                            }
                         }
-
-                        Spacer()
+                        Spacer(minLength: 0)
                     }
-                    .padding(.vertical, 8)
-
-                    if hasNetworks {
-                        Divider()
-                    }
+                    .padding(.vertical, 5)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("savedCardPlace")
                 }
+                if hasLocation && hasNetworks { Divider() }
 
                 // Show curated networks
                 ForEach(networks) { network in
@@ -858,18 +826,14 @@ struct CardDetailView: View {
                     }
                 }
 
-                Button(action: {
-                    showingAddPlace = true
-                }) {
-                    HStack {
-                        Image(systemName: "plus.circle.fill")
-                        Text("Add Another Place")
-                    }
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .foregroundColor(.appBlue)
-                    .padding(.top, 8)
-                }
+            }
+            Button {
+                showingAddPlace = true
+            } label: {
+                Label(hasLocation ? "Add Another Place" : "Add a Place", systemImage: "plus.circle.fill")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Color.appBlue)
+                    .frame(minHeight: 44)
             }
         }
         .padding()
@@ -1658,7 +1622,7 @@ struct AddPlaceViewForCardModel: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.apiClient) private var apiClient
     let card: CardModel
-    let onPlaceAdded: (AddedPlaceInfo) -> Void
+    let onSaved: (String) -> Void
 
     private let keychainService = KeychainService()
 
@@ -1667,10 +1631,9 @@ struct AddPlaceViewForCardModel: View {
     @State private var locationLongitude: Double? = nil
     @State private var locationAddress: String? = nil
     @State private var notes: String = ""
-    @State private var isSubmitting = false
     @State private var showError = false
     @State private var errorMessage = ""
-    @State private var showSuccess = false
+    @State private var resolvingLocation = false
 
     var body: some View {
         NavigationView {
@@ -1694,7 +1657,8 @@ struct AddPlaceViewForCardModel: View {
                             longitude: $locationLongitude,
                             address: $locationAddress,
                             placeholder: "Search for a place",
-                            modelContext: modelContext
+                            modelContext: modelContext,
+                            resolving: $resolvingLocation
                         )
                     }
 
@@ -1754,7 +1718,7 @@ struct AddPlaceViewForCardModel: View {
                     Button(action: submitPlace) {
                         HStack {
                             Spacer()
-                            if isSubmitting {
+                            if resolvingLocation {
                                 ProgressView()
                                     .progressViewStyle(CircularProgressViewStyle())
                                     .tint(.white)
@@ -1767,10 +1731,10 @@ struct AddPlaceViewForCardModel: View {
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(placeName.isEmpty || isSubmitting ? Color.gray.opacity(0.3) : Color.appBlue)
+                        .background(placeName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || resolvingLocation ? Color.gray.opacity(0.3) : Color.appBlue)
                         .cornerRadius(12)
                     }
-                    .disabled(placeName.isEmpty || isSubmitting)
+                    .disabled(placeName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || resolvingLocation)
                 }
                 .padding()
             }
@@ -1789,64 +1753,48 @@ struct AddPlaceViewForCardModel: View {
             } message: {
                 Text(errorMessage)
             }
-            .alert("Success", isPresented: $showSuccess) {
-                Button("OK", role: .cancel) {
-                    onPlaceAdded(
-                        AddedPlaceInfo(
-                            name: placeName,
-                            latitude: locationLatitude,
-                            longitude: locationLongitude,
-                            address: locationAddress
-                        )
-                    )
-                    dismiss()
-                }
-            } message: {
-                Text("Place added successfully. Thank you for contributing!")
-            }
         }
     }
 
     private func submitPlace() {
-        guard !placeName.isEmpty else { return }
+        let name = placeName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, !resolvingLocation else { return }
+        let latitude = locationLatitude
+        let longitude = locationLongitude
+        let address = locationAddress
+        let reportNotes = notes.isEmpty ? nil : notes
+        if let latitude, let longitude {
+            let candidate = SavedCardPlaceRow(id: "", name: name, address: address,
+                                              latitude: latitude, longitude: longitude)
+            if !card.savedPlaceRows.contains(where: { $0.latitude != nil && $0.longitude != nil && $0.matches(candidate) }) {
+                let location = CardLocation(latitude: latitude, longitude: longitude, name: name, address: address)
+                modelContext.insert(location)
+                card.locations = (card.locations ?? []) + [location]
+            }
+        } else {
+            card.addNamedPlace(name)
+        }
+        card.updatedAt = Date()
+        guard PersistenceHelper.save(modelContext, label: "CardDetailView.addPlace") else {
+            modelContext.rollback()
+            errorMessage = String(localized: "Your place wasn’t saved. Please try again.")
+            showError = true
+            return
+        }
+        onSaved(name)
+        dismiss()
 
-        isSubmitting = true
-
-        Task {
-            var reportedToServer = false
-
-            if let client = apiClient {
+        if let client = apiClient {
+            Task {
                 do {
                     let serverCardId = try await CardServerSync.ensureServerCardId(
-                        card: card,
-                        apiClient: client,
-                        keychainService: keychainService
-                    )
+                        card: card, apiClient: client, keychainService: keychainService)
                     _ = try await client.reportCardLocation(
-                        cardId: serverCardId,
-                        locationName: placeName,
-                        address: locationAddress,
-                        latitude: locationLatitude,
-                        longitude: locationLongitude,
-                        notes: notes.isEmpty ? nil : notes,
-                        source: "add_place"
-                    )
-                    reportedToServer = true
-                    await MainActor.run {
-                        _ = PersistenceHelper.save(modelContext, label: "CardDetailView.serverCardId")
-                    }
+                        cardId: serverCardId, locationName: name, address: address,
+                        latitude: latitude, longitude: longitude, notes: reportNotes, source: "add_place")
+                    _ = PersistenceHelper.save(modelContext, label: "CardDetailView.serverCardId")
                 } catch {
                     print("⚠️ Location report failed (saved locally): \(error)")
-                }
-            }
-
-            await MainActor.run {
-                isSubmitting = false
-                if reportedToServer || apiClient == nil {
-                    showSuccess = true
-                } else {
-                    // Still add locally when offline / unauthorized
-                    showSuccess = true
                 }
             }
         }

@@ -237,13 +237,17 @@ struct CardLocationsView: View {
 
     /// Add or remove a location from the card's geofenced set.
     private func toggle(_ location: NetworkLocationWithDistance) {
-        if let existing = card.locations?.first(where: { $0.id == location.id }) {
-            modelContext.delete(existing)
-        } else if isPrimary(location) {
-            // Remove the primary location.
-            card.locationName = nil
-            card.locationLatitude = nil
-            card.locationLongitude = nil
+        if isAdded(location) {
+            if let existing = card.locations?.first(where: { $0.id == location.id }) {
+                card.locations = card.locations?.filter { $0.id != location.id }
+                modelContext.delete(existing)
+            }
+            if isPrimary(location) {
+                card.locationName = nil
+                card.locationLatitude = nil
+                card.locationLongitude = nil
+                card.setMetadata(nil, for: "locationAddress")
+            }
         } else {
             attach(location)
             // First location added also becomes the primary.
@@ -295,7 +299,7 @@ struct CardLocationsView: View {
             networkId: networkId
         )
         modelContext.insert(newLoc)
-        newLoc.card = card
+        card.locations = (card.locations ?? []) + [newLoc]
     }
 
     private func applyAsPrimary(_ location: NetworkLocationWithDistance) {
