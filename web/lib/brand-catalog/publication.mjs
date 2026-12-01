@@ -6,7 +6,7 @@ export const maxBrands = 500;
 
 export function makePublication(input) {
   const { rows, ...options } = input;
-  if (options.profile !== 'cardoncue' || !['NL', 'US'].includes(options.market) ||
+  if (options.profile !== 'cardoncue' || !['NL', 'GLOBAL'].includes(options.market) ||
       !Array.isArray(rows) || rows.length > maxBrands) throw new TypeError('unsupported publication');
   for (const row of rows) {
     if (!Array.isArray(row.aliases) || row.aliases.length > 50) throw new TypeError('too many aliases');

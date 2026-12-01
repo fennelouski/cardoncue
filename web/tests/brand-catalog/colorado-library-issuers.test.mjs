@@ -8,7 +8,7 @@ const load = name => JSON.parse(readFileSync(new URL('../../data/brand-catalog/'
 const seed = load('issuer-seed-colorado-libraries-2026-11-30.json');
 const usSeed = load('issuer-seed-us-2026-11-30.json');
 const id = i => '00000000-0000-0000-0000-' + String(i + 1).padStart(12, '0'); // Synthetic test IDs only.
-const options = { market: 'US', profile: 'cardoncue', reviewedOn: seed.reviewedOn, manifestRevision: 1 };
+const options = { market: 'GLOBAL', profile: 'cardoncue', reviewedOn: seed.reviewedOn, manifestRevision: 1 };
 const canonical = seed.issuers.map((row, i) => ({ id: id(i), display_name: row.displayName, verified: true }));
 const approved = seed.issuers.map((row, i) => ({
   id: id(i), aliases: row.aliases.map(label => ({label, market: 'US'})),
@@ -28,9 +28,9 @@ test('Colorado issuers are distinct verified-source staging fixtures without ass
     assert.equal(new URL(row.programURL).protocol, 'https:');
   }
 });
-test('US fixture preserves qualified matches without introducing country-wide ambiguous aliases', () => {
+test('Shared catalog keeps Colorado matches qualified without introducing ambiguous aliases', () => {
   const { manifest, snapshotBody } = makePublication({ ...options, rows: normalizeReviewedExport(canonical, approved) });
-  assert.match(manifest.artifactPath, /\/cardoncue\/US\//);
+  assert.match(manifest.artifactPath, /\/cardoncue\/GLOBAL\//);
   const rows = JSON.parse(snapshotBody).brands;
   const aliases = new Map(rows.flatMap(row => row.aliases.map(a => [a.label, row])));
   const lookup = key => aliases.get(normalizeBrandAlias(key));
