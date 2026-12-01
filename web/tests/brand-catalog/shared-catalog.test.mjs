@@ -49,3 +49,20 @@ test('canonical source performs one bounded read through the existing registry c
   await assert.rejects(readCanonicalBrands(query, [overlays[0], overlays[0]]), /duplicate/);
   assert.equal(calls.length, 1);
 });
+
+test('issuer lookup uses exact identities and exposes no stored logo URL or contact data', async () => {
+  const { findCanonicalBrandCandidates } = await import('../../lib/brand-catalog/canonical-registry.mjs');
+  const calls = [];
+  const query = async (...args) => {
+    calls.push(args);
+    return { rows: [{ id: a.id, display_name: a.display_name, website: 'https://example.org/private?secret=never',
+      verified: false, has_logo: true }] };
+  };
+  assert.deepEqual(await findCanonicalBrandCandidates(query, ['  Example (NL) ', 'example (nl)']), [
+    { id: a.id, displayName: a.display_name, domain: 'example.org', verified: false, hasRegisteredLogo: true },
+  ]);
+  assert.deepEqual(calls[0][1], [['example (nl)']]);
+  assert.match(calls[0][0], /name = ANY\(\$1::text\[\]\).*LIMIT 41/s);
+  await assert.rejects(findCanonicalBrandCandidates(query, []), /1 to 40/);
+  assert.equal(calls.length, 1);
+});

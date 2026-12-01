@@ -1,9 +1,10 @@
 /** @jest-environment node */
-import { pool } from '@/lib/db';
+import { getCanonicalRegistryPool } from '@/lib/brand-catalog/registry-pool.mjs';
 import { GET, PATCH } from '@/app/api/internal/website-brands/route';
 
-jest.mock('@/lib/db', () => ({ pool: { query: jest.fn() } }));
-const query = pool.query as jest.Mock;
+jest.mock('@/lib/brand-catalog/registry-pool.mjs', () => ({ getCanonicalRegistryPool: jest.fn() }));
+const query = jest.fn();
+(getCanonicalRegistryPool as jest.Mock).mockReturnValue({ query });
 const key = 'ab'.repeat(32);
 const id = '00000000-0000-4000-8000-000000000001';
 const endpoint = 'https://cardoncue.nathanfennel.com/api/internal/website-brands';

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { pool } from '@/lib/db';
+import { getCanonicalRegistryPool } from '@/lib/brand-catalog/registry-pool.mjs';
 import { isWebsiteBrandRequest, parseWebsiteBrandEdit } from '@/lib/websiteBrandBridge';
 
 export const runtime = 'nodejs';
@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   const search = searchParams.get('search') ?? '';
   if (!Number.isSafeInteger(offset) || offset < 0 || offset > 100000 || search.length > 150) return json({ error: 'Invalid search' }, 400);
   try {
-    const result = await pool.query(
+    const result = await getCanonicalRegistryPool().query(
       `SELECT id, name, display_name AS "displayName", website, description, category
        FROM brands
        WHERE strpos(lower(display_name), lower($1)) > 0 OR strpos(lower(name), lower($1)) > 0 OR $1 = ''
@@ -39,7 +39,7 @@ export async function PATCH(req: Request) {
   const edit = parseWebsiteBrandEdit(body);
   if (!edit) return json({ error: 'Invalid brand update' }, 400);
   try {
-    const result = await pool.query(
+    const result = await getCanonicalRegistryPool().query(
       `UPDATE brands SET display_name = $2, website = $3, description = $4, category = $5
        WHERE id = $1 RETURNING id`,
       [edit.id, edit.displayName, edit.website, edit.description, edit.category]

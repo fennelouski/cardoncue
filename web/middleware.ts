@@ -1,6 +1,10 @@
 import { authMiddleware } from '@clerk/nextjs/server'
 
 export default authMiddleware({
+  beforeAuth(req) {
+    // The bridge verifies its own service credential before any registry access.
+    if (req.nextUrl.pathname === '/api/internal/website-brands') return false;
+  },
   publicRoutes: [
     '/',
     '/features',
@@ -20,8 +24,6 @@ export default authMiddleware({
     '/api/v1/networks/(.*)',
     '/api/v1/region-refresh',
     '/api/contact',
-    // Dedicated server-to-server authentication; no browser session is accepted.
-    '/api/internal/website-brands',
     '/api/android-request',
   ],
 })
