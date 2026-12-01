@@ -42,6 +42,13 @@ struct CatalogWireChecks {
         precondition(CardCueBrandStyle.match("Owner’s Louisville Library")?.glyph == "book.closed.fill")
         precondition(CardCueBrandStyle.match("Other Louisville Library Chapter 123") == nil)
         precondition(CardCueBrandStyle.match("Elitch Gardens Unknown Card") == nil)
+        precondition(CardCueCatalogWire.manifestPath == "/api/catalog/v1/manifests/global.json")
+        precondition(fixture.market == "GLOBAL")
+        precondition(accepted?.style("Colorado Fixture Market")?.reviewedAsset?.url.hasSuffix("/example-1.png") == true)
+        precondition(accepted?.style("Shared Label") == nil)
+        let old = try decoder.decode(CardCueCatalogWire.Manifest.self, from: load("old.manifest.json"))
+        let oldBytes = try load("old.snapshot.json")
+        precondition(CardCueCatalogWire.read(old, bytes: oldBytes) == nil)
         print("PASS server-generated fixture + baseline decoded, strict matching, styling, tamper/size rejection, offline fallback")
     }
 }

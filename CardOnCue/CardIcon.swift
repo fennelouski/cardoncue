@@ -260,7 +260,8 @@ struct CardCueMerchantGlyph: View {
 /// Consumes public, versioned catalog data. No per-card network requests, no assets
 /// downloaded on sight, and no access to CloudKit, personal cards, or contacts.
 enum CardCueCatalogWire {
-    static let manifestPath = "/api/catalog/v1/manifest.json"
+    static let manifestPath = "/api/catalog/v1/manifests/global.json"
+    static let catalogScope = "GLOBAL"
     static let maxSize = 512 * 1024
     static let origin = URL(string: "https://cardoncue.nathanfennel.com")!
 
@@ -277,10 +278,10 @@ enum CardCueCatalogWire {
 
         var isValid: Bool {
             let hex = CharacterSet(charactersIn: "abcdef0123456789")
-            return schemaVersion == 1 && revision > 0 && market == "NL" && profile == "cardoncue"
+            return schemaVersion == 1 && revision > 0 && market == CardCueCatalogWire.catalogScope && profile == "cardoncue"
                 && (1...CardCueCatalogWire.maxSize).contains(size)
                 && sha256.utf8.count == 64 && sha256.unicodeScalars.allSatisfy(hex.contains)
-                && artifactPath == "/api/catalog/v1/snapshots/cardoncue/NL/\(sha256).json"
+                && artifactPath == "/api/catalog/v1/snapshots/cardoncue/\(CardCueCatalogWire.catalogScope)/\(sha256).json"
                 && etag == "\"\(sha256)\""
         }
     }
@@ -338,12 +339,11 @@ enum CardCueCatalogWire {
     }
 
     struct Index {
-        let scoped: [String: Brand]
-        let global: [String: Brand]
+        let brandsByAlias: [String: Brand]
 
         func style(_ name: String) -> CardCueBrandStyle? {
             let key = CardCueCatalogWire.normalized(name)
-            guard let brand = scoped[key] ?? global[key] else { return nil }
+            guard let brand = brandsByAlias[key] else { return nil }
             let appearance = brand.appearance
             let fallback = CardCueBrandStyle.match(brand.displayName)
             let accent = appearance?.accent.flatMap { UInt32($0.background.dropFirst(), radix: 16) }
@@ -379,8 +379,7 @@ enum CardCueCatalogWire {
               decoded.market == manifest.market, decoded.profile == manifest.profile,
               decoded.brands.count <= 4_000 else { return nil }
         var ids: Set<UUID> = []
-        var scoped: [String: Brand] = [:]
-        var global: [String: Brand] = [:]
+        var brandsByAlias: [String: Brand] = [:]
         for row in decoded.brands {
             guard let id = UUID(uuidString: row.id), ids.insert(id).inserted,
                   !row.displayName.isEmpty, row.displayName.count <= 100, row.aliases.count <= 100 else { return nil }
@@ -392,16 +391,15 @@ enum CardCueCatalogWire {
             for alias in row.aliases {
                 let key = normalized(alias.label)
                 guard !key.isEmpty, key.count <= 100 else { return nil }
-                if alias.market == manifest.market {
-                    guard scoped[key]?.id == nil || scoped[key]?.id == row.id else { return nil }
-                    scoped[key] = row
-                } else if alias.market == nil {
-                    guard global[key]?.id == nil || global[key]?.id == row.id else { return nil }
-                    global[key] = row
-                } else { return nil }
+                // Geography is provenance, not a filter on the device's location.
+                if let country = alias.market {
+                    guard country.range(of: #"^[A-Z]{2}$"#, options: .regularExpression) != nil else { return nil }
+                }
+                guard brandsByAlias[key]?.id == nil || brandsByAlias[key]?.id == row.id else { return nil }
+                brandsByAlias[key] = row
             }
         }
-        return Index(scoped: scoped, global: global)
+        return Index(brandsByAlias: brandsByAlias)
     }
 
     static func normalized(_ value: String) -> String {
@@ -418,8 +416,8 @@ private final class CueCatalogNoRedirects: NSObject, URLSessionTaskDelegate {
 @MainActor
 final class CardCueBrandCatalog: ObservableObject {
     static let shared = CardCueBrandCatalog()
-    private static let storageKey = "CardCueBrandCatalog.validated.v1.NL"
-    private static let attemptKey = "CardCueBrandCatalog.lastAttempt.v1.NL"
+    private static let storageKey = "CardCueBrandCatalog.validated.v1.GLOBAL"
+    private static let attemptKey = "CardCueBrandCatalog.lastAttempt.v1.GLOBAL"
 
     private struct Cache: Codable {
         let manifest: CardCueCatalogWire.Manifest
