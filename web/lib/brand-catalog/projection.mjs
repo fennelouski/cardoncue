@@ -69,13 +69,14 @@ function asset(value, options) {
 export function projectBrandCatalog(rows, options) {
   only(options, ['market', 'profile', 'reviewedOn', 'manifestRevision', 'rollbackOf'], 'projection options');
   const { market, profile, reviewedOn, manifestRevision, rollbackOf } = options;
-  check(typeof market === 'string' && /^[A-Z]{2}$/.test(market), 'invalid market');
+  check(typeof market === 'string' && (market === 'GLOBAL' || /^[A-Z]{2}$/.test(market)), 'invalid market');
   check(typeof profile === 'string' && /^[a-z][a-z0-9-]{0,49}$/.test(profile), 'invalid profile');
   date(reviewedOn);
   check(Number.isSafeInteger(manifestRevision) && manifestRevision > 0, 'invalid manifest revision');
   if (rollbackOf !== undefined) check(Number.isSafeInteger(rollbackOf) && rollbackOf > 0 && rollbackOf < manifestRevision, 'invalid rollback revision');
   const ids = new Set();
   const owners = new Map();
+  const sharedOwners = new Map();
   const brands = rows.map(row => {
     only(row, ['id', 'displayName', 'domain', 'aliases', 'appearance', 'asset'], 'brand');
     check(typeof row.id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(row.id) && !ids.has(row.id), 'invalid or duplicate canonical ID');
@@ -92,20 +93,30 @@ export function projectBrandCatalog(rows, options) {
       only(record, ['label', 'market'], 'alias');
       check(record.market === null || (typeof record.market === 'string' && /^[A-Z]{2}$/.test(record.market)), 'invalid alias market');
       const key = normalizeBrandAlias(label(record.label));
-      if (record.market !== null && record.market !== market) continue;
+      if (market !== 'GLOBAL' && record.market !== null && record.market !== market) continue;
       aliases.add(JSON.stringify({ label: key, market: record.market }));
     }
-    aliases.add(JSON.stringify({ label: normalizeBrandAlias(displayName), market }));
+    aliases.add(JSON.stringify({ label: normalizeBrandAlias(displayName), market: market === 'GLOBAL' ? null : market }));
     result.aliases = [...aliases].sort(sorted).map(value => JSON.parse(value));
     for (const alias of result.aliases) {
-      const key = JSON.stringify(alias);
-      check(!owners.has(key) || owners.get(key) === row.id, 'ambiguous public alias');
-      owners.set(key, row.id);
+      if (market === 'GLOBAL') {
+        const ids = sharedOwners.get(alias.label) ?? new Set();
+        ids.add(row.id);
+        sharedOwners.set(alias.label, ids);
+      } else {
+        const key = JSON.stringify(alias);
+        check(!owners.has(key) || owners.get(key) === row.id, 'ambiguous public alias');
+        owners.set(key, row.id);
+      }
     }
     if ('appearance' in row) result.appearance = appearance(row.appearance);
     if ('asset' in row) result.asset = asset(row.asset, options);
     return result;
   }).sort((a, b) => sorted(a.id, b.id));
+  if (market === 'GLOBAL') {
+    // Without an issuer-qualified label, two UUIDs must never compete for one match.
+    for (const row of brands) row.aliases = row.aliases.filter(alias => sharedOwners.get(alias.label)?.size === 1);
+  }
   const bytes = Buffer.from(JSON.stringify({ schemaVersion: 1, market, profile, brands }) + '\n');
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   const manifest = {

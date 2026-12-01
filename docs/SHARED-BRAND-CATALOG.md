@@ -75,3 +75,24 @@ fetch each current asset path with the same unauthenticated HTTPS request the
 app uses, verify no redirect, supported image content type, digest, real image
 decode and mobile-size appearance. The checked-in registry stays empty pending
 eligible assets. No catalog/DB mutation is implied by adding the serving route.
+
+## One catalog, not one per country
+
+The current reader uses /api/catalog/v1/manifests/global.json on the same
+CardOnCue backend, with a single public GLOBAL snapshot for Dutch, US and future
+verified issuers. Country on a reviewed alias is provenance only. Colliding
+unqualified names are omitted from the alias index; use specific approved issuer
+labels. Devices do not send their location, card identity, or account to lookup
+brands. Only artwork approved for the full shared audience is eligible to be
+served by this snapshot; unpublished or expired files remain unavailable.
+
+CardOnCue's existing Postgres brands table is the sole identity registry. The
+website admin's bridge manages those same canonical IDs; it does not create a
+separate catalog. The new read-only prepare-shared-brand-catalog.mjs script uses
+the same POSTGRES_URL configuration and one bounded, parameterized query over
+verified exact IDs. It prepares a public release artifact only, with no private
+fields, database writes or publication. This artifact is a delivery/cache format,
+not a separately editable database. The historical NL endpoint is a frozen
+compatibility response for older installed builds. Do not add a separate US
+feed/database, seed records by hand in output, or merge private iCloud wallets.
+Real data still requires reviewed canonical matches and approved source assets.
