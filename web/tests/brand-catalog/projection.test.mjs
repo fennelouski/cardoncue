@@ -13,7 +13,8 @@ const rows = [
 ];
 const options = { profile: 'cardoncue', market: 'NL', reviewedOn: '2026-11-30', manifestRevision: 1 };
 const logo = {
-  url: 'https://cdn.example.com/logo.png', sourceURL: 'https://example.com/media',
+  url: `https://cardoncue.nathanfennel.com/api/catalog/v1/assets/${'a'.repeat(64)}.png`,
+  sourceURL: 'https://example.com/media',
   rights: 'approved', checkedOn: '2026-11-25', expiresOn: '2027-01-01', markets: ['NL'], profiles: ['cardoncue']
 };
 
@@ -45,7 +46,18 @@ test('logo requires current rights and no credential-bearing URL', () => {
   assert.throws(() => publish({ ...logo, rights: 'unapproved' }), /rights/);
   assert.throws(() => publish({ ...logo, profiles: ['other-app'] }), /rights/);
   assert.throws(() => publish({ ...logo, url: logo.url + '?token=private' }), /invalid asset URL/);
+  assert.throws(() => publish({ ...logo, url: 'https://cdn.example.com/logo.png' }), /invalid asset URL/);
+  assert.throws(() => publish({ ...logo, url: logo.url.replace('.png', '.svg') }), /invalid asset URL/);
   assert.throws(() => publish({ ...logo, sourceURL: 'http://example.com/media' }), /invalid asset URL/);
+});
+
+test('app appearance profiles validate public fields and aliases independently of canonical rows', () => {
+  const profile = { id: 'example-market', displayName: 'Example Market', aliases: [], appearance: { glyphRole: 'grocery-cart' } };
+  const publish = appearanceProfiles => projectBrandCatalog(rows, { ...options, appearanceProfiles });
+  assert.equal(JSON.parse(publish([profile]).bytes).appearanceProfiles[0].id, 'example-market');
+  assert.throws(() => publish([{ ...profile, domain: 'example.com' }]), /unexpected field/);
+  assert.throws(() => publish([{ ...profile, id: 'different-style' }, profile]), /ambiguous public alias/);
+  assert.throws(() => publish([profile, profile]), /duplicate appearance profile ID/);
 });
 
 test('styling tokens do not claim brand fonts and require legible normal text', () => {

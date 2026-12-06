@@ -5,12 +5,12 @@ struct ScannedCardReviewView: View {
     @Environment(\.onCueCardSaved) private var onCueCardSaved
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.apiClient) private var apiClient
 
     let barcodeNumber: String
     let barcodeType: BarcodeType
     let capturedImage: UIImage? // Optional captured card image
     let barcodeBoundingBox: CGRect? // Optional barcode region from detection
+    var initialAnalysis: CardScanAnalysis? = nil
     var reviewProgressLabel: String? = nil
     var dismissesOnSave: Bool = true
 
@@ -44,7 +44,8 @@ struct ScannedCardReviewView: View {
 
     // OCR state
     @State private var isPerformingOCR: Bool = false
-    @State private var parsedCardData: ParsedCardData?
+    @State private var scanAnalysis: CardScanAnalysis?
+    @State private var suggestedCardName: String?
 
     // Icon extraction state
     @State private var showingIconCrop: Bool = false
@@ -66,11 +67,6 @@ struct ScannedCardReviewView: View {
     @State private var cardType: String = ""
     @State private var isPinAutoPopulated = false
     @State private var isCardTypeAutoPopulated = false
-
-    // Template matching state
-    @State private var isMatchingTemplate: Bool = false
-    @State private var matchedTemplate: CardTemplateMatchResponse.CardTemplate?
-    @State private var discoveredBrand: GiftCardBrandResponse?
 
     private let keychainService = KeychainService()
     private let imageProcessor = CardImageProcessor.shared
@@ -156,7 +152,7 @@ struct ScannedCardReviewView: View {
                                     .autocapitalization(.words)
                                     .onChange(of: personName) { oldValue, newValue in
                                         // Clear auto-population flag if user manually edits
-                                        if isPersonNameAutoPopulated && newValue != parsedCardData?.personName {
+                                        if isPersonNameAutoPopulated && newValue != scanAnalysis?.parsed.personName {
                                             isPersonNameAutoPopulated = false
                                         }
                                     }
@@ -487,9 +483,13 @@ struct ScannedCardReviewView: View {
                 // Process image when view appears
                 if let image = capturedImage {
                     processImage(image)
-                    performOCR(image)
-                    // Card capture and OCR stay on device. Do not send the
-                    // captured card's identifiers for automatic matching.
+                    if scanAnalysis == nil {
+                        if let initialAnalysis {
+                            applyScanAnalysis(initialAnalysis)
+                        } else if !isPerformingOCR {
+                            performOCR(image)
+                        }
+                    }
                 }
             }
         }
@@ -544,247 +544,84 @@ struct ScannedCardReviewView: View {
         }
     }
 
-    /// Perform OCR on the card image to extract person name and location
     private func performOCR(_ image: UIImage) {
         isPerformingOCR = true
 
         Task {
-            do {
-                // Extract text using VisionOCRService
-                let ocrResult = try await VisionOCRService.shared.analyzeCardImage(image)
+            defer { isPerformingOCR = false }
 
-                // Parse the extracted text
-                let parsed = await CardDataParser.shared.parseFromVisionOCR(
-                    ocrResult,
-                    userLocation: nil // Could pass user location here if available
-                )
+            guard let result = try? await VisionOCRService.shared.analyzeCardImage(
+                image,
+                includeBarcodes: barcodeBoundingBox == nil
+            ) else { return }
 
-                // Detect contact information segments
-                let segments = OCRSegmentDetector.shared.detectSegments(from: ocrResult, parsedData: parsed)
-
-                await MainActor.run {
-                    parsedCardData = parsed
-
-                    // Auto-populate contact information
-                    if let phone = segments.first(where: { $0.type == .phoneNumber })?.value {
-                        phoneNumber = phone
-                        isPhoneAutoPopulated = true
-                    }
-
-                    if let email = segments.first(where: { $0.type == .email })?.value {
-                        emailAddress = email
-                        isEmailAutoPopulated = true
-                    }
-
-                    if let website = segments.first(where: { $0.type == .website })?.value {
-                        websiteURL = website
-                        isWebsiteAutoPopulated = true
-                    }
-
-                    // Auto-populate PIN
-                    if let pin = segments.first(where: { $0.type == .pin })?.value {
-                        pinCode = pin
-                        isPinAutoPopulated = true
-                    }
-
-                    // Auto-populate card type (Apple Intelligence tier wins over the regex segment)
-                    if let type = parsed.membershipLevel ?? segments.first(where: { $0.type == .cardType })?.value {
-                        cardType = type
-                        isCardTypeAutoPopulated = true
-                    }
-
-                    // Expiry date read by Apple Intelligence
-                    if let expiry = parsed.expirationDate, !hasExpiryDate {
-                        expiryDate = expiry
-                        hasExpiryDate = true
-                    }
-
-                    // Auto-populate person name if confidence > 0.7
-                    if let name = parsed.personName,
-                       let confidence = parsed.personNameConfidence,
-                       confidence > 0.7,
-                       !name.isEmpty {
-                        personName = name
-                        isPersonNameAutoPopulated = true
-                    }
-
-                    // Auto-populate location from first suggested location
-                    if let firstLocation = parsed.suggestedLocations.first {
-                        locationName = firstLocation.name
-                        isLocationAutoPopulated = true
-                    }
-
-                    // Auto-suggest card name if not already set
-                    if cardName.isEmpty {
-                        // Priority 1: Use extracted brand/merchant name from OCR
-                        if let extractedName = parsed.cardName, !extractedName.isEmpty {
-                            cardName = extractedName
-                            // Append card type if available
-                            if !cardType.isEmpty {
-                                cardName = "\(extractedName) \(cardType)"
-                            }
-                        }
-                        // Priority 2: Build from person name + location
-                        else if !personName.isEmpty && !locationName.isEmpty {
-                            let firstName = personName.components(separatedBy: " ").first ?? personName
-                            cardName = "\(firstName)'s \(locationName)"
-                        }
-                        // Priority 3: Use location name only
-                        else if !locationName.isEmpty {
-                            cardName = locationName
-                        }
-                        // Priority 4: Use person name + "Card" as fallback
-                        else if !personName.isEmpty {
-                            cardName = "\(personName)'s Card"
-                        }
-                    }
-
-                    isPerformingOCR = false
-                }
-            } catch {
-                // Silently fail - user can still manually enter information
-                await MainActor.run {
-                    isPerformingOCR = false
-                }
-            }
+            let analysis = await CardDataParser.shared.parseFromVisionOCR(
+                result,
+                barcodePayload: barcodeBoundingBox == nil ? barcodeNumber : nil
+            )
+            applyScanAnalysis(analysis)
         }
     }
 
-    private func performTemplateMatching(_ image: UIImage) {
-        guard let apiClient = apiClient else {
-            print("⚠️ API client not available for template matching")
-            return
+    private func applyScanAnalysis(_ analysis: CardScanAnalysis) {
+        scanAnalysis = analysis
+        let parsed = analysis.parsed
+        let segments = analysis.ocrData.segments
+
+        if phoneNumber.isEmpty, let phone = segments.first(where: { $0.type == .phoneNumber })?.value {
+            phoneNumber = phone
+            isPhoneAutoPopulated = true
         }
 
-        isMatchingTemplate = true
-
-        Task {
-            do {
-                // Generate image hash (perceptual hash)
-                let imageHash = generateImageHash(from: image)
-
-                // Extract OCR text for signature (we'll wait a bit for OCR to complete)
-                try? await Task.sleep(nanoseconds: 500_000_000) // Wait 0.5s for OCR
-                let textSignature = parsedCardData?.rawText
-                    .joined(separator: " ")
-                    .components(separatedBy: .whitespacesAndNewlines)
-                    .filter { !$0.isEmpty }
-                    .joined(separator: " ")
-                    .lowercased()
-
-                // Try template matching
-                let matchResponse = try await apiClient.matchCardTemplate(
-                    imageHash: imageHash,
-                    textSignature: textSignature,
-                    limit: 5
-                )
-
-                await MainActor.run {
-                    if let bestMatch = matchResponse.matches.first, bestMatch.confidenceScore > 0.6 {
-                        matchedTemplate = bestMatch
-
-                        // Auto-populate form with template data
-                        if cardName.isEmpty {
-                            cardName = bestMatch.cardName
-                        }
-
-                        if let locName = bestMatch.locationName, !locName.isEmpty {
-                            locationName = locName
-                            isLocationAutoPopulated = true
-                        }
-
-                        if let locAddress = bestMatch.locationAddress {
-                            locationAddress = locAddress
-                        }
-
-                        if let lat = bestMatch.locationLat, let lng = bestMatch.locationLng {
-                            locationLatitude = lat
-                            locationLongitude = lng
-                        }
-
-                        if let cardTypeFromTemplate = bestMatch.cardType {
-                            cardType = cardTypeFromTemplate
-                            isCardTypeAutoPopulated = true
-                        }
-
-                        print("✅ Matched template: \(bestMatch.cardName) (confidence: \(bestMatch.confidenceScore))")
-                    }
-
-                    isMatchingTemplate = false
-                }
-
-                // If it looks like a gift card, try brand discovery
-                if barcodeType == .code128 || barcodeType == .code39 || barcodeType == .ean13 {
-                    tryGiftCardBrandDiscovery()
-                }
-
-            } catch {
-                print("⚠️ Template matching failed: \(error)")
-                await MainActor.run {
-                    isMatchingTemplate = false
-                }
-            }
-        }
-    }
-
-    private func tryGiftCardBrandDiscovery() {
-        guard let apiClient = apiClient else { return }
-
-        Task {
-            do {
-                let response = try await apiClient.discoverGiftCardBrand(
-                    cardName: cardName.isEmpty ? "Gift Card" : cardName,
-                    barcode: barcodeNumber,
-                    metadata: nil
-                )
-
-                await MainActor.run {
-                    discoveredBrand = response
-
-                    // Update card name if brand discovered
-                    if cardName.isEmpty || cardName == "Gift Card" {
-                        cardName = response.brand.name
-                    }
-
-                    print("✅ Discovered gift card brand: \(response.brand.name)")
-                    print("   Accepted at: \(response.acceptedNetworks.map { $0.networkName }.joined(separator: ", "))")
-                }
-            } catch {
-                // Silently fail - not all cards are gift cards
-                print("ℹ️ Gift card discovery did not find a match")
-            }
-        }
-    }
-
-    private func generateImageHash(from image: UIImage) -> String {
-        // Simple image hashing - in production, use a proper perceptual hash algorithm
-        // For now, we'll create a hash based on resized grayscale image
-        guard let cgImage = image.cgImage else { return "" }
-
-        // Resize to 8x8
-        let size = CGSize(width: 8, height: 8)
-        UIGraphicsBeginImageContext(size)
-        UIImage(cgImage: cgImage).draw(in: CGRect(origin: .zero, size: size))
-        guard let resized = UIGraphicsGetImageFromCurrentImageContext() else {
-            UIGraphicsEndImageContext()
-            return ""
-        }
-        UIGraphicsEndImageContext()
-
-        // Convert to grayscale and generate hash
-        guard let pixelData = resized.cgImage?.dataProvider?.data,
-              let data = CFDataGetBytePtr(pixelData) else {
-            return ""
+        if emailAddress.isEmpty, let email = segments.first(where: { $0.type == .email })?.value {
+            emailAddress = email
+            isEmailAutoPopulated = true
         }
 
-        var hashString = ""
-        for i in 0..<64 {
-            let pixelIndex = i * 4 // RGBA
-            let gray = data[pixelIndex]
-            hashString += String(format: "%02x", gray)
+        if websiteURL.isEmpty, let website = segments.first(where: { $0.type == .website })?.value {
+            websiteURL = website
+            isWebsiteAutoPopulated = true
         }
 
-        return hashString
+        if pinCode.isEmpty, let pin = segments.first(where: { $0.type == .pin })?.value {
+            pinCode = pin
+            isPinAutoPopulated = true
+        }
+
+        if cardType.isEmpty,
+           let type = parsed.membershipLevel ?? segments.first(where: { $0.type == .cardType })?.value {
+            cardType = type
+            isCardTypeAutoPopulated = true
+        }
+
+        if let expiry = parsed.expirationDate, !hasExpiryDate {
+            expiryDate = expiry
+            hasExpiryDate = true
+        }
+
+        if personName.isEmpty, let name = parsed.personName,
+           let confidence = parsed.personNameConfidence, confidence > 0.7 {
+            personName = name
+            isPersonNameAutoPopulated = true
+        }
+
+        if locationName.isEmpty, let firstLocation = parsed.suggestedLocations.first {
+            locationName = firstLocation.name
+            isLocationAutoPopulated = true
+        }
+
+        guard cardName.isEmpty else { return }
+        if let name = parsed.cardName, !name.isEmpty {
+            cardName = cardType.isEmpty ? name : "\(name) \(cardType)"
+            suggestedCardName = cardName
+        } else if !personName.isEmpty && !locationName.isEmpty {
+            let firstName = personName.components(separatedBy: " ").first ?? personName
+            cardName = "\(firstName)'s \(locationName)"
+        } else if !locationName.isEmpty {
+            cardName = locationName
+        } else if !personName.isEmpty {
+            cardName = "\(personName)'s Card"
+        }
     }
 
     private var isFormValid: Bool {
@@ -818,30 +655,7 @@ struct ScannedCardReviewView: View {
                 let merchantNetworkIDs = AlbertHeijnDirectory.matches(trimmedCardName)
                     ? [AlbertHeijnDirectory.networkID] : []
                 let trimmedLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
-
-                // Perform OCR first to get website URL and other data
-                var websiteUrl: String?
-                var ocrDataToSave: OCRData?
-
-                if let imageToAnalyze = processedImage?.processed ?? processedImage?.original {
-                    do {
-                        let ocrResult = try await VisionOCRService.shared.analyzeCardImage(imageToAnalyze)
-                        let segments = OCRSegmentDetector.shared.detectSegments(from: ocrResult, parsedData: parsedCardData)
-
-                        ocrDataToSave = OCRData(
-                            fullText: ocrResult.allText,
-                            segments: segments,
-                            confidence: ocrResult.confidence
-                        )
-
-                        // Extract website URL from segments
-                        websiteUrl = segments.first { $0.type == .website }?.value
-                    } catch {
-                        print("Failed to perform OCR during save: \(error)")
-                    }
-                }
-
-                // Smart icon extraction via unified resolver
+                let trimmedWebsite = websiteURL.trimmingCharacters(in: .whitespacesAndNewlines)
                 let cachedLocationIcon: CardIcon? = {
                     guard !trimmedLocationName.isEmpty,
                           let cachedLocation = LocationCacheService.shared.findMatches(
@@ -855,16 +669,6 @@ struct ScannedCardReviewView: View {
                     return cachedLocation.cardIcon
                 }()
 
-                let cardIcon = await MembershipIconResolver.shared.resolveIcon(
-                    cardName: trimmedCardName,
-                    locationName: trimmedLocationName.isEmpty ? nil : trimmedLocationName,
-                    websiteUrl: websiteUrl,
-                    existingIcon: extractedIcon,
-                    cachedLocationIcon: cachedLocationIcon,
-                    modelContext: modelContext,
-                    allowRemoteLookup: false
-                )
-
                 // Create card with encrypted payload
                 let card = try CardModel.createWithEncryptedPayload(
                     userId: AppUser.id,
@@ -875,12 +679,8 @@ struct ScannedCardReviewView: View {
                     tags: tagArray,
                     networkIds: merchantNetworkIDs,
                     validTo: hasExpiryDate ? expiryDate : nil,
-                    oneTime: isOneTime,
-                    iconName: cardIcon.type == .sfSymbol ? cardIcon.value : "creditcard.fill"
+                    oneTime: isOneTime
                 )
-
-                // Set icon using extracted/fetched icon
-                card.setIcon(cardIcon)
 
                 // Save person name if provided
                 let trimmedPersonName = personName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -905,47 +705,64 @@ struct ScannedCardReviewView: View {
                     card.locationName = trimmedLocationName
                     card.locationLatitude = locationLatitude
                     card.locationLongitude = locationLongitude
+                }
 
-                    // Save to location cache with business metadata and icon
+                let cardIcon = extractedIcon ?? cachedLocationIcon ?? .sfSymbol((card.categories.first ?? .card).sfSymbol)
+                card.setIcon(cardIcon)
+                if extractedIcon != nil {
+                    card.setMetadata("user", for: "cueIconSource")
+                }
+
+                if !trimmedLocationName.isEmpty {
                     LocationCacheService.shared.saveLocation(
                         name: trimmedLocationName,
                         address: locationAddress,
                         latitude: locationLatitude,
                         longitude: locationLongitude,
                         phoneNumber: phoneNumber.isEmpty ? nil : phoneNumber,
-                        website: websiteURL.isEmpty ? nil : websiteURL,
+                        website: trimmedWebsite.isEmpty ? nil : trimmedWebsite,
                         email: emailAddress.isEmpty ? nil : emailAddress,
-                        icon: cardIcon,  // Save the determined icon to cache
+                        icon: cardIcon,
                         context: modelContext
                     )
                 }
                 
-                // ALWAYS persist the original image, independent of whether
-                // background processing has finished (or succeeded). The user
-                // may tap Save before `processImage` completes, in which case
-                // `processedImage` is still nil but `capturedImage` is not.
-                let originalToSave = capturedImage ?? processedImage?.original
+                if let scanAnalysis {
+                    card.setOCRData(scanAnalysis.ocrData)
+                    if trimmedCardName == suggestedCardName {
+                        card.setMetadata(scanAnalysis.parsed.cardName, for: "cueIssuerName")
+                    }
+                }
+                if !trimmedWebsite.isEmpty {
+                    card.setMetadata(trimmedWebsite, for: "websiteUrl")
+                }
+                card.barcodeBoundingBox = barcodeBoundingBox ?? scanAnalysis?.barcodeBoundingBox
+
+                // Keep the original even when background image enhancement is still running.
+                let processed = processedImage
+                let keepEnhancement = useProcessedImage
+                let originalToSave = capturedImage ?? processed?.original
                 if let original = originalToSave {
-                    if let originalURL = try? imageStorage.saveImage(
+                    if let originalURL = try? await imageStorage.saveImage(
                         original,
                         cardId: card.id,
                         isProcessed: false
                     ) {
-                        card.originalImageURL = originalURL.path
+                        card.originalImageURL = originalURL.lastPathComponent
                     }
                 }
 
                 // Save processed image if available
-                if let processed = processedImage,
+                if let processed,
                    let processedImg = processed.processed,
-                   let processedURL = try? imageStorage.saveImage(
+                   let processedURL = try? await imageStorage.saveImage(
                     processedImg,
                     cardId: card.id,
                     isProcessed: true
                 ) {
-                    card.processedImageURL = processedURL.path
+                    card.processedImageURL = processedURL.lastPathComponent
                     card.processingConfidence = Double(processed.confidence)
-                    card.useProcessedImage = useProcessedImage && processed.isProcessed
+                    card.useProcessedImage = keepEnhancement && processed.isProcessed
 
                     // Save processing metadata
                     if let metadata = processed.processingMetadata {
@@ -956,31 +773,11 @@ struct ScannedCardReviewView: View {
                     card.useProcessedImage = false
                 }
 
-                // Save OCR data if it was extracted (independent of processing)
-                if let ocrData = ocrDataToSave {
-                    card.setOCRData(ocrData)
-
-                    // Save website URL to metadata
-                    if let websiteUrl = websiteUrl {
-                        card.setMetadata(websiteUrl, for: "websiteUrl")
-                    }
-                }
-
-                // Save barcode bounding box for auto-crop fallback
-                if let boundingBox = barcodeBoundingBox {
-                    // Use provided bounding box from scanner
-                    card.barcodeBoundingBox = boundingBox
-                } else if let imageToAnalyze = processedImage?.processed ?? originalToSave {
-                    // Try to detect barcode bounding box from image
-                    if let detected = await BarcodeQualityService.shared.detectBestBarcode(in: imageToAnalyze) {
-                        card.barcodeBoundingBox = detected.boundingBox
-                    }
-                }
-
                 // Save to SwiftData
                 try await MainActor.run {
                     modelContext.insert(card)
                     guard PersistenceHelper.save(modelContext, label: "ScannedCardReviewView.saveCard") else {
+                        imageStorage.deleteImages(for: card.id)
                         modelContext.delete(card)
                         throw CardCueSaveError()
                     }

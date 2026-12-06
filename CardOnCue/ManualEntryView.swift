@@ -247,7 +247,6 @@ struct ManualEntryView: View {
                     .map { $0.trimmingCharacters(in: .whitespaces) }
                     .filter { !$0.isEmpty }
 
-                // Automatically assign icon based on card name and location
                 let trimmedCardName = cardName.trimmingCharacters(in: .whitespacesAndNewlines)
                 let trimmedLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
 
@@ -264,16 +263,6 @@ struct ManualEntryView: View {
                     return cachedLocation.cardIcon
                 }()
 
-                let autoIcon = await MembershipIconResolver.shared.resolveIcon(
-                    cardName: trimmedCardName,
-                    locationName: trimmedLocationName.isEmpty ? nil : trimmedLocationName,
-                    cachedLocationIcon: cachedLocationIcon,
-                    modelContext: modelContext
-                )
-
-                // Extract iconName for backward compatibility with CardModel
-                let iconName = autoIcon.type == .sfSymbol ? autoIcon.value : "creditcard.fill"
-
                 // Create card with encrypted payload
                 let card = try CardModel.createWithEncryptedPayload(
                     userId: AppUser.id,
@@ -283,12 +272,8 @@ struct ManualEntryView: View {
                     masterKey: key,
                     tags: tagArray,
                     validTo: hasExpiryDate ? expiryDate : nil,
-                    oneTime: isOneTime,
-                    iconName: iconName
+                    oneTime: isOneTime
                 )
-
-                // Set icon using new system
-                card.setIcon(autoIcon)
 
                 // Save person name if provided
                 let trimmedPersonName = personName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -301,14 +286,18 @@ struct ManualEntryView: View {
                     card.locationName = trimmedLocationName
                     card.locationLatitude = locationLatitude
                     card.locationLongitude = locationLongitude
+                }
 
-                    // Save to location cache with icon and available metadata
+                let autoIcon = cachedLocationIcon ?? .sfSymbol((card.categories.first ?? .card).sfSymbol)
+                card.setIcon(autoIcon)
+
+                if !trimmedLocationName.isEmpty {
                     LocationCacheService.shared.saveLocation(
                         name: trimmedLocationName,
                         address: locationAddress,
                         latitude: locationLatitude,
                         longitude: locationLongitude,
-                        icon: autoIcon,  // Save the icon to cache for reuse
+                        icon: autoIcon,
                         context: modelContext
                     )
                 }

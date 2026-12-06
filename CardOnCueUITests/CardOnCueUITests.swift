@@ -90,6 +90,30 @@ final class CardOnCueUITests: XCTestCase {
     }
 
     @MainActor
+    func testNearbyReminderTimingControls() {
+        let app = XCUIApplication()
+        app.launchArguments += ["--qa-cardoncue-motion", "-CardOnCueNearbyRemindersEnabled", "YES", "-AppleLanguages", "(en)"]
+        app.launch()
+        app.buttons["welcome.notNow"].tap()
+        app.buttons["cards.settings"].tap()
+
+        let delay = app.buttons["reminders.delay"]
+        XCTAssertTrue(delay.waitForExistence(timeout: 5))
+        delay.tap()
+        let delayed = app.buttons["30 sec"]
+        XCTAssertTrue(delayed.waitForExistence(timeout: 3))
+        delayed.tap()
+        XCTAssertEqual(delay.value as? String, "30 sec")
+
+        let duration = app.buttons["reminders.duration"]
+        duration.tap()
+        let short = app.buttons["2 min"]
+        XCTAssertTrue(short.waitForExistence(timeout: 3))
+        short.tap()
+        XCTAssertEqual(duration.value as? String, "2 min")
+    }
+
+    @MainActor
     private func attachScreen(_ app: XCUIApplication, _ name: String) {
         let image = XCTAttachment(screenshot: app.screenshot())
         image.name = name

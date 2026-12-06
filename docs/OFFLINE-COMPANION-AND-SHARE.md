@@ -40,18 +40,31 @@ will have that capability. No registration or provisioning change was made.
 
 ## Reminder and branch boundaries
 
-A saved share card does not enable location. Saving private user-provided or explicitly captured foreground
-coordinates is separate and optional; the per-card and app-wide nearby switches
-are opt-in. System-managed local notifications use
-[UNLocationNotificationTrigger](https://developer.apple.com/documentation/usernotifications/unlocationnotificationtrigger)
-with When In Use authorization, without app-managed background tracking or a
-push server. A blocked permission never blocks saving or viewing cards. The
-app schedules up to 20 confirmed pins and combines overlapping branch pins to
-avoid duplicate notifications. Lock-screen text is generic. Actual delivery
-at a location has not been verified on a device. The location pin is
-separate from legacy map places. Neither MapKit search history nor MapKit
-results are inputs to this flow. No shared directory is built from use,
-search, or travel history.
+A saved share card does not enable location. Nearby reminders are opt-in and
+use confirmed private pins or nearby mapped Albert Heijn stores for a
+recognized Bonuskaart. The app watches up to 20 regions and gives a confirmed
+pin precedence over a nearby mapped store. With Always and Precise Location
+access, Core Location can wake the app for arrivals, departures, and
+significant movement. The app uses significant movement to choose nearby
+stores from a bundled extract. Alert scheduling and location matching run
+on the device.
+
+Each arrival creates one generic local notification using the selected delay
+and display duration. Leaving cancels a pending reminder and removes a
+delivered one. iOS can defer expiration cleanup while the app is suspended.
+The next location event or foreground refresh clears expired reminders.
+Actual delivery at a store still needs signed-device verification.
+
+The public `CardOnCue/Resources/albert-heijn-reminder-stores.json` resource
+contains shop coordinates from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+The extract selects supermarket and convenience shop nodes, ways and relations
+in the bounding box `49.49,2.4,54,7.3` by Albert Heijn, Albert Heijn XL and
+Albert Heijn to go brand or name tags, including the Wikidata brand IDs
+`Q1653985`, `Q78163765`, and `Q77971185`. Way and relation coordinates are
+their Overpass centers. Coverage depends on the map snapshot. The public
+merchant directory remains separate from reminder coordinates and private
+pins. MapKit search results and user activity do not populate either dataset.
 
 **Suggest branch locations** is off until explicitly enabled. When foreground
 and eligible, it makes at most one fresh location request in a short session.

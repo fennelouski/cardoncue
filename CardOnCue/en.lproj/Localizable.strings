@@ -87,3 +87,20 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Nearby reminders */
+"Nearby reminders" = "Nearby reminders";
+"Manage Reminder Permissions" = "Manage Reminder Permissions";
+"Reminders" = "Reminders";
+"Show after" = "Show after";
+"On arrival" = "On arrival";
+"Keep visible for" = "Keep visible for";
+"Nearby reminders work at saved places and mapped Albert Heijn stores with a saved Bonuskaart." = "Nearby reminders work at saved places and mapped Albert Heijn stores with a saved Bonuskaart.";
+"Allow location access Always to get reminders when CardOnCue is closed." = "Allow location access Always to get reminders when CardOnCue is closed.";
+"Turn on Precise Location to detect arrivals." = "Turn on Precise Location to detect arrivals.";
+"Timing applies to your next visit. When iOS pauses CardOnCue, an expired alert may stay until you leave or reopen the app." = "Timing applies to your next visit. When iOS pauses CardOnCue, an expired alert may stay until you leave or reopen the app.";
+"Suggest branch locations" = "Suggest branch locations";
+"Suggested branches are checked on this device only while you show a card." = "Suggested branches are checked on this device only while you show a card.";
+"Location Notifications" = "Location Notifications";
+"CardOnCue reminder" = "CardOnCue reminder";
+"A saved card may be useful nearby." = "A saved card may be useful nearby.";

@@ -416,7 +416,7 @@ struct CardListView: View {
                         VStack(spacing: 10) {
                             ForEach(group.cards) { card in
                                 NavigationLink(destination: CardDetailView(card: card)) {
-                                    CardRowView(card: card) { archive(card) }
+                                    CardCellView(card: card, layout: .row) { archive(card) }
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -452,115 +452,6 @@ struct CardListView: View {
         card.archivedAt = Date()
         card.updatedAt = Date()
         PersistenceHelper.save(modelContext, label: "CardListView.archive")
-    }
-}
-
-// MARK: - Card Row (list layout)
-
-/// Compact single-line-per-card row used by the iPad "List" layout. Mirrors the
-/// data shown by `CardCellView` but in a horizontal, list-friendly arrangement.
-struct CardRowView: View {
-    @ObservedObject private var catalog = CardCueBrandCatalog.shared
-    let card: CardModel
-    var onArchive: () -> Void
-
-    var body: some View {
-        HStack(spacing: 12) {
-            CueCardMark(card: card, size: 44)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(card.name)
-                    .font(card.cueBrandStyle?.titleFont(.headline) ?? .headline)
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundColor(.appLightGray)
-                    .lineLimit(1)
-
-                if let expiryInfo = card.expiryInfo {
-                    Text(expiryInfo)
-                        .font(.caption)
-                        .foregroundColor(card.isExpired ? .red : .appGreen)
-                        .lineLimit(1)
-                }
-            }
-
-            Spacer(minLength: 8)
-
-            trailingBadges
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(
-                    LinearGradient(
-                        colors: [card.themeTint.opacity(0.20), card.themeTint.opacity(0.04)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .background(RoundedRectangle(cornerRadius: 16).fill(Color.appBackground))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(card.themeTint.opacity(0.30), lineWidth: 1)
-        )
-        .contextMenu {
-            Button(role: .destructive, action: onArchive) {
-                Label(
-                    NSLocalizedString("archive", value: "Archive", comment: "Archive card action"),
-                    systemImage: "archivebox"
-                )
-            }
-        }
-    }
-
-    private var trailingBadges: some View {
-        HStack(spacing: 5) {
-            ForEach(Array(card.categories.prefix(3)), id: \.self) { category in
-                Image(systemName: category.sfSymbol)
-                    .font(.system(size: 11))
-                    .foregroundColor(category.tint)
-            }
-
-            if card.isExpired {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundColor(.red)
-                    .font(.system(size: 14))
-            } else if card.oneTime && card.usedAt != nil {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.appGreen)
-                    .font(.system(size: 14))
-            }
-        }
-    }
-
-    private var subtitle: String {
-        if let cardholder = card.cardholderName {
-            return cardholder
-        } else if let locationName = card.locationName, !locationName.isEmpty {
-            return locationName
-        } else {
-            return card.barcodeType.displayName
-        }
-    }
-
-    private func barcodeIcon(for type: BarcodeType) -> String {
-        switch type {
-        case .qr:
-            return "qrcode"
-        case .code128, .ean13, .upcA:
-            return "barcode"
-        case .pdf417:
-            return "doc.text"
-        case .aztec:
-            return "square.grid.2x2"
-        case .code39, .itf:
-            return "barcode"
-        }
     }
 }
 

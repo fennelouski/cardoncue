@@ -274,8 +274,12 @@ final class OCRExtractionTests: XCTestCase {
 
         // TEST 2: Address Detection
         print("\n🔍 Test 2: Address Detection via OCRSegmentDetector")
-        let parsedData = await CardDataParser.shared.parseFromVisionOCR(mockOCRResult, userLocation: nil)
-        let segments = OCRSegmentDetector.shared.detectSegments(from: mockOCRResult, parsedData: parsedData)
+        let analysis = await CardDataParser.shared.parseFromVisionOCR(
+            mockOCRResult,
+            barcodePayload: mockOCRResult.barcodeNumber,
+            includeLocationSuggestions: false
+        )
+        let segments = analysis.ocrData.segments
 
         let addressSegment = segments.first { $0.type == .address }
         let hasCorrectAddress = addressSegment?.value.contains("951 Spruce Street") == true &&
@@ -295,7 +299,7 @@ final class OCRExtractionTests: XCTestCase {
         // Original bug: "Tabasco" (a word on the card) was extracted as a location name.
         // The fix: only extract recognised business chains or location-keyword context.
         print("\n🔍 Test 3: Location Name Extraction (no network required)")
-        let extractedNames = parsedData.extractedLocationNames
+        let extractedNames = analysis.parsed.extractedLocationNames
         let tabascoPrevented = !extractedNames.contains("Tabasco")
         results["Location Geocoding"] = tabascoPrevented
 
@@ -375,6 +379,7 @@ final class OCRExtractionTests: XCTestCase {
         XCTAssertTrue(results["Phone Detection"] ?? false, "Phone number should be detected and formatted")
         XCTAssertTrue(results["Website Detection"] ?? false, "Website should be detected with hyphen support")
         XCTAssertTrue(results["Barcode Number"] ?? false, "Barcode number should be extracted")
+        XCTAssertEqual(analysis.barcodeBoundingBox, mockOCRResult.detectedBarcodes.first?.boundingBox)
     }
 
     // MARK: - Mock Data for Louisville Library Card

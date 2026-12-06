@@ -9,16 +9,60 @@ struct AddedPlaceInfo {
     let address: String?
 }
 
+private struct BarcodeScreenBrightness: UIViewRepresentable {
+    let isBoosted: Bool
+
+    func makeUIView(context: Context) -> ScreenView { ScreenView() }
+
+    func updateUIView(_ view: ScreenView, context: Context) {
+        if view.isBoosted != isBoosted { view.isBoosted = isBoosted }
+    }
+
+    static func dismantleUIView(_ view: ScreenView, coordinator: ()) {
+        view.isBoosted = false
+    }
+
+    final class ScreenView: UIView {
+        var isBoosted = false { didSet { updateBrightness() } }
+        private var original: (screen: UIScreen, brightness: CGFloat)?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            updateBrightness()
+        }
+
+        private func updateBrightness() {
+            guard isBoosted, let screen = window?.windowScene?.screen else {
+                restoreBrightness()
+                return
+            }
+            if original?.screen !== screen {
+                restoreBrightness()
+                original = (screen, screen.brightness)
+            }
+            screen.brightness = 1
+        }
+
+        private func restoreBrightness() {
+            guard let original else { return }
+            if original.screen.brightness == 1 { original.screen.brightness = original.brightness }
+            self.original = nil
+        }
+    }
+}
+
 struct CardDetailView: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     @Environment(\.modelContext) private var modelContext
     @Environment(\.apiClient) private var apiClient
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     let card: CardModel
     var justSaved = false
     
     @State private var brightness: Double = 1.0
-    @State private var priorBrightness: CGFloat?
+    @State private var isScreenBoosted = false
+    @State private var didToggleScreenBrightness = false
     @State private var decryptedPayload: String?
     @State private var showingError = false
     @State private var errorMessage = ""
@@ -158,6 +202,21 @@ struct CardDetailView: View {
             await decryptPayload()
             await loadNetworks()
         }
+        .task(id: scenePhase) {
+            guard scenePhase == .active else {
+                isScreenBoosted = false
+                return
+            }
+            guard !didToggleScreenBrightness, !isEditing,
+                  await GeofenceManager.shared.isAtCardLocation(card),
+                  !Task.isCancelled, !didToggleScreenBrightness, !isEditing else { return }
+            isScreenBoosted = true
+        }
+        .background {
+            BarcodeScreenBrightness(isBoosted: scenePhase == .active && isScreenBoosted)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
         .sheet(isPresented: $showingMapPicker) {
             AddLocationsOnMapView(card: card)
         }
@@ -208,15 +267,10 @@ struct CardDetailView: View {
                 editedFullText = ocrData.fullText
                 editedOCRSegments = ocrData.segments
             }
-
-            // Boost screen backlight so cashier scanners can read the code.
-            priorBrightness = UIScreen.main.brightness
-            UIScreen.main.brightness = 1.0
         }
         .onDisappear {
-            if let prior = priorBrightness {
-                UIScreen.main.brightness = prior
-            }
+            isScreenBoosted = false
+            didToggleScreenBrightness = false
         }
         .sheet(isPresented: $showingIconSelection) {
             IconSelectionSheet(card: card, selectedIcon: Binding(
@@ -224,7 +278,8 @@ struct CardDetailView: View {
                 set: { selected in
                     editedIcon = selected
                     card.setIcon(selected)
-                    card.setMetadata(selected == nil ? nil : "user", for: "cueIconSource")
+                    let customIcon = selected.map { $0.type != .automatic } ?? false
+                    card.setMetadata(customIcon ? "user" : nil, for: "cueIconSource")
                     PersistenceHelper.save(modelContext, label: "CardDetailView.icon")
                 }
             ))
@@ -314,7 +369,10 @@ struct CardDetailView: View {
     }
     
     private var barcodeSection: some View {
-        VStack(spacing: 12) {
+        let generated = generateBarcode()
+        let usesCropped = croppedBarcodeImage != nil && (card.prefersCroppedBarcode || generated == nil)
+        let displayedImage = usesCropped ? croppedBarcodeImage : generated
+        return VStack(spacing: 12) {
             Text("Barcode")
                 .font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -324,38 +382,51 @@ struct CardDetailView: View {
                     .fill(Color.white)
                     .cornerRadius(8)
 
-                // Priority 1: User prefers cropped AND it's available
-                if card.prefersCroppedBarcode, let cropped = croppedBarcodeImage {
-                    croppedBarcodeView(cropped)
-                }
-                // Priority 2: Generate barcode (default behavior)
-                else if let generated = generateBarcode() {
-                    generatedBarcodeView(generated)
-                }
-                // Priority 3: FALLBACK - show cropped when generation fails
-                else if let cropped = croppedBarcodeImage {
-                    croppedBarcodeView(cropped)
-                        .overlay(alignment: .bottom) {
+                if let displayedImage {
+                    Button {
+                        didToggleScreenBrightness = true
+                        isScreenBoosted.toggle()
+                    } label: {
+                        Group {
+                            if usesCropped {
+                                croppedBarcodeView(displayedImage)
+                            } else {
+                                generatedBarcodeView(displayedImage)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Barcode")
+                    .accessibilityIdentifier("cardDetail.barcode")
+                    .accessibilityAddTraits(isScreenBoosted ? .isSelected : [])
+                    .simultaneousGesture(TapGesture(count: 2).onEnded { toggleBarcodeDisplay() })
+                    .overlay(alignment: .bottom) {
+                        if generated == nil && !card.prefersCroppedBarcode {
                             Text("Using scanned barcode image")
                                 .font(.caption2)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.secondary)
                                 .padding(4)
-                                .background(Color.white.opacity(0.8))
-                                .cornerRadius(4)
+                                .background(.white.opacity(0.8), in: RoundedRectangle(cornerRadius: 4))
                                 .padding(.bottom, 8)
+                                .allowsHitTesting(false)
                         }
-                }
-                // Priority 4: Nothing available - show error
-                else {
+                    }
+                } else {
                     errorStateView
                 }
             }
             .frame(height: 200)
-            .onTapGesture(count: 2) {
-                toggleBarcodeDisplay()
-            }
             .overlay(alignment: .topTrailing) {
-                toggleHintIcon
+                if generated != nil && croppedBarcodeImage != nil {
+                    Image(systemName: "arrow.2.squarepath")
+                        .font(.caption)
+                        .foregroundStyle(.gray.opacity(0.5))
+                        .padding(8)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
             }
 
             if isEditing {
@@ -437,20 +508,6 @@ struct CardDetailView: View {
             }
         }
         .padding()
-    }
-
-    // Visual hint icon for double-tap toggle
-    @ViewBuilder
-    private var toggleHintIcon: some View {
-        let canGenerate = generateBarcode() != nil
-        let hasCropped = croppedBarcodeImage != nil
-
-        if canGenerate && hasCropped {
-            Image(systemName: "arrow.2.squarepath")
-                .font(.caption)
-                .foregroundColor(.gray.opacity(0.5))
-                .padding(8)
-        }
     }
 
     // Toggle between generated and cropped barcode
@@ -695,7 +752,7 @@ struct CardDetailView: View {
                 Label("Manage Nearby Reminder", systemImage: "location")
             }
 
-            if card.metadata["reminderLocationSource"] == "userProvided" {
+            if card.metadata["reminderLocationSource"] == "userProvided" || AlbertHeijnDirectory.matchesCard(card) {
                 Toggle("Location Notifications", isOn: Binding(
                     get: { card.isGeofenceEnabled },
                     set: { newValue in
@@ -811,10 +868,8 @@ struct CardDetailView: View {
                 ForEach(networks) { network in
                     VStack(spacing: 8) {
                         HStack(spacing: 12) {
-                            Image(systemName: network.category.icon)
-                                .foregroundColor(.appBlue)
-                                .font(.title3)
-                                .frame(width: 30)
+                            CardCueMerchantGlyph(source: .merchant(network.name), size: 30,
+                                                 fallbackSymbol: network.category.icon)
 
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(network.name)
@@ -1066,9 +1121,7 @@ struct CardDetailView: View {
             return
         }
 
-        let imageURL = URL(fileURLWithPath: imageURLString)
-
-        guard let image = UIImage(contentsOfFile: imageURL.path) else {
+        guard let image = CardImageStorageService.shared.loadStoredImage(imageURLString) else {
             errorMessage = "Failed to load card image"
             showingError = true
             return
@@ -1078,21 +1131,12 @@ struct CardDetailView: View {
 
         Task {
             do {
-                // Perform OCR
-                let ocrResult = try await VisionOCRService.shared.analyzeCardImage(image)
-
-                // Parse data
-                let parsedData = await CardDataParser.shared.parseFromVisionOCR(ocrResult, userLocation: nil)
-
-                // Detect segments
-                let segments = OCRSegmentDetector.shared.detectSegments(from: ocrResult, parsedData: parsedData)
-
-                // Create OCR data
-                let ocrData = OCRData(
-                    fullText: ocrResult.allText,
-                    segments: segments,
-                    confidence: ocrResult.confidence
+                let ocrResult = try await VisionOCRService.shared.analyzeCardImage(image, includeBarcodes: false)
+                let analysis = await CardDataParser.shared.parseFromVisionOCR(
+                    ocrResult,
+                    includeLocationSuggestions: false
                 )
+                let ocrData = analysis.ocrData
 
                 await MainActor.run {
                     // Save to card
@@ -1123,8 +1167,7 @@ struct CardDetailView: View {
         let cardNetworkIds = card.networkIds
         
         await MainActor.run {
-            let isAlbertHeijn = AlbertHeijnDirectory.matches(card.name)
-                || card.metadata["networkId"] == AlbertHeijnDirectory.networkID
+            let isAlbertHeijn = AlbertHeijnDirectory.matchesCard(card)
             networks = curatedNetworks.filter { network in
                 if network.id == AlbertHeijnDirectory.networkID {
                     return isAlbertHeijn || cardNetworkIds.contains(network.id)
@@ -1179,7 +1222,12 @@ struct CardDetailView: View {
     }
     
     private func saveChanges() {
+        let previousCategoryIcon = (card.categories.first ?? .card).sfSymbol
+        let nameChanged = editedName != card.name
         card.name = editedName
+        if nameChanged {
+            card.setMetadata(nil, for: "cueIssuerName")
+        }
         
         // Store person name in metadata
         if editedPersonName.isEmpty {
@@ -1192,7 +1240,10 @@ struct CardDetailView: View {
         let capitalizedPlaceName = editedLocationName.split(separator: " ")
             .map { $0.prefix(1).capitalized + $0.dropFirst().lowercased() }
             .joined(separator: " ")
-        card.locationName = capitalizedPlaceName.isEmpty ? nil : capitalizedPlaceName
+        let locationChanged = editedLocationName != (card.locationName ?? "")
+        if locationChanged {
+            card.locationName = capitalizedPlaceName.isEmpty ? nil : capitalizedPlaceName
+        }
         
         if editedNote.isEmpty {
             card.metadata.removeValue(forKey: "note")
@@ -1233,26 +1284,12 @@ struct CardDetailView: View {
             card.setMetadata(nil, for: "websiteUrl")
         }
 
-        // Update icon
-        let nameChanged = editedName != card.name
-        let locationChanged = capitalizedPlaceName != (card.locationName ?? "")
-        _ = card.getIcon() // Check if icon exists
-
-        if let editedIcon = editedIcon {
-            // User manually selected icon
-            card.setIcon(editedIcon)
-        } else if nameChanged || locationChanged {
-            // Auto-assign icon based on new name/location
-            Task {
-                let newIcon = await MembershipIconResolver.shared.resolveIcon(
-                    cardName: editedName,
-                    locationName: capitalizedPlaceName.isEmpty ? nil : capitalizedPlaceName
-                )
-                await MainActor.run {
-                    card.setIcon(newIcon)
-                    editedIcon = newIcon
-                }
-            }
+        if (nameChanged || locationChanged), card.metadata["cueIconSource"] != "user",
+           let icon = card.getIcon(), icon.type == .sfSymbol, icon.value == previousCategoryIcon,
+           icon.colorHex == nil, icon.backgroundColorHex == nil {
+            let fallback = CardIcon.sfSymbol((card.categories.first ?? .card).sfSymbol)
+            card.setIcon(fallback)
+            editedIcon = fallback
         }
 
         // Save OCR data if edited

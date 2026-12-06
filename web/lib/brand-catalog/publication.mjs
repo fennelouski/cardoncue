@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { projectBrandCatalog } from './projection.mjs';
 
-export const maxSnapshotBytes = 512 * 1024;
-export const maxBrands = 500;
+export const maxSnapshotBytes = 2 * 1024 * 1024;
+export const maxBrands = 4_000;
 
 export function makePublication(input) {
   const { rows, ...options } = input;

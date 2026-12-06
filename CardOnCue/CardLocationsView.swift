@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import CoreLocation
+import CoreGraphics
 
 /// View that displays all locations for a brand/network where the card is accepted
 struct CardLocationsView: View {
@@ -18,6 +19,7 @@ struct CardLocationsView: View {
     @State private var errorMessage: String?
     @State private var userLocation: CLLocation?
     @State private var merchantDirectory: AlbertHeijnDirectory.Snapshot?
+    @State private var placePhotoURLs: [String: URL] = [:]
 
     private let locationManager = CLLocationManager()
 
@@ -70,7 +72,7 @@ struct CardLocationsView: View {
                     }
                 } else {
                     ScrollView {
-                        VStack(spacing: 12) {
+                        LazyVStack(spacing: 12) {
                             // Header
                             VStack(spacing: 8) {
                                 Text("\(networkName) Locations")
@@ -100,7 +102,9 @@ struct CardLocationsView: View {
                                 NetworkLocationRow(
                                     location: location,
                                     isSelected: isAdded(location),
-                                    isPrimary: isPrimary(location)
+                                    isPrimary: isPrimary(location),
+                                    merchantName: networkName,
+                                    photoURL: placePhotoURLs[PlacePhotoCatalog.networkKey(location.id)]
                                 ) {
                                     toggle(location)
                                 }
@@ -133,8 +137,13 @@ struct CardLocationsView: View {
                 fetchLocations()
             }
             .task(id: networkId) {
+                async let photoURLs = PlacePhotoCatalog.shared.photoIndex()
                 if networkId == AlbertHeijnDirectory.networkID {
                     merchantDirectory = await AlbertHeijnDirectory.fetchSnapshot()
+                }
+                let photos = await photoURLs
+                if !Task.isCancelled {
+                    placePhotoURLs = photos
                 }
             }
         }
@@ -150,7 +159,13 @@ struct CardLocationsView: View {
             Section {
                 ForEach(branches) { branch in
                     Link(destination: branch.url) {
-                        Label(branch.label, systemImage: "mappin.circle")
+                        HStack(spacing: 12) {
+                            PlacePhotoMark(
+                                url: placePhotoURLs[PlacePhotoCatalog.albertHeijnKey(branch.id)],
+                                merchantName: "Albert Heijn"
+                            )
+                            Text(branch.label)
+                        }
                     }
                 }
                 Link("Find all stores on Albert Heijn’s website", destination: AlbertHeijnDirectory.storeFinder)
@@ -324,21 +339,14 @@ struct NetworkLocationRow: View {
     let location: NetworkLocationWithDistance
     let isSelected: Bool
     let isPrimary: Bool
+    let merchantName: String
+    let photoURL: URL?
     let onSelect: () -> Void
 
     var body: some View {
         Button(action: onSelect) {
             HStack(spacing: 12) {
-                // Icon
-                ZStack {
-                    Circle()
-                        .fill(isPrimary ? Color.appGreen : Color.appBlue.opacity(0.1))
-                        .frame(width: 44, height: 44)
-
-                    Image(systemName: isPrimary ? "star.fill" : "mappin.circle.fill")
-                        .font(.system(size: 20))
-                        .foregroundColor(isPrimary ? .white : .appBlue)
-                }
+                PlacePhotoMark(url: photoURL, merchantName: merchantName, isPrimary: isPrimary)
 
                 // Location info
                 VStack(alignment: .leading, spacing: 4) {
@@ -396,6 +404,42 @@ struct NetworkLocationRow: View {
         } else {
             let km = meters / 1000
             return String(format: "%.1fkm away", km)
+        }
+    }
+}
+
+private struct PlacePhotoMark: View {
+    let url: URL?
+    let merchantName: String
+    var isPrimary = false
+
+    @State private var loaded: (url: URL, image: CGImage)?
+
+    var body: some View {
+        Group {
+            if let loaded, loaded.url == url {
+                Image(decorative: loaded.image, scale: 1)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 44, height: 44)
+                    .clipShape(Circle())
+            } else {
+                CardCueMerchantGlyph(source: .merchant(merchantName), size: 44)
+            }
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if isPrimary {
+                Image(systemName: "star.circle.fill")
+                    .foregroundStyle(.white, Color.appGreen)
+                    .background(Circle().fill(.white))
+            }
+        }
+        .accessibilityHidden(true)
+        .task(id: url) {
+            loaded = nil
+            guard let url, let image = await PlacePhotoCatalog.shared.thumbnail(at: url),
+                  !Task.isCancelled else { return }
+            loaded = (url, image)
         }
     }
 }
@@ -512,6 +556,11 @@ enum AlbertHeijnDirectory {
         let value = name.lowercased()
             .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
             .joined(separator: " ")
-        return ["albert heijn", "albert heijn bonuskaart", "ah bonuskaart", "bonuskaart albert heijn"].contains(value)
+        return ["albert heijn", "albert heijn bonuskaart", "ah bonuskaart", "bonuskaart albert heijn", "bonuskaart"].contains(value)
+    }
+
+    static func matchesCard(_ card: CardModel) -> Bool {
+        matches(card.name) || card.metadata["brandName"].map(matches) == true || card.networkIds.contains(networkID)
+            || card.metadata["networkId"] == networkID
     }
 }

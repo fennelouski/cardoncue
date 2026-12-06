@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { normalizeBrandAlias } from './aliases.mjs';
+import { catalogAssetName } from './assets.mjs';
 
-const glyphs = new Set(['shopping-bag', 'gift', 'book', 'coffee', 'ticket', 'game-controller']);
+const glyphs = new Set(['shopping-bag', 'gift', 'book', 'coffee', 'ticket', 'game-controller', 'fitness', 'membership', 'grocery-cart', 'grocery-basket']);
 const typography = new Set(['system', 'system-rounded', 'system-serif', 'system-monospace']);
 const requiredHost = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
 const sorted = (a, b) => a < b ? -1 : a > b ? 1 : 0;
@@ -60,15 +61,35 @@ function asset(value, options) {
   check(value.rights === 'approved' && Array.isArray(value.markets) && Array.isArray(value.profiles) &&
     value.markets.includes(market) && value.profiles.includes(profile), 'asset rights not confirmed for this projection');
   check(date(value.checkedOn) <= reviewedOn && date(value.expiresOn) > reviewedOn, 'asset not current');
-  const result = { url: publicURL(value.url), sourceURL: publicURL(value.sourceURL), checkedOn: value.checkedOn, expiresOn: value.expiresOn };
+  const url = publicURL(value.url);
+  check(catalogAssetName(url) !== null, 'invalid asset URL');
+  const result = { url, sourceURL: publicURL(value.sourceURL), checkedOn: value.checkedOn, expiresOn: value.expiresOn };
   if ('attribution' in value) result.attribution = label(value.attribution);
   return result;
 }
 
+function projectAliases(records, displayName, market, id, owners) {
+  check(Array.isArray(records) && records.length <= 50, 'invalid aliases');
+  const aliases = new Set();
+  for (const record of records) {
+    only(record, ['label', 'market'], 'alias');
+    check(record.market === null || (typeof record.market === 'string' && /^[A-Z]{2}$/.test(record.market)), 'invalid alias market');
+    const key = normalizeBrandAlias(label(record.label));
+    if (record.market !== null && record.market !== market) continue;
+    aliases.add(JSON.stringify({ label: key, market: record.market }));
+  }
+  aliases.add(JSON.stringify({ label: normalizeBrandAlias(displayName), market }));
+  return [...aliases].sort(sorted).map(value => {
+    check(!owners.has(value) || owners.get(value) === id, 'ambiguous public alias');
+    owners.set(value, id);
+    return JSON.parse(value);
+  });
+}
+
 /** Caller supplies reviewed, profile/market-selected public rows. No discovery or side effects. */
 export function projectBrandCatalog(rows, options) {
-  only(options, ['market', 'profile', 'reviewedOn', 'manifestRevision', 'rollbackOf'], 'projection options');
-  const { market, profile, reviewedOn, manifestRevision, rollbackOf } = options;
+  only(options, ['market', 'profile', 'reviewedOn', 'manifestRevision', 'rollbackOf', 'appearanceProfiles'], 'projection options');
+  const { market, profile, reviewedOn, manifestRevision, rollbackOf, appearanceProfiles } = options;
   check(typeof market === 'string' && /^[A-Z]{2}$/.test(market), 'invalid market');
   check(typeof profile === 'string' && /^[a-z][a-z0-9-]{0,49}$/.test(profile), 'invalid profile');
   date(reviewedOn);
@@ -86,27 +107,31 @@ export function projectBrandCatalog(rows, options) {
       check(typeof row.domain === 'string' && requiredHost.test(row.domain), 'invalid official domain');
       result.domain = row.domain;
     }
-    check(Array.isArray(row.aliases), 'invalid aliases');
-    const aliases = new Set();
-    for (const record of row.aliases) {
-      only(record, ['label', 'market'], 'alias');
-      check(record.market === null || (typeof record.market === 'string' && /^[A-Z]{2}$/.test(record.market)), 'invalid alias market');
-      const key = normalizeBrandAlias(label(record.label));
-      if (record.market !== null && record.market !== market) continue;
-      aliases.add(JSON.stringify({ label: key, market: record.market }));
-    }
-    aliases.add(JSON.stringify({ label: normalizeBrandAlias(displayName), market }));
-    result.aliases = [...aliases].sort(sorted).map(value => JSON.parse(value));
-    for (const alias of result.aliases) {
-      const key = JSON.stringify(alias);
-      check(!owners.has(key) || owners.get(key) === row.id, 'ambiguous public alias');
-      owners.set(key, row.id);
-    }
+    result.aliases = projectAliases(row.aliases, displayName, market, row.id, owners);
     if ('appearance' in row) result.appearance = appearance(row.appearance);
     if ('asset' in row) result.asset = asset(row.asset, options);
     return result;
   }).sort((a, b) => sorted(a.id, b.id));
-  const bytes = Buffer.from(JSON.stringify({ schemaVersion: 1, market, profile, brands }) + '\n');
+  const snapshot = { schemaVersion: 1, market, profile, brands };
+  if (appearanceProfiles !== undefined) {
+    check(Array.isArray(appearanceProfiles) && appearanceProfiles.length <= 500, 'invalid appearance profiles');
+    const profileIDs = new Set();
+    const profileAliases = new Map();
+    snapshot.appearanceProfiles = appearanceProfiles.map(entry => {
+      only(entry, ['id', 'displayName', 'aliases', 'appearance'], 'appearance profile');
+      check(typeof entry.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id) &&
+        entry.id.length <= 64 && !profileIDs.has(entry.id), 'invalid or duplicate appearance profile ID');
+      profileIDs.add(entry.id);
+      const displayName = label(entry.displayName);
+      return {
+        id: entry.id,
+        displayName,
+        aliases: projectAliases(entry.aliases, displayName, market, entry.id, profileAliases),
+        appearance: appearance(entry.appearance),
+      };
+    }).sort((a, b) => sorted(a.id, b.id));
+  }
+  const bytes = Buffer.from(JSON.stringify(snapshot) + '\n');
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   const manifest = {
     schemaVersion: 1, revision: manifestRevision, market, profile, reviewedOn,

@@ -23,6 +23,10 @@ struct CardOnCueCompanionApp: App {
                     .task {
                         await CardCueBrandCatalog.shared.refreshIfDue()
                     }
+                    .onChange(of: scenePhase) { _, phase in
+                        guard phase == .active else { return }
+                        Task { await CardCueBrandCatalog.shared.refreshIfDue() }
+                    }
                     .modelContainer(container)
                     .task(id: shouldSync) {
                         if shouldSync { await cloudSync.whileActive(container) }

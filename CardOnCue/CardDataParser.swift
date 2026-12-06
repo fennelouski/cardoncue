@@ -23,6 +23,12 @@ struct ParsedCardData {
     }
 }
 
+struct CardScanAnalysis {
+    let parsed: ParsedCardData
+    let ocrData: OCRData
+    let barcodeBoundingBox: CGRect?
+}
+
 struct LocationSuggestion: Identifiable, Hashable {
     let id = UUID()
     let name: String
@@ -60,7 +66,11 @@ class CardDataParser {
 
     private init() {}
 
-    func parseFromVisionOCR(_ ocrResult: VisionOCRService.OCRResult, userLocation: CLLocation?) async -> ParsedCardData {
+    func parseFromVisionOCR(
+        _ ocrResult: VisionOCRService.OCRResult,
+        barcodePayload: String? = nil,
+        includeLocationSuggestions: Bool = true
+    ) async -> CardScanAnalysis {
         let textLines = ocrResult.allText.components(separatedBy: .newlines)
         var parsed = ParsedCardData(
             cardName: ocrResult.cardName,
@@ -77,27 +87,26 @@ class CardDataParser {
         // before the location search so the search uses the corrected brand name.
         await CardIntelligence.refine(&parsed, ocrText: ocrResult.allText)
 
-        // Detect address first using OCRSegmentDetector
         let segments = OCRSegmentDetector.shared.detectSegments(from: ocrResult, parsedData: parsed)
-        let detectedAddress = segments.first { $0.type == .address }?.value
-
-        // Find locations based on card name and extracted location names
-        var allLocationQueries = [String]()
-        if let brandName = parsed.cardName {
-            allLocationQueries.append(brandName)
+        if includeLocationSuggestions {
+            let detectedAddress = segments.first { $0.type == .address }?.value
+            let locationQueries = [parsed.cardName].compactMap { $0 } + parsed.extractedLocationNames
+            let nearby = await GeofenceManager.shared.currentLocation
+            parsed.suggestedLocations = await findLocations(
+                for: locationQueries,
+                near: nearby,
+                detectedAddress: detectedAddress
+            )
         }
-        allLocationQueries.append(contentsOf: parsed.extractedLocationNames)
 
-        // Callers rarely have a location handy; the geofence manager usually does.
-        let nearby: CLLocation?
-        if let userLocation { nearby = userLocation } else { nearby = await GeofenceManager.shared.currentLocation }
-        parsed.suggestedLocations = await findLocations(
-            for: allLocationQueries,
-            near: nearby,
-            detectedAddress: detectedAddress
+        let barcodeBox = barcodePayload.flatMap { payload in
+            ocrResult.detectedBarcodes.first { $0.value == payload }?.boundingBox
+        }
+        return CardScanAnalysis(
+            parsed: parsed,
+            ocrData: OCRData(fullText: ocrResult.allText, segments: segments, confidence: ocrResult.confidence),
+            barcodeBoundingBox: barcodeBox
         )
-
-        return parsed
     }
 
     /// Extract person name with confidence score using multi-heuristic approach
@@ -260,20 +269,25 @@ class CardDataParser {
 
     /// Find locations based on multiple query strings
     private func findLocations(for queries: [String], near location: CLLocation?, detectedAddress: String?) async -> [LocationSuggestion] {
-        guard !queries.isEmpty || detectedAddress != nil else { return [] }
+        var seenQueries = Set<String>()
+        let distinctQueries = queries.filter { query in
+            let key = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            return !key.isEmpty && seenQueries.insert(key).inserted
+        }.prefix(3)
 
-        var allSuggestions: [LocationSuggestion] = []
-
-        // PRIORITY 1: Geocode detected address first
-        if let address = detectedAddress {
-            let addressSuggestions = await geocodeAddress(address, near: location)
-            allSuggestions.append(contentsOf: addressSuggestions)
-        }
-
-        // PRIORITY 2: Search for each query
-        for query in queries {
-            let suggestions = await searchLocation(query: query, near: location)
-            allSuggestions.append(contentsOf: suggestions)
+        let allSuggestions = await withTaskGroup(of: (Int, [LocationSuggestion]).self) { group in
+            if let address = detectedAddress {
+                group.addTask { (0, await self.geocodeAddress(address, near: location)) }
+            }
+            for (index, query) in distinctQueries.enumerated() {
+                group.addTask { (index + 1, await self.searchLocation(query: query, near: location)) }
+            }
+            var results: [(Int, [LocationSuggestion])] = []
+            for await result in group {
+                results.append(result)
+            }
+            // Keep address matches first, followed by issuer and other text queries.
+            return results.sorted { $0.0 < $1.0 }.flatMap { $0.1 }
         }
 
         // Deduplicate by name and address, sort by distance

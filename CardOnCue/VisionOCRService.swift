@@ -38,14 +38,14 @@ class VisionOCRService {
      * - Returns: OCRResult with extracted text and barcode information
      * - Throws: Error if Vision analysis fails
      */
-    func analyzeCardImage(_ image: UIImage) async throws -> OCRResult {
+    func analyzeCardImage(_ image: UIImage, includeBarcodes: Bool = true) async throws -> OCRResult {
         guard let cgImage = image.cgImage else {
             throw OCRError.invalidImage
         }
 
         // Perform text recognition and barcode detection in parallel
         async let textResult = recognizeText(in: cgImage)
-        async let barcodeResult = detectBarcodes(in: cgImage)
+        async let barcodeResult = includeBarcodes ? detectBarcodes(in: cgImage) : []
 
         let (recognizedText, detectedBarcodes) = try await (textResult, barcodeResult)
 

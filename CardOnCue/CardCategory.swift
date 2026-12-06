@@ -131,8 +131,9 @@ extension CardModel {
         return CardCategory.matches(in: text)
     }
 
-    /// Color theme for the card: its first category's tint, else a stable hue.
+    /// A known issuer's accent or a stable hue shared by cards for the same issuer.
     @MainActor var themeTint: Color {
-        cueBrandStyle?.accent ?? categories.first?.tint ?? CardCategory.stableTint(for: groupKey)
+        if let style = cueBrandStyle, style.accentRGB != nil { return style.accent }
+        return CardCategory.stableTint(for: groupKey)
     }
 }

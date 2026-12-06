@@ -245,11 +245,12 @@ struct CardUsageFooterView: View {
 /// One-shot current-location fetch. Prefers GeofenceManager's cached fix (the app
 /// already monitors location for geofencing); falls back to a single request.
 @MainActor
-private final class OneShotLocation: NSObject, CLLocationManagerDelegate {
+final class OneShotLocation: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     private var continuation: CheckedContinuation<CLLocation?, Never>?
+    private var timeoutTask: Task<Void, Never>?
 
-    func current() async -> CLLocation? {
+    func current(timeout: Duration? = nil) async -> CLLocation? {
         if let cached = GeofenceManager.shared.currentLocation,
            cached.timestamp.timeIntervalSinceNow > -300 {
             return cached
@@ -259,9 +260,23 @@ private final class OneShotLocation: NSObject, CLLocationManagerDelegate {
             return GeofenceManager.shared.currentLocation
         }
         manager.delegate = self
-        return await withCheckedContinuation { cont in
-            self.continuation = cont
-            manager.requestLocation()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                guard !Task.isCancelled else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+                self.continuation = continuation
+                manager.requestLocation()
+                if let timeout {
+                    timeoutTask = Task { [weak self] in
+                        try? await Task.sleep(for: timeout)
+                        if !Task.isCancelled { self?.resume(with: nil) }
+                    }
+                }
+            }
+        } onCancel: {
+            Task { @MainActor in self.resume(with: nil) }
         }
     }
 
@@ -275,6 +290,9 @@ private final class OneShotLocation: NSObject, CLLocationManagerDelegate {
     }
 
     private func resume(with location: CLLocation?) {
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        manager.stopUpdatingLocation()
         continuation?.resume(returning: location)
         continuation = nil
     }

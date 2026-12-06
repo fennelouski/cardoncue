@@ -6,7 +6,6 @@ struct IconSelectionView: View {
     @Binding var selectedIcon: CardIcon?
     
     let card: CardModel
-    let autoIcon: CardIcon? // The automatically assigned icon
     
     @State private var selectedTab: IconTab = .automatic
     @State private var showingImagePicker = false
@@ -73,8 +72,8 @@ struct IconSelectionView: View {
                     Group {
                         switch selectedTab {
                         case .automatic:
-                            AutomaticIconView(icon: autoIcon) { icon in
-                                selectIcon(icon)
+                            AutomaticIconView(card: card) {
+                                selectIcon(.automatic())
                             }
                         case .scannedImage:
                             ScannedImageIconView(card: card) { icon in
@@ -154,44 +153,29 @@ struct TabButton: View {
 // MARK: - Automatic Icon View
 
 struct AutomaticIconView: View {
-    let icon: CardIcon?
-    let onSelect: (CardIcon) -> Void
-    
+    let card: CardModel
+    let onSelect: () -> Void
+
     var body: some View {
-        VStack(spacing: 24) {
-            if let icon = icon {
-                VStack(spacing: 16) {
-                    Text("Automatically Selected")
-                        .font(.headline)
-                        .foregroundColor(.primary)
-                    
-                    CardIconDisplay(icon: icon, size: 80)
-                    
-                    Text("This icon was automatically chosen based on your card name.")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                    
-                    Button(action: {
-                        onSelect(icon)
-                    }) {
-                        Text("Use This Icon")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.appBlue)
-                            .cornerRadius(12)
-                    }
-                }
-                .padding()
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(12)
-            } else {
-                Text("No automatic icon available")
-                    .foregroundColor(.secondary)
+        VStack(spacing: 16) {
+            Text("Automatically Selected")
+                .font(.headline)
+
+            CardCueMerchantGlyph(source: .card(card), size: 80, fallbackSymbol: card.categories.first?.sfSymbol)
+
+            Button(action: onSelect) {
+                Text("Use This Icon")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.appBlue)
+                    .cornerRadius(12)
             }
         }
+        .padding()
+        .background(Color.gray.opacity(0.1))
+        .cornerRadius(12)
     }
 }
 
@@ -252,8 +236,7 @@ struct ScannedImageIconView: View {
     
     private func loadCardImage() {
         if let displayURL = card.displayImageURL,
-           let url = URL(string: displayURL),
-           let image = CardImageStorageService.shared.loadImage(from: url) {
+           let image = CardImageStorageService.shared.loadStoredImage(displayURL) {
             cardImage = image
         }
     }
@@ -1094,8 +1077,7 @@ struct CardIconDisplay: View {
     
     @ViewBuilder
     private func iconImageView(icon: CardIcon) -> some View {
-        if let imageURL = iconImageURL(icon: icon),
-           let image = CardImageStorageService.shared.loadImage(from: imageURL) {
+        if let image = CardImageStorageService.shared.loadIconImage(icon.value) {
             Image(uiImage: image)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
@@ -1108,17 +1090,6 @@ struct CardIconDisplay: View {
         }
     }
     
-    private func iconImageURL(icon: CardIcon) -> URL? {
-        if icon.value.hasPrefix("/") || icon.value.hasPrefix("file://") {
-            // File path
-            return URL(fileURLWithPath: icon.value.replacingOccurrences(of: "file://", with: ""))
-        } else if let url = URL(string: icon.value) {
-            // URL string
-            return url
-        } else {
-            return nil
-        }
-    }
 }
 
 struct IconCategory {
@@ -1129,7 +1100,6 @@ struct IconCategory {
 #Preview {
     IconSelectionView(
         selectedIcon: .constant(nil),
-        card: CardModel(userId: "test", name: "Test", barcodeType: .qr, payloadEncrypted: Data()),
-        autoIcon: CardIcon.sfSymbol("creditcard.fill")
+        card: CardModel(userId: "test", name: "Test", barcodeType: .qr, payloadEncrypted: Data())
     )
 }

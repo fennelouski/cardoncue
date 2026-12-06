@@ -4,7 +4,6 @@ import SwiftData
 
 private enum PhotoImportPhase: Equatable {
     case idle
-    case loading
     case processing(current: Int, total: Int)
     case summary(autoSaved: Int, reviewed: Int, failed: Int)
     case reviewing
@@ -86,6 +85,7 @@ struct PhotoLibraryImportView: View {
                         barcodeType: item.barcodeType,
                         capturedImage: item.capturedImage,
                         barcodeBoundingBox: item.boundingBox,
+                        initialAnalysis: item.analysis,
                         reviewProgressLabel: String(
                             format: NSLocalizedString(
                                 "photo_import_review_progress",
@@ -117,8 +117,6 @@ struct PhotoLibraryImportView: View {
         switch phase {
         case .idle:
             idleContent
-        case .loading:
-            loadingContent(message: NSLocalizedString("photo_import_loading", comment: "Loading selected photos"))
         case .processing(let current, let total):
             loadingContent(
                 message: String(
@@ -267,7 +265,7 @@ struct PhotoLibraryImportView: View {
     }
 
     private func startBatchImport(items: [PhotosPickerItem]) {
-        phase = .loading
+        phase = .processing(current: 1, total: items.count)
         reviewQueue = []
         reviewIndex = 0
         autoSavedCount = 0
@@ -275,44 +273,24 @@ struct PhotoLibraryImportView: View {
         failedCount = 0
 
         Task {
-            var images: [UIImage] = []
-
-            for item in items {
-                if let image = await loadImage(from: item) {
-                    images.append(image)
-                } else {
-                    await MainActor.run {
-                        failedCount += 1
-                    }
-                }
-            }
-
-            guard !images.isEmpty else {
-                await MainActor.run {
-                    phase = .summary(autoSaved: 0, reviewed: 0, failed: failedCount)
-                    selectedItems = []
-                }
-                return
-            }
-
             var pendingReview: [PhotoImportReviewItem] = []
 
-            for (index, image) in images.enumerated() {
-                await MainActor.run {
-                    phase = .processing(current: index + 1, total: images.count)
+            for (index, item) in items.enumerated() {
+                phase = .processing(current: index + 1, total: items.count)
+
+                guard let image = await loadImage(from: item) else {
+                    failedCount += 1
+                    continue
                 }
 
                 let result = await PhotoImportService.processAndSaveImage(image, modelContext: modelContext)
-
-                await MainActor.run {
-                    switch result {
-                    case .autoSaved:
-                        autoSavedCount += 1
-                    case .needsReview(let item):
-                        pendingReview.append(item)
-                    case .failed:
-                        failedCount += 1
-                    }
+                switch result {
+                case .autoSaved:
+                    autoSavedCount += 1
+                case .needsReview(let item):
+                    pendingReview.append(item)
+                case .failed:
+                    failedCount += 1
                 }
             }
 
@@ -351,6 +329,7 @@ struct PhotoLibraryImportView: View {
     }
 
     private func finishReviewFlow() {
+        reviewQueue.removeAll()
         phase = .summary(
             autoSaved: autoSavedCount,
             reviewed: reviewedCount,

@@ -1,64 +1,59 @@
-//
-//  CardCellView.swift
-//  CardOnCue
-//
-//  Card-style cell used by the masonry grid on the main list. Replaces the old
-//  CardRowView. Shows the brand icon, name, one subtitle line, expiry, a subtle
-//  per-card color theme, category symbols, and status badges.
-//
-
 import SwiftUI
 
+/// The same issuer pass face in the library’s grid and compact list.
 struct CardCellView: View {
+    enum Layout { case tile, row }
+
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
+    @Environment(\.self) private var environment
     let card: CardModel
+    var layout: Layout = .tile
     var onArchive: () -> Void
 
+    private var isCompactRow: Bool { layout == .row && !environment.dynamicTypeSize.isAccessibilitySize }
+    private let cardShape = RoundedRectangle(cornerRadius: 16)
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top) {
-                CueCardMark(card: card, size: 52)
+        let style = card.cueBrandStyle
+        let palette = CardLibraryPalette(card.themeTint.resolve(in: environment), dark: environment.colorScheme == .dark)
 
-                Spacer(minLength: 8)
-
-                trailingBadges
+        VStack(alignment: .leading, spacing: 0) {
+            if isCompactRow {
+                HStack(spacing: 12) {
+                    issuerMark(size: 44, accent: palette.accent)
+                    title(using: style)
+                    Spacer(minLength: 8)
+                    statusSymbols
+                }
+                .padding(12)
+            } else {
+                VStack(alignment: .leading, spacing: 11) {
+                    HStack(alignment: .top) {
+                        issuerMark(size: 52, accent: palette.accent)
+                        Spacer(minLength: 8)
+                        statusSymbols
+                    }
+                    title(using: style)
+                }
+                .padding(14)
             }
 
-            Text(card.name)
-                .font(card.cueBrandStyle?.titleFont(.headline) ?? .headline)
-                .foregroundStyle(.primary)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text(subtitle)
-                .font(.caption)
-                .foregroundColor(.appLightGray)
-                .lineLimit(1)
-
-            if let expiryInfo = card.expiryInfo {
-                Text(expiryInfo)
-                    .font(.caption)
-                    .foregroundColor(card.isExpired ? .red : .appGreen)
-                    .lineLimit(1)
-            }
+            metadata(accent: palette.accent)
+                .font(.caption.weight(.medium))
+                .padding(.horizontal, isCompactRow ? 12 : 14)
+                .padding(.vertical, 9)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(palette.footer))
         }
-        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(
-                    LinearGradient(
-                        colors: [card.themeTint.opacity(0.20), card.themeTint.opacity(0.04)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .background(RoundedRectangle(cornerRadius: 16).fill(Color.appBackground))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(card.themeTint.opacity(0.30), lineWidth: 1)
-        )
+        .foregroundStyle(palette.ink)
+        .background(palette.gradient)
+        .clipShape(cardShape)
+        .overlay {
+            cardShape.strokeBorder(palette.ink.opacity(0.12), lineWidth: 1)
+                .allowsHitTesting(false)
+        }
+        .contentShape(cardShape)
         .contextMenu {
             Button(role: .destructive, action: onArchive) {
                 Label(
@@ -69,51 +64,105 @@ struct CardCellView: View {
         }
     }
 
-    /// Category symbols (up to 3) plus the expired/used status badge.
-    private var trailingBadges: some View {
-        HStack(spacing: 5) {
+    private func issuerMark(size: CGFloat, accent: Color) -> some View {
+        CueCardMark(card: card, size: size, usesLightTile: true)
+            .overlay {
+                RoundedRectangle(cornerRadius: size * 0.23)
+                    .strokeBorder(accent.opacity(0.32), lineWidth: 1)
+                    .allowsHitTesting(false)
+            }
+    }
+
+    private func title(using style: CardCueBrandStyle?) -> some View {
+        let textStyle: Font.TextStyle = isCompactRow ? .headline : .title3
+        return Text(card.name)
+            .font(style?.titleFont(textStyle) ?? .system(textStyle, weight: .semibold))
+            .lineLimit(environment.dynamicTypeSize.isAccessibilitySize ? nil : (isCompactRow ? 1 : 2))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var statusSymbols: some View {
+        HStack(spacing: 7) {
             ForEach(Array(card.categories.prefix(3)), id: \.self) { category in
                 Image(systemName: category.sfSymbol)
-                    .font(.system(size: 11))
-                    .foregroundColor(category.tint)
+                    .font(.caption2.weight(.semibold))
+                    .accessibilityLabel(Text(category.label))
             }
-
-            if card.isExpired {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundColor(.red)
-                    .font(.system(size: 14))
-            } else if card.oneTime && card.usedAt != nil {
+            if card.oneTime && card.usedAt != nil {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.appGreen)
-                    .font(.system(size: 14))
+                    .font(.caption.weight(.semibold))
+                    .accessibilityLabel("Used")
             }
         }
     }
 
-    /// Same subtitle precedence as the old row: cardholder → location → type.
-    private var subtitle: String {
-        if let cardholder = card.cardholderName {
-            return cardholder
-        } else if let locationName = card.locationName, !locationName.isEmpty {
-            return locationName
-        } else {
-            return card.barcodeType.displayName
+    private func metadata(accent: Color) -> some View {
+        let layout = environment.dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5))
+            : AnyLayout(HStackLayout(spacing: 8))
+        return layout {
+            Label {
+                Text(subtitle.text)
+                    .lineLimit(environment.dynamicTypeSize.isAccessibilitySize ? nil : 1)
+            } icon: {
+                Image(systemName: subtitle.symbol)
+                    .foregroundStyle(accent)
+                    .accessibilityHidden(true)
+            }
+
+            if let expiryInfo = card.expiryInfo {
+                if !environment.dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 4) }
+                Label(expiryInfo, systemImage: card.isExpired ? "exclamationmark.triangle.fill" : "calendar")
+                    .fontWeight(.semibold)
+            }
         }
     }
 
-    private func barcodeIcon(for type: BarcodeType) -> String {
-        switch type {
-        case .qr:
-            return "qrcode"
-        case .code128, .ean13, .upcA:
-            return "barcode"
-        case .pdf417:
-            return "doc.text"
-        case .aztec:
-            return "square.grid.2x2"
-        case .code39, .itf:
-            return "barcode"
+    private var subtitle: (text: String, symbol: String) {
+        if let cardholder = card.cardholderName { return (cardholder, "person.fill") }
+        if let location = card.locationName, !location.isEmpty { return (location, "mappin") }
+        return (card.barcodeType.displayName, card.cueIdentifyingSymbol)
+    }
+}
+
+struct CardLibraryPalette {
+    let surface: Color.Resolved
+    let highlight: Color.Resolved
+    let footer: Color.Resolved
+    let accentInk: Color.Resolved
+    let usesLightInk: Bool
+
+    init(_ tint: Color.Resolved, dark: Bool) {
+        usesLightInk = dark
+        let surface = dark ? Color.Resolved(red: 0.10, green: 0.11, blue: 0.13)
+                           : Color.Resolved(red: 0.99, green: 0.98, blue: 0.96)
+        self.surface = surface
+        highlight = Self.blend(surface, with: tint, amount: dark ? 0.15 : 0.27)
+        footer = Self.blend(surface, with: tint, amount: dark ? 0.060 : 0.075)
+        let ink = dark ? Color.Resolved(red: 1, green: 1, blue: 1)
+                       : Color.Resolved(red: 0, green: 0, blue: 0)
+        accentInk = Self.blend(ink, with: tint, amount: dark ? 0.52 : 0.26)
+    }
+
+    var ink: Color { usesLightInk ? .white : .black }
+    var accent: Color { Color(accentInk) }
+
+    var gradient: LinearGradient {
+        LinearGradient(stops: [
+            .init(color: Color(highlight), location: 0),
+            .init(color: Color(surface), location: 0.78),
+            .init(color: Color(surface), location: 1)
+        ], startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
+    private static func blend(_ base: Color.Resolved, with tint: Color.Resolved, amount: Float) -> Color.Resolved {
+        func channel(_ original: Float, _ accent: Float) -> Float {
+            original + (min(1, max(0, accent)) - original) * amount
         }
+        return Color.Resolved(colorSpace: .sRGBLinear,
+                              red: channel(base.linearRed, tint.linearRed),
+                              green: channel(base.linearGreen, tint.linearGreen),
+                              blue: channel(base.linearBlue, tint.linearBlue))
     }
 }
 
@@ -123,26 +172,32 @@ struct CueCardMark: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
     let size: CGFloat
+    var usesLightTile = false
 
     var body: some View {
         if let icon = card.getIcon(), showsSavedIcon(icon) {
             CardIconDisplay(icon: icon, size: size)
                 .frame(width: size, height: size)
+                .background(usesLightTile ? Color.white : .clear, in: RoundedRectangle(cornerRadius: size * 0.23))
                 .accessibilityHidden(true)
         } else {
-            CardCueMerchantGlyph(card: card, size: size)
+            CardCueMerchantGlyph(source: .card(card), size: size, fallbackSymbol: card.categories.first?.sfSymbol,
+                                 usesLightTile: usesLightTile)
         }
     }
 
     private func showsSavedIcon(_ icon: CardIcon) -> Bool {
         switch icon.type {
         case .automatic: return false
-        case .sfSymbol: return card.cueBrandStyle == nil || icon.colorHex != nil || icon.backgroundColorHex != nil || card.metadata["cueIconSource"] == "user"
+        case .sfSymbol:
+            guard !icon.value.isEmpty else { return false }
+            if icon.colorHex != nil || icon.backgroundColorHex != nil || card.metadata["cueIconSource"] == "user" {
+                return true
+            }
+            return card.cueBrandStyle == nil && icon.value != CardCategory.card.sfSymbol
         case .text, .emoji: return !icon.value.isEmpty
         case .image, .drawing:
-            let url = icon.value.hasPrefix("/") ? URL(fileURLWithPath: icon.value) : URL(string: icon.value)
-            guard let url, url.isFileURL else { return false }
-            return FileManager.default.fileExists(atPath: url.path)
+            return CardImageStorageService.shared.loadIconImage(icon.value) != nil
         }
     }
 }

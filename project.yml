@@ -34,9 +34,14 @@ targets:
         excludes:
           - "*.md"
           - "Preview Content"
+          - "Resources/BrandLogos"
       - path: CardOnCue/Assets.xcassets
+      - path: CardOnCue/Resources/BrandLogos
+        type: folder
+        buildPhase: resources
     resources:
       - path: CardOnCue/Resources
+        excludes: ["BrandLogos"]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.CardOnCue

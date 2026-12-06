@@ -90,6 +90,7 @@ struct BarcodeScannerView: View {
     var rapidState: RapidScanningState? = nil
     @State private var isProcessingRapidScan = false
     @State private var rapidScanConfidence: Float = 0.0
+    @State private var reviewAnalysis: CardScanAnalysis?
     @State private var showingEditSheet = false
     @State private var savedCardToEdit: CardModel?
 
@@ -515,6 +516,7 @@ struct BarcodeScannerView: View {
                         barcodeType: type,
                         capturedImage: scanner.bestCapturedImage,
                         barcodeBoundingBox: scanner.bestBarcodeBoundingBox,
+                        initialAnalysis: reviewAnalysis,
                         onSave: {
                             dismiss()
                         },
@@ -554,6 +556,7 @@ struct BarcodeScannerView: View {
     }
 
     private func handleScannedCode(_ code: String, type: BarcodeType) {
+        reviewAnalysis = nil
         scannedCode = code
         detectedBarcodeType = type
         showingSaveSheet = true
@@ -569,6 +572,8 @@ struct BarcodeScannerView: View {
         rapidScanConfidence = 0.0
 
         Task {
+            defer { isProcessingRapidScan = false }
+
             do {
                 // Get the best captured image
                 guard let capturedImage = scanner.bestCapturedImage else {
@@ -577,7 +582,11 @@ struct BarcodeScannerView: View {
                 }
 
                 // 1. Perform OCR
-                let ocrResult = try await VisionOCRService.shared.analyzeCardImage(capturedImage)
+                let boundingBox = scanner.bestBarcodeBoundingBox
+                let ocrResult = try await VisionOCRService.shared.analyzeCardImage(
+                    capturedImage,
+                    includeBarcodes: boundingBox == nil
+                )
 
                 // Update confidence during processing
                 await MainActor.run {
@@ -585,16 +594,18 @@ struct BarcodeScannerView: View {
                 }
 
                 // 2. Parse data
-                let parsedData = await CardDataParser.shared.parseFromVisionOCR(
+                let batchLocation = rapidState?.batchLocation
+                let analysis = await CardDataParser.shared.parseFromVisionOCR(
                     ocrResult,
-                    userLocation: nil
+                    barcodePayload: boundingBox == nil ? code : nil,
+                    includeLocationSuggestions: batchLocation == nil
                 )
 
                 // 3. Evaluate save decision
                 let decision = await RapidSaveService.shared.evaluateSave(
                     ocrResult: ocrResult,
-                    parsedData: parsedData,
-                    batchContext: rapidState?.batchLocation,
+                    parsedData: analysis.parsed,
+                    batchContext: batchLocation,
                     threshold: rapidState?.autoSaveThreshold ?? 0.85
                 )
 
@@ -610,14 +621,14 @@ struct BarcodeScannerView: View {
                         barcodeType: type,
                         cardName: decision.suggestedName,
                         capturedImage: capturedImage,
-                        boundingBox: scanner.bestBarcodeBoundingBox,
-                        parsedData: parsedData,
-                        ocrResult: ocrResult,
+                        boundingBox: boundingBox,
+                        analysis: analysis,
+                        batchLocation: batchLocation,
                         confidence: decision.confidence
                     )
                 } else {
                     // LOW CONFIDENCE - Fall back to manual review
-                    showReviewScreen(code, type: type)
+                    showReviewScreen(code, type: type, analysis: analysis)
                 }
 
             } catch {
@@ -625,16 +636,13 @@ struct BarcodeScannerView: View {
                 // Fall back to manual review on error
                 showReviewScreen(code, type: type)
             }
-
-            await MainActor.run {
-                isProcessingRapidScan = false
-            }
         }
     }
 
     /// Show review screen for manual editing (fallback for low confidence)
     @MainActor
-    private func showReviewScreen(_ code: String, type: BarcodeType) {
+    private func showReviewScreen(_ code: String, type: BarcodeType, analysis: CardScanAnalysis? = nil) {
+        reviewAnalysis = analysis
         scannedCode = code
         detectedBarcodeType = type
         showingSaveSheet = true
@@ -665,8 +673,8 @@ struct BarcodeScannerView: View {
         cardName: String,
         capturedImage: UIImage,
         boundingBox: CGRect?,
-        parsedData: ParsedCardData,
-        ocrResult: VisionOCRService.OCRResult,
+        analysis: CardScanAnalysis,
+        batchLocation: BatchLocationContext?,
         confidence: Float
     ) async {
         do {
@@ -684,39 +692,18 @@ struct BarcodeScannerView: View {
                 ])
             }
 
-            // Extract OCR segments
-            let segments = OCRSegmentDetector.shared.detectSegments(from: ocrResult, parsedData: parsedData)
-
-            let ocrData = OCRData(
-                fullText: ocrResult.allText,
-                segments: segments,
-                confidence: ocrResult.confidence
-            )
-
-            // Determine icon (use batch location icon if available)
-            let cardIcon: CardIcon
-            if let batchIcon = rapidState?.batchLocation?.icon {
-                cardIcon = batchIcon
-            } else {
-                cardIcon = await MembershipIconResolver.shared.resolveIcon(
-                    cardName: cardName,
-                    locationName: parsedData.suggestedLocations.first?.name,
-                    modelContext: modelContext
-                )
-            }
-
             // Get location data (from batch context or parsed data)
             let locationName: String?
             let latitude: Double?
             let longitude: Double?
             let address: String?
 
-            if let batchLoc = rapidState?.batchLocation {
+            if let batchLoc = batchLocation {
                 locationName = batchLoc.locationName
                 latitude = batchLoc.latitude
                 longitude = batchLoc.longitude
                 address = batchLoc.address
-            } else if let firstLocation = parsedData.suggestedLocations.first {
+            } else if let firstLocation = analysis.parsed.suggestedLocations.first {
                 locationName = firstLocation.name
                 latitude = firstLocation.coordinate?.latitude
                 longitude = firstLocation.coordinate?.longitude
@@ -737,41 +724,35 @@ struct BarcodeScannerView: View {
                 masterKey: key,
                 tags: [],
                 validTo: nil,
-                oneTime: false,
-                iconName: cardIcon.type == .sfSymbol ? cardIcon.value : "creditcard.fill"
+                oneTime: false
             )
 
             // Set additional fields
-            if let personName = parsedData.personName {
-                card.metadata["personName"] = personName
-            }
             card.locationName = locationName
             card.locationLatitude = latitude
             card.locationLongitude = longitude
-            if let addr = address {
-                card.metadata["locationAddress"] = addr
-            }
-
-            // Store OCR data as JSON
-            if let ocrJSON = try? JSONEncoder().encode(ocrData) {
-                card.ocrDataJSON = String(data: ocrJSON, encoding: .utf8)
-            }
-
-            // Store icon data as JSON
-            if let iconJSON = try? JSONEncoder().encode(cardIcon) {
-                card.iconDataJSON = String(data: iconJSON, encoding: .utf8)
-            }
+            card.setMetadata(address, for: "locationAddress")
+            card.setMetadata(analysis.parsed.personName, for: "personName")
+            card.setMetadata(analysis.parsed.cardName, for: "cueIssuerName")
+            card.setMetadata(analysis.ocrData.segments.first { $0.type == .website }?.value, for: "websiteUrl")
+            card.setOCRData(analysis.ocrData)
+            card.setIcon(batchLocation?.icon ?? .sfSymbol((card.categories.first ?? .card).sfSymbol))
+            card.barcodeBoundingBox = boundingBox ?? analysis.barcodeBoundingBox
 
             // Save images
             let imageStorage = CardImageStorageService.shared
-            if let originalURL = try? imageStorage.saveImage(capturedImage, cardId: card.id, isProcessed: false) {
+            if let originalURL = try? await imageStorage.saveImage(capturedImage, cardId: card.id, isProcessed: false) {
                 card.originalImageURL = originalURL.lastPathComponent
             }
 
             // Save card to SwiftData
-            await MainActor.run {
+            try await MainActor.run {
                 modelContext.insert(card)
-                PersistenceHelper.save(modelContext, label: "BarcodeScannerView.saveCard")
+                guard PersistenceHelper.save(modelContext, label: "BarcodeScannerView.saveCard") else {
+                    imageStorage.deleteImages(for: card.id)
+                    modelContext.delete(card)
+                    throw CardCueSaveError()
+                }
 
                 // Add to recent scans
                 let autoSavedCard = AutoSavedCard(
@@ -800,9 +781,7 @@ struct BarcodeScannerView: View {
         } catch {
             print("Error saving card: \(error)")
             // Show error and fall back to review screen
-            await MainActor.run {
-                showingSaveSheet = true
-            }
+            showReviewScreen(barcodePayload, type: barcodeType, analysis: analysis)
         }
     }
 
@@ -829,10 +808,9 @@ struct BarcodeScannerView: View {
             
             if let barcode = barcodeData {
                 await MainActor.run {
-                    scannedCode = barcode.payload
-                    detectedBarcodeType = barcode.barcodeType
                     scanner.bestCapturedImage = image
-                    showingSaveSheet = true
+                    scanner.bestBarcodeBoundingBox = barcode.boundingBox
+                    showReviewScreen(barcode.payload, type: barcode.barcodeType)
                 }
             }
         }

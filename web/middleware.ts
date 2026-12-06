@@ -1,6 +1,7 @@
 import { authMiddleware } from '@clerk/nextjs/server'
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 
-export default authMiddleware({
+const clerkMiddleware = authMiddleware({
   publicRoutes: [
     '/',
     '/features',
@@ -11,8 +12,6 @@ export default authMiddleware({
     '/terms',
     '/android',
     '/api/v1/search',
-    '/api/catalog/v1/manifest.json',
-    '/api/catalog/v1/snapshots/cardoncue/NL/(.*)',
     '/api/v1/place/(.*)',
     '/api/v1/networks/(.*)',
     '/api/v1/region-refresh',
@@ -20,6 +19,15 @@ export default authMiddleware({
     '/api/android-request',
   ],
 })
+
+export default function middleware(request: NextRequest, event: NextFetchEvent) {
+  const path = request.nextUrl.pathname
+  if (path === '/api/catalog/v1/manifest.json' ||
+      /^\/api\/catalog\/v1\/(?:snapshots\/cardoncue\/NL|assets)\/[^/]+$/.test(path)) {
+    return NextResponse.next()
+  }
+  return clerkMiddleware(request, event)
+}
 
 export const config = {
   matcher: [

@@ -33,25 +33,49 @@ enum CardIntelligence {
 
     static var isActive: Bool { isEnabled && status == .available }
 
-    /// Fills in fields of `parsed` from the model. No-op when unavailable or on error.
+    /// Uses a quick on-device refinement when available. The OCR result remains
+    /// usable if the optional model is slow to start or encounters an error.
     static func refine(_ parsed: inout ParsedCardData, ocrText: String) async {
         #if canImport(FoundationModels)
         guard isActive, #available(iOS 26.0, *) else { return }
         let text = ocrText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
-        do {
-            let session = LanguageModelSession(instructions: """
-                You read OCR text from a photo of a membership, loyalty, library, gym or gift card.
-                Extract only what is actually printed on the card. Leave a field empty when unsure.
-                The OCR may contain typos; correct obvious misspellings of well-known brand names.
-                """)
-            let result = try await session.respond(
-                to: "OCR text, one line per line on the card:\n\(text.prefix(2000))",
-                generating: CardExtraction.self
-            ).content
+
+        let (results, delivery) = AsyncStream<CardExtraction>.makeStream(bufferingPolicy: .bufferingNewest(1))
+        let extraction = Task {
+            defer { delivery.finish() }
+            do {
+                let session = LanguageModelSession(instructions: """
+                    You read OCR text from a photo of a membership, loyalty, library, gym or gift card.
+                    Extract only what is actually printed on the card. Leave a field empty when unsure.
+                    The OCR may contain typos; correct obvious misspellings of well-known brand names.
+                    """)
+                let result = try await session.respond(
+                    to: "OCR text, one line per line on the card:\n\(text.prefix(2000))",
+                    generating: CardExtraction.self
+                ).content
+                delivery.yield(result)
+            } catch {
+                if !Task.isCancelled {
+                    print("Apple Intelligence card extraction failed: \(error)")
+                }
+            }
+        }
+        // End the wait even if the model service is still starting up.
+        let deadline = Task {
+            do {
+                try await Task.sleep(for: .seconds(2))
+                delivery.finish()
+            } catch {}
+        }
+        defer {
+            deadline.cancel()
+            extraction.cancel()
+        }
+
+        var iterator = results.makeAsyncIterator()
+        if let result = await iterator.next(), !Task.isCancelled {
             apply(result.brandName, result.cardholderName, result.membershipLevel, result.expirationDate, to: &parsed)
-        } catch {
-            print("⚠️ Apple Intelligence card extraction failed: \(error)")
         }
         #endif
     }

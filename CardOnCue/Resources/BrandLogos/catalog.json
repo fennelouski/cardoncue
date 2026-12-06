@@ -1,0 +1,631 @@
+{
+  "reviewedOn": "2026-12-05",
+  "logos": [
+    {
+      "id": "action",
+      "displayName": "Action",
+      "aliases": [
+        "Action Nederland"
+      ],
+      "domains": [
+        "action.com"
+      ],
+      "sha256": "144e2fef785c7bc1a57c2878e7163cc995edced0415bda6c2fdde5fa5959c106",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Action_Nederland_Logo_2020.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2020-04-16T16:29:22Z",
+      "appearance": {
+        "accent": {
+          "background": "#14489E",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "albert-heijn",
+      "displayName": "Albert Heijn",
+      "aliases": [
+        "AH Bonuskaart",
+        "Bonuskaart",
+        "Bonus Kaart",
+        "Albert Heijn Bonuskaart",
+        "Albert Heijn Bonus",
+        "AH Bonus",
+        "Bonuskaart Albert Heijn",
+        "AH Bonuskaart Premium",
+        "Bonuskaart Premium",
+        "Albert Heijn XL",
+        "AH XL",
+        "Albert Heijn To Go",
+        "AH To Go"
+      ],
+      "domains": [
+        "ah.nl",
+        "ah.be"
+      ],
+      "sha256": "d4273aee75eab6f2d8d7def7c000e50cc43e804a62ec1a2b47711fcfd000eacf",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Albert_Heijn_Logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2012-08-06T23:00:59Z",
+      "appearance": {
+        "accent": {
+          "background": "#009BD2",
+          "foreground": "#000000"
+        },
+        "glyphRole": "grocery-cart",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "aldi",
+      "displayName": "ALDI",
+      "aliases": [
+        "ALDI Nord"
+      ],
+      "domains": [
+        "aldi.nl",
+        "aldi.be",
+        "aldi-nord.de"
+      ],
+      "sha256": "35a930f4ae02e54db2d034e94824037a0d4e6aac1875caec1582a1c0bb7a0c10",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Aldi_Nord_201x_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2023-01-01T16:34:41Z",
+      "appearance": {
+        "accent": {
+          "background": "#193D78",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "grocery-basket",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "amazon",
+      "displayName": "Amazon",
+      "aliases": [
+        "Amazon Return",
+        "Amazon Prime"
+      ],
+      "domains": [
+        "amazon.com",
+        "amazon.nl",
+        "amazon.de",
+        "amazon.co.uk"
+      ],
+      "sha256": "c14de9f4bfc4d5610392d725594470d879f9f1c229dd3a9e58fd91b7ca4d8b28",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Amazon_2024.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2025-06-15T11:28:05Z",
+      "appearance": {
+        "accent": {
+          "background": "#243142",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "amc-theatres",
+      "displayName": "AMC Theatres",
+      "aliases": [
+        "AMC",
+        "AMC Stubs",
+        "AMC Stubs Insider",
+        "AMC Stubs A-List",
+        "AMC A-List"
+      ],
+      "domains": [
+        "amctheatres.com"
+      ],
+      "sha256": "63433ade0912be0ab718fd198f1868eb2388449a96b8982fe10bd50afda54911",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:AMC_Theatres_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2024-05-09T20:07:33Z",
+      "appearance": {
+        "accent": {
+          "background": "#AC092B",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "ticket",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "chuck-e-cheese",
+      "displayName": "Chuck E. Cheese",
+      "aliases": [
+        "Chuck E Cheese",
+        "Chuck E. Cheese's",
+        "Chuck E Cheese Fun Pass",
+        "Chuck E. Cheese Fun Pass",
+        "Chuck E Cheese Fun Pass Gift",
+        "Chuck E. Cheese Fun Pass Gift",
+        "Chuck E Cheese Play Pass",
+        "Chuck E Cheese Fun Gift"
+      ],
+      "domains": [
+        "chuckecheese.com"
+      ],
+      "sha256": "744c8079023192bd9897a4acd12d1097ddf3c5e61fce5108244db5452b9fbc6a",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Chuck_E._Cheese_2019_wordmark.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2024-03-24T19:46:36Z",
+      "appearance": {
+        "accent": {
+          "background": "#B91D35",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "game-controller",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "costco",
+      "displayName": "Costco Wholesale",
+      "aliases": [
+        "Costco",
+        "Costco Membership",
+        "Costco Executive",
+        "Costco Executive Membership",
+        "Costco Gold Star"
+      ],
+      "domains": [
+        "costco.com",
+        "costco.ca"
+      ],
+      "sha256": "bd98596f3651d34c810ffb001df8985588af856a6dcf502e40b28b084d131820",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Costco_Wholesale_logo_2010-10-26.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2026-11-25T02:38:14Z",
+      "appearance": {
+        "accent": {
+          "background": "#163F7A",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "grocery-cart",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "cvs",
+      "displayName": "CVS Pharmacy",
+      "aliases": [
+        "CVS",
+        "CVS ExtraCare",
+        "ExtraCare"
+      ],
+      "domains": [
+        "cvs.com"
+      ],
+      "sha256": "3459a3803b52fdfb0430fb893411a24d0d55182c91603cdc8af04086e1451dee",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:CVS_Pharmacy_Logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2016-02-21T00:38:34Z",
+      "appearance": {
+        "accent": {
+          "background": "#BC1429",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "etos",
+      "displayName": "Etos",
+      "aliases": [
+        "Mijn Etos",
+        "Etos klantenkaart"
+      ],
+      "domains": [
+        "etos.nl"
+      ],
+      "sha256": "01c494b03ff67baeddfcbdf9e785ce35d6bee1ad7ca6c33b72784889ad4a2eca",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Etos_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2025-06-23T22:42:34Z",
+      "appearance": {
+        "accent": {
+          "background": "#312032",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system-serif"
+      }
+    },
+    {
+      "id": "hema",
+      "displayName": "HEMA",
+      "aliases": [
+        "Mijn HEMA",
+        "HEMA pas",
+        "HEMA meer",
+        "meer HEMA",
+        "HEMA Klantenpas"
+      ],
+      "domains": [
+        "hema.nl",
+        "hema.com"
+      ],
+      "sha256": "06dd5694bf74d5c32d33a5bb6981fa326344b3e579bdaa146c53b42065e8cd09",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:HEMA_Logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2012-04-02T17:49:50Z",
+      "appearance": {
+        "accent": {
+          "background": "#C51425",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "ikea",
+      "displayName": "IKEA",
+      "aliases": [
+        "IKEA Family",
+        "IKEA Business Network",
+        "IKEA Family pas"
+      ],
+      "domains": [
+        "ikea.com",
+        "ikea.nl"
+      ],
+      "sha256": "d84ef72277a33882f73d512f405ce141868bbec1ad0f36eb875f8db9c3a9f1b1",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Ikea_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2026-04-25T21:16:35Z",
+      "appearance": {
+        "accent": {
+          "background": "#0051BA",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "jumbo",
+      "displayName": "Jumbo",
+      "aliases": [
+        "Jumbo Extra's",
+        "Jumbo Extra’s",
+        "Jumbo Extras",
+        "Jumbo Supermarkten",
+        "Jumbo Klantenkaart"
+      ],
+      "domains": [
+        "jumbo.com",
+        "jumbo.nl"
+      ],
+      "sha256": "df6950a2cbc95722acb206cb4a7b6d69b3495486820c4c9f00d38ddcf656c09b",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Jumbo_Logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2012-08-06T22:42:12Z",
+      "appearance": {
+        "accent": {
+          "background": "#F6CD2E",
+          "foreground": "#000000"
+        },
+        "glyphRole": "grocery-cart",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "klm",
+      "displayName": "KLM",
+      "aliases": [
+        "KLM Royal Dutch Airlines"
+      ],
+      "domains": [
+        "klm.com",
+        "klm.nl"
+      ],
+      "sha256": "ac6f1d42b60dcb1c6fd6607876f013f1f9e6523d154a0e38e6cae9a91ec661c5",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:KLM_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2022-07-18T09:29:50Z",
+      "appearance": {
+        "accent": {
+          "background": "#079CD4",
+          "foreground": "#000000"
+        },
+        "glyphRole": "membership",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "kruidvat",
+      "displayName": "Kruidvat",
+      "aliases": [
+        "Jouw Kruidvat",
+        "Kruidvat kaart",
+        "Kruidvat klantenkaart",
+        "Jouw Kruidvat kaart"
+      ],
+      "domains": [
+        "kruidvat.nl",
+        "kruidvat.be"
+      ],
+      "sha256": "c799892f84350367919243f430ede97deb7d633ef7c6d241c6a745d7e5e29286",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Kruidvat_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2025-06-07T20:28:35Z",
+      "appearance": {
+        "accent": {
+          "background": "#BD1C2C",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "la-fitness",
+      "displayName": "LA Fitness",
+      "aliases": [
+        "L.A. Fitness"
+      ],
+      "domains": [
+        "lafitness.com"
+      ],
+      "sha256": "f8c84ee5f39ed80dc5bd41844e9a7303b24ad5019fd8a184c2b2317e9240e5a8",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:LA_Fitness_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2018-07-02T20:45:24Z",
+      "appearance": {
+        "accent": {
+          "background": "#26367C",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "fitness",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "lidl",
+      "displayName": "Lidl",
+      "aliases": [
+        "Lidl Plus",
+        "Lidl Plus Kaart",
+        "Lidl Kaart"
+      ],
+      "domains": [
+        "lidl.nl",
+        "lidl.be",
+        "lidl.com",
+        "lidl.de",
+        "lidl.co.uk"
+      ],
+      "sha256": "9e433b6639a6618975b3cafcdc9f2c8556f815787f6b33aad8aa5382bdff44af",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Lidl-Logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2023-01-01T15:34:01Z",
+      "appearance": {
+        "accent": {
+          "background": "#0054A6",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "grocery-basket",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "mcdonalds",
+      "displayName": "McDonald's",
+      "aliases": [
+        "McDonald’s",
+        "McDonalds",
+        "MyMcDonald's",
+        "MyMcDonald’s",
+        "MyMcDonalds"
+      ],
+      "domains": [
+        "mcdonalds.nl",
+        "mcdonalds.com",
+        "mcdonalds.be"
+      ],
+      "sha256": "b4395e39704b4a637d13c8f8fe18f9ec28a81d756f863dfd1845278ba64c3d83",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2024-09-02T02:28:22Z",
+      "appearance": {
+        "accent": {
+          "background": "#FFC72C",
+          "foreground": "#000000"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "ns",
+      "displayName": "Nederlandse Spoorwegen",
+      "aliases": [
+        "NS",
+        "NS Flex",
+        "NS Business Card",
+        "NS Dal Voordeel"
+      ],
+      "domains": [
+        "ns.nl"
+      ],
+      "sha256": "b4cd6fae41aca4b32f97cc4415b14de114db1bcb531089428a150df749fbaa9e",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Logo_NS.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2011-12-08T20:45:14Z",
+      "appearance": {
+        "accent": {
+          "background": "#FFC917",
+          "foreground": "#000000"
+        },
+        "glyphRole": "membership",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "ov-chipkaart",
+      "displayName": "OV-chipkaart",
+      "aliases": [
+        "OV Chipkaart",
+        "OV Chip Card"
+      ],
+      "domains": [
+        "ov-chipkaart.nl"
+      ],
+      "sha256": "2965f8d225cc50e50da97bc88e8974d67019f3f0c1247ce99011f2a227e5de71",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:OV-chipkaart_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2017-01-09T20:22:45Z",
+      "appearance": {
+        "accent": {
+          "background": "#BD176D",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "membership",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "safeway",
+      "displayName": "Safeway",
+      "aliases": [
+        "Safeway Club",
+        "Safeway for U",
+        "Safeway Just for U"
+      ],
+      "domains": [
+        "safeway.com"
+      ],
+      "sha256": "40064f8de329de27363fb93d81205ffa69eb2e4f5519db315d2795e27d8fcafe",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Safeway_Logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2024-04-24T14:50:29Z",
+      "appearance": {
+        "accent": {
+          "background": "#B42436",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "grocery-basket",
+        "typographyToken": "system"
+      }
+    },
+    {
+      "id": "target",
+      "displayName": "Target",
+      "aliases": [
+        "Target Circle",
+        "Target RedCard",
+        "Target Circle Card"
+      ],
+      "domains": [
+        "target.com"
+      ],
+      "sha256": "eacf97e4724e4e1f4c09cbfec339d337e8c49fb9b37bf39e2f2a1b272cce0899",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Target_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2010-03-30T13:54:42Z",
+      "appearance": {
+        "accent": {
+          "background": "#BF171D",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "walgreens",
+      "displayName": "Walgreens",
+      "aliases": [
+        "myWalgreens",
+        "Walgreens Balance Rewards"
+      ],
+      "domains": [
+        "walgreens.com"
+      ],
+      "sha256": "7445cc80ba48b912aa435feaa5c009c785137344c193363b836b71c1317a9b92",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Walgreens_2005_primary_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2023-12-26T08:10:21Z",
+      "appearance": {
+        "accent": {
+          "background": "#AC1D48",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system-serif"
+      }
+    },
+    {
+      "id": "walmart",
+      "displayName": "Walmart",
+      "aliases": [
+        "Walmart+",
+        "Walmart Plus"
+      ],
+      "domains": [
+        "walmart.com"
+      ],
+      "sha256": "45722d58b6efcbe4e645b86ef1910d5ef13a5d447c10c6211d018bfe7c9da59f",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025).svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2025-03-08T15:18:53Z",
+      "appearance": {
+        "accent": {
+          "background": "#0754C8",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system-rounded"
+      }
+    },
+    {
+      "id": "whole-foods",
+      "displayName": "Whole Foods Market",
+      "aliases": [
+        "Whole Foods"
+      ],
+      "domains": [
+        "wholefoodsmarket.com"
+      ],
+      "sha256": "6d13451c657a809993fa90c1282106c0f051ba412a0e8f5ea79ef591e70a045d",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Whole_Foods_Market_logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2017-10-22T19:45:02Z",
+      "appearance": {
+        "accent": {
+          "background": "#00593D",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "grocery-basket",
+        "typographyToken": "system-serif"
+      }
+    },
+    {
+      "id": "zara",
+      "displayName": "Zara",
+      "aliases": [],
+      "domains": [
+        "zara.com"
+      ],
+      "sha256": "4cde1ccaf3bb48de61b4bb8b7664cf7f1377f738f362d6ad9661deaa06c39e0a",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Zara_Logo.svg",
+      "license": "PD-textlogo",
+      "sourceRevisedAt": "2019-02-22T22:50:32Z",
+      "appearance": {
+        "accent": {
+          "background": "#332C30",
+          "foreground": "#FFFFFF"
+        },
+        "glyphRole": "shopping-bag",
+        "typographyToken": "system-serif"
+      }
+    }
+  ]
+}

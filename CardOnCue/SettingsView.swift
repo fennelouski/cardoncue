@@ -18,6 +18,8 @@ struct SettingsView: View {
     @AppStorage("cardSortOption") private var sortOption: CardSortOption = .recentlyAdded
     @AppStorage("cardGroupOption") private var groupOption: CardGroupOption = .brand
     @AppStorage(CardIntelligence.userDefaultsKey) private var useAppleIntelligence = true
+    @AppStorage(ReminderTiming.delayKey) private var reminderDelay = ReminderTiming.defaultDelay
+    @AppStorage(ReminderTiming.durationKey) private var reminderDuration = ReminderTiming.defaultDuration
 
     @State private var notificationStatus: UNAuthorizationStatus = .notDetermined
     @State private var showingArchived = false
@@ -73,13 +75,22 @@ struct SettingsView: View {
                 }
             ))
             if geofenceManager.nearbyRemindersEnabled {
-                Button("Manage Reminder Permissions") {
-                    if geofenceManager.authorizationStatus == .denied || notificationStatus == .denied {
-                        openAppSettings()
-                    } else {
-                        geofenceManager.enableNearbyRemindersFromUserAction()
+                Picker("Show after", selection: $reminderDelay) {
+                    Text("On arrival").tag(0)
+                    ForEach(ReminderTiming.delays.dropFirst(), id: \.self) { seconds in
+                        reminderTime(seconds).tag(seconds)
                     }
                 }
+                .accessibilityIdentifier("reminders.delay")
+                .accessibilityValue(reminderDelay == 0 ? Text("On arrival") : reminderTime(reminderDelay))
+                Picker("Keep visible for", selection: $reminderDuration) {
+                    ForEach(ReminderTiming.durations, id: \.self) { seconds in
+                        reminderTime(seconds).tag(seconds)
+                    }
+                }
+                .accessibilityIdentifier("reminders.duration")
+                .accessibilityValue(reminderTime(reminderDuration))
+                Button("Manage Reminder Permissions", action: manageReminderPermissions)
             }
             Toggle("Suggest branch locations", isOn: Binding(
                 get: { branches.enabled }, set: { branches.setEnabled($0) }
@@ -87,7 +98,35 @@ struct SettingsView: View {
         } header: {
             Text("Reminders")
         } footer: {
-            Text("Reminders use places you confirm on a card. Suggested branches are checked on this device only while you show a card.")
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Nearby reminders work at saved places and mapped Albert Heijn stores with a saved Bonuskaart.")
+                if geofenceManager.nearbyRemindersEnabled {
+                    if geofenceManager.authorizationStatus != .authorizedAlways {
+                        Text("Allow location access Always to get reminders when CardOnCue is closed.")
+                    }
+                    if !geofenceManager.hasPreciseLocation {
+                        Text("Turn on Precise Location to detect arrivals.")
+                    }
+                    Text("Timing applies to your next visit. When iOS pauses CardOnCue, an expired alert may stay until you leave or reopen the app.")
+                }
+                Text("Suggested branches are checked on this device only while you show a card.")
+                Link("© OpenStreetMap contributors", destination: AlbertHeijnReminderStores.attributionURL)
+            }
+        }
+    }
+
+    private func reminderTime(_ seconds: Int) -> Text {
+        Text(Duration.seconds(seconds), format: .units(allowed: [.minutes, .seconds], width: .abbreviated))
+    }
+
+    private func manageReminderPermissions() {
+        switch (geofenceManager.authorizationStatus, notificationStatus) {
+        case (.denied, _), (.restricted, _), (_, .denied):
+            openAppSettings()
+        case (.notDetermined, _), (_, .notDetermined):
+            geofenceManager.enableNearbyRemindersFromUserAction()
+        default:
+            if !geofenceManager.requestBackgroundReminderPermission() { openAppSettings() }
         }
     }
 

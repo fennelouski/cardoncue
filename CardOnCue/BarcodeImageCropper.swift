@@ -21,13 +21,8 @@ class BarcodeImageCropper {
 
         // Validate we have required data
         guard let boundingBox = card.barcodeBoundingBox,
-              let imageURLString = card.displayImageURL,
-              let imageURL = URL(string: imageURLString) else {
-            return nil
-        }
-
-        // Load the source image
-        guard let sourceImage = imageStorageService.loadImage(from: imageURL) else {
+              let storedPath = card.originalImageURL ?? card.displayImageURL,
+              let sourceImage = imageStorageService.loadStoredImage(storedPath) else {
             return nil
         }
 
@@ -48,14 +43,12 @@ class BarcodeImageCropper {
 
     /// Loads cached cropped barcode image if available
     func loadCroppedBarcodeImage(from urlString: String) -> UIImage? {
-        guard let url = URL(string: urlString) else { return nil }
-        return imageStorageService.loadImage(from: url)
+        imageStorageService.loadStoredImage(urlString)
     }
 
     /// Deletes cached cropped barcode image
     func deleteCroppedBarcodeImage(at urlString: String) {
-        guard let url = URL(string: urlString) else { return }
-        try? imageStorageService.deleteImage(at: url)
+        try? imageStorageService.deleteImage(at: URL(fileURLWithPath: urlString))
     }
 
     // MARK: - Private Helpers

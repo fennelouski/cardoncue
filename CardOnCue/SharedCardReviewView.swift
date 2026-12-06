@@ -92,8 +92,9 @@ struct SharedCardReviewView: View {
         image = source
         // Deliberately skip the network-backed parser / merchant registry. OCR text
         // is a local editable suggestion, not a confirmed merchant or place.
-        let ocr = try? await VisionOCRService.shared.analyzeCardImage(source)
-        let barcode = await BarcodeQualityService.shared.detectBestBarcode(in: source)
+        async let recognizedText = try? VisionOCRService.shared.analyzeCardImage(source, includeBarcodes: false)
+        async let detectedBarcode = BarcodeQualityService.shared.detectBestBarcode(in: source)
+        let (ocr, barcode) = await (recognizedText, detectedBarcode)
         if name.isEmpty { name = ocr?.cardName ?? "" }
         if code.isEmpty, let barcode { code = barcode.payload; type = barcode.barcodeType }
         if memberID.isEmpty { memberID = ocr?.memberId ?? "" }

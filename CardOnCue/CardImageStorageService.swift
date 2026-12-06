@@ -55,27 +55,20 @@ class CardImageStorageService {
     ///   - cardId: The card ID to use in the filename
     ///   - isProcessed: Whether this is the processed version (false for original)
     /// - Returns: The file URL where the image was saved
-    func saveImage(_ image: UIImage, cardId: String, isProcessed: Bool) throws -> URL {
+    func saveImage(_ image: UIImage, cardId: String, isProcessed: Bool) async throws -> URL {
         // Generate filename: cardId_original.jpg or cardId_processed.jpg
         let suffix = isProcessed ? "processed" : "original"
         let filename = "\(cardId)_\(suffix).jpg"
         let fileURL = imagesDirectory.appendingPathComponent(filename)
-        
-        // Convert to JPEG with high quality
-        guard let imageData = image.jpegData(compressionQuality: 0.85) else {
-            throw ImageStorageError.conversionFailed
-        }
-        
-        // Write to disk
-        try imageData.write(to: fileURL)
-        
-        // Set Data Protection on the file
-        try FileManager.default.setAttributes(
-            [FileAttributeKey.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication],
-            ofItemAtPath: fileURL.path
-        )
-        
-        return fileURL
+
+        return try await Task.detached(priority: .userInitiated) {
+            guard let imageData = image.jpegData(compressionQuality: 0.85) else {
+                throw ImageStorageError.conversionFailed
+            }
+
+            try imageData.write(to: fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            return fileURL
+        }.value
     }
     
     /// Load an image from disk with caching
@@ -103,7 +96,32 @@ class CardImageStorageService {
 
         return image
     }
+
+    /// Resolves both current filenames and legacy paths in this device's image directory.
+    func loadStoredImage(_ storedPath: String) -> UIImage? {
+        let filename: String
+        if storedPath.hasPrefix("file://"), let url = URL(string: storedPath), url.isFileURL {
+            filename = url.lastPathComponent
+        } else {
+            filename = URL(fileURLWithPath: storedPath).lastPathComponent
+        }
+        return loadImage(from: imagesDirectory.appendingPathComponent(filename))
+    }
     
+    func loadIconImage(_ storedPath: String) -> UIImage? {
+        guard !storedPath.isEmpty else { return nil }
+        if storedPath == (storedPath as NSString).lastPathComponent, !storedPath.contains(":") {
+            return loadStoredImage(storedPath)
+        }
+        let url = storedPath.hasPrefix("/") ? URL(fileURLWithPath: storedPath) : URL(string: storedPath)
+        guard let url, url.isFileURL else { return nil }
+        if url.deletingLastPathComponent().lastPathComponent == imagesDirectory.lastPathComponent,
+           let localImage = loadStoredImage(storedPath) {
+            return localImage
+        }
+        return loadImage(from: url)
+    }
+
     /// Delete an image file
     /// - Parameter url: The file URL of the image to delete
     func deleteImage(at url: URL) throws {
@@ -164,7 +182,8 @@ class CardImageStorageService {
         }
         
         // Write to disk
-        try imageData.write(to: fileURL)
+        try imageData.write(to: fileURL, options: .atomic)
+        imageCache.removeObject(forKey: fileURL.lastPathComponent as NSString)
         
         // Set Data Protection on the file
         try FileManager.default.setAttributes(

@@ -34,6 +34,10 @@ struct CardOnCueApp: App {
             }
             return try CardCloudSync.localContainer()
         }
+        // Register the location delegate when iOS launches the app for a region event.
+        if case .success(let container) = store, !CardCloudSync.isPreviewEnabled, !OnboardingService.motionQA {
+            GeofenceManager.shared.configure(modelContext: container.mainContext)
+        }
     }
 
     var body: some Scene {
@@ -44,6 +48,10 @@ struct CardOnCueApp: App {
                     .task {
                         guard !OnboardingService.motionQA else { return }
                         await CardCueBrandCatalog.shared.refreshIfDue()
+                    }
+                    .onChange(of: scenePhase) { _, phase in
+                        guard phase == .active, !OnboardingService.motionQA else { return }
+                        Task { await CardCueBrandCatalog.shared.refreshIfDue() }
                     }
                 .modelContainer(modelContainer)
                 .task(id: shouldSync) {
@@ -64,9 +72,6 @@ struct CardOnCueApp: App {
                         keychainService: keychainService
                     )
                     apiClient = client
-
-                    // Configure geofence manager with model context (synchronous operation)
-                    GeofenceManager.shared.configure(modelContext: modelContainer.mainContext)
 
                     #if DEBUG
                     // Populate a realistic card set for App Store screenshots.

@@ -28,12 +28,19 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
     // Called when notification is received while app is in foreground
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        // Show notification even when app is in foreground
+        if Self.isExpiredReminder(notification) { return [] }
+        if notification.request.identifier.hasPrefix(GeofenceManager.notificationPrefix) {
+            return [.banner, .list, .sound]
+        }
         return [.banner, .sound, .badge]
     }
 
     // Called when user taps on a notification
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        if Self.isExpiredReminder(response.notification) {
+            center.removeDeliveredNotifications(withIdentifiers: [response.notification.request.identifier])
+            return
+        }
         let userInfo = response.notification.request.content.userInfo
 
         // Never log the notification payload.
@@ -111,6 +118,12 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                 )
             }
         }
+    }
+
+    private static func isExpiredReminder(_ notification: UNNotification) -> Bool {
+        guard notification.request.identifier.hasPrefix(GeofenceManager.notificationPrefix),
+              let expiresAt = notification.request.content.userInfo["expiresAt"] as? TimeInterval else { return false }
+        return Date().timeIntervalSince1970 >= expiresAt
     }
 
     func clearPendingAction() {
