@@ -96,6 +96,63 @@ struct NetworkLocationsResponse: Codable {
     }
 }
 
+// MARK: - API URL construction
+
+/// Keep request paths and query values separate. A merchant name is data, not
+/// URL syntax (for example AT&T, C++, or a website with its own query/fragment).
+struct CardOnCueAPIURL {
+    private static let unreserved = CharacterSet(
+        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+    )
+
+    static func validatedBase(_ raw: String, allowLocalHTTP: Bool = false) -> URL? {
+        guard let components = URLComponents(string: raw),
+              let scheme = components.scheme?.lowercased(),
+              let host = components.host?.lowercased(), !host.isEmpty,
+              components.user == nil, components.password == nil,
+              components.query == nil, components.fragment == nil else { return nil }
+
+        let loopback = ["localhost", "127.0.0.1", "::1", "[::1]"].contains(host)
+        guard scheme == "https" || (allowLocalHTTP && scheme == "http" && loopback) else { return nil }
+        guard !components.path.split(separator: "/").contains(where: { $0 == "." || $0 == ".." }) else { return nil }
+        return components.url
+    }
+
+    static func make(base: URL, path: [String], query: [URLQueryItem] = []) -> URL? {
+        guard var components = URLComponents(url: base, resolvingAgainstBaseURL: false),
+              !path.isEmpty else { return nil }
+        var encodedPath: [String] = []
+        for segment in path {
+            // A dynamic network/card ID must remain one route segment. Do not
+            // allow slash, backslash, or dot traversal in an identifier.
+            guard !segment.isEmpty, segment != ".", segment != "..",
+                  !segment.contains("/"), !segment.contains("\\"),
+                  let encoded = segment.addingPercentEncoding(withAllowedCharacters: unreserved) else { return nil }
+            encodedPath.append(encoded)
+        }
+        let basePath = components.percentEncodedPath.replacingOccurrences(
+            of: "/+$", with: "", options: .regularExpression
+        )
+        components.percentEncodedPath = basePath + "/" + encodedPath.joined(separator: "/")
+
+        // Foundation's URLQueryAllowed and default queryItems both allow
+        // characters (including '+') interpreted as delimiters or spaces by
+        // form-style server parsers. Encode the individual name/value instead.
+        var encodedQuery: [String] = []
+        for item in query {
+            guard let name = item.name.addingPercentEncoding(withAllowedCharacters: unreserved) else { return nil }
+            if let value = item.value {
+                guard let encoded = value.addingPercentEncoding(withAllowedCharacters: unreserved) else { return nil }
+                encodedQuery.append(name + "=" + encoded)
+            } else {
+                encodedQuery.append(name)
+            }
+        }
+        components.percentEncodedQuery = encodedQuery.isEmpty ? nil : encodedQuery.joined(separator: "&")
+        return components.url
+    }
+}
+
 /// HTTP client for CardOnCue API
 class APIClient {
     private let baseURL: URL
@@ -132,8 +189,15 @@ class APIClient {
     static let defaultBaseURL = "https://cardoncue.nathanfennel.com/api"
 
     init(baseURL: String, keychainService: KeychainService) {
-        // Never crash on a malformed base URL; fall back to the known-good default.
-        self.baseURL = URL(string: baseURL) ?? URL(string: APIClient.defaultBaseURL)!
+        // A release override must be a complete HTTPS origin/path, not a
+        // relative URL, cleartext host, or a URL containing credentials.
+        #if DEBUG
+        let allowLocalHTTP = true
+        #else
+        let allowLocalHTTP = false
+        #endif
+        self.baseURL = CardOnCueAPIURL.validatedBase(baseURL, allowLocalHTTP: allowLocalHTTP)
+            ?? URL(string: APIClient.defaultBaseURL)!
         self.keychainService = keychainService
         self.session = URLSession.shared
     }
@@ -141,7 +205,7 @@ class APIClient {
     // MARK: - Authentication
 
     func signInWithApple(identityToken: String, userIdentifier: String, email: String?, fullName: PersonNameComponents?) async throws -> AuthResponse {
-        let endpoint = "/auth/apple"
+        let endpoint = ["auth", "apple"]
 
         let body: [String: Any] = [
             "identity_token": identityToken,
@@ -162,13 +226,13 @@ class APIClient {
     // MARK: - Cards
 
     func getCards() async throws -> [Card] {
-        let endpoint = "/v1/cards"
+        let endpoint = ["v1", "cards"]
         let response: CardsResponse = try await get(endpoint)
         return response.cards
     }
 
     func createCard(_ card: EncryptedCard) async throws -> Card {
-        let endpoint = "/v1/cards"
+        let endpoint = ["v1", "cards"]
 
         // Create request body from EncryptedCard
         let request = CardCreateRequest(
@@ -231,7 +295,7 @@ class APIClient {
     // MARK: - Card Template Matching
 
     func matchCardTemplate(imageHash: String, textSignature: String?, limit: Int = 5) async throws -> CardTemplateMatchResponse {
-        let endpoint = "/v1/card-templates/match"
+        let endpoint = ["v1", "card-templates", "match"]
         let request = CardTemplateMatchRequest(
             imageHash: imageHash,
             textSignature: textSignature,
@@ -243,7 +307,7 @@ class APIClient {
     // MARK: - Brand Discovery
 
     func discoverGiftCardBrand(cardName: String, barcode: String?, metadata: [String: String]?) async throws -> GiftCardBrandResponse {
-        let endpoint = "/v1/gift-cards/discover-brand"
+        let endpoint = ["v1", "gift-cards", "discover-brand"]
         let request = GiftCardDiscoveryRequest(
             cardName: cardName,
             barcode: barcode,
@@ -255,18 +319,18 @@ class APIClient {
     // MARK: - Network Locations
 
     func getNetworkLocations(networkId: String, near: (lat: Double, lon: Double)?, limit: Int = 50) async throws -> NetworkLocationsResponse {
-        var endpoint = "/v1/networks/\(networkId)/locations?limit=\(limit)"
-        if let near = near {
-            endpoint += "&near=\(near.lat),\(near.lon)"
+        var query = [URLQueryItem(name: "limit", value: String(limit))]
+        if let near {
+            query.append(URLQueryItem(name: "near", value: "\(near.lat),\(near.lon)"))
         }
-        return try await get(endpoint)
+        return try await get(["v1", "networks", networkId, "locations"], query: query)
     }
 
     // MARK: - Card sync (Postgres row for location submissions)
 
     @discardableResult
     func syncCard(_ card: EncryptedCard) async throws -> String {
-        let endpoint = "/v1/cards/sync"
+        let endpoint = ["v1", "cards", "sync"]
         let request = CardSyncRequest(
             id: card.id,
             name: card.name,
@@ -291,7 +355,7 @@ class APIClient {
         notes: String?,
         source: String = "add_place"
     ) async throws -> ReportCardLocationResponse {
-        let endpoint = "/v1/cards/\(cardId)/locations"
+        let endpoint = ["v1", "cards", cardId, "locations"]
         let request = ReportCardLocationRequest(
             locationName: locationName,
             address: address,
@@ -325,35 +389,26 @@ class APIClient {
             worked: worked,
             note: note
         )
-        return try await post("/v1/scan-feedback", body: request, authenticated: false)
+        return try await post(["v1", "scan-feedback"], body: request, authenticated: false)
     }
 
     // MARK: - Brand Icon Resolution
 
     func resolveBrand(name: String, locationName: String? = nil, website: String? = nil) async throws -> BrandResolveResponse {
-        var endpoint = "/v1/brands/resolve?name=\(name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? name)"
-        if let locationName, !locationName.isEmpty,
-           let encoded = locationName.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
-            endpoint += "&locationName=\(encoded)"
+        var query = [URLQueryItem(name: "name", value: name)]
+        if let locationName, !locationName.isEmpty {
+            query.append(URLQueryItem(name: "locationName", value: locationName))
         }
-        if let website, !website.isEmpty,
-           let encoded = website.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
-            endpoint += "&website=\(encoded)"
+        if let website, !website.isEmpty {
+            query.append(URLQueryItem(name: "website", value: website))
         }
-        return try await get(endpoint, authenticated: false)
+        return try await get(["v1", "brands", "resolve"], query: query, authenticated: false)
     }
 
     // MARK: - Generic HTTP Methods
 
-    /// Build a URL preserving any query string in endpoint (appendingPathComponent percent-encodes "?").
-    private func buildURL(for endpoint: String) -> URL? {
-        let base = baseURL.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        let path = endpoint.hasPrefix("/") ? endpoint : "/" + endpoint
-        return URL(string: base + path)
-    }
-
-    private func get<T: Decodable>(_ endpoint: String, authenticated: Bool = true) async throws -> T {
-        guard let url = buildURL(for: endpoint) else { throw APIError.invalidURL }
+    private func get<T: Decodable>(_ endpoint: [String], query: [URLQueryItem] = [], authenticated: Bool = true) async throws -> T {
+        guard let url = CardOnCueAPIURL.make(base: baseURL, path: endpoint, query: query) else { throw APIError.invalidURL }
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
 
@@ -364,8 +419,8 @@ class APIClient {
         return try await performRequest(request)
     }
 
-    private func post<T: Decodable, U: Encodable>(_ endpoint: String, body: U, authenticated: Bool = true) async throws -> T {
-        guard let url = buildURL(for: endpoint) else { throw APIError.invalidURL }
+    private func post<T: Decodable, U: Encodable>(_ endpoint: [String], body: U, authenticated: Bool = true) async throws -> T {
+        guard let url = CardOnCueAPIURL.make(base: baseURL, path: endpoint) else { throw APIError.invalidURL }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -382,8 +437,8 @@ class APIClient {
         return try await performRequest(request)
     }
 
-    private func post<T: Decodable>(_ endpoint: String, body: [String: Any], authenticated: Bool = true) async throws -> T {
-        guard let url = buildURL(for: endpoint) else { throw APIError.invalidURL }
+    private func post<T: Decodable>(_ endpoint: [String], body: [String: Any], authenticated: Bool = true) async throws -> T {
+        guard let url = CardOnCueAPIURL.make(base: baseURL, path: endpoint) else { throw APIError.invalidURL }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")

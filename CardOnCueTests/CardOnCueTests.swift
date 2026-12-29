@@ -13,6 +13,48 @@ import Testing
 
 struct CardOnCueTests {
 
+    @Test func apiURLPreservesMerchantNamesAndWebsiteValues() throws {
+        let base = try #require(CardOnCueAPIURL.validatedBase("https://cardoncue.nathanfennel.com/api/"))
+        let name = "AT&T + Café #1"
+        let website = "https://example.com/a?offer=1&next=C++#terms"
+        let url = try #require(CardOnCueAPIURL.make(base: base, path: ["v1", "brands", "resolve"], query: [
+            URLQueryItem(name: "name", value: name),
+            URLQueryItem(name: "locationName", value: "A&B"),
+            URLQueryItem(name: "website", value: website)
+        ]))
+        let parts = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
+        #expect(parts.path == "/api/v1/brands/resolve")
+        #expect(parts.fragment == nil)
+        #expect(parts.queryItems == [
+            URLQueryItem(name: "name", value: name),
+            URLQueryItem(name: "locationName", value: "A&B"),
+            URLQueryItem(name: "website", value: website)
+        ])
+        #expect(url.absoluteString.contains("AT%26T%20%2B%20Caf%C3%A9%20%231"))
+        #expect(url.absoluteString.contains("C%2B%2B%23terms"))
+        #expect(!url.absoluteString.contains("+"))
+    }
+
+    @Test func apiURLRejectsUnsafeBaseAndRouteTraversal() throws {
+        for raw in ["relative/api", "http://example.com/api", "https://user:pass@example.com/api",
+                    "https://example.com/api?other=1", "https://example.com/api#extra",
+                    "https://example.com/a/../api"] {
+            #expect(CardOnCueAPIURL.validatedBase(raw) == nil)
+        }
+        #expect(CardOnCueAPIURL.validatedBase("http://localhost:3000/api") == nil)
+        #expect(CardOnCueAPIURL.validatedBase("http://localhost:3000/api", allowLocalHTTP: true) != nil)
+        #expect(CardOnCueAPIURL.validatedBase("http://example.com/api", allowLocalHTTP: true) == nil)
+        let base = try #require(CardOnCueAPIURL.validatedBase("https://example.com/api"))
+        for unsafe in ["", ".", "..", "abc/def", "abc\\def"] {
+            #expect(CardOnCueAPIURL.make(base: base, path: ["v1", "cards", unsafe, "locations"]) == nil)
+        }
+        let url = try #require(CardOnCueAPIURL.make(base: base, path: ["v1", "networks", "local?branch#A", "locations"], query: [
+            URLQueryItem(name: "limit", value: "50"),
+            URLQueryItem(name: "near", value: "52.01,4.35")
+        ]))
+        #expect(url.absoluteString == "https://example.com/api/v1/networks/local%3Fbranch%23A/locations?limit=50&near=52.01%2C4.35")
+    }
+
     @Test @MainActor func savedCardsResolveBundledLogosOnDevice() throws {
         let card = CardModel(userId: "test", name: "Sam’s AH Bonuskaart", barcodeType: .qr, payloadEncrypted: Data())
         card.setIcon(.sfSymbol("cart.fill"))

@@ -1,11 +1,13 @@
 # CardOnCue — App Store Readiness: Manual Steps
 
-The code changes for v1 are done (persistence, multi-location grouping, geofence
-notifications, full CRUD, crash/readiness fixes). The app builds clean for the
-iOS Simulator and launches. The items below are things that **cannot be done in
-code** — they require your Apple Developer account, Xcode signing UI, the
-CloudKit/App Store Connect dashboards, hosting, and a physical device. They are
-ordered roughly by dependency.
+This checklist distinguishes source readiness from a signed release. The app
+has local-first card storage, barcode display and editing, explicit nearby
+reminders, a Photos Share inbox, and native iOS/iPadOS, macOS and visionOS
+targets. **V1 must not be submitted while cross-device continuity is only a
+development preview**; see the [iCloud release gate](ICLOUD-SYNC-RELEASE-GATE.md).
+A simulator build, source check or existing App Store record is not proof of
+signed-device acceptance. No production schema, provider or submission action
+is authorized by this checklist.
 
 ---
 
@@ -21,21 +23,25 @@ ordered roughly by dependency.
 - [ ] Test accepting an image from Photos alongside the signed versions.
   Nearby reminders are optional; verify signed-device permissions and behavior.
 
-## 2. Cross-device continuity (not claimed in this release)
+## 2. Cross-device continuity (release-blocking)
 
-Do not activate or deploy a CloudKit schema on the basis of the checked-in,
-unused iCloud entitlement. The encrypted payload key is device-local.
-A future key migration and reconciliation plan, including existing cards,
-is required before enabling or advertising cross-device sync.
+- [ ] Complete the existing [iCloud release gate](ICLOUD-SYNC-RELEASE-GATE.md):
+  migration of existing local libraries, recovery/account isolation, offline
+  edits, deletion and concurrency, and signed iPhone/iPad/Mac/Vision Pro QA.
+- [ ] Development preview uses a separate database and device-local key; real
+  card data must never be entered into it. Production sync remains disabled.
+  Do not enable release sync or promote a schema solely from local mocks.
+- [ ] Reconcile the public privacy policy, disclosures and marketing with the
+  actual release network destinations and encryption model. Do not promise
+  end-to-end cross-device encryption before the key and migration proof.
 
 ## 3. Export compliance (encryption)
 
-- [ ] The app encrypts card payloads with AES-GCM (CryptoKit). Add
-  **`ITSAppUsesNonExemptEncryption`** to `CardOnCue/Info.plist`. For standard
-  encryption like this you can typically set it to `<false/>` (exempt), but
-  confirm against
+- [x] iOS Info.plist contains `ITSAppUsesNonExemptEncryption`.
+- [ ] Confirm the actual release artifacts on every platform and the App Store
+  Connect export-compliance answers against
   [Apple’s export-compliance guidance](https://developer.apple.com/documentation/security/complying_with_encryption_export_regulations).
-  Without this key, every App Store Connect upload prompts you for it.
+  A source key is not a legal or distribution verification.
 
 ## 4. Assets & presentation
 
@@ -53,23 +59,31 @@ is required before enabling or advertising cross-device sync.
 - [ ] Register the bundle id and **create the app record**.
 - [ ] **Privacy policy URL** (required — mandatory because the app uses
   location). Host a policy page.
-- [ ] **App Privacy “nutrition labels”:** declare what’s collected. Cards are
-  stored encrypted on-device and in the user’s private CloudKit DB; location is
-  used on-device for geofencing. Declare location use and any backend calls
-  (the Vercel API receives card images/text for brand/template matching —
-  disclose that).
+- [ ] **App Privacy “nutrition labels”:** inspect actual release behavior and
+  current privacy policy. Core local card storage uses device-local encryption;
+  the iCloud preview is not a release capability. Nearby reminder matching and
+  notifications run on-device, with optional permissions. Identify every
+  authenticated or unauthenticated backend call (including brand lookup,
+  explicit scan feedback and any optional location submission), its exact
+  fields and retention. Do not claim either all data stays local or production
+  CloudKit sync without the supporting evidence.
 - [ ] **Screenshots** for required device sizes, description, keywords,
   category, support URL, age rating.
 - [ ] **“Always” location justification:** background geofencing uses Always
   authorization. Be ready to explain it in App Review notes; the purpose
   strings are already in Info.plist.
 
-## 6. Backend (Vercel)
+## 6. Backend
 
-- [ ] Confirm the production API at `https://cardoncue.nathanfennel.com/api` is stable
-  (uptime, CORS, rate limiting, error handling). The base URL is now overridable
-  via the `API_BASE_URL` Info.plist key per build config if you need staging vs
-  prod.
+- [ ] Confirm the production API at `https://cardoncue.nathanfennel.com/api` is
+  stable (uptime, CORS, rate limiting, error handling); verify actual provider
+  cutover and deployment record without assuming Vercel or AWS by date.
+- [x] Source now constructs request paths and query values separately, including
+  merchant names with ampersands/plus signs and nested website queries.
+  API overrides require a valid HTTPS URL; Debug permits loopback HTTP only.
+  Run `scripts/check-card-api-url.sh` and the native test target before release.
+- [ ] Confirm the real brand-resolution and network-location endpoints with
+  synthetic test identifiers; do not send real membership barcodes.
 - [ ] Decide what happens when the backend is unavailable — the app degrades to
   manual entry, but verify the UX.
 
@@ -84,17 +98,13 @@ is required before enabling or advertising cross-device sync.
   — the original image must be present.
 - [ ] Run a **TestFlight** beta before public release.
 
-## 8. Watch app (deferred for v1)
+## 8. Watch app and Share extension
 
-The watchOS target was detached from the iOS build because
-`WatchBarcodeRenderer` uses **CoreImage**, which isn’t available on watchOS, so
-it can never compile for the watch. Before shipping a watch app you must either:
-- [ ] Replace CoreImage barcode generation with a watchOS-compatible path
-  (pure-Swift generator, or render the barcode on the phone and hand the image
-  to the watch via the notification payload / WatchConnectivity), then re-add
-  the target dependency + “Embed Watch Content” phase; **or**
-- [ ] Remove the watch target from the repo if it’s not part of the near-term
-  roadmap.
+- [ ] The checked-in project now embeds the Watch app and iOS Share extension.
+  Verify both product builds and exact signed host/extension App Group
+  permissions; test real dummy barcode display on the watch.
+- [ ] Verify Photos Share handoff, interrupted import, and all signed app
+  products. See [offline and Share details](OFFLINE-COMPANION-AND-SHARE.md).
 
 ## 9. Known follow-ups (code, not strictly blocking)
 
@@ -103,9 +113,8 @@ it can never compile for the watch. Before shipping a watch app you must either:
 - [ ] `LocationService.swift` is dormant/unused (kept because it defines
   `RegionRefreshRequest` used by `APIClient.refreshRegions`). Consider removing
   it and the unused region-refresh endpoint, or wiring it up intentionally.
-- [ ] `APIClient` builds URLs with `appendingPathComponent(endpoint)` even when
-  `endpoint` contains a query string (`?limit=…&near=…`), which percent-encodes
-  the `?`. Verify multi-location fetches actually hit the backend correctly; if
-  not, switch to `URLComponents`.
+- [x] Structured URL construction replaced endpoint-string concatenation;
+  regression cases cover reserved characters, nested URL values, base URL
+  validation and dynamic path segments. Signed-device end-to-end tests remain.
 - [ ] Dead `SignInButton` view remains in `OnboardingView.swift` after Clerk
   removal — safe to delete.
