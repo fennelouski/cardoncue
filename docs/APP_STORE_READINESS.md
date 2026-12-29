@@ -93,6 +93,13 @@ is authorized by this checklist.
   notifications, save a card with a location, physically arrive (or use Xcode’s
   GPX location simulation) and confirm the entry notification fires, including
   after the app is backgrounded/relaunched.
+- [x] Camera permission source copy explains that a photo may be saved with
+  the card, in all 85 existing iOS locale variants. Run
+  `python3 scripts/check-camera-permission-copy.py` to validate packaging.
+  A captured/imported image is retained with a successfully saved scanned card
+  when available; manual entry does not require the camera. There is no separate
+  original-photo preference to turn off. Signed permission prompts and actual
+  persistence still need device verification.
 - [ ] **Camera scanning** of real barcodes (QR, Code128, PDF417, Aztec, EAN/UPC).
 - [ ] **Original-image persistence:** scan a card, tap Save immediately, reopen
   — the original image must be present.

@@ -422,6 +422,89 @@
 		FA4AB9A3E803F2A45C3EEF91 /* CameraPermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPermissionManager.swift; sourceTree = "<group>"; };
 		FDDBB31AA9018D2D7636DF29 /* CardOnCue Vision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "CardOnCue Vision.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE87D01EE38614D078379113 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		4C833AA28569080B4163A178 /* af */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = af; path = af.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		376039759E599F062016D575 /* am */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = am; path = am.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C98424F994515793C0100C57 /* az */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = az; path = az.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		EFE02517C315971761EA8C25 /* be */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = be; path = be.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		79FE3528B756AF4702ABE97E /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C42515828B3DB51F6E2400D9 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		53604395D0476F76B59972FF /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		0C8758C2B27097C7FBFA9949 /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ca; path = ca.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2394DD135D857CD57A94EFB2 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		BFA4B073095658A12612DE82 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		688049B7679B4ACD9E011915 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		70ACC3254331B571CB9A7DAD /* de-AT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-AT"; path = "de-AT.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		6556176D30025CAB182F30D0 /* de-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-CH"; path = "de-CH.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		879ED1ECEBF3D1D461FB0BB7 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		0B8712F21D54C0643EF653E9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		01406B1F62F6AE6BC02F2A4D /* en-AU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-AU"; path = "en-AU.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A516CC71EE5BE1182F6E7412 /* en-CA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-CA"; path = "en-CA.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		9B82EF0C6377A961AF144AA5 /* en-GB */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-GB"; path = "en-GB.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		07C7559621280545AB51CA09 /* en-IN */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-IN"; path = "en-IN.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		DEFD418E295EC58F1BA7C10B /* en-NZ */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-NZ"; path = "en-NZ.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		E1C122A6C93E348FDFA2C2B1 /* en-SG */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-SG"; path = "en-SG.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		84889E64313EC8B92540ED40 /* en-US */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-US"; path = "en-US.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		400A453B15A178BB8464E11A /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		473056008D6FAB87E666826D /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		BC28059EB8F2EEA6FA0D2898 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		25172CE81552B66F7C309956 /* es-US */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-US"; path = "es-US.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A9598A3859A0B7D516B5EA6A /* et */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = et; path = et.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		78371DC356DA677EA8BC248A /* eu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = eu; path = eu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2209BC261A37E2DB82428D16 /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C5434276760193099469D3B9 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C64FB73CF92D7E69CE60764B /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fil; path = fil.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F4354EEE40D7537CAA290FB1 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		FA0A63364C32125BFEE29CDE /* fr-BE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-BE"; path = "fr-BE.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		1D10B5881779C60FD40C2FCF /* fr-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-CH"; path = "fr-CH.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		0A4916A95113A4CE0C77AFB6 /* gl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = gl; path = gl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		25CE993B82FB9C8D8BBCA8BB /* gu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = gu; path = gu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		33535A6FD26B6AD8769A86A6 /* hi-Latn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "hi-Latn"; path = "hi-Latn.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		DD55F0E6E7DE6E7CF07FDEDF /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		27E27AAEC09AAE0C41A7A9AB /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A9CD5E3463F89279108B745D /* hy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hy; path = hy.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AD0EC540799601B912F83C9A /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		EFCA6B440B9D738F7FE1B780 /* is */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = is; path = is.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8DE24965AC02A874C665441B /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A2D24BF0A4A792C885A06D4B /* it-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "it-CH"; path = "it-CH.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		EF589B6966A68CCEE9634A7B /* ka */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ka; path = ka.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5C6AFC443E69FAF298FC2199 /* kk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = kk; path = kk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3D2B30575AB0F894392F8104 /* km */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = km; path = km.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B8D1459B7186F1FFA76FB232 /* kn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = kn; path = kn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2F059687E81A6DA3DE3490D7 /* lo */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lo; path = lo.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D600A2BF3A27A004C0C8DECE /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		ACE8D4F2C5E4A1BE7BAAF0BC /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2E440C48BED451D134B0EA86 /* mk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mk; path = mk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D6DF88F2A984E0EEF1D12AF0 /* ml */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ml; path = ml.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9C8C93BD4B5AA9F805654011 /* mn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mn; path = mn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5B9ED06995F5D36B7F619962 /* mr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mr; path = mr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D14603B3748B95C6008E3E27 /* ms */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ms; path = ms.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5F107EC1C358F1FE2D779904 /* my */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = my; path = my.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F722BEE9E454A6A16D2C1486 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		DB2E230456E4CAE1A14FC74C /* ne */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ne; path = ne.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		0613A69B222085F9ED98A096 /* nn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nn; path = nn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		05069C033F04516B0682FB51 /* no */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = no; path = no.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9C803009D0C6AE8128B74A45 /* pa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pa; path = pa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5F6AF3D1A90D19B27C3F043F /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2AE1298F61A66D31C4110C25 /* si */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = si; path = si.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		BB439BDEF3D8907FB771220C /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D18CE9C28E1C3410DC04447E /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		04E41316813E0EC2BD9139F8 /* sq */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sq; path = sq.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D9B32236F5F0499B06AD15E6 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		96D7281689B622E68E4D97A6 /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		88DC4A917241D26EECBD3B3A /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ta; path = ta.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		16372FCEBC93549EF84CAB7F /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		65752503D6D661C4D479A135 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8AF3FB313EF77E35690926C2 /* tl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tl; path = tl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D16BF308974568F732A2A608 /* ug */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ug; path = ug.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A6280F44FF460CFF458A2AF8 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3A432E8D770D3D3675332CD4 /* uz */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uz; path = uz.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C03120C9907233205D50C286 /* yue-CN */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "yue-CN"; path = "yue-CN.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		E44DF017455E7D1C513B04D2 /* zh */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh; path = zh.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5B07592D91135558B54707A5 /* zh-CN */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-CN"; path = "zh-CN.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		1B01D727B054787C9E350AFF /* zh-HK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-HK"; path = "zh-HK.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		66EF41F124DD6113817EC95A /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		31BFDC44700CA6F361C961AD /* zh-TW */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-TW"; path = "zh-TW.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		56DE39C92A71D71E1DA84B2E /* zu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zu; path = zu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1197,8 +1280,91 @@
 		C4D7186CBDFD4803A3FD32A9 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
+				4C833AA28569080B4163A178 /* af */,
+				376039759E599F062016D575 /* am */,
+				C98424F994515793C0100C57 /* az */,
+				EFE02517C315971761EA8C25 /* be */,
+				79FE3528B756AF4702ABE97E /* bg */,
+				C42515828B3DB51F6E2400D9 /* bn */,
+				53604395D0476F76B59972FF /* bs */,
+				0C8758C2B27097C7FBFA9949 /* ca */,
+				2394DD135D857CD57A94EFB2 /* cs */,
+				BFA4B073095658A12612DE82 /* da */,
+				688049B7679B4ACD9E011915 /* de */,
+				70ACC3254331B571CB9A7DAD /* de-AT */,
+				6556176D30025CAB182F30D0 /* de-CH */,
+				879ED1ECEBF3D1D461FB0BB7 /* el */,
+				0B8712F21D54C0643EF653E9 /* en */,
+				01406B1F62F6AE6BC02F2A4D /* en-AU */,
+				A516CC71EE5BE1182F6E7412 /* en-CA */,
+				9B82EF0C6377A961AF144AA5 /* en-GB */,
+				07C7559621280545AB51CA09 /* en-IN */,
+				DEFD418E295EC58F1BA7C10B /* en-NZ */,
+				E1C122A6C93E348FDFA2C2B1 /* en-SG */,
+				84889E64313EC8B92540ED40 /* en-US */,
+				400A453B15A178BB8464E11A /* es */,
+				473056008D6FAB87E666826D /* es-419 */,
+				BC28059EB8F2EEA6FA0D2898 /* es-MX */,
+				25172CE81552B66F7C309956 /* es-US */,
+				A9598A3859A0B7D516B5EA6A /* et */,
+				78371DC356DA677EA8BC248A /* eu */,
+				2209BC261A37E2DB82428D16 /* fa */,
+				C5434276760193099469D3B9 /* fi */,
+				C64FB73CF92D7E69CE60764B /* fil */,
+				F4354EEE40D7537CAA290FB1 /* fr */,
+				FA0A63364C32125BFEE29CDE /* fr-BE */,
+				1D10B5881779C60FD40C2FCF /* fr-CH */,
+				0A4916A95113A4CE0C77AFB6 /* gl */,
+				25CE993B82FB9C8D8BBCA8BB /* gu */,
+				33535A6FD26B6AD8769A86A6 /* hi-Latn */,
+				DD55F0E6E7DE6E7CF07FDEDF /* hr */,
+				27E27AAEC09AAE0C41A7A9AB /* hu */,
+				A9CD5E3463F89279108B745D /* hy */,
+				AD0EC540799601B912F83C9A /* id */,
+				EFCA6B440B9D738F7FE1B780 /* is */,
+				8DE24965AC02A874C665441B /* it */,
+				A2D24BF0A4A792C885A06D4B /* it-CH */,
+				EF589B6966A68CCEE9634A7B /* ka */,
+				5C6AFC443E69FAF298FC2199 /* kk */,
+				3D2B30575AB0F894392F8104 /* km */,
+				B8D1459B7186F1FFA76FB232 /* kn */,
+				2F059687E81A6DA3DE3490D7 /* lo */,
+				D600A2BF3A27A004C0C8DECE /* lt */,
+				ACE8D4F2C5E4A1BE7BAAF0BC /* lv */,
+				2E440C48BED451D134B0EA86 /* mk */,
+				D6DF88F2A984E0EEF1D12AF0 /* ml */,
+				9C8C93BD4B5AA9F805654011 /* mn */,
+				5B9ED06995F5D36B7F619962 /* mr */,
+				D14603B3748B95C6008E3E27 /* ms */,
+				5F107EC1C358F1FE2D779904 /* my */,
+				F722BEE9E454A6A16D2C1486 /* nb */,
+				DB2E230456E4CAE1A14FC74C /* ne */,
 				9AAF3812086C412985DDADE8 /* nl */,
 				690BC25D393D4C4B9526E285 /* nl-BE */,
+				0613A69B222085F9ED98A096 /* nn */,
+				05069C033F04516B0682FB51 /* no */,
+				9C803009D0C6AE8128B74A45 /* pa */,
+				5F6AF3D1A90D19B27C3F043F /* ro */,
+				2AE1298F61A66D31C4110C25 /* si */,
+				BB439BDEF3D8907FB771220C /* sk */,
+				D18CE9C28E1C3410DC04447E /* sl */,
+				04E41316813E0EC2BD9139F8 /* sq */,
+				D9B32236F5F0499B06AD15E6 /* sr */,
+				96D7281689B622E68E4D97A6 /* sw */,
+				88DC4A917241D26EECBD3B3A /* ta */,
+				16372FCEBC93549EF84CAB7F /* te */,
+				65752503D6D661C4D479A135 /* th */,
+				8AF3FB313EF77E35690926C2 /* tl */,
+				D16BF308974568F732A2A608 /* ug */,
+				A6280F44FF460CFF458A2AF8 /* ur */,
+				3A432E8D770D3D3675332CD4 /* uz */,
+				C03120C9907233205D50C286 /* yue-CN */,
+				E44DF017455E7D1C513B04D2 /* zh */,
+				5B07592D91135558B54707A5 /* zh-CN */,
+				1B01D727B054787C9E350AFF /* zh-HK */,
+				66EF41F124DD6113817EC95A /* zh-Hant */,
+				31BFDC44700CA6F361C961AD /* zh-TW */,
+				56DE39C92A71D71E1DA84B2E /* zu */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
