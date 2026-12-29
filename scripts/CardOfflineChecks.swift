@@ -43,6 +43,9 @@ struct CardOfflineChecks {
             draft.notes = "Manual edit while offline"
             try draft.save(in: context, editing: card) { throw Failure.checkFailed("unavailable key must not be read for metadata-only edit") }
             try expect(card.id == originalID && card.payloadEncrypted == ciphertext, "same card and preserved ciphertext")
+        } else if arguments[1] == "migrate" || arguments[1] == "verifyMigration" {
+            try migrationChecks(source: context, folder: folder, sourceKey: key,
+                                verifyOnly: arguments[1] == "verifyMigration")
         } else {
             let card = try context.fetch(FetchDescriptor<CardModel>())[0]
             try expect(card.name == "Updated card", "name edit survived process exit")
@@ -60,6 +63,58 @@ struct CardOfflineChecks {
 
     static func expect(_ value: @autoclosure () throws -> Bool, _ name: String) throws {
         if try !value() { throw Failure.checkFailed(name) }
+    }
+
+    @MainActor
+    static func migrationChecks(source: ModelContext, folder: URL, sourceKey: SymmetricKey,
+                                verifyOnly: Bool) throws {
+        // Real isolated SwiftData stores, not the user's database or Keychain.
+        // This exercises the snapshot transport primitive, not CloudKit or a
+        // live migration. Both stores and keys are synthetic and disposable.
+        let sourceCards = try source.fetch(FetchDescriptor<CardModel>())
+        try expect(sourceCards.count == 1, "source still has exactly one card")
+        let original = sourceCards[0]
+        let originalCiphertext = original.payloadEncrypted
+        try expect(original.decryptPayload(masterKey: sourceKey) == "00012003", "source code intact")
+        let receiverKey = SymmetricKey(data: Data(repeating: 77, count: 32))
+        let schema = Schema([CardModel.self, CardLocation.self, SavedLocation.self])
+        let configuration = ModelConfiguration(schema: schema,
+            url: folder.appendingPathComponent("Recovered.store"), cloudKitDatabase: .none)
+        let receivingContainer = try ModelContainer(for: schema, configurations: [configuration])
+        let receiving = receivingContainer.mainContext
+        let expected = try CardCloudSnapshot(original, key: sourceKey).encoded()
+        let snapshot = try JSONDecoder().decode(CardCloudSnapshot.self, from: expected)
+        if !verifyOnly {
+            let before = try receiving.fetch(FetchDescriptor<CardModel>())
+            try expect(before.isEmpty, "fresh receiving store")
+            let destination = CardModel(id: original.id, userId: "synthetic-second-account-local-id",
+                                        name: "", barcodeType: .qr, payloadEncrypted: Data())
+            receiving.insert(destination)
+            try snapshot.apply(to: destination, localKey: receiverKey, context: receiving)
+            destination.originalImageURL = "synthetic-local-only.jpg"
+            try receiving.save()
+            // Retry after a simulated acknowledgement gap: reuse the stable
+            // card identity rather than creating duplicate or replacing source.
+            let reloaded = try receiving.fetch(FetchDescriptor<CardModel>())
+            try expect(reloaded.count == 1 && reloaded.first?.id == original.id, "stable migration identity")
+            let again = reloaded[0]
+            try snapshot.apply(to: again, localKey: receiverKey, context: receiving)
+            try receiving.save()
+        }
+        let restored = try receiving.fetch(FetchDescriptor<CardModel>())
+        try expect(restored.count == 1 && restored.first?.id == original.id, "exactly one restored card across retry/relaunch")
+        let destination = restored[0]
+        try expect(destination.decryptPayload(masterKey: receiverKey) == "00012003", "receiver uses its own key")
+        try expect((try? destination.decryptPayload(masterKey: sourceKey)) == nil, "old key cannot decrypt rewrapped copy")
+        try expect(destination.payloadEncrypted != originalCiphertext, "receiver ciphertext differs")
+        try expect(destination.name == original.name && destination.metadata == original.metadata, "name and metadata exact")
+        try expect(destination.originalImageURL == "synthetic-local-only.jpg", "receiver-only image path retained")
+        try expect(destination.userId == "synthetic-second-account-local-id", "receiver-local identity retained")
+        try expect(CardCloudSnapshot(destination, key: receiverKey).encoded() == expected, "snapshot round trip after actual store reopen")
+        try expect(original.payloadEncrypted == originalCiphertext && original.decryptPayload(masterKey: sourceKey) == "00012003",
+                   "original card was not migrated in place or overwritten")
+        let sourceCount = try source.fetch(FetchDescriptor<CardModel>()).count
+        try expect(sourceCount == 1, "source record preserved")
     }
 
     static func branchChecks() throws {

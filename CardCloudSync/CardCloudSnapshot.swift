@@ -83,6 +83,39 @@ struct CardCloudSnapshot: Codable {
         // File-backed icons remain local until the attachment transport is implemented.
         let icon = card.getIcon()
         iconData = icon?.type == .image || icon?.type == .drawing ? nil : card.iconDataJSON
+        try validate()
+    }
+
+    /// Reject malformed envelopes before encryption or any local model edits.
+    /// The preview transports scalar icons only; accepting a received image or
+    /// drawing path would let another device select an arbitrary local file.
+    /// This does not enable migration, CloudKit, or release sync.
+    private func validate() throws {
+        func coordinate(_ latitude: Double, _ longitude: Double) -> Bool {
+            latitude.isFinite && longitude.isFinite
+                && (-90...90).contains(latitude) && (-180...180).contains(longitude)
+        }
+        let primaryValid: Bool
+        switch (locationLatitude, locationLongitude) {
+        case (nil, nil): primaryValid = true
+        case let (.some(latitude), .some(longitude)): primaryValid = coordinate(latitude, longitude)
+        default: primaryValid = false
+        }
+        guard schema == 1, UUID(uuidString: id) != nil,
+              BarcodeType(rawValue: format) != nil,
+              locationRadius.isFinite, locationRadius > 0, primaryValid,
+              Set(locations.map(\.id)).count == locations.count,
+              locations.allSatisfy({ !$0.id.isEmpty && coordinate($0.latitude, $0.longitude)
+                  && $0.radius.isFinite && $0.radius > 0 }) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        if let iconData {
+            guard let data = Data(base64Encoded: iconData),
+                  let icon = try? JSONDecoder().decode(CardIcon.self, from: data),
+                  icon.type != .image, icon.type != .drawing else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+        }
     }
 
     func encoded() throws -> Data {
@@ -92,10 +125,8 @@ struct CardCloudSnapshot: Codable {
     }
 
     func apply(to card: CardModel, localKey: SymmetricKey, context: ModelContext) throws {
-        guard schema == 1, card.id == id, BarcodeType(rawValue: format) != nil,
-              Set(locations.map(\.id)).count == locations.count else {
-            throw CocoaError(.fileReadCorruptFile)
-        }
+        try validate()
+        guard card.id == id else { throw CocoaError(.fileReadCorruptFile) }
         guard let sealed = try AES.GCM.seal(Data(barcode.utf8), using: localKey).combined else {
             throw CocoaError(.fileWriteUnknown)
         }
