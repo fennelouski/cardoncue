@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "ਲਾਇਬ੍ਰੇਰੀ ਦੇ ਲੋਗੋ",
+    "library_artwork_change_icon": "ਕਾਰਡ ਦਾ ਆਈਕਨ ਬਦਲੋ",
+    "library_artwork_unavailable": "ਉਪਲਬਧ ਨਹੀਂ",
+    "library_artwork_full_logo": "ਪੂਰਾ ਲੋਗੋ",
+    "library_artwork_site_icon": "ਵੈੱਬਸਾਈਟ ਦਾ ਆਈਕਨ",
+    "library_artwork_horizontal_logo": "ਲੇਟਵਾਂ ਲੋਗੋ",
+    "library_artwork_stacked_logo": "ਖੜ੍ਹਵਾਂ ਲੋਗੋ"
   },
   "add_manually": [
     "ਕਾਰਡ ਹੱਥੋਂ ਦਰਜ ਕਰੋ",

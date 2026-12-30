@@ -54,7 +54,14 @@
     "photo_import_done": "Klaar",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Foto's",
-    "add_card_tab_manual": "Handmatig"
+    "add_card_tab_manual": "Handmatig",
+    "library_artwork_section": "Bibliotheeklogo’s",
+    "library_artwork_change_icon": "Kaartpictogram wijzigen",
+    "library_artwork_unavailable": "Niet beschikbaar",
+    "library_artwork_full_logo": "Volledig logo",
+    "library_artwork_site_icon": "Websitepictogram",
+    "library_artwork_horizontal_logo": "Horizontaal logo",
+    "library_artwork_stacked_logo": "Verticaal logo"
   },
   "add_manually": [
     "Kaart handmatig invoeren",

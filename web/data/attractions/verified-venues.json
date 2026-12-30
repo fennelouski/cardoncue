@@ -1,0 +1,15 @@
+{
+  "osm-relation-6118037": {
+    "website": "https://elitchgardens.com/",
+    "locality": "Denver",
+    "region": "US-CO",
+    "alternateNames": ["Elitch Gardens"],
+    "officialSourceURL": "https://elitchgardens.com/contact/"
+  },
+  "osm-way-205732748": {
+    "website": "https://www.disneylandparis.com/",
+    "locality": "Chessy",
+    "region": "FR-IDF",
+    "officialSourceURL": "https://www.disneylandparis.com/en-gb/guest-services/photopass-service"
+  }
+}

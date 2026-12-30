@@ -36,7 +36,7 @@ struct CompanionLibraryView: View {
             List(selection: $selection) {
                 ForEach(filtered) { card in
                     HStack(spacing: 8) {
-                        CardCueMerchantGlyph(card: card, size: 26)
+                        CardCueMerchantGlyph(source: .card(card), size: 26)
                         Text(card.name).font(card.cueBrandStyle?.titleFont(.body) ?? .body)
                     }
                     .tag(card.persistentModelID)
@@ -150,7 +150,7 @@ private struct CompanionCardDetail: View {
         Form {
             if let style = card.cueBrandStyle {
                 HStack(spacing: 12) {
-                    CardCueMerchantGlyph(card: card, size: 45)
+                    CardCueMerchantGlyph(source: .card(card), size: 45)
                     Text(card.name).font(style.titleFont(.title2)).accessibilityAddTraits(.isHeader)
                 }
             }

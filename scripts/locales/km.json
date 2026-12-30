@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "រូបសញ្ញាបណ្ណាល័យ",
+    "library_artwork_change_icon": "ប្ដូររូបតំណាងកាត",
+    "library_artwork_unavailable": "មិនអាចប្រើបាន",
+    "library_artwork_full_logo": "រូបសញ្ញាពេញ",
+    "library_artwork_site_icon": "រូបតំណាងគេហទំព័រ",
+    "library_artwork_horizontal_logo": "រូបសញ្ញាផ្ដេក",
+    "library_artwork_stacked_logo": "រូបសញ្ញាបញ្ឈរ"
   },
   "add_manually": [
     "បញ្ចូលកាតដោយដៃ",

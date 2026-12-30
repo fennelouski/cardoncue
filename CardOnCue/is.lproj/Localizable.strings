@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Merki bókasafns";
+"library_artwork_change_icon" = "Breyta kortatákni";
+"library_artwork_unavailable" = "Ekki tiltækt";
+"library_artwork_full_logo" = "Fullt merki";
+"library_artwork_site_icon" = "Vefsvæðistákn";
+"library_artwork_horizontal_logo" = "Lárétt merki";
+"library_artwork_stacked_logo" = "Lóðrétt merki";

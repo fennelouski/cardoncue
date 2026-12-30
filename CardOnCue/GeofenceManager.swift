@@ -131,27 +131,18 @@ final class GeofenceManager: NSObject, ObservableObject {
 
         let cached = locationManager.location
         let distanceFrom = branchLocation ?? cached.flatMap { abs($0.timestamp.timeIntervalSinceNow) < 120 ? $0 : nil }
-        let pins = eligible.compactMap(Self.pinnedTarget)
+        let pins = eligible.compactMap(\.confirmedReminderTarget)
         let candidates = Self.nearbyTargets(pins: pins, bonusCardID: bonusCard?.id, around: distanceFrom,
                                            registered: Set(locationManager.monitoredRegions.map(\.identifier))
                                                .union(startingRegions.keys))
         reconcileRegions(with: candidates)
     }
 
-    private static func pinnedTarget(for card: CardModel) -> CardGeofenceTarget? {
-        guard card.metadata["reminderLocationSource"] == "userProvided",
-              let latitude = Double(card.metadata["reminderLatitude"] ?? ""),
-              let longitude = Double(card.metadata["reminderLongitude"] ?? ""),
-              CLLocationCoordinate2DIsValid(.init(latitude: latitude, longitude: longitude)) else { return nil }
-        return CardGeofenceTarget(cardId: card.id, locationId: "confirmedReminder", latitude: latitude,
-                                 longitude: longitude, radius: max(50, min(1000, card.locationRadius)), name: "")
-    }
-
     /// A foreground-only check for barcode presentation, independent of reminder preferences.
     func isAtCardLocation(_ card: CardModel) async -> Bool {
         guard hasPreciseLocation else { return false }
         var locations = card.geofenceTargets
-        if let pin = Self.pinnedTarget(for: card) { locations.append(pin) }
+        if let pin = card.confirmedReminderTarget { locations.append(pin) }
         let includesAlbertHeijn = AlbertHeijnDirectory.matchesCard(card)
         guard !locations.isEmpty || includesAlbertHeijn,
               let location = await OneShotLocation().current(timeout: .seconds(3)) else { return false }

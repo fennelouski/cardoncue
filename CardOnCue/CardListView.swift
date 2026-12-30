@@ -426,7 +426,7 @@ struct CardListView: View {
                         MasonryLayout(columns: masonryColumns, spacing: 12) {
                             ForEach(group.cards) { card in
                                 NavigationLink(destination: CardDetailView(card: card)) {
-                                    CardCellView(card: card) { archive(card) }
+                                    CardCellView(card: card, layout: masonryColumns == 1 ? .row : .tile) { archive(card) }
                                 }
                                 .buttonStyle(.plain)
                             }

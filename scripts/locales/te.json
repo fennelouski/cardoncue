@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "గ్రంథాలయ లోగోలు",
+    "library_artwork_change_icon": "కార్డ్ ఐకాన్ మార్చండి",
+    "library_artwork_unavailable": "అందుబాటులో లేదు",
+    "library_artwork_full_logo": "పూర్తి లోగో",
+    "library_artwork_site_icon": "వెబ్‌సైట్ ఐకాన్",
+    "library_artwork_horizontal_logo": "అడ్డ లోగో",
+    "library_artwork_stacked_logo": "నిలువు లోగో"
   },
   "add_manually": [
     "కార్డును చేతితో నమోదు చేయండి",

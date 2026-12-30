@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Գրադարանի պատկերանիշներ",
+    "library_artwork_change_icon": "Փոխել քարտի պատկերակը",
+    "library_artwork_unavailable": "Հասանելի չէ",
+    "library_artwork_full_logo": "Ամբողջական պատկերանիշ",
+    "library_artwork_site_icon": "Կայքի պատկերակ",
+    "library_artwork_horizontal_logo": "Հորիզոնական պատկերանիշ",
+    "library_artwork_stacked_logo": "Ուղղահայաց պատկերանիշ"
   },
   "add_manually": [
     "Մուտքագրել քարտը ձեռքով",

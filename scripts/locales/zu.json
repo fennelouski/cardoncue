@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Amalogo omtapo wolwazi",
+    "library_artwork_change_icon": "Shintsha isithonjana sekhadi",
+    "library_artwork_unavailable": "Akutholakali",
+    "library_artwork_full_logo": "Ilogo egcwele",
+    "library_artwork_site_icon": "Isithonjana sewebhusayithi",
+    "library_artwork_horizontal_logo": "Ilogo evundlile",
+    "library_artwork_stacked_logo": "Ilogo eme mpo"
   },
   "add_manually": [
     "Faka ikhadi mathupha",

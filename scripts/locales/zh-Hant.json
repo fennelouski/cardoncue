@@ -54,7 +54,14 @@
     "photo_import_done": "完成",
     "add_card_tab_camera": "相機",
     "add_card_tab_photos": "照片",
-    "add_card_tab_manual": "手動"
+    "add_card_tab_manual": "手動",
+    "library_artwork_section": "圖書館標誌",
+    "library_artwork_change_icon": "更改卡片圖示",
+    "library_artwork_unavailable": "無法使用",
+    "library_artwork_full_logo": "完整標誌",
+    "library_artwork_site_icon": "網站圖示",
+    "library_artwork_horizontal_logo": "橫排標誌",
+    "library_artwork_stacked_logo": "直排標誌"
   },
   "add_manually": [
     "手動輸入卡片",

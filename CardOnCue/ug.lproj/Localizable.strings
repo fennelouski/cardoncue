@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "كۈتۈپخانا بەلگىلىرى";
+"library_artwork_change_icon" = "كارتا سىنبەلگىسىنى ئۆزگەرتىش";
+"library_artwork_unavailable" = "ئىشلەتكىلى بولمايدۇ";
+"library_artwork_full_logo" = "تولۇق بەلگە";
+"library_artwork_site_icon" = "توربېكەت سىنبەلگىسى";
+"library_artwork_horizontal_logo" = "توغرا يۆنىلىشلىك بەلگە";
+"library_artwork_stacked_logo" = "تىك يۆنىلىشلىك بەلگە";

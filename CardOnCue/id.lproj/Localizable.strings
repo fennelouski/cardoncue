@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Logo perpustakaan";
+"library_artwork_change_icon" = "Ubah ikon kartu";
+"library_artwork_unavailable" = "Tidak tersedia";
+"library_artwork_full_logo" = "Logo lengkap";
+"library_artwork_site_icon" = "Ikon situs web";
+"library_artwork_horizontal_logo" = "Logo horizontal";
+"library_artwork_stacked_logo" = "Logo vertikal";

@@ -54,16 +54,52 @@ struct CatalogWireChecks {
         let largeIndex = CardCueCatalogWire.read(large, bytes: try load("large.snapshot.json"))
         precondition(largeIndex?.global.count == 2_500)
         precondition(largeIndex?.style("Fixture membership 2500")?.asset != nil)
-        precondition(CardCueBrandStyle.match("AH Bonuskaart")?.merchantID == "albert-heijn")
-        precondition(CardCueBrandStyle.match("Lidl Plus")?.merchantID == "lidl")
-        precondition(CardCueBrandStyle.match("Lidl Plaza Gym") == nil)
-        precondition(CardCueBrandStyle.match("Chuck E. Cheese Fun Pass Gift")?.glyph == "gamecontroller.fill")
-        precondition(CardCueBrandStyle.match("Elitch Garden’s Pass")?.merchantID == "elitch-gardens")
-        precondition(CardCueBrandStyle.match("Owner’s Elitch Garden’s Pass")?.displayName == "Elitch Gardens")
-        precondition(CardCueBrandStyle.match("Owner's Elitch Gardens Pass")?.merchantID == "elitch-gardens")
-        precondition(CardCueBrandStyle.match("Owner’s Louisville Library")?.glyph == "book.closed.fill")
-        precondition(CardCueBrandStyle.match("Other Louisville Library Chapter 123") == nil)
-        precondition(CardCueBrandStyle.match("Elitch Gardens Unknown Card") == nil)
-        print("PASS current publication, prior revision, canonical asset/domain, profile styling, strict matching, and snapshot integrity")
+        let artwork = try decoder.decode(CardCueCatalogWire.Manifest.self, from: load("artwork.manifest.json"))
+        let artworkIndex = CardCueCatalogWire.read(artwork, bytes: try load("artwork.snapshot.json"))
+        let albertHeijn = artworkIndex?.style("Owner’s Albert Heijn (Bonuskaart)")?.asset
+        precondition(albertHeijn != nil && artworkIndex?.domains["ah.be"]?.asset == albertHeijn)
+        precondition(artworkIndex?.style("Lidl Plus")?.asset != nil)
+        precondition(artworkIndex?.style("Chuck E. Cheese Fun Pass Gift")?.asset != nil)
+        precondition(artworkIndex?.style("Lidl Plaza Gym") == nil)
+        let images = Set(artworkIndex?.profiles.values.compactMap(\.asset) ?? [])
+        precondition(images.count == 25)
+        let assetDirectory = URL(fileURLWithPath: CommandLine.arguments[2], isDirectory: true)
+        for image in images {
+            precondition(image.url.scheme == "https")
+            let bytes = try Data(contentsOf: assetDirectory.appendingPathComponent(image.url.lastPathComponent))
+            precondition(image.decodeImage(bytes) != nil)
+        }
+        let logoHash = CardCueCatalogWire.digest(logoBytes)
+        let official: [String: Any] = [
+            "kind": "official-issuer-logo", "path": "images/\(logoHash).png", "sha256": logoHash,
+            "checkedOn": "2026-12-06", "expiresOn": "2027-03-06"
+        ]
+        let generated: [String: Any] = [
+            "kind": "issuer-name-fallback", "path": "images/\(logoHash).png", "sha256": logoHash
+        ]
+        let usRows: [[String: Any]] = [
+            ["id": "US-0001", "name": "Fixture Market", "website": "https://www.example.com",
+             "image": official, "program": ["name": "Fixture Membership"]],
+            ["id": "US-0002", "name": "Pending Market", "image": NSNull()],
+            ["id": "US-0003", "name": "Retired Tile Market", "image": generated],
+            ["id": "US-0004", "name": "Shared Market", "image": official],
+            ["id": "US-0005", "name": "Shared Market", "image": NSNull()]
+        ]
+        let usBytes = try JSONSerialization.data(withJSONObject: ["schemaVersion": 1, "market": "US", "issuers": usRows])
+        let revision = CardCueCatalogWire.digest(usBytes)
+        let base = CardCueCatalogWire.artworkOrigin.absoluteString + CardCueCatalogWire.usDirectoryPath
+        let manifest = CardCueCatalogWire.USManifest(
+            schemaVersion: 1, market: "US", revision: revision, sourceDate: "2026-12-06",
+            baseUrl: base + "releases/\(revision)/",
+            index: .init(path: "issuers.json", sha256: revision, bytes: usBytes.count)
+        )
+        let directory = CardCueCatalogWire.read(manifest, bytes: usBytes)
+        precondition(directory?.style("Fixture Membership")?.asset?.decodeImage(logoBytes) != nil)
+        precondition(directory?.domains["example.com"]?.asset?.url.absoluteString == manifest.baseUrl + "images/\(logoHash).png")
+        precondition(directory?.style("Pending Market")?.asset == nil)
+        precondition(directory?.style("Retired Tile Market")?.asset == nil)
+        precondition(directory?.style("Shared Market") == nil)
+        precondition(CardCueCatalogWire.read(manifest, bytes: usBytes + Data([0])) == nil)
+        print("PASS catalog revisions, official-only U.S. artwork, asset hashes and decoding, and alias matching")
     }
 }

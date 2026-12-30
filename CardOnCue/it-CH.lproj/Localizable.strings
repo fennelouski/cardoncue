@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Loghi della biblioteca";
+"library_artwork_change_icon" = "Cambia l’icona della tessera";
+"library_artwork_unavailable" = "Non disponibile";
+"library_artwork_full_logo" = "Logo completo";
+"library_artwork_site_icon" = "Icona del sito";
+"library_artwork_horizontal_logo" = "Logo orizzontale";
+"library_artwork_stacked_logo" = "Logo verticale";

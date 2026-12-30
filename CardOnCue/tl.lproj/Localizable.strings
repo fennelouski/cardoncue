@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Mga logo ng aklatan";
+"library_artwork_change_icon" = "Palitan ang icon ng card";
+"library_artwork_unavailable" = "Hindi available";
+"library_artwork_full_logo" = "Buong logo";
+"library_artwork_site_icon" = "Icon ng website";
+"library_artwork_horizontal_logo" = "Pahalang na logo";
+"library_artwork_stacked_logo" = "Patayong logo";

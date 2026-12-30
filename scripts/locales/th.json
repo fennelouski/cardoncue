@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "โลโก้ห้องสมุด",
+    "library_artwork_change_icon": "เปลี่ยนไอคอนบัตร",
+    "library_artwork_unavailable": "ไม่พร้อมใช้งาน",
+    "library_artwork_full_logo": "โลโก้แบบเต็ม",
+    "library_artwork_site_icon": "ไอคอนเว็บไซต์",
+    "library_artwork_horizontal_logo": "โลโก้แนวนอน",
+    "library_artwork_stacked_logo": "โลโก้แนวตั้ง"
   },
   "add_manually": [
     "กรอกบัตรด้วยตนเอง",

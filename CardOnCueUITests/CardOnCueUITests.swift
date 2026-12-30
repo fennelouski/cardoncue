@@ -57,6 +57,152 @@ final class CardOnCueUITests: XCTestCase {
     }
 
     @MainActor
+    func testSavedBonuskaartOpensTheStoreDirectory() {
+        let app = XCUIApplication()
+        app.launchArguments += ["--qa-cardoncue-motion", "-AppleLanguages", "(en)"]
+        app.launch()
+        app.buttons["welcome.addCard"].tap()
+        app.buttons["addCard.method.manual"].tap()
+
+        let name = app.textFields["e.g., Costco Membership"]
+        XCTAssertTrue(name.waitForExistence(timeout: 8))
+        name.tap()
+        name.typeText("AH Bonuskaart")
+        let number = app.textFields["Enter card number or barcode"]
+        number.tap()
+        number.typeText("1234567890123\n")
+
+        let save = app.buttons["Save Card"]
+        let form = app.scrollViews.firstMatch
+        for _ in 0..<5 where !save.isHittable { form.swipeUp() }
+        XCTAssertTrue(save.isHittable)
+        save.tap()
+
+        let locations = app.buttons["View All Locations"]
+        if !locations.exists {
+            let card = app.staticTexts["AH Bonuskaart"].firstMatch
+            XCTAssertTrue(card.waitForExistence(timeout: 8))
+            card.tap()
+        }
+        let details = app.scrollViews.firstMatch
+        for _ in 0..<5 where !locations.isHittable { details.swipeUp() }
+        XCTAssertTrue(locations.isHittable)
+        locations.tap()
+
+        let storeFinder = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Find all stores on Albert Heijn’s website")).firstMatch
+        XCTAssertTrue(storeFinder.waitForExistence(timeout: 8))
+        attachScreen(app, "Albert Heijn location artwork")
+    }
+
+    @MainActor
+    func testDenverLibraryCardOffersTwoBackendArtworkChoices() {
+        let app = showLibraryArtworkPicker(for: "Denver Public Library")
+        let fullLogo = app.buttons["Full logo"]
+        let websiteIcon = app.buttons["Website icon"]
+        let enabled = NSPredicate(format: "exists == true AND enabled == true")
+        let artworkReady = expectation(for: enabled, evaluatedWith: websiteIcon)
+        wait(for: [artworkReady], timeout: 20)
+        XCTAssertTrue(fullLogo.isEnabled)
+        attachScreen(app, "Denver library artwork choices")
+        websiteIcon.tap()
+
+        let changeIcon = app.buttons["Change card icon"]
+        XCTAssertTrue(changeIcon.waitForExistence(timeout: 8))
+        changeIcon.tap()
+        let selected = expectation(for: NSPredicate(format: "selected == true"), evaluatedWith: websiteIcon)
+        wait(for: [selected], timeout: 10)
+    }
+
+    @MainActor
+    func testSchoolLibraryCardOffersItsOnlyOfficialLogo() {
+        let app = showLibraryArtworkPicker(for: "Denver School of the Arts Library")
+        let fullLogo = app.buttons["Full logo"]
+        let available = expectation(for: NSPredicate(format: "exists == true AND enabled == true"), evaluatedWith: fullLogo)
+        wait(for: [available], timeout: 20)
+        XCTAssertFalse(app.buttons["Website icon"].exists)
+    }
+
+    @MainActor
+    private func showLibraryArtworkPicker(for libraryName: String) -> XCUIApplication {
+        let app = saveManualCard(named: libraryName)
+        let edit = app.buttons["Edit"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 8))
+        edit.tap()
+        app.buttons["Change card icon"].tap()
+        return app
+    }
+
+    @MainActor
+    func testCardShowsLocationPinAfterSavingCoordinates() {
+        let app = saveManualCard(named: "Photo Pass")
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 8))
+        back.tap()
+        let card = app.staticTexts["Photo Pass"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 8))
+        let pin = app.descendants(matching: .any)["cards.locationPin"].firstMatch
+        XCTAssertFalse(pin.exists)
+        card.tap()
+
+        let addLocation = app.buttons["Add a location"]
+        let details = app.scrollViews.firstMatch
+        for _ in 0..<5 where !addLocation.isHittable { details.swipeUp() }
+        XCTAssertTrue(addLocation.isHittable)
+        addLocation.tap()
+
+        let name = app.textFields["Location name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 8))
+        name.tap()
+        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "Photo Pass".count) + "Disneyland Paris")
+        let latitude = app.textFields["Latitude"]
+        latitude.tap()
+        latitude.typeText("48.872")
+        let longitude = app.textFields["Longitude"]
+        longitude.tap()
+        longitude.typeText("2.777")
+        app.buttons["Save Location"].tap()
+
+        XCTAssertTrue(back.waitForExistence(timeout: 8))
+        back.tap()
+        XCTAssertTrue(pin.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Disneyland Paris"].exists)
+        attachScreen(app, "Compact card with location pin")
+    }
+
+    @MainActor
+    private func saveManualCard(named cardName: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["--qa-cardoncue-motion", "-AppleLanguages", "(en)"]
+        app.launch()
+        app.buttons["welcome.addCard"].tap()
+        app.buttons["addCard.method.manual"].tap()
+
+        let name = app.textFields["e.g., Costco Membership"]
+        XCTAssertTrue(name.waitForExistence(timeout: 8))
+        name.tap()
+        name.typeText(cardName)
+        let number = app.textFields["Enter card number or barcode"]
+        number.tap()
+        number.typeText("9876543210123\n")
+
+        let save = app.buttons["Save Card"]
+        let form = app.scrollViews.firstMatch
+        for _ in 0..<5 where !save.isHittable { form.swipeUp() }
+        XCTAssertTrue(save.isHittable)
+        save.tap()
+
+        let edit = app.buttons["Edit"]
+        if !edit.exists {
+            let card = app.staticTexts[cardName].firstMatch
+            XCTAssertTrue(card.waitForExistence(timeout: 8))
+            card.tap()
+        }
+        XCTAssertTrue(edit.waitForExistence(timeout: 8))
+        return app
+    }
+
+    @MainActor
     func testLibraryHidesICloudStatus() {
         let app = XCUIApplication()
         app.launchArguments += ["--qa-cardoncue-motion"]

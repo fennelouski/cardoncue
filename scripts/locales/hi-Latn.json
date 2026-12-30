@@ -54,7 +54,14 @@
     "photo_import_done": "Ho gaya",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Library ke logo",
+    "library_artwork_change_icon": "Card ka icon badlein",
+    "library_artwork_unavailable": "Uplabdh nahin",
+    "library_artwork_full_logo": "Poora logo",
+    "library_artwork_site_icon": "Website ka icon",
+    "library_artwork_horizontal_logo": "Aada logo",
+    "library_artwork_stacked_logo": "Khada logo"
   },
   "add_manually": [
     "Card manually enter karein",

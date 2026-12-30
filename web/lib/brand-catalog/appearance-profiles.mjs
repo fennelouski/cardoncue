@@ -1,4 +1,6 @@
 import { makePublication } from './publication.mjs';
+import { normalizeBrandAlias } from './aliases.mjs';
+import { artworkOrigin } from './assets.mjs';
 
 const categoryGlyphs = {
   gym: 'fitness',
@@ -79,5 +81,52 @@ export function currentCardOnCuePublication(baseline, legacy, issuerSeed) {
     manifestRevision: 2,
     reviewedOn: '2026-12-02',
     appearanceProfiles: cardOnCueAppearanceProfiles(legacy, issuerSeed),
+  });
+}
+
+export function publicationWithIssuerArtwork(baseline, appearanceProfiles, review) {
+  const profiles = [...appearanceProfiles];
+  const artworkIDs = new Set();
+  for (const logo of review.logos) {
+    if (artworkIDs.has(logo.id) || !/^[a-f0-9]{64}$/.test(logo.sha256) ||
+        !['PD-textlogo', 'PD-shape'].includes(logo.license) ||
+        new URL(logo.sourceURL).hostname !== 'commons.wikimedia.org' ||
+        typeof logo.sourceRevisedAt !== 'string' || logo.sourceRevisedAt.slice(0, 10) > review.reviewedOn) {
+      throw new TypeError(`Invalid reviewed artwork: ${logo.id}`);
+    }
+    artworkIDs.add(logo.id);
+    const labels = [logo.displayName, ...logo.aliases];
+    const aliasKeys = new Set(labels.map(normalizeBrandAlias));
+    const matches = profiles.filter(profile =>
+      profile.id === logo.id || [profile.displayName, ...profile.aliases.map(alias => alias.label)]
+        .some(label => aliasKeys.has(normalizeBrandAlias(label))));
+    if (matches.length > 1 || matches[0]?.asset) {
+      throw new TypeError(`Ambiguous reviewed artwork: ${logo.id}`);
+    }
+    const match = matches[0];
+    const profile = {
+      id: match?.id ?? logo.id,
+      displayName: logo.displayName,
+      aliases: [...(match?.aliases ?? []), ...aliases(labels)],
+      domains: logo.domains,
+      appearance: { ...match?.appearance, ...logo.appearance },
+      asset: {
+        url: `${artworkOrigin}/api/catalog/v1/assets/${logo.sha256}.png`,
+        sourceURL: logo.sourceURL,
+        rights: 'approved',
+        checkedOn: review.reviewedOn,
+        expiresOn: review.expiresOn,
+        markets: [baseline.market],
+        profiles: [baseline.profile],
+      },
+    };
+    if (match) profiles[profiles.indexOf(match)] = profile;
+    else profiles.push(profile);
+  }
+  return makePublication({
+    ...baseline,
+    reviewedOn: review.reviewedOn,
+    manifestRevision: 3,
+    appearanceProfiles: profiles,
   });
 }

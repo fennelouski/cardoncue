@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "圖書館標誌";
+"library_artwork_change_icon" = "更改卡片圖示";
+"library_artwork_unavailable" = "無法使用";
+"library_artwork_full_logo" = "完整標誌";
+"library_artwork_site_icon" = "網站圖示";
+"library_artwork_horizontal_logo" = "橫排標誌";
+"library_artwork_stacked_logo" = "直排標誌";

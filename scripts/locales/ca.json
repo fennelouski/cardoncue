@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Logotips de la biblioteca",
+    "library_artwork_change_icon": "Canvia la icona de la targeta",
+    "library_artwork_unavailable": "No disponible",
+    "library_artwork_full_logo": "Logotip complet",
+    "library_artwork_site_icon": "Icona del web",
+    "library_artwork_horizontal_logo": "Logotip horitzontal",
+    "library_artwork_stacked_logo": "Logotip vertical"
   },
   "add_manually": [
     "Introdueix la targeta manualment",

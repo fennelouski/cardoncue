@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Kitabxana loqoları",
+    "library_artwork_change_icon": "Kart nişanını dəyiş",
+    "library_artwork_unavailable": "Əlçatan deyil",
+    "library_artwork_full_logo": "Tam loqo",
+    "library_artwork_site_icon": "Vebsayt nişanı",
+    "library_artwork_horizontal_logo": "Üfüqi loqo",
+    "library_artwork_stacked_logo": "Alt-alta loqo"
   },
   "add_manually": [
     "Kartı əl ilə daxil et",

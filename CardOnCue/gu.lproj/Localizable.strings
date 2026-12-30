@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "પુસ્તકાલયના લોગો";
+"library_artwork_change_icon" = "કાર્ડનું આઇકન બદલો";
+"library_artwork_unavailable" = "ઉપલબ્ધ નથી";
+"library_artwork_full_logo" = "સંપૂર્ણ લોગો";
+"library_artwork_site_icon" = "વેબસાઇટનું આઇકન";
+"library_artwork_horizontal_logo" = "આડો લોગો";
+"library_artwork_stacked_logo" = "ઊભો લોગો";

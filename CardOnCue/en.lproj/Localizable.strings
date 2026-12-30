@@ -104,3 +104,12 @@
 "Location Notifications" = "Location Notifications";
 "CardOnCue reminder" = "CardOnCue reminder";
 "A saved card may be useful nearby." = "A saved card may be useful nearby.";
+
+/* Library artwork */
+"library_artwork_section" = "Library Artwork";
+"library_artwork_change_icon" = "Change card icon";
+"library_artwork_unavailable" = "Unavailable";
+"library_artwork_full_logo" = "Full logo";
+"library_artwork_site_icon" = "Website icon";
+"library_artwork_horizontal_logo" = "Horizontal logo";
+"library_artwork_stacked_logo" = "Stacked logo";

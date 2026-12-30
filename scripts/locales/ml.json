@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "ലൈബ്രറിയുടെ ലോഗോകൾ",
+    "library_artwork_change_icon": "കാർഡ് ഐക്കൺ മാറ്റുക",
+    "library_artwork_unavailable": "ലഭ്യമല്ല",
+    "library_artwork_full_logo": "പൂർണ ലോഗോ",
+    "library_artwork_site_icon": "വെബ്‌സൈറ്റ് ഐക്കൺ",
+    "library_artwork_horizontal_logo": "തിരശ്ചീന ലോഗോ",
+    "library_artwork_stacked_logo": "ലംബ ലോഗോ"
   },
   "add_manually": [
     "കാർഡ് കൈയോടെ നൽകുക",

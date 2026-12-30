@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Logotipi knjižnice";
+"library_artwork_change_icon" = "Spremeni ikono kartice";
+"library_artwork_unavailable" = "Ni na voljo";
+"library_artwork_full_logo" = "Celoten logotip";
+"library_artwork_site_icon" = "Ikona spletnega mesta";
+"library_artwork_horizontal_logo" = "Vodoravni logotip";
+"library_artwork_stacked_logo" = "Navpični logotip";

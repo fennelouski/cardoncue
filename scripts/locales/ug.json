@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "كۈتۈپخانا بەلگىلىرى",
+    "library_artwork_change_icon": "كارتا سىنبەلگىسىنى ئۆزگەرتىش",
+    "library_artwork_unavailable": "ئىشلەتكىلى بولمايدۇ",
+    "library_artwork_full_logo": "تولۇق بەلگە",
+    "library_artwork_site_icon": "توربېكەت سىنبەلگىسى",
+    "library_artwork_horizontal_logo": "توغرا يۆنىلىشلىك بەلگە",
+    "library_artwork_stacked_logo": "تىك يۆنىلىشلىك بەلگە"
   },
   "add_manually": [
     "كارتىنى قولدا كىرگۈزۈش",

@@ -54,7 +54,14 @@
     "photo_import_done": "Terminé",
     "add_card_tab_camera": "Appareil photo",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manuel"
+    "add_card_tab_manual": "Manuel",
+    "library_artwork_section": "Logos de la bibliothèque",
+    "library_artwork_change_icon": "Changer l’icône de la carte",
+    "library_artwork_unavailable": "Indisponible",
+    "library_artwork_full_logo": "Logo complet",
+    "library_artwork_site_icon": "Icône du site",
+    "library_artwork_horizontal_logo": "Logo horizontal",
+    "library_artwork_stacked_logo": "Logo vertical"
   },
   "add_manually": [
     "Saisir la carte manuellement",

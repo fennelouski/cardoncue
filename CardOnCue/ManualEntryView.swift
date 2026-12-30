@@ -250,19 +250,6 @@ struct ManualEntryView: View {
                 let trimmedCardName = cardName.trimmingCharacters(in: .whitespacesAndNewlines)
                 let trimmedLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
 
-                let cachedLocationIcon: CardIcon? = {
-                    guard !trimmedLocationName.isEmpty,
-                          let cachedLocation = LocationCacheService.shared.findMatches(
-                              for: trimmedLocationName,
-                              address: locationAddress,
-                              userLocation: nil,
-                              context: modelContext
-                          ).first else {
-                        return nil
-                    }
-                    return cachedLocation.cardIcon
-                }()
-
                 // Create card with encrypted payload
                 let card = try CardModel.createWithEncryptedPayload(
                     userId: AppUser.id,
@@ -288,8 +275,7 @@ struct ManualEntryView: View {
                     card.locationLongitude = locationLongitude
                 }
 
-                let autoIcon = cachedLocationIcon ?? .sfSymbol((card.categories.first ?? .card).sfSymbol)
-                card.setIcon(autoIcon)
+                card.setIcon(.automatic())
 
                 if !trimmedLocationName.isEmpty {
                     LocationCacheService.shared.saveLocation(
@@ -297,7 +283,6 @@ struct ManualEntryView: View {
                         address: locationAddress,
                         latitude: locationLatitude,
                         longitude: locationLongitude,
-                        icon: autoIcon,
                         context: modelContext
                     )
                 }

@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Loga knihovny",
+    "library_artwork_change_icon": "Změnit ikonu karty",
+    "library_artwork_unavailable": "Nedostupné",
+    "library_artwork_full_logo": "Úplné logo",
+    "library_artwork_site_icon": "Ikona webu",
+    "library_artwork_horizontal_logo": "Vodorovné logo",
+    "library_artwork_stacked_logo": "Svislé logo"
   },
   "add_manually": [
     "Zadat kartu ručně",

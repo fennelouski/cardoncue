@@ -656,19 +656,6 @@ struct ScannedCardReviewView: View {
                     ? [AlbertHeijnDirectory.networkID] : []
                 let trimmedLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
                 let trimmedWebsite = websiteURL.trimmingCharacters(in: .whitespacesAndNewlines)
-                let cachedLocationIcon: CardIcon? = {
-                    guard !trimmedLocationName.isEmpty,
-                          let cachedLocation = LocationCacheService.shared.findMatches(
-                              for: trimmedLocationName,
-                              address: locationAddress,
-                              userLocation: nil,
-                              context: modelContext
-                          ).first else {
-                        return nil
-                    }
-                    return cachedLocation.cardIcon
-                }()
-
                 // Create card with encrypted payload
                 let card = try CardModel.createWithEncryptedPayload(
                     userId: AppUser.id,
@@ -707,8 +694,7 @@ struct ScannedCardReviewView: View {
                     card.locationLongitude = locationLongitude
                 }
 
-                let cardIcon = extractedIcon ?? cachedLocationIcon ?? .sfSymbol((card.categories.first ?? .card).sfSymbol)
-                card.setIcon(cardIcon)
+                card.setIcon(extractedIcon ?? .automatic())
                 if extractedIcon != nil {
                     card.setMetadata("user", for: "cueIconSource")
                 }
@@ -722,7 +708,6 @@ struct ScannedCardReviewView: View {
                         phoneNumber: phoneNumber.isEmpty ? nil : phoneNumber,
                         website: trimmedWebsite.isEmpty ? nil : trimmedWebsite,
                         email: emailAddress.isEmpty ? nil : emailAddress,
-                        icon: cardIcon,
                         context: modelContext
                     )
                 }

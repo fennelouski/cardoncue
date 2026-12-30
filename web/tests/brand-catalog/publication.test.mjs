@@ -11,7 +11,7 @@ import { makePublication, maxBrands, maxSnapshotBytes, normalizeReviewedExport, 
 
 const input = JSON.parse(readFileSync(new URL('../../data/brand-catalog/cardoncue-nl.json', import.meta.url)));
 const id = '00000000-0000-0000-0000-000000000001'; // Synthetic test identity only.
-const legacy = JSON.parse(readFileSync(new URL('../../../CardOnCue/Resources/brand_registry_snapshot.json', import.meta.url)));
+const legacy = JSON.parse(readFileSync(new URL('../../data/brand-catalog/brand_registry_snapshot.json', import.meta.url)));
 const issuerSeed = JSON.parse(readFileSync(new URL('../../data/brand-catalog/issuer-seed-us-2026-11-30.json', import.meta.url)));
 const frozenProfiles = JSON.parse(readFileSync(new URL('../../data/brand-catalog/cardoncue-nl-appearance-profiles.json', import.meta.url)));
 

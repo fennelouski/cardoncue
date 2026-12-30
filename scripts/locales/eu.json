@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Liburutegiko logotipoak",
+    "library_artwork_change_icon": "Aldatu txartelaren ikonoa",
+    "library_artwork_unavailable": "Ez dago erabilgarri",
+    "library_artwork_full_logo": "Logotipo osoa",
+    "library_artwork_site_icon": "Webgunearen ikonoa",
+    "library_artwork_horizontal_logo": "Logotipo horizontala",
+    "library_artwork_stacked_logo": "Logotipo bertikala"
   },
   "add_manually": [
     "Txartela eskuz sartu",

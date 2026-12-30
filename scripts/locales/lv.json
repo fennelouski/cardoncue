@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Bibliotēkas logotipi",
+    "library_artwork_change_icon": "Mainīt kartes ikonu",
+    "library_artwork_unavailable": "Nav pieejams",
+    "library_artwork_full_logo": "Pilnais logotips",
+    "library_artwork_site_icon": "Vietnes ikona",
+    "library_artwork_horizontal_logo": "Horizontāls logotips",
+    "library_artwork_stacked_logo": "Vertikāls logotips"
   },
   "add_manually": [
     "Ievadīt karti manuāli",

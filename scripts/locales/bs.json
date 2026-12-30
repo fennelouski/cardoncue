@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Logotipi biblioteke",
+    "library_artwork_change_icon": "Promijeni ikonu kartice",
+    "library_artwork_unavailable": "Nedostupno",
+    "library_artwork_full_logo": "Puni logotip",
+    "library_artwork_site_icon": "Ikona web-stranice",
+    "library_artwork_horizontal_logo": "Vodoravni logotip",
+    "library_artwork_stacked_logo": "Okomiti logotip"
   },
   "add_manually": [
     "Unesi karticu ručno",

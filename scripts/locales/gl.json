@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Logotipos da biblioteca",
+    "library_artwork_change_icon": "Cambiar a icona da tarxeta",
+    "library_artwork_unavailable": "Non dispoñible",
+    "library_artwork_full_logo": "Logotipo completo",
+    "library_artwork_site_icon": "Icona do sitio web",
+    "library_artwork_horizontal_logo": "Logotipo horizontal",
+    "library_artwork_stacked_logo": "Logotipo vertical"
   },
   "add_manually": [
     "Introducir tarxeta manualmente",

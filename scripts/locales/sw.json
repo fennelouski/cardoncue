@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Nembo za maktaba",
+    "library_artwork_change_icon": "Badili aikoni ya kadi",
+    "library_artwork_unavailable": "Haipatikani",
+    "library_artwork_full_logo": "Nembo kamili",
+    "library_artwork_site_icon": "Aikoni ya tovuti",
+    "library_artwork_horizontal_logo": "Nembo ya mlalo",
+    "library_artwork_stacked_logo": "Nembo ya wima"
   },
   "add_manually": [
     "Weka kadi mwenyewe",

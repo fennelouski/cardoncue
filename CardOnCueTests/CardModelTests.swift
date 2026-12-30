@@ -13,6 +13,21 @@ import SwiftData
 
 struct CardModelTests {
 
+    @Test func attractionPlaceholdersResolveFromTheAppBundle() throws {
+        let directory = try #require(Bundle.main.resourceURL)
+            .appendingPathComponent("AttractionPlaceholders", isDirectory: true)
+        let images = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "png" }
+        #expect(images.count == 255)
+        #expect(images.allSatisfy { image in
+            AttractionPlaceholder.image(id: image.deletingPathExtension().lastPathComponent) != nil
+        })
+        let card = CardModel(userId: "u", name: "Disney PhotoPass+", barcodeType: .qr, payloadEncrypted: Data())
+        #expect(AttractionPlaceholder.id(for: card) == "camera")
+        card.metadata["attractionPlaceholderID"] = "park-castle-sage"
+        #expect(AttractionPlaceholder.id(for: card) == "park-castle-sage")
+    }
+
     @Test func encryptionRoundTrip() throws {
         let key = SymmetricKey(size: .bits256)
         let payload = "1234-5678-ABCD"
@@ -63,9 +78,12 @@ struct CardModelTests {
         let card = try CardModel.createWithEncryptedPayload(
             userId: "u", name: "Costco", barcodeType: .qr, payload: "x", masterKey: key
         )
-        card.locationLatitude = 40.0150
-        card.locationLongitude = -105.2705
         card.locationName = "Costco Boulder"
+        #expect(!card.hasConfiguredLocations)
+        card.locationLatitude = 40.0150
+        #expect(!card.hasConfiguredLocations)
+        card.locationLongitude = -105.2705
+        #expect(card.hasConfiguredLocations)
         context.insert(card)
 
         let denver = CardLocation(latitude: 39.7392, longitude: -104.9903, name: "Costco Denver")
@@ -79,6 +97,23 @@ struct CardModelTests {
         #expect(targets.contains { $0.locationId == denver.id })
         // Region identifiers are "<cardId>|<locationId>".
         #expect(targets.allSatisfy { $0.id.contains("|") })
+
+        card.locationLongitude = nil
+        #expect(card.hasConfiguredLocations)
+    }
+
+    @Test func configuredLocationRequiresAValidConfirmedPin() {
+        let card = CardModel(userId: "u", name: "Pass", barcodeType: .qr, payloadEncrypted: Data())
+        card.metadata = ["reminderLatitude": "48.87", "reminderLongitude": "2.78"]
+        #expect(!card.hasConfiguredLocations)
+
+        card.metadata["reminderLocationSource"] = "userProvided"
+        card.metadata["reminderLatitude"] = "190"
+        #expect(!card.hasConfiguredLocations)
+
+        card.metadata["reminderLatitude"] = "48.87"
+        card.isGeofenceEnabled = false
+        #expect(card.hasConfiguredLocations)
     }
 
     @Test func geofenceEnabledDefaultsTrueAndToggles() throws {

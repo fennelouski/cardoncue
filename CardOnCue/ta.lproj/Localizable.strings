@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "நூலகச் சின்னங்கள்";
+"library_artwork_change_icon" = "அட்டையின் ஐகானை மாற்று";
+"library_artwork_unavailable" = "கிடைக்கவில்லை";
+"library_artwork_full_logo" = "முழுச் சின்னம்";
+"library_artwork_site_icon" = "இணையதள ஐகான்";
+"library_artwork_horizontal_logo" = "கிடைமட்டச் சின்னம்";
+"library_artwork_stacked_logo" = "செங்குத்துச் சின்னம்";

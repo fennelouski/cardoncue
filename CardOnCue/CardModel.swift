@@ -1,4 +1,5 @@
 import CoreGraphics
+import CoreLocation
 import Foundation
 import SwiftData
 
@@ -468,6 +469,23 @@ extension CardModel {
             metadata["geofenceEnabled"] = newValue ? "true" : "false"
             updatedAt = Date()
         }
+    }
+
+    /// A saved physical location usable by location features.
+    var hasConfiguredLocations: Bool {
+        confirmedReminderTarget != nil || geofenceTargets.contains { target in
+            CLLocationCoordinate2DIsValid(.init(latitude: target.latitude, longitude: target.longitude))
+                && target.radius.isFinite && target.radius > 0
+        }
+    }
+
+    var confirmedReminderTarget: CardGeofenceTarget? {
+        guard metadata["reminderLocationSource"] == "userProvided",
+              let latitude = Double(metadata["reminderLatitude"] ?? ""),
+              let longitude = Double(metadata["reminderLongitude"] ?? ""),
+              CLLocationCoordinate2DIsValid(.init(latitude: latitude, longitude: longitude)) else { return nil }
+        return CardGeofenceTarget(cardId: id, locationId: "confirmedReminder", latitude: latitude,
+                                 longitude: longitude, radius: max(50, min(1000, locationRadius)), name: "")
     }
 
     /// All geofence-able locations for this card: the primary location (if set)

@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Лагатыпы бібліятэкі",
+    "library_artwork_change_icon": "Змяніць значок карткі",
+    "library_artwork_unavailable": "Недаступна",
+    "library_artwork_full_logo": "Поўны лагатып",
+    "library_artwork_site_icon": "Значок сайта",
+    "library_artwork_horizontal_logo": "Гарызантальны лагатып",
+    "library_artwork_stacked_logo": "Вертыкальны лагатып"
   },
   "add_manually": [
     "Увесці карту ўручную",

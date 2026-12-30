@@ -54,7 +54,14 @@
     "photo_import_done": "Ferdig",
     "add_card_tab_camera": "Kamera",
     "add_card_tab_photos": "Bilder",
-    "add_card_tab_manual": "Manuelt"
+    "add_card_tab_manual": "Manuelt",
+    "library_artwork_section": "Biblioteklogoer",
+    "library_artwork_change_icon": "Endre kortikon",
+    "library_artwork_unavailable": "Utilgjengelig",
+    "library_artwork_full_logo": "Full logo",
+    "library_artwork_site_icon": "Nettstedsikon",
+    "library_artwork_horizontal_logo": "Horisontal logo",
+    "library_artwork_stacked_logo": "Vertikal logo"
   },
   "add_manually": [
     "Skriv inn kort manuelt",

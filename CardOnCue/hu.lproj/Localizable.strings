@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Könyvtári logók";
+"library_artwork_change_icon" = "Kártyaikon módosítása";
+"library_artwork_unavailable" = "Nem érhető el";
+"library_artwork_full_logo" = "Teljes logó";
+"library_artwork_site_icon" = "Webhelyikon";
+"library_artwork_horizontal_logo" = "Vízszintes logó";
+"library_artwork_stacked_logo" = "Függőleges logó";

@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Raamatukogu logod",
+    "library_artwork_change_icon": "Muuda kaardi ikooni",
+    "library_artwork_unavailable": "Pole saadaval",
+    "library_artwork_full_logo": "Täislogo",
+    "library_artwork_site_icon": "Veebisaidi ikoon",
+    "library_artwork_horizontal_logo": "Horisontaalne logo",
+    "library_artwork_stacked_logo": "Vertikaalne logo"
   },
   "add_manually": [
     "Sisesta kaart käsitsi",

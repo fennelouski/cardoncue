@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Library Artwork",
+    "library_artwork_change_icon": "Change card icon",
+    "library_artwork_unavailable": "Unavailable",
+    "library_artwork_full_logo": "Full logo",
+    "library_artwork_site_icon": "Website icon",
+    "library_artwork_horizontal_logo": "Horizontal logo",
+    "library_artwork_stacked_logo": "Stacked logo"
   },
   "add_manually": [
     "Enter Card Manually",

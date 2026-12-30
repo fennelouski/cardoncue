@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "โลโก้ห้องสมุด";
+"library_artwork_change_icon" = "เปลี่ยนไอคอนบัตร";
+"library_artwork_unavailable" = "ไม่พร้อมใช้งาน";
+"library_artwork_full_logo" = "โลโก้แบบเต็ม";
+"library_artwork_site_icon" = "ไอคอนเว็บไซต์";
+"library_artwork_horizontal_logo" = "โลโก้แนวนอน";
+"library_artwork_stacked_logo" = "โลโก้แนวตั้ง";

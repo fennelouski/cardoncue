@@ -15,7 +15,7 @@ actor PlacePhotoCatalog {
                 let url: URL
             }
 
-            let placeKeys: [String]
+            let placeKeys: [String]?
             let thumbnail: Variant
         }
 
@@ -58,7 +58,7 @@ actor PlacePhotoCatalog {
 
         var index: [String: URL] = [:]
         for photo in feed.photos where isThumbnailURL(photo.thumbnail.url) {
-            for key in photo.placeKeys where key.hasPrefix("cardoncue:") || key.hasPrefix("albert-heijn:") {
+            for key in photo.placeKeys ?? [] where key.hasPrefix("cardoncue:") || key.hasPrefix("albert-heijn:") {
                 if index[key] == nil {
                     index[key] = photo.thumbnail.url
                 }

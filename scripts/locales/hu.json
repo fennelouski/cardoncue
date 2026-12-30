@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Könyvtári logók",
+    "library_artwork_change_icon": "Kártyaikon módosítása",
+    "library_artwork_unavailable": "Nem érhető el",
+    "library_artwork_full_logo": "Teljes logó",
+    "library_artwork_site_icon": "Webhelyikon",
+    "library_artwork_horizontal_logo": "Vízszintes logó",
+    "library_artwork_stacked_logo": "Függőleges logó"
   },
   "add_manually": [
     "Kártya kézi megadása",

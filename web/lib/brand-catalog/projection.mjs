@@ -118,17 +118,24 @@ export function projectBrandCatalog(rows, options) {
     const profileIDs = new Set();
     const profileAliases = new Map();
     snapshot.appearanceProfiles = appearanceProfiles.map(entry => {
-      only(entry, ['id', 'displayName', 'aliases', 'appearance'], 'appearance profile');
+      only(entry, ['id', 'displayName', 'aliases', 'appearance', 'asset', 'domains'], 'appearance profile');
       check(typeof entry.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id) &&
         entry.id.length <= 64 && !profileIDs.has(entry.id), 'invalid or duplicate appearance profile ID');
       profileIDs.add(entry.id);
       const displayName = label(entry.displayName);
-      return {
+      const result = {
         id: entry.id,
         displayName,
         aliases: projectAliases(entry.aliases, displayName, market, entry.id, profileAliases),
         appearance: appearance(entry.appearance),
       };
+      if ('domains' in entry) {
+        check(Array.isArray(entry.domains) && entry.domains.length <= 16 &&
+          entry.domains.every(domain => typeof domain === 'string' && requiredHost.test(domain)), 'invalid artwork domains');
+        result.domains = [...new Set(entry.domains)].sort(sorted);
+      }
+      if ('asset' in entry) result.asset = asset(entry.asset, options);
+      return result;
     }).sort((a, b) => sorted(a.id, b.id));
   }
   const bytes = Buffer.from(JSON.stringify(snapshot) + '\n');

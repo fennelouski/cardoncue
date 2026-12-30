@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Logot e bibliotekës";
+"library_artwork_change_icon" = "Ndrysho ikonën e kartës";
+"library_artwork_unavailable" = "I padisponueshëm";
+"library_artwork_full_logo" = "Logoja e plotë";
+"library_artwork_site_icon" = "Ikona e faqes";
+"library_artwork_horizontal_logo" = "Logoja horizontale";
+"library_artwork_stacked_logo" = "Logoja vertikale";

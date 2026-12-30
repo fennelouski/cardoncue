@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "ໂລໂກ້ຫໍສະໝຸດ",
+    "library_artwork_change_icon": "ປ່ຽນໄອຄອນບັດ",
+    "library_artwork_unavailable": "ບໍ່ພ້ອມໃຊ້",
+    "library_artwork_full_logo": "ໂລໂກ້ເຕັມ",
+    "library_artwork_site_icon": "ໄອຄອນເວັບໄຊ",
+    "library_artwork_horizontal_logo": "ໂລໂກ້ແນວນອນ",
+    "library_artwork_stacked_logo": "ໂລໂກ້ແນວຕັ້ງ"
   },
   "add_manually": [
     "ປ້ອນບັດດ້ວຍຕົນເອງ",

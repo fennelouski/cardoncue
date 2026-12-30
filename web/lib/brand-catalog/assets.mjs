@@ -3,7 +3,11 @@ import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const assetDirectory = 'https://cardoncue.nathanfennel.com/api/catalog/v1/assets/';
+export const artworkOrigin = 'https://stockmedia.nathanfennel.com/media/cardoncue-catalog';
+const assetDirectories = [
+  'https://cardoncue.nathanfennel.com/api/catalog/v1/assets/',
+  `${artworkOrigin}/api/catalog/v1/assets/`,
+];
 const assetPattern = /^([0-9a-f]{64})\.(png|webp|jpg)$/;
 const maxAssetBytes = 512 * 1024;
 const types = {
@@ -13,8 +17,9 @@ const types = {
 };
 
 export function catalogAssetName(url) {
-  if (!url.startsWith(assetDirectory)) return null;
-  const name = url.slice(assetDirectory.length);
+  const directory = assetDirectories.find(prefix => url.startsWith(prefix));
+  if (!directory) return null;
+  const name = url.slice(directory.length);
   return assetPattern.test(name) ? name : null;
 }
 
@@ -29,8 +34,8 @@ function hasImageSignature(bytes, format) {
 
 export function catalogAssetIndex(publication) {
   const assets = new Map();
-  const { brands } = JSON.parse(publication.snapshotBody);
-  for (const { asset } of brands) {
+  const { brands, appearanceProfiles = [] } = JSON.parse(publication.snapshotBody);
+  for (const { asset } of [...brands, ...appearanceProfiles]) {
     if (!asset) continue;
     const name = catalogAssetName(asset.url);
     const expiresAt = Date.parse(asset.expiresOn);

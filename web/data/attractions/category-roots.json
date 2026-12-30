@@ -1,0 +1,14 @@
+{
+  "theme_parks": ["amusement_park", "theme_park"],
+  "water_parks": ["water_park"],
+  "amusement_attractions": ["amusement_attraction", "fairgrounds", "festival_venue"],
+  "animal_attractions": ["animal_attraction"],
+  "museums": ["museum", "art_gallery", "sculpture_park"],
+  "science_attractions": ["science_attraction"],
+  "historic_attractions": ["historic_site", "monument", "memorial_site", "cultural_center"],
+  "gardens_and_nature": ["botanical_garden", "nature_reserve", "scenic_viewpoint", "national_park", "state_park"],
+  "family_entertainment": ["arcade", "escape_room", "laser_tag_center", "miniature_golf_course", "go_kart_track", "trampoline_park", "bowling_alley", "skating_rink", "indoor_play_center"],
+  "outdoor_adventure": ["adventure_sport", "ski_resort", "ski_resort_area", "rock_climbing_gym", "aerial_tramway"],
+  "rural_attractions": ["rural_attraction"],
+  "theaters_and_performance": ["movie_theater", "performing_arts_venue"]
+}

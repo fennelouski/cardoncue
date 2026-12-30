@@ -54,7 +54,14 @@
     "photo_import_done": "Klaar",
     "add_card_tab_camera": "Kamera",
     "add_card_tab_photos": "Foto's",
-    "add_card_tab_manual": "Handmatig"
+    "add_card_tab_manual": "Handmatig",
+    "library_artwork_section": "Biblioteeklogo’s",
+    "library_artwork_change_icon": "Verander kaartikoon",
+    "library_artwork_unavailable": "Nie beskikbaar nie",
+    "library_artwork_full_logo": "Volledige logo",
+    "library_artwork_site_icon": "Webwerf-ikoon",
+    "library_artwork_horizontal_logo": "Horisontale logo",
+    "library_artwork_stacked_logo": "Gestapelde logo"
   },
   "add_manually": [
     "Voer kaart handmatig in",

@@ -54,7 +54,14 @@
     "photo_import_done": "Tapos na",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Mga Larawan",
-    "add_card_tab_manual": "Manu-mano"
+    "add_card_tab_manual": "Manu-mano",
+    "library_artwork_section": "Mga logo ng aklatan",
+    "library_artwork_change_icon": "Palitan ang icon ng card",
+    "library_artwork_unavailable": "Hindi available",
+    "library_artwork_full_logo": "Buong logo",
+    "library_artwork_site_icon": "Icon ng website",
+    "library_artwork_horizontal_logo": "Pahalang na logo",
+    "library_artwork_stacked_logo": "Patayong logo"
   },
   "add_manually": [
     "Ilagay ang card nang mano-mano",

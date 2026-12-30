@@ -1,0 +1,752 @@
+[
+  {
+    "id": "roller-coaster",
+    "code": "1F3A2",
+    "description": "Roller coaster",
+    "categories": [
+      "theme_parks",
+      "theme_park",
+      "amusement_park"
+    ]
+  },
+  {
+    "id": "ferris-wheel",
+    "code": "1F3A1",
+    "description": "Ferris wheel",
+    "categories": [
+      "theme_parks"
+    ]
+  },
+  {
+    "id": "park-ticket",
+    "code": "1F39F",
+    "description": "Admission ticket",
+    "categories": [
+      "theme_parks"
+    ]
+  },
+  {
+    "id": "camera",
+    "code": "1F4F8",
+    "description": "Camera with flash for attraction photography",
+    "categories": [
+      "theme_parks",
+      "photo_pass"
+    ]
+  },
+  {
+    "id": "park-castle",
+    "code": "1F3F0",
+    "description": "Fairy-tale castle for a castle-themed amusement park",
+    "categories": [
+      "theme_parks"
+    ]
+  },
+  {
+    "id": "water-wave",
+    "code": "1F30A",
+    "description": "Blue wave",
+    "categories": [
+      "water_parks",
+      "water_park"
+    ]
+  },
+  {
+    "id": "swim-goggles",
+    "code": "1F97D",
+    "description": "Swim goggles",
+    "categories": [
+      "water_parks"
+    ]
+  },
+  {
+    "id": "swimmer",
+    "code": "1F3CA",
+    "description": "Swimmer",
+    "categories": [
+      "water_parks"
+    ]
+  },
+  {
+    "id": "beach-umbrella",
+    "code": "1F3D6",
+    "description": "Beach and umbrella",
+    "categories": [
+      "water_parks"
+    ]
+  },
+  {
+    "id": "splash",
+    "code": "1F4A6",
+    "description": "Water drops",
+    "categories": [
+      "water_parks"
+    ]
+  },
+  {
+    "id": "surfboard",
+    "code": "1F3C4",
+    "description": "Surfer",
+    "categories": [
+      "water_parks"
+    ]
+  },
+  {
+    "id": "carousel",
+    "code": "1F3A0",
+    "description": "Carousel horse",
+    "categories": [
+      "amusement_attractions",
+      "carousel",
+      "fairground"
+    ]
+  },
+  {
+    "id": "circus-tent",
+    "code": "1F3AA",
+    "description": "Circus tent",
+    "categories": [
+      "amusement_attractions",
+      "circus",
+      "circus_venue"
+    ]
+  },
+  {
+    "id": "balloon",
+    "code": "1F388",
+    "description": "Carnival balloon",
+    "categories": [
+      "amusement_attractions"
+    ]
+  },
+  {
+    "id": "fireworks",
+    "code": "1F386",
+    "description": "Fireworks for evening attractions",
+    "categories": [
+      "amusement_attractions"
+    ]
+  },
+  {
+    "id": "jack-o-lantern",
+    "code": "1F383",
+    "description": "Jack-o-lantern for a haunted attraction",
+    "categories": [
+      "amusement_attractions",
+      "haunted_house"
+    ]
+  },
+  {
+    "id": "juggler",
+    "code": "1F939",
+    "description": "Juggler",
+    "categories": [
+      "amusement_attractions"
+    ]
+  },
+  {
+    "id": "bumper-confetti",
+    "code": "1F38A",
+    "description": "Confetti ball for a fair or celebration",
+    "categories": [
+      "amusement_attractions"
+    ]
+  },
+  {
+    "id": "lion",
+    "code": "1F981",
+    "description": "Lion",
+    "categories": [
+      "animal_attractions",
+      "zoo",
+      "wildlife_sanctuary"
+    ]
+  },
+  {
+    "id": "tropical-fish",
+    "code": "1F420",
+    "description": "Tropical fish",
+    "categories": [
+      "animal_attractions",
+      "aquarium"
+    ]
+  },
+  {
+    "id": "elephant",
+    "code": "1F418",
+    "description": "Elephant for a wildlife or safari park",
+    "categories": [
+      "animal_attractions",
+      "safari_park"
+    ]
+  },
+  {
+    "id": "goat",
+    "code": "1F410",
+    "description": "Goat for a petting zoo",
+    "categories": [
+      "animal_attractions",
+      "petting_zoo"
+    ]
+  },
+  {
+    "id": "butterfly",
+    "code": "1F98B",
+    "description": "Butterfly for an insect exhibit or wildlife garden",
+    "categories": [
+      "animal_attractions"
+    ]
+  },
+  {
+    "id": "penguin",
+    "code": "1F427",
+    "description": "Penguin for an animal or marine exhibit",
+    "categories": [
+      "animal_attractions"
+    ]
+  },
+  {
+    "id": "dolphin",
+    "code": "1F42C",
+    "description": "Dolphin for a marine animal attraction",
+    "categories": [
+      "animal_attractions"
+    ]
+  },
+  {
+    "id": "turtle",
+    "code": "1F422",
+    "description": "Turtle for a reptile or marine exhibit",
+    "categories": [
+      "animal_attractions"
+    ]
+  },
+  {
+    "id": "museum",
+    "code": "1F3DB",
+    "description": "Classical museum building",
+    "categories": [
+      "museums",
+      "museum",
+      "art_gallery"
+    ]
+  },
+  {
+    "id": "paint-palette",
+    "code": "1F3A8",
+    "description": "Paint palette for art museums and galleries",
+    "categories": [
+      "museums",
+      "gallery"
+    ]
+  },
+  {
+    "id": "framed-painting",
+    "code": "1F5BC",
+    "description": "Framed picture for an art exhibition",
+    "categories": [
+      "museums",
+      "art_museum"
+    ]
+  },
+  {
+    "id": "fossil",
+    "code": "1F9B4",
+    "description": "Bone for a natural history collection",
+    "categories": [
+      "museums"
+    ]
+  },
+  {
+    "id": "vintage-airplane",
+    "code": "2708",
+    "description": "Airplane for an aviation museum",
+    "categories": [
+      "museums",
+      "aviation_museum"
+    ]
+  },
+  {
+    "id": "steam-engine",
+    "code": "1F682",
+    "description": "Steam locomotive for a railway museum",
+    "categories": [
+      "museums"
+    ]
+  },
+  {
+    "id": "anchor",
+    "code": "2693",
+    "description": "Anchor for a maritime museum",
+    "categories": [
+      "museums"
+    ]
+  },
+  {
+    "id": "telescope",
+    "code": "1F52D",
+    "description": "Telescope for observatories and planetariums",
+    "categories": [
+      "science_attractions",
+      "observatory",
+      "planetarium"
+    ]
+  },
+  {
+    "id": "microscope",
+    "code": "1F52C",
+    "description": "Microscope for a science center",
+    "categories": [
+      "science_attractions",
+      "science",
+      "science_museum"
+    ]
+  },
+  {
+    "id": "planet",
+    "code": "1FA90",
+    "description": "Ringed planet for an astronomy exhibit",
+    "categories": [
+      "science_attractions"
+    ]
+  },
+  {
+    "id": "space-rocket",
+    "code": "1F680",
+    "description": "Rocket for a space center",
+    "categories": [
+      "science_attractions"
+    ]
+  },
+  {
+    "id": "test-tube",
+    "code": "1F9EA",
+    "description": "Test tube for an interactive science exhibit",
+    "categories": [
+      "science_attractions"
+    ]
+  },
+  {
+    "id": "dna",
+    "code": "1F9EC",
+    "description": "DNA strand for a biology exhibition",
+    "categories": [
+      "science_attractions"
+    ]
+  },
+  {
+    "id": "robot",
+    "code": "1F916",
+    "description": "Robot for robotics or technology centers",
+    "categories": [
+      "science_attractions"
+    ]
+  },
+  {
+    "id": "castle",
+    "code": "1F3EF",
+    "description": "Historic castle or palace",
+    "categories": [
+      "historic_attractions",
+      "castle",
+      "fort",
+      "palace"
+    ]
+  },
+  {
+    "id": "historic-columns",
+    "code": "1F3FA",
+    "description": "Ancient pottery for an archeological site",
+    "categories": [
+      "historic_attractions",
+      "archeological_site",
+      "archaeological_site"
+    ]
+  },
+  {
+    "id": "landmark",
+    "code": "1F5FD",
+    "description": "Statue for a monument",
+    "categories": [
+      "historic_attractions",
+      "monument"
+    ]
+  },
+  {
+    "id": "scroll",
+    "code": "1F4DC",
+    "description": "Rolled document for a history or heritage site",
+    "categories": [
+      "historic_attractions"
+    ]
+  },
+  {
+    "id": "old-building",
+    "code": "1F3DA",
+    "description": "Old building for historic buildings or ruins",
+    "categories": [
+      "historic_attractions",
+      "ruins",
+      "ruin"
+    ]
+  },
+  {
+    "id": "compass",
+    "code": "1F9ED",
+    "description": "Compass for a historic navigation or travel site",
+    "categories": [
+      "historic_attractions"
+    ]
+  },
+  {
+    "id": "candle",
+    "code": "1F56F",
+    "description": "Candle for memorials and commemorative venues",
+    "categories": [
+      "historic_attractions",
+      "memorial_site"
+    ]
+  },
+  {
+    "id": "garden",
+    "code": "1F33B",
+    "description": "Sunflower for botanical gardens",
+    "categories": [
+      "gardens_and_nature",
+      "botanical_garden",
+      "botanical"
+    ]
+  },
+  {
+    "id": "tree",
+    "code": "1F333",
+    "description": "Tree for a nature reserve",
+    "categories": [
+      "gardens_and_nature",
+      "nature_reserve"
+    ]
+  },
+  {
+    "id": "national-park",
+    "code": "1F3DE",
+    "description": "Mountain landscape for a park",
+    "categories": [
+      "gardens_and_nature",
+      "national_park",
+      "state_park"
+    ]
+  },
+  {
+    "id": "viewpoint",
+    "code": "1F304",
+    "description": "Sunrise over mountains for a scenic viewpoint",
+    "categories": [
+      "gardens_and_nature",
+      "viewpoint",
+      "scenic_viewpoint"
+    ]
+  },
+  {
+    "id": "palm-tree",
+    "code": "1F334",
+    "description": "Palm tree for a tropical garden",
+    "categories": [
+      "gardens_and_nature"
+    ]
+  },
+  {
+    "id": "cherry-blossom",
+    "code": "1F338",
+    "description": "Cherry blossom for a flower garden",
+    "categories": [
+      "gardens_and_nature"
+    ]
+  },
+  {
+    "id": "fungus",
+    "code": "1F344",
+    "description": "Mushroom for a woodland or outdoor nature attraction",
+    "categories": [
+      "gardens_and_nature"
+    ]
+  },
+  {
+    "id": "games",
+    "code": "1F579",
+    "description": "Arcade joystick",
+    "categories": [
+      "family_entertainment",
+      "arcade",
+      "amusement_arcade",
+      "indoor_play"
+    ]
+  },
+  {
+    "id": "bowling",
+    "code": "1F3B3",
+    "description": "Bowling ball and pins",
+    "categories": [
+      "family_entertainment",
+      "bowling_alley"
+    ]
+  },
+  {
+    "id": "miniature-golf",
+    "code": "26F3",
+    "description": "Golf hole for miniature golf",
+    "categories": [
+      "family_entertainment",
+      "miniature_golf",
+      "miniature_golf_course"
+    ]
+  },
+  {
+    "id": "puzzle",
+    "code": "1F9E9",
+    "description": "Jigsaw piece for an escape room",
+    "categories": [
+      "family_entertainment",
+      "escape_game",
+      "escape_room"
+    ]
+  },
+  {
+    "id": "go-kart",
+    "code": "1F3CE",
+    "description": "Racing car for a go-kart track",
+    "categories": [
+      "family_entertainment",
+      "karting",
+      "go_kart_track"
+    ]
+  },
+  {
+    "id": "ice-skating",
+    "code": "26F8",
+    "description": "Ice skate for a rink",
+    "categories": [
+      "family_entertainment",
+      "ice_rink",
+      "skating_rink"
+    ]
+  },
+  {
+    "id": "roller-skating",
+    "code": "1F6FC",
+    "description": "Roller skate for an indoor skating venue",
+    "categories": [
+      "family_entertainment",
+      "roller_skating_rink"
+    ]
+  },
+  {
+    "id": "target-game",
+    "code": "1F3AF",
+    "description": "Bullseye for a target or laser game",
+    "categories": [
+      "family_entertainment"
+    ]
+  },
+  {
+    "id": "video-game",
+    "code": "1F3AE",
+    "description": "Game controller for interactive gaming venues",
+    "categories": [
+      "family_entertainment"
+    ]
+  },
+  {
+    "id": "trampoline",
+    "code": "1F938",
+    "description": "Cartwheel for a trampoline or gymnastics venue",
+    "categories": [
+      "family_entertainment",
+      "trampoline_park"
+    ]
+  },
+  {
+    "id": "mountains",
+    "code": "1F3D4",
+    "description": "Snow-capped mountain for alpine recreation",
+    "categories": [
+      "outdoor_adventure",
+      "ski_resort",
+      "ski_resort_area",
+      "winter_sports"
+    ]
+  },
+  {
+    "id": "climbing",
+    "code": "1F9D7",
+    "description": "Climber for a climbing venue",
+    "categories": [
+      "outdoor_adventure",
+      "climbing",
+      "rock_climbing_gym"
+    ]
+  },
+  {
+    "id": "cable-car",
+    "code": "1F6A1",
+    "description": "Aerial cable car for a mountain attraction",
+    "categories": [
+      "outdoor_adventure",
+      "zip_line",
+      "aerial_tramway"
+    ]
+  },
+  {
+    "id": "skier",
+    "code": "26F7",
+    "description": "Skier for downhill skiing",
+    "categories": [
+      "outdoor_adventure"
+    ]
+  },
+  {
+    "id": "snowboarder",
+    "code": "1F3C2",
+    "description": "Snowboarder for snow sports",
+    "categories": [
+      "outdoor_adventure"
+    ]
+  },
+  {
+    "id": "kayak",
+    "code": "1F6F6",
+    "description": "Canoe for paddling or river trips",
+    "categories": [
+      "outdoor_adventure"
+    ]
+  },
+  {
+    "id": "mountain-bike",
+    "code": "1F6B5",
+    "description": "Mountain biker for a cycling attraction",
+    "categories": [
+      "outdoor_adventure"
+    ]
+  },
+  {
+    "id": "tent",
+    "code": "26FA",
+    "description": "Tent for an outdoor base or adventure park",
+    "categories": [
+      "outdoor_adventure",
+      "adventure_park"
+    ]
+  },
+  {
+    "id": "farm",
+    "code": "1F33D",
+    "description": "Corn for a farm attraction or corn maze",
+    "categories": [
+      "rural_attractions",
+      "farm",
+      "attraction_farm",
+      "maze",
+      "corn_maze"
+    ]
+  },
+  {
+    "id": "tractor",
+    "code": "1F69C",
+    "description": "Tractor for a farm attraction",
+    "categories": [
+      "rural_attractions"
+    ]
+  },
+  {
+    "id": "wheat",
+    "code": "1F33E",
+    "description": "Grain for a rural or harvest attraction",
+    "categories": [
+      "rural_attractions"
+    ]
+  },
+  {
+    "id": "apple",
+    "code": "1F34E",
+    "description": "Apple for an orchard attraction",
+    "categories": [
+      "rural_attractions"
+    ]
+  },
+  {
+    "id": "horse",
+    "code": "1F40E",
+    "description": "Horse for an equestrian or ranch attraction",
+    "categories": [
+      "rural_attractions"
+    ]
+  },
+  {
+    "id": "honeybee",
+    "code": "1F41D",
+    "description": "Bee for a honey farm or pollinator attraction",
+    "categories": [
+      "rural_attractions"
+    ]
+  },
+  {
+    "id": "theater",
+    "code": "1F3AD",
+    "description": "Theater masks",
+    "categories": [
+      "theaters_and_performance",
+      "theatre",
+      "theatre_venue"
+    ]
+  },
+  {
+    "id": "cinema",
+    "code": "1F3AC",
+    "description": "Film clapperboard for a movie theater",
+    "categories": [
+      "theaters_and_performance",
+      "cinema",
+      "movie_theater",
+      "drive_in_theater"
+    ]
+  },
+  {
+    "id": "music",
+    "code": "1F3B5",
+    "description": "Musical note for a concert venue",
+    "categories": [
+      "theaters_and_performance",
+      "music_venue"
+    ]
+  },
+  {
+    "id": "microphone",
+    "code": "1F3A4",
+    "description": "Microphone for a stage venue",
+    "categories": [
+      "theaters_and_performance"
+    ]
+  },
+  {
+    "id": "ballet",
+    "code": "1FA70",
+    "description": "Ballet shoes for a dance venue",
+    "categories": [
+      "theaters_and_performance",
+      "opera_and_ballet"
+    ]
+  },
+  {
+    "id": "popcorn",
+    "code": "1F37F",
+    "description": "Popcorn for an outdoor or drive-in cinema",
+    "categories": [
+      "theaters_and_performance"
+    ]
+  },
+  {
+    "id": "ticket",
+    "code": "1F3AB",
+    "description": "General-purpose admission ticket",
+    "categories": []
+  }
+]

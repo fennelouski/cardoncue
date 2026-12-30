@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "نشان‌های کتابخانه",
+    "library_artwork_change_icon": "تغییر نماد کارت",
+    "library_artwork_unavailable": "در دسترس نیست",
+    "library_artwork_full_logo": "نشان کامل",
+    "library_artwork_site_icon": "نماد وب‌سایت",
+    "library_artwork_horizontal_logo": "نشان افقی",
+    "library_artwork_stacked_logo": "نشان عمودی"
   },
   "add_manually": [
     "ورود دستی کارت",

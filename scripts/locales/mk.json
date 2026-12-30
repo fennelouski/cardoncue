@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Логоа на библиотеката",
+    "library_artwork_change_icon": "Смени ја иконата на картичката",
+    "library_artwork_unavailable": "Недостапно",
+    "library_artwork_full_logo": "Целосно лого",
+    "library_artwork_site_icon": "Икона на веб-страницата",
+    "library_artwork_horizontal_logo": "Хоризонтално лого",
+    "library_artwork_stacked_logo": "Вертикално лого"
   },
   "add_manually": [
     "Внеси картичка рачно",

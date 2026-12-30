@@ -259,15 +259,7 @@ struct CachedLocationRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                // Icon
-                if let icon = location.cardIcon {
-                    CardIconView(icon: icon, size: 30)
-                } else {
-                    Image(systemName: "mappin.circle.fill")
-                        .font(.title3)
-                        .foregroundColor(.blue)
-                        .frame(width: 30)
-                }
+                CardCueMerchantGlyph(source: .merchant(location.displayName), size: 30)
 
                 // Location info
                 VStack(alignment: .leading, spacing: 2) {
@@ -307,61 +299,6 @@ struct CachedLocationRow: View {
             .background(Color(.systemBackground))
         }
         .buttonStyle(.plain)
-    }
-}
-
-// MARK: - Card Icon View Helper
-
-/// Helper view to display CardIcon
-struct CardIconView: View {
-    let icon: CardIcon
-    let size: CGFloat
-
-    var body: some View {
-        Group {
-            switch icon.type {
-            case .sfSymbol:
-                Image(systemName: icon.value)
-                    .font(.system(size: size * 0.6))
-                    .foregroundColor(icon.colorHex.flatMap { Color.fromHex($0) } ?? .blue)
-
-            case .emoji:
-                Text(icon.value)
-                    .font(.system(size: size * 0.7))
-
-            case .image, .drawing:
-                if let image = loadImage(from: icon.value) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: size, height: size)
-                        .clipShape(Circle())
-                }
-
-            case .text:
-                Text(icon.value.prefix(2))
-                    .font(.system(size: size * 0.5, weight: .bold))
-                    .foregroundColor(.white)
-
-            case .automatic:
-                Image(systemName: "creditcard.fill")
-                    .font(.system(size: size * 0.6))
-                    .foregroundColor(.blue)
-            }
-        }
-        .frame(width: size, height: size)
-    }
-
-    private func loadImage(from path: String) -> UIImage? {
-        // Load from documents directory
-        let fileManager = FileManager.default
-        let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let fileURL = documentsURL.appendingPathComponent(path)
-
-        if fileManager.fileExists(atPath: fileURL.path) {
-            return UIImage(contentsOfFile: fileURL.path)
-        }
-        return nil
     }
 }
 

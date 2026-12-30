@@ -6,7 +6,8 @@ trap 'rm -rf "$tmp"' EXIT
 ${NODE:-node} --input-type=module - "$tmp" <<'NODE'
 import { writeFileSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { currentCardOnCuePublication } from './web/lib/brand-catalog/appearance-profiles.mjs';
+import { currentCardOnCuePublication, publicationWithIssuerArtwork } from './web/lib/brand-catalog/appearance-profiles.mjs';
+import { verifyCatalogAssetFiles } from './web/lib/brand-catalog/assets.mjs';
 import { projectBrandCatalog } from './web/lib/brand-catalog/projection.mjs';
 import { makePublication } from './web/lib/brand-catalog/publication.mjs';
 
@@ -16,10 +17,18 @@ const input = read('web/data/brand-catalog/cardoncue-nl.json');
 const { rows, ...options } = input;
 const publication = currentCardOnCuePublication(
   input,
-  read('CardOnCue/Resources/brand_registry_snapshot.json'),
+  read('web/data/brand-catalog/brand_registry_snapshot.json'),
   read('web/data/brand-catalog/issuer-seed-us-2026-11-30.json'),
 );
 const current = { manifest: publication.manifest, bytes: publication.snapshotBody };
+const artwork = publicationWithIssuerArtwork(
+  input,
+  read('web/data/brand-catalog/cardoncue-nl-appearance-profiles.json'),
+  read('web/data/brand-catalog/reviewed-issuer-artwork.json'),
+);
+await verifyCatalogAssetFiles(artwork, 'web/data/brand-catalog/assets');
+writeFileSync(folder + '/artwork.manifest.json', artwork.manifestBody);
+writeFileSync(folder + '/artwork.snapshot.json', artwork.snapshotBody);
 const baseline = projectBrandCatalog(rows, options);
 const reviewedOn = '2026-12-02';
 const assetBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j72UAAAAASUVORK5CYII=', 'base64');
@@ -59,4 +68,4 @@ for (const [name,result] of Object.entries({ baseline, current, fixture, large }
 }
 NODE
 swiftc -module-cache-path "$tmp/cache" CardOnCue/CardIcon.swift scripts/CardBrandCatalogWireChecks.swift -o "$tmp/check"
-"$tmp/check" "$tmp"
+"$tmp/check" "$tmp" "$PWD/web/data/brand-catalog/assets"

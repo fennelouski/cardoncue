@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Bibliotekos logotipai",
+    "library_artwork_change_icon": "Keisti kortelės piktogramą",
+    "library_artwork_unavailable": "Nepasiekiama",
+    "library_artwork_full_logo": "Visas logotipas",
+    "library_artwork_site_icon": "Svetainės piktograma",
+    "library_artwork_horizontal_logo": "Horizontalus logotipas",
+    "library_artwork_stacked_logo": "Vertikalus logotipas"
   },
   "add_manually": [
     "Įvesti kortelę rankiniu būdu",

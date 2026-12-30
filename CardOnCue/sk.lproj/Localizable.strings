@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Logá knižnice";
+"library_artwork_change_icon" = "Zmeniť ikonu karty";
+"library_artwork_unavailable" = "Nedostupné";
+"library_artwork_full_logo" = "Úplné logo";
+"library_artwork_site_icon" = "Ikona webu";
+"library_artwork_horizontal_logo" = "Vodorovné logo";
+"library_artwork_stacked_logo" = "Zvislé logo";

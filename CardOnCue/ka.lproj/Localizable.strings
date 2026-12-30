@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "ბიბლიოთეკის ლოგოები";
+"library_artwork_change_icon" = "ბარათის ხატულის შეცვლა";
+"library_artwork_unavailable" = "მიუწვდომელია";
+"library_artwork_full_logo" = "სრული ლოგო";
+"library_artwork_site_icon" = "ვებსაიტის ხატულა";
+"library_artwork_horizontal_logo" = "ჰორიზონტალური ლოგო";
+"library_artwork_stacked_logo" = "ვერტიკალური ლოგო";

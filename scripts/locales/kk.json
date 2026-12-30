@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Кітапхана логотиптері",
+    "library_artwork_change_icon": "Карта белгішесін өзгерту",
+    "library_artwork_unavailable": "Қолжетімсіз",
+    "library_artwork_full_logo": "Толық логотип",
+    "library_artwork_site_icon": "Сайт белгішесі",
+    "library_artwork_horizontal_logo": "Көлденең логотип",
+    "library_artwork_stacked_logo": "Тік логотип"
   },
   "add_manually": [
     "Картаны қолмен енгізу",

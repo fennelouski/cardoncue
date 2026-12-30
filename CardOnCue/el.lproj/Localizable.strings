@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Λογότυπα βιβλιοθήκης";
+"library_artwork_change_icon" = "Αλλαγή εικονιδίου κάρτας";
+"library_artwork_unavailable" = "Μη διαθέσιμο";
+"library_artwork_full_logo" = "Πλήρες λογότυπο";
+"library_artwork_site_icon" = "Εικονίδιο ιστοτόπου";
+"library_artwork_horizontal_logo" = "Οριζόντιο λογότυπο";
+"library_artwork_stacked_logo" = "Κατακόρυφο λογότυπο";

@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Kutubxona logotiplari",
+    "library_artwork_change_icon": "Karta belgisini o‘zgartirish",
+    "library_artwork_unavailable": "Mavjud emas",
+    "library_artwork_full_logo": "To‘liq logotip",
+    "library_artwork_site_icon": "Veb-sayt belgisi",
+    "library_artwork_horizontal_logo": "Gorizontal logotip",
+    "library_artwork_stacked_logo": "Vertikal logotip"
   },
   "add_manually": [
     "Kartani qo'lda kiriting",

@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Номын сангийн лого",
+    "library_artwork_change_icon": "Картын дүрсийг солих",
+    "library_artwork_unavailable": "Боломжгүй",
+    "library_artwork_full_logo": "Бүрэн лого",
+    "library_artwork_site_icon": "Веб сайтын дүрс",
+    "library_artwork_horizontal_logo": "Хэвтээ лого",
+    "library_artwork_stacked_logo": "Босоо лого"
   },
   "add_manually": [
     "Карт гараар оруулах",

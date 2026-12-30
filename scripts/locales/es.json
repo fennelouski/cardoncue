@@ -54,7 +54,14 @@
     "photo_import_done": "Listo",
     "add_card_tab_camera": "Cámara",
     "add_card_tab_photos": "Fotos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Logotipos de la biblioteca",
+    "library_artwork_change_icon": "Cambiar icono de la tarjeta",
+    "library_artwork_unavailable": "No disponible",
+    "library_artwork_full_logo": "Logotipo completo",
+    "library_artwork_site_icon": "Icono del sitio web",
+    "library_artwork_horizontal_logo": "Logotipo horizontal",
+    "library_artwork_stacked_logo": "Logotipo vertical"
   },
   "add_manually": [
     "Ingresar tarjeta manualmente",

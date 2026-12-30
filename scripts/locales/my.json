@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "စာကြည့်တိုက်အမှတ်တံဆိပ်များ",
+    "library_artwork_change_icon": "ကတ်အိုင်ကွန် ပြောင်းရန်",
+    "library_artwork_unavailable": "မရနိုင်ပါ",
+    "library_artwork_full_logo": "အမှတ်တံဆိပ်အပြည့်",
+    "library_artwork_site_icon": "ဝဘ်ဆိုက်အိုင်ကွန်",
+    "library_artwork_horizontal_logo": "အလျားလိုက် အမှတ်တံဆိပ်",
+    "library_artwork_stacked_logo": "ဒေါင်လိုက် အမှတ်တံဆိပ်"
   },
   "add_manually": [
     "ကတ်ကို ကိုယ်တိုင်ထည့်ပါ",

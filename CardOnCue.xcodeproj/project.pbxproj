@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		88F3DF21ADD244FFA2871A05 /* AttractionPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F3DF22ADD244FFA2871A05 /* AttractionPlaceholder.swift */; };
+		88F3DF23ADD244FFA2871A05 /* AttractionPlaceholders in Resources */ = {isa = PBXBuildFile; fileRef = 88F3DF24ADD244FFA2871A05 /* AttractionPlaceholders */; };
 		0F563EEC0BA646B8995BE493 /* PlacePhotoCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C910036B1AAD4E27A0368CBC /* PlacePhotoCatalog.swift */; };
 		02C326357EE6EF8DAFF1B83D /* WatchBarcodeImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B3E9CC92CD359CCE739A20 /* WatchBarcodeImageView.swift */; };
 		05C19A885571D598813DA322 /* CardOnCueCompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1FC7FA685B5BD81EF950E4 /* CardOnCueCompanionApp.swift */; };
@@ -29,7 +31,6 @@
 		319B0821AA22D87A8131A5FF /* SavedLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C58F522E185E493BA527369E /* SavedLocation.swift */; };
 		331A68C4BAB1C41FE24DE70C /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE87D01EE38614D078379113 /* EmptyStateView.swift */; };
 		33C65E5460D9F19B39E8F556 /* DrawingPadHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 643136C170BE1C07C2EAAC8C /* DrawingPadHaptics.swift */; };
-		35D0BEF7CFFF3134A5948528 /* MembershipIconResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007FF75D18CDDE9482D6CB90 /* MembershipIconResolver.swift */; };
 		362FE5657615F80D653A532D /* CardLocationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28DC91F4E616D6D7EFD36949 /* CardLocationsView.swift */; };
 		371279CE9CC93F56FB6B6A85 /* CardCloudSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3653F507701A3AB419A8D8EF /* CardCloudSnapshot.swift */; };
 		37A6A19D72E052B16134390F /* GeofenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F81221F3F9D7ADDA2699905 /* GeofenceManager.swift */; };
@@ -62,9 +63,7 @@
 		62DF345BCEBD8F2F66102537 /* FeatureRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77BF330BAA377AECE54D5E8F /* FeatureRow.swift */; };
 		6650E9F0817FE96ACCC6EB4F /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */; };
 		67621F38404B41EE39220848 /* CardLibraryUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE939032802F831D61CA007B /* CardLibraryUITests.swift */; };
-		695A1151C8A1C32F7FF7D9E3 /* brand_registry_snapshot.json in Resources */ = {isa = PBXBuildFile; fileRef = AD403BB3B1757FD29FA2612A /* brand_registry_snapshot.json */; };
 		A9EC5647B5364334921919C8 /* albert-heijn-reminder-stores.json in Resources */ = {isa = PBXBuildFile; fileRef = B8CF8C76B7BC44568A57FA26 /* albert-heijn-reminder-stores.json */; };
-		31BE67B56974416F928E19ED /* BrandLogos in Resources */ = {isa = PBXBuildFile; fileRef = 23912ABFB5574A7882BC9258 /* BrandLogos */; };
 		6DDD11A5B51660DF0F379B79 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8867038AC4CCE1F6960B0BC2 /* AppDelegate.swift */; };
 		6F22B8AB8A590C94C90F9AAE /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E689CF3FDE82C8283958E33 /* Card.swift */; };
 		72623C6410162D9B19EF626D /* CardIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7B7F76D53E0163B53279B6 /* CardIcon.swift */; };
@@ -81,7 +80,6 @@
 		80A197C6950D276B7B254C04 /* CardModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC571B7D4A2CD0B1411BB20 /* CardModelTests.swift */; };
 		8395A736B9AE717A99D85961 /* CardCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6D255B6A14307D4DAEBEA8 /* CardCellView.swift */; };
 		839F960F7611095B1E212495 /* AddLocationsOnMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C012019B73CE461337A141 /* AddLocationsOnMapView.swift */; };
-		83C8305617C44F9668A218D2 /* BrandLogoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E0EA242CA84336C9824C9C /* BrandLogoService.swift */; };
 		868DE566ED30130E51DB9F62 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */; };
 		87EA8B4F85197563425C371E /* CompanionLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347F6473AEFB12DC879D2422 /* CompanionLibraryView.swift */; };
 		8855FD31EF8FD709B0CFA324 /* BarcodeQualityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EEA307738C59C562519D23 /* BarcodeQualityService.swift */; };
@@ -116,7 +114,6 @@
 		BCDDDD5D75A830E174745B42 /* SharedCardReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D89AA19E49A022E203ECC2C /* SharedCardReviewView.swift */; };
 		BDDCC87ADCDAC0EF614DE57D /* CardCloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F471884A4731F357319D17 /* CardCloudSync.swift */; };
 		BEF3BA49AA4FB9DDFAB8A18F /* BarcodeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7575561BC8C1F0D68611B369 /* BarcodeType.swift */; };
-		C2C5FF00A171F116575F53DB /* BrandRegistrySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6FCCF02155C9CE462CC433 /* BrandRegistrySnapshot.swift */; };
 		C48F3A9612C45E4EFF89F62E /* ScannedCardReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BFBA6B9958544C449BAABA /* ScannedCardReviewView.swift */; };
 		C4FE6C43E3A05C0944E857C8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853D9248CC90D503A1926F0E /* ContentView.swift */; };
 		C54F3FE8EF7D179AEE5CEE2A /* QRCodeGenerator in Frameworks */ = {isa = PBXBuildFile; productRef = 3A4BCC802D517198C9BFC350 /* QRCodeGenerator */; };
@@ -145,7 +142,6 @@
 		F639D34FBFBBDCA5D410009F /* NotificationEducationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01D3DEF31255334C60FB24C6 /* NotificationEducationView.swift */; };
 		F954091557A016EAF48E1D9E /* SavedLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C58F522E185E493BA527369E /* SavedLocation.swift */; };
 		F9D07F80C48B05B1D3B7CD30 /* SharedCardInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E35D8F7CFE61B406933FEF /* SharedCardInbox.swift */; };
-		FA0A435EEA3EAB65351D9B10 /* BrandDomainResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFE7771C2D5891DE4169F7 /* BrandDomainResolver.swift */; };
 		FBBA2E780E9653433A81ECD4 /* CardImageProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8FE82F7545B11015F0AD7F /* CardImageProcessor.swift */; };
 		FC070687F5BDE1E28D6BA14B /* CardIconService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1F7FAD025EA658C143FDD5 /* CardIconService.swift */; };
 		FEF61ACE482483C24BD2BBA0 /* VisionOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0A137BE73184773FDB75E3 /* VisionOCRService.swift */; };
@@ -215,12 +211,12 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		88F3DF22ADD244FFA2871A05 /* AttractionPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttractionPlaceholder.swift; sourceTree = "<group>"; };
+		88F3DF24ADD244FFA2871A05 /* AttractionPlaceholders */ = {isa = PBXFileReference; lastKnownFileType = folder; path = AttractionPlaceholders; sourceTree = "<group>"; };
 		C910036B1AAD4E27A0368CBC /* PlacePhotoCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePhotoCatalog.swift; sourceTree = "<group>"; };
-		23912ABFB5574A7882BC9258 /* BrandLogos */ = {isa = PBXFileReference; lastKnownFileType = folder; path = BrandLogos; sourceTree = "<group>"; };
 		9AAF3812086C412985DDADE8 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		690BC25D393D4C4B9526E285 /* nl-BE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nl-BE"; path = "nl-BE.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B8CF8C76B7BC44568A57FA26 /* albert-heijn-reminder-stores.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "albert-heijn-reminder-stores.json"; sourceTree = "<group>"; };
-		007FF75D18CDDE9482D6CB90 /* MembershipIconResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MembershipIconResolver.swift; sourceTree = "<group>"; };
 		01C3B0A251DE6E634FAA0418 /* BarcodeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeService.swift; sourceTree = "<group>"; };
 		01D3DEF31255334C60FB24C6 /* NotificationEducationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationEducationView.swift; sourceTree = "<group>"; };
 		02D9486BBE8935E02690AFDC /* OCRSegmentDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRSegmentDetector.swift; sourceTree = "<group>"; };
@@ -231,7 +227,6 @@
 		0563E1AF81CDC9538A382D37 /* zh-TW */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-TW"; path = "zh-TW.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		08312BFDFC2802950F6CC599 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0B6D255B6A14307D4DAEBEA8 /* CardCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCellView.swift; sourceTree = "<group>"; };
-		0B6FCCF02155C9CE462CC433 /* BrandRegistrySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandRegistrySnapshot.swift; sourceTree = "<group>"; };
 		0BA26D39560DAB3283B5E498 /* Network.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
 		0C37D4D2CCF50A73636EDDF0 /* PersistenceHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceHelper.swift; sourceTree = "<group>"; };
 		0D7B7F76D53E0163B53279B6 /* CardIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardIcon.swift; sourceTree = "<group>"; };
@@ -345,7 +340,6 @@
 		87E35D8F7CFE61B406933FEF /* SharedCardInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCardInbox.swift; sourceTree = "<group>"; };
 		8867038AC4CCE1F6960B0BC2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8B3A63E2964A14B7130056FC /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
-		8BCFE7771C2D5891DE4169F7 /* BrandDomainResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandDomainResolver.swift; sourceTree = "<group>"; };
 		8C4D0A76C0C7DF450FDD98EB /* CardCloudMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCloudMerge.swift; sourceTree = "<group>"; };
 		8C820E0B1CD67FC024AC18EF /* it-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "it-CH"; path = "it-CH.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		8F043C06A07F50AC18044359 /* CardOnCue Vision UI Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "CardOnCue Vision UI Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -367,7 +361,6 @@
 		AAF216F1D6733FB8B6FF5533 /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/Localizable.strings; sourceTree = "<group>"; };
 		ABB61694DAAC3BB4C25A6C13 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AD3AB459C8F8A29CBB9FE00C /* pa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pa; path = pa.lproj/Localizable.strings; sourceTree = "<group>"; };
-		AD403BB3B1757FD29FA2612A /* brand_registry_snapshot.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = brand_registry_snapshot.json; sourceTree = "<group>"; };
 		ADE0121C4A64DDF85DA1096A /* nl-BE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nl-BE"; path = "nl-BE.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		AE1E3FB9C453D331E45179B8 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AE86996120C8B02FFAB805D4 /* CardOnCueWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardOnCueWatchApp.swift; sourceTree = "<group>"; };
@@ -407,7 +400,6 @@
 		DB30933A36EDC4FEC4534BBC /* az */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = az; path = az.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E1F9355AA6292D771E3C670C /* LocationPermissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPermissionView.swift; sourceTree = "<group>"; };
 		E262F9DACB9174F10F65A7EC /* kn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = kn; path = kn.lproj/Localizable.strings; sourceTree = "<group>"; };
-		E3E0EA242CA84336C9824C9C /* BrandLogoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandLogoService.swift; sourceTree = "<group>"; };
 		E44698902D69AABCD60105F6 /* RapidScanningState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RapidScanningState.swift; sourceTree = "<group>"; };
 		E76B5F631100FE3EEC618E80 /* en-CA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en-CA"; path = "en-CA.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		E94FD402FAF53243F84A9893 /* no */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = no; path = no.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -558,6 +550,8 @@
 				8867038AC4CCE1F6960B0BC2 /* AppDelegate.swift */,
 				C39691BCF572993401A7A45A /* ArchivedCardsView.swift */,
 				ABB61694DAAC3BB4C25A6C13 /* Assets.xcassets */,
+				88F3DF22ADD244FFA2871A05 /* AttractionPlaceholder.swift */,
+				88F3DF24ADD244FFA2871A05 /* AttractionPlaceholders */,
 				5F630E95A6C37A3E9755F187 /* AutoPopulatedTextFieldStyle.swift */,
 				3ACB9C90938097C830D34FD6 /* AutoSaveToast.swift */,
 				5EB917918451A80A707FDFEA /* BarcodeImageCropper.swift */,
@@ -568,9 +562,6 @@
 				333280C5C1B8A48B9D2C6753 /* BatchLocationPickerSheet.swift */,
 				5625CDB3306407BD1CFBD040 /* BranchPresentationSession.swift */,
 				2930D8E713817D4C735DC84C /* BranchSuggestionController.swift */,
-				8BCFE7771C2D5891DE4169F7 /* BrandDomainResolver.swift */,
-				E3E0EA242CA84336C9824C9C /* BrandLogoService.swift */,
-				0B6FCCF02155C9CE462CC433 /* BrandRegistrySnapshot.swift */,
 				FA4AB9A3E803F2A45C3EEF91 /* CameraPermissionManager.swift */,
 				7E689CF3FDE82C8283958E33 /* Card.swift */,
 				BC13C741FC5B408DE261894A /* CardCategory.swift */,
@@ -617,7 +608,6 @@
 				7F4DD3822F228D018F9ADCCF /* MainView.swift */,
 				6AD2DDE34A702A843F6E8040 /* ManualEntryView.swift */,
 				5808AEC1E81F77A740F0461A /* MasonryLayout.swift */,
-				007FF75D18CDDE9482D6CB90 /* MembershipIconResolver.swift */,
 				0BA26D39560DAB3283B5E498 /* Network.swift */,
 				01D3DEF31255334C60FB24C6 /* NotificationEducationView.swift */,
 				A7EB80C574DE1821E83D1E74 /* OCRData.swift */,
@@ -695,8 +685,6 @@
 			isa = PBXGroup;
 			children = (
 				B8CF8C76B7BC44568A57FA26 /* albert-heijn-reminder-stores.json */,
-				23912ABFB5574A7882BC9258 /* BrandLogos */,
-				AD403BB3B1757FD29FA2612A /* brand_registry_snapshot.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1046,11 +1034,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				5B08A47F95CBAB86C0CFF123 /* Assets.xcassets in Resources */,
+				88F3DF23ADD244FFA2871A05 /* AttractionPlaceholders in Resources */,
 				73F4A5BBAAEF6352D09B654F /* Localizable.strings in Resources */,
 				2B260B2AAD0F4D7DA4439C25 /* InfoPlist.strings in Resources */,
-				695A1151C8A1C32F7FF7D9E3 /* brand_registry_snapshot.json in Resources */,
 				A9EC5647B5364334921919C8 /* albert-heijn-reminder-stores.json in Resources */,
-				31BE67B56974416F928E19ED /* BrandLogos in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1120,13 +1107,11 @@
 				C9A1B95089B1C7871191937C /* BatchLocationPickerSheet.swift in Sources */,
 				0D14F0F8D28594D97F803768 /* BranchPresentationSession.swift in Sources */,
 				F317B244DAC764FE50FD5425 /* BranchSuggestionController.swift in Sources */,
-				FA0A435EEA3EAB65351D9B10 /* BrandDomainResolver.swift in Sources */,
-				83C8305617C44F9668A218D2 /* BrandLogoService.swift in Sources */,
-				C2C5FF00A171F116575F53DB /* BrandRegistrySnapshot.swift in Sources */,
 				0A3093F93C73C8A05C1E90DD /* CameraPermissionManager.swift in Sources */,
 				6F22B8AB8A590C94C90F9AAE /* Card.swift in Sources */,
 				A598C2AA5160607E6BB3638A /* CardCategory.swift in Sources */,
 				8395A736B9AE717A99D85961 /* CardCellView.swift in Sources */,
+				88F3DF21ADD244FFA2871A05 /* AttractionPlaceholder.swift in Sources */,
 				89AA092CAD261ED610FCBBF0 /* CardCloudMerge.swift in Sources */,
 				371279CE9CC93F56FB6B6A85 /* CardCloudSnapshot.swift in Sources */,
 				BDDCC87ADCDAC0EF614DE57D /* CardCloudSync.swift in Sources */,
@@ -1167,7 +1152,6 @@
 				B8EC78F3CB2EE5BD7522C052 /* MainView.swift in Sources */,
 				930C346736115F1748985E03 /* ManualEntryView.swift in Sources */,
 				DD84BF50FF0442FB819B3D12 /* MasonryLayout.swift in Sources */,
-				35D0BEF7CFFF3134A5948528 /* MembershipIconResolver.swift in Sources */,
 				0D1782590D7484A0820D07D7 /* Network.swift in Sources */,
 				F639D34FBFBBDCA5D410009F /* NotificationEducationView.swift in Sources */,
 				51B6F9A602B7BA47F95E3EB9 /* OCRData.swift in Sources */,

@@ -72,9 +72,7 @@ struct IconSelectionView: View {
                     Group {
                         switch selectedTab {
                         case .automatic:
-                            AutomaticIconView(card: card) {
-                                selectIcon(.automatic())
-                            }
+                            AutomaticIconView(card: card, selectedIcon: selectedIcon, onSelect: selectIcon)
                         case .scannedImage:
                             ScannedImageIconView(card: card) { icon in
                                 selectIcon(icon)
@@ -153,17 +151,21 @@ struct TabButton: View {
 // MARK: - Automatic Icon View
 
 struct AutomaticIconView: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
-    let onSelect: () -> Void
+    let selectedIcon: CardIcon?
+    let onSelect: (CardIcon) -> Void
 
     var body: some View {
         VStack(spacing: 16) {
             Text("Automatically Selected")
                 .font(.headline)
 
-            CardCueMerchantGlyph(source: .card(card), size: 80, fallbackSymbol: card.categories.first?.sfSymbol)
+            CardCueMerchantGlyph(source: .card(card), size: 80)
 
-            Button(action: onSelect) {
+            Button {
+                onSelect(.automatic())
+            } label: {
                 Text("Use This Icon")
                     .font(.headline)
                     .foregroundStyle(.white)
@@ -172,10 +174,74 @@ struct AutomaticIconView: View {
                     .background(Color.appBlue)
                     .cornerRadius(12)
             }
+
+            let choices = catalog.libraryArtworkChoices(for: card)
+            if !choices.isEmpty {
+                Divider()
+                Text("library_artwork_section")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 12)], spacing: 12) {
+                    ForEach(choices) { choice in
+                        LibraryArtworkButton(
+                            choice: choice,
+                            isSelected: selectedIcon?.type == .libraryArtwork && selectedIcon?.value == choice.id
+                        ) {
+                            onSelect(.libraryArtwork(choice.id))
+                        }
+                    }
+                }
+            }
         }
         .padding()
         .background(Color.gray.opacity(0.1))
         .cornerRadius(12)
+        .task { await catalog.refreshLibraryArtworkIfDue() }
+    }
+}
+
+private struct LibraryArtworkButton: View {
+    let choice: CardCueCatalogWire.ArtworkChoice
+    let isSelected: Bool
+    let action: () -> Void
+    @State private var isAvailable: Bool?
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                CardCueArtworkImage(asset: choice.asset, size: 76) { isAvailable = $0 }
+                    .overlay {
+                        switch isAvailable {
+                        case nil: ProgressView()
+                        case false?: Text("library_artwork_unavailable").font(.caption)
+                        case true?: EmptyView()
+                        }
+                    }
+                title
+                    .font(.subheadline)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(8)
+            .frame(maxWidth: .infinity)
+            .background(.background, in: RoundedRectangle(cornerRadius: 12))
+            .overlay {
+                RoundedRectangle(cornerRadius: 12)
+                    .strokeBorder(isSelected ? Color.appBlue : Color.clear, lineWidth: 2)
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(isAvailable != true)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var title: Text {
+        switch choice.id.split(separator: "/").last {
+        case "full-logo": Text("library_artwork_full_logo")
+        case "site-icon": Text("library_artwork_site_icon")
+        case "horizontal": Text("library_artwork_horizontal_logo")
+        case "stacked": Text("library_artwork_stacked_logo")
+        default: Text(choice.label)
+        }
     }
 }
 
@@ -1033,6 +1099,7 @@ struct ColorPickerView: View {
 // MARK: - Icon Display Component
 
 struct CardIconDisplay: View {
+    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let icon: CardIcon?
     let size: CGFloat
     
@@ -1054,6 +1121,10 @@ struct CardIconDisplay: View {
             
             case .image, .drawing:
                 iconImageView(icon: icon)
+
+            case .libraryArtwork:
+                CardCueArtworkImage(asset: catalog.libraryArtworkAsset(icon.value), size: size, fallbackSymbol: "book.closed.fill")
+                    .task { await catalog.refreshLibraryArtworkIfDue() }
             
             case .emoji:
                 Text(icon.value)

@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "පුස්තකාල ලාංඡන",
+    "library_artwork_change_icon": "කාඩ්පතේ නිරූපකය වෙනස් කරන්න",
+    "library_artwork_unavailable": "ලබා ගත නොහැක",
+    "library_artwork_full_logo": "සම්පූර්ණ ලාංඡනය",
+    "library_artwork_site_icon": "වෙබ් අඩවි නිරූපකය",
+    "library_artwork_horizontal_logo": "තිරස් ලාංඡනය",
+    "library_artwork_stacked_logo": "සිරස් ලාංඡනය"
   },
   "add_manually": [
     "කාඩ්පත අතින් ඇතුල් කරන්න",

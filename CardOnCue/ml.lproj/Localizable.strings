@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "ലൈബ്രറിയുടെ ലോഗോകൾ";
+"library_artwork_change_icon" = "കാർഡ് ഐക്കൺ മാറ്റുക";
+"library_artwork_unavailable" = "ലഭ്യമല്ല";
+"library_artwork_full_logo" = "പൂർണ ലോഗോ";
+"library_artwork_site_icon" = "വെബ്‌സൈറ്റ് ഐക്കൺ";
+"library_artwork_horizontal_logo" = "തിരശ്ചീന ലോഗോ";
+"library_artwork_stacked_logo" = "ലംബ ലോഗോ";

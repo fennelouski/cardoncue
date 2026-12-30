@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "لائبریری کے لوگو",
+    "library_artwork_change_icon": "کارڈ کا آئیکن بدلیں",
+    "library_artwork_unavailable": "دستیاب نہیں",
+    "library_artwork_full_logo": "مکمل لوگو",
+    "library_artwork_site_icon": "ویب سائٹ کا آئیکن",
+    "library_artwork_horizontal_logo": "افقی لوگو",
+    "library_artwork_stacked_logo": "عمودی لوگو"
   },
   "add_manually": [
     "کارڈ دستی طور پر درج کریں",

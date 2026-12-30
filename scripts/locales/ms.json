@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Logo perpustakaan",
+    "library_artwork_change_icon": "Tukar ikon kad",
+    "library_artwork_unavailable": "Tidak tersedia",
+    "library_artwork_full_logo": "Logo penuh",
+    "library_artwork_site_icon": "Ikon laman web",
+    "library_artwork_horizontal_logo": "Logo melintang",
+    "library_artwork_stacked_logo": "Logo menegak"
   },
   "add_manually": [
     "Masukkan kad secara manual",

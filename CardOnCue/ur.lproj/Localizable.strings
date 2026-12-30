@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "لائبریری کے لوگو";
+"library_artwork_change_icon" = "کارڈ کا آئیکن بدلیں";
+"library_artwork_unavailable" = "دستیاب نہیں";
+"library_artwork_full_logo" = "مکمل لوگو";
+"library_artwork_site_icon" = "ویب سائٹ کا آئیکن";
+"library_artwork_horizontal_logo" = "افقی لوگو";
+"library_artwork_stacked_logo" = "عمودی لوگو";

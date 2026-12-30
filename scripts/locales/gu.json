@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "પુસ્તકાલયના લોગો",
+    "library_artwork_change_icon": "કાર્ડનું આઇકન બદલો",
+    "library_artwork_unavailable": "ઉપલબ્ધ નથી",
+    "library_artwork_full_logo": "સંપૂર્ણ લોગો",
+    "library_artwork_site_icon": "વેબસાઇટનું આઇકન",
+    "library_artwork_horizontal_logo": "આડો લોગો",
+    "library_artwork_stacked_logo": "ઊભો લોગો"
   },
   "add_manually": [
     "કાર્ડ હાથેથી દાખલ કરો",

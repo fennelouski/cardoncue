@@ -54,7 +54,14 @@
     "photo_import_done": "Ferdig",
     "add_card_tab_camera": "Kamera",
     "add_card_tab_photos": "Bilder",
-    "add_card_tab_manual": "Manuelt"
+    "add_card_tab_manual": "Manuelt",
+    "library_artwork_section": "Biblioteklogoar",
+    "library_artwork_change_icon": "Endre kortikon",
+    "library_artwork_unavailable": "Utilgjengeleg",
+    "library_artwork_full_logo": "Full logo",
+    "library_artwork_site_icon": "Nettstadikon",
+    "library_artwork_horizontal_logo": "Vassrett logo",
+    "library_artwork_stacked_logo": "Loddrett logo"
   },
   "add_manually": [
     "Skriv inn kort manuelt",

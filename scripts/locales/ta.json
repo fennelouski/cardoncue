@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "நூலகச் சின்னங்கள்",
+    "library_artwork_change_icon": "அட்டையின் ஐகானை மாற்று",
+    "library_artwork_unavailable": "கிடைக்கவில்லை",
+    "library_artwork_full_logo": "முழுச் சின்னம்",
+    "library_artwork_site_icon": "இணையதள ஐகான்",
+    "library_artwork_horizontal_logo": "கிடைமட்டச் சின்னம்",
+    "library_artwork_stacked_logo": "செங்குத்துச் சின்னம்"
   },
   "add_manually": [
     "அட்டையை கையால் உள்ளிடவும்",

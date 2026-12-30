@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "စာကြည့်တိုက်အမှတ်တံဆိပ်များ";
+"library_artwork_change_icon" = "ကတ်အိုင်ကွန် ပြောင်းရန်";
+"library_artwork_unavailable" = "မရနိုင်ပါ";
+"library_artwork_full_logo" = "အမှတ်တံဆိပ်အပြည့်";
+"library_artwork_site_icon" = "ဝဘ်ဆိုက်အိုင်ကွန်";
+"library_artwork_horizontal_logo" = "အလျားလိုက် အမှတ်တံဆိပ်";
+"library_artwork_stacked_logo" = "ဒေါင်လိုက် အမှတ်တံဆိပ်";

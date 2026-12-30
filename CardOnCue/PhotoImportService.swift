@@ -109,7 +109,7 @@ enum PhotoImportService {
         card.setMetadata(analysis.parsed.cardName, for: "cueIssuerName")
         card.setMetadata(analysis.ocrData.segments.first { $0.type == .website }?.value, for: "websiteUrl")
         card.setOCRData(analysis.ocrData)
-        card.setIcon(.sfSymbol((card.categories.first ?? .card).sfSymbol))
+        card.setIcon(.automatic())
         card.barcodeBoundingBox = barcode.boundingBox
 
         let imageStorage = CardImageStorageService.shared

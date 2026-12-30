@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Kirjaston logot",
+    "library_artwork_change_icon": "Vaihda kortin kuvake",
+    "library_artwork_unavailable": "Ei saatavilla",
+    "library_artwork_full_logo": "Koko logo",
+    "library_artwork_site_icon": "Verkkosivun kuvake",
+    "library_artwork_horizontal_logo": "Vaakasuuntainen logo",
+    "library_artwork_stacked_logo": "Pystysuuntainen logo"
   },
   "add_manually": [
     "Syötä kortti käsin",

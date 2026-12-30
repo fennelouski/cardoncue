@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Raamatukogu logod";
+"library_artwork_change_icon" = "Muuda kaardi ikooni";
+"library_artwork_unavailable" = "Pole saadaval";
+"library_artwork_full_logo" = "Täislogo";
+"library_artwork_site_icon" = "Veebisaidi ikoon";
+"library_artwork_horizontal_logo" = "Horisontaalne logo";
+"library_artwork_stacked_logo" = "Vertikaalne logo";

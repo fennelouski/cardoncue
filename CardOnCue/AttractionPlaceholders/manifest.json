@@ -1,0 +1,3017 @@
+[
+  {
+    "id": "roller-coaster",
+    "description": "Roller coaster on a light blue background.",
+    "categories": [
+      "theme_parks",
+      "theme_park",
+      "amusement_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A2.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "fb0eebb2fba4c134cc69ce7030bae464daaf1b3ccd78127895672f7ed896a5b4"
+  },
+  {
+    "id": "ferris-wheel",
+    "description": "Ferris wheel on a light blue background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A1.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "653072347d07e91ea700d74c3ffa4e281acde59d91b681bdd0f2c23ea173563d"
+  },
+  {
+    "id": "park-ticket",
+    "description": "Admission ticket on a light blue background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F39F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b15a75c38ad0c3f416cb59d28ad99e7423a17f6e84470ba8381a802e58202cee"
+  },
+  {
+    "id": "camera",
+    "description": "Camera with flash for attraction photography on a light blue background.",
+    "categories": [
+      "theme_parks",
+      "photo_pass"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4F8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3fa9007112c911ec8bd820c3c1501f4a6cb018272788a9db727ba4b9b49f4ca8"
+  },
+  {
+    "id": "park-castle",
+    "description": "Fairy-tale castle for a castle-themed amusement park on a light blue background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3F0.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "74cb994c1ea3cedd2428f29c86b75e1558ea5bdbbc322dbace2a3aa847071a7a"
+  },
+  {
+    "id": "water-wave",
+    "description": "Blue wave on a light blue background.",
+    "categories": [
+      "water_parks",
+      "water_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F30A.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c29479d4aacfe3ccb030bfcd379e45498772b1a4c03a834b83cf3b5b1ea70bf3"
+  },
+  {
+    "id": "swim-goggles",
+    "description": "Swim goggles on a light blue background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F97D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "d1a127d11f05503411878a60e6db8d85e8c91c521ad036323df0a0a125fe4524"
+  },
+  {
+    "id": "swimmer",
+    "description": "Swimmer on a light blue background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3CA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7cb3d2e1639045f1b5a4a40f7cf2d48494089b43d5a00e67bb39b0e25973fe7c"
+  },
+  {
+    "id": "beach-umbrella",
+    "description": "Beach and umbrella on a light blue background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3D6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1203b4f380ddecbccac7f5384a433d9e94c10c5cee374f8584cbd0537a4cae1e"
+  },
+  {
+    "id": "splash",
+    "description": "Water drops on a light blue background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4A6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "fc6f695990d43437eb6fac1ec367347aba599ae7c3079295127de9423f09a652"
+  },
+  {
+    "id": "surfboard",
+    "description": "Surfer on a light blue background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3C4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "85008c1463e30bb01778bdde53adc3deab948bd1b8d315b3768dff037b43d46f"
+  },
+  {
+    "id": "carousel",
+    "description": "Carousel horse on a light blue background.",
+    "categories": [
+      "amusement_attractions",
+      "carousel",
+      "fairground"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A0.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "da33d3f2e8929d60bc43003559ad22c817d2f515765cd1a5488e4028562c2584"
+  },
+  {
+    "id": "circus-tent",
+    "description": "Circus tent on a light blue background.",
+    "categories": [
+      "amusement_attractions",
+      "circus",
+      "circus_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a9b64ce32c87d7968fb1d0c5426d27d0021e0394d639e2edbe2062cfb1e92ab6"
+  },
+  {
+    "id": "balloon",
+    "description": "Carnival balloon on a light blue background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F388.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4529211274632b849641eaac1089ff422547b309f9acaa0768d536528247ed17"
+  },
+  {
+    "id": "fireworks",
+    "description": "Fireworks for evening attractions on a light blue background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F386.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1b32977e69ae05523796e210b8304154e361e9e258a5b50ec2a6889bc91af171"
+  },
+  {
+    "id": "jack-o-lantern",
+    "description": "Jack-o-lantern for a haunted attraction on a light blue background.",
+    "categories": [
+      "amusement_attractions",
+      "haunted_house"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F383.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1d1d380f82c5cb5dcb03f318f8aeebc1bb831edeaac253504400faacabe7d637"
+  },
+  {
+    "id": "juggler",
+    "description": "Juggler on a light blue background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F939.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7a46c777349e9bc682355c623f7e581de5d5ee14ef8c6d1bea9492f4f77f7c33"
+  },
+  {
+    "id": "bumper-confetti",
+    "description": "Confetti ball for a fair or celebration on a light blue background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F38A.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "fdaec2848fbee92a443343e76c519b1e8eb893d1ba44fbb39841bc45af76489b"
+  },
+  {
+    "id": "lion",
+    "description": "Lion on a light blue background.",
+    "categories": [
+      "animal_attractions",
+      "zoo",
+      "wildlife_sanctuary"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F981.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "6ec4c18807a19d28b43116b24e7d4c85f96c8d5c0aa0aa8800b011a024cd881e"
+  },
+  {
+    "id": "tropical-fish",
+    "description": "Tropical fish on a light blue background.",
+    "categories": [
+      "animal_attractions",
+      "aquarium"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F420.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7ed6f845cc14ba812c0690efe9ad09423e45ce1d149b428bc954f0d2dd1cc600"
+  },
+  {
+    "id": "elephant",
+    "description": "Elephant for a wildlife or safari park on a light blue background.",
+    "categories": [
+      "animal_attractions",
+      "safari_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F418.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ca085ed277fe66dc8804be29afbadc178e093dba2ec714546c7b719d3e06456d"
+  },
+  {
+    "id": "goat",
+    "description": "Goat for a petting zoo on a light blue background.",
+    "categories": [
+      "animal_attractions",
+      "petting_zoo"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F410.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3c5f86822d0495cd353790372385bc1b1b7bea35848a60aa09312c97ff709be7"
+  },
+  {
+    "id": "butterfly",
+    "description": "Butterfly for an insect exhibit or wildlife garden on a light blue background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F98B.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "d87de4247d320e224c9630377a5020ac19e1d00474ac0631fa8251721cb04110"
+  },
+  {
+    "id": "penguin",
+    "description": "Penguin for an animal or marine exhibit on a light blue background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F427.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1b9eb426a5b06f280ac7efe0a86ce3896d38bf37da030b231ab231224bd420ff"
+  },
+  {
+    "id": "dolphin",
+    "description": "Dolphin for a marine animal attraction on a light blue background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F42C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0978dbaabd80365fdc8b48a6bb78afaffc019cf058039032c7f4373bc489dd67"
+  },
+  {
+    "id": "turtle",
+    "description": "Turtle for a reptile or marine exhibit on a light blue background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F422.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "88e85f941dc9371df1a8175512eafe58a63d1dc7d9e7a40ef48dcbb23b5da257"
+  },
+  {
+    "id": "museum",
+    "description": "Classical museum building on a light blue background.",
+    "categories": [
+      "museums",
+      "museum",
+      "art_gallery"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DB.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9a1f3c609d193f0b1e3a7a2ae4062904dd860eb4b9a7d411f84c88c044d7b598"
+  },
+  {
+    "id": "paint-palette",
+    "description": "Paint palette for art museums and galleries on a light blue background.",
+    "categories": [
+      "museums",
+      "gallery"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "86b18ef122d6bf3363b525ac0fd44694dd93d6fbabd7eaf3b44119be4283aa46"
+  },
+  {
+    "id": "framed-painting",
+    "description": "Framed picture for an art exhibition on a light blue background.",
+    "categories": [
+      "museums",
+      "art_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F5BC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9490dd01e50148c743af3063cfa8576b538add9f73cfc1d877d56c84e96328d6"
+  },
+  {
+    "id": "fossil",
+    "description": "Bone for a natural history collection on a light blue background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9B4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f6552ab08a205979899ff93fa698ad3d1e440882f5e388a691a086e7cae50e21"
+  },
+  {
+    "id": "vintage-airplane",
+    "description": "Airplane for an aviation museum on a light blue background.",
+    "categories": [
+      "museums",
+      "aviation_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/2708.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3db850f2f3fedffc53021ad8dd92d772b05877731969b190417763b4190a2076"
+  },
+  {
+    "id": "steam-engine",
+    "description": "Steam locomotive for a railway museum on a light blue background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F682.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "bf3a3c05cf988809be5e2ee09ce1e569763c5a4777b9fc023449f80116283271"
+  },
+  {
+    "id": "anchor",
+    "description": "Anchor for a maritime museum on a light blue background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/2693.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0150bbd99a7e85bf716d945e9a9f62a8a8dd11fe9ac7465a7d5781dae5b6c09e"
+  },
+  {
+    "id": "telescope",
+    "description": "Telescope for observatories and planetariums on a light blue background.",
+    "categories": [
+      "science_attractions",
+      "observatory",
+      "planetarium"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F52D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2dd9fa1162f65becc0efabee31860d68cbf8b32d3719e41dd1ac05054a6ca895"
+  },
+  {
+    "id": "microscope",
+    "description": "Microscope for a science center on a light blue background.",
+    "categories": [
+      "science_attractions",
+      "science",
+      "science_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F52C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "88a604991822bdf8a8153cbeccef41bb9a5ed4eb625b3971a88b50f1c32e6f34"
+  },
+  {
+    "id": "planet",
+    "description": "Ringed planet for an astronomy exhibit on a light blue background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1FA90.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4a7832c93c1e1fb69b20a9a99f045558e66be46f1eb8d26fb8676cbe6c7646a6"
+  },
+  {
+    "id": "space-rocket",
+    "description": "Rocket for a space center on a light blue background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F680.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "cbb913ec851973ab414464079763a6654f82b3325018033969d196172f643de0"
+  },
+  {
+    "id": "test-tube",
+    "description": "Test tube for an interactive science exhibit on a light blue background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9EA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "006f4b14daf7be28e2df323374571eb50df30d32026304fe480459c980c64517"
+  },
+  {
+    "id": "dna",
+    "description": "DNA strand for a biology exhibition on a light blue background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9EC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "654bedd123719fe6ad9bae68ec6e0a8878cf59c90c56d7d2e578dbe6854309ab"
+  },
+  {
+    "id": "robot",
+    "description": "Robot for robotics or technology centers on a light blue background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F916.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "35a8fcab42a5ccc86a1934d1c98f8e2b8637c859f58bc1b3733f3a537f0ce319"
+  },
+  {
+    "id": "castle",
+    "description": "Historic castle or palace on a light blue background.",
+    "categories": [
+      "historic_attractions",
+      "castle",
+      "fort",
+      "palace"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3EF.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5667f4f04da8605423d7831483c17a4e98a4110bed9a792fc9d981c745650231"
+  },
+  {
+    "id": "historic-columns",
+    "description": "Ancient pottery for an archeological site on a light blue background.",
+    "categories": [
+      "historic_attractions",
+      "archeological_site",
+      "archaeological_site"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3FA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b1aed752ed7a757a9f8741a5a82d600343bed42c2556f08e39b397bfb1146552"
+  },
+  {
+    "id": "landmark",
+    "description": "Statue for a monument on a light blue background.",
+    "categories": [
+      "historic_attractions",
+      "monument"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F5FD.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "10faa0f26edddfcc6dd4ed070afa5192cc4af3122f43f23f0ebe520cbff5cf43"
+  },
+  {
+    "id": "scroll",
+    "description": "Rolled document for a history or heritage site on a light blue background.",
+    "categories": [
+      "historic_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4DC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0902922ad9b45f6738ca2c602b521b3bec31c571f50fddcd44a98d59c7ea7878"
+  },
+  {
+    "id": "old-building",
+    "description": "Old building for historic buildings or ruins on a light blue background.",
+    "categories": [
+      "historic_attractions",
+      "ruins",
+      "ruin"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "222702e7c223a7d74855fdbea5adb578a330325c6bccc747f54eafd4b945475c"
+  },
+  {
+    "id": "compass",
+    "description": "Compass for a historic navigation or travel site on a light blue background.",
+    "categories": [
+      "historic_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9ED.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "477a3a9b7a307934d86e850e1dd21c3bf6233c7c0b06ed107dda1c7e316463ef"
+  },
+  {
+    "id": "candle",
+    "description": "Candle for memorials and commemorative venues on a light blue background.",
+    "categories": [
+      "historic_attractions",
+      "memorial_site"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F56F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "20a3087f85844c4a782f11c3eb006de15efe951a2d5bbab3394fb72363cd1d87"
+  },
+  {
+    "id": "garden",
+    "description": "Sunflower for botanical gardens on a light blue background.",
+    "categories": [
+      "gardens_and_nature",
+      "botanical_garden",
+      "botanical"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33B.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2840f950c17adcdde4cb73a5a90d3a16a5089e5def02a748ba330755897e1327"
+  },
+  {
+    "id": "tree",
+    "description": "Tree for a nature reserve on a light blue background.",
+    "categories": [
+      "gardens_and_nature",
+      "nature_reserve"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F333.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "6a37700c048e8a96f5de6fd44392fb368eb65fe5671502e78df25297cc91a626"
+  },
+  {
+    "id": "national-park",
+    "description": "Mountain landscape for a park on a light blue background.",
+    "categories": [
+      "gardens_and_nature",
+      "national_park",
+      "state_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "d9cf806abf53682c0818144aec14315ca774a12518bb94b0b596247840b51186"
+  },
+  {
+    "id": "viewpoint",
+    "description": "Sunrise over mountains for a scenic viewpoint on a light blue background.",
+    "categories": [
+      "gardens_and_nature",
+      "viewpoint",
+      "scenic_viewpoint"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F304.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c2253e91f4ce58817a6ba8a0840531589211e9f24b22cf576250aab592ec94dd"
+  },
+  {
+    "id": "palm-tree",
+    "description": "Palm tree for a tropical garden on a light blue background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F334.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b72999fd9caa69f860d4e57091d54952024756d1d781f2b1896e0380b31c4261"
+  },
+  {
+    "id": "cherry-blossom",
+    "description": "Cherry blossom for a flower garden on a light blue background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F338.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "61b2ffd49a3027e09b0f2203aeeb5e88dbd714dace0b6408519490ca2ed61e13"
+  },
+  {
+    "id": "fungus",
+    "description": "Mushroom for a woodland or outdoor nature attraction on a light blue background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F344.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "90ca7d4309b2ce078cbfcc0fb655f0a071ce203821f5d96c4481488c05010d4c"
+  },
+  {
+    "id": "games",
+    "description": "Arcade joystick on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "arcade",
+      "amusement_arcade",
+      "indoor_play"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F579.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2b44c95a3cd43be82c7888e631fcb938e3450805b789ffba597b5c57f5840568"
+  },
+  {
+    "id": "bowling",
+    "description": "Bowling ball and pins on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "bowling_alley"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3B3.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "66985a9e51f0b656a330785800bfea817c98f494e3ae0cf717c9d59f051c77ac"
+  },
+  {
+    "id": "miniature-golf",
+    "description": "Golf hole for miniature golf on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "miniature_golf",
+      "miniature_golf_course"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F3.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "da271948fc505a3e6423581edc64ea69b169c73fa7b6a98911d7aa62ca528fd1"
+  },
+  {
+    "id": "puzzle",
+    "description": "Jigsaw piece for an escape room on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "escape_game",
+      "escape_room"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9E9.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "15de989e6d5784e7cce12c9fded870ace7e1f7da2a588e6c7f05ef4b46bc1f33"
+  },
+  {
+    "id": "go-kart",
+    "description": "Racing car for a go-kart track on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "karting",
+      "go_kart_track"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3CE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c7b96775edeb0ff8aba28aa204fd20790c39e30ecb3b490be074c36a226f09b8"
+  },
+  {
+    "id": "ice-skating",
+    "description": "Ice skate for a rink on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "ice_rink",
+      "skating_rink"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a963436fac59c3ac41bdfedb48c36b267ae28c9fc211bc21d9aee6118e732b9c"
+  },
+  {
+    "id": "roller-skating",
+    "description": "Roller skate for an indoor skating venue on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "roller_skating_rink"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6FC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2f1fa221376e49fb1a6081249f5e2477c4546f6202d7b99d1897794bd999cb73"
+  },
+  {
+    "id": "target-game",
+    "description": "Bullseye for a target or laser game on a light blue background.",
+    "categories": [
+      "family_entertainment"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AF.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "62e1b4db6828a63b2c523ce7892fa0f5b5798bc2b2e96575d4221f60501099c3"
+  },
+  {
+    "id": "video-game",
+    "description": "Game controller for interactive gaming venues on a light blue background.",
+    "categories": [
+      "family_entertainment"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "69f6eb34dce9fcdcf82b15029424300212acad0c52ffaefc5974c21e8ec82267"
+  },
+  {
+    "id": "trampoline",
+    "description": "Cartwheel for a trampoline or gymnastics venue on a light blue background.",
+    "categories": [
+      "family_entertainment",
+      "trampoline_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F938.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "70de276f7b1197956b1ab6473051ecf1c75f50c591880577da85500422336b29"
+  },
+  {
+    "id": "mountains",
+    "description": "Snow-capped mountain for alpine recreation on a light blue background.",
+    "categories": [
+      "outdoor_adventure",
+      "ski_resort",
+      "ski_resort_area",
+      "winter_sports"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3D4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "218ca586432a0b3a608b19650daf46175261659fd6d13f3328deb6523157cc7d"
+  },
+  {
+    "id": "climbing",
+    "description": "Climber for a climbing venue on a light blue background.",
+    "categories": [
+      "outdoor_adventure",
+      "climbing",
+      "rock_climbing_gym"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9D7.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "46f7a24aaf6f6fc2374e731b347665e8ccfc2557870fd2ee2dd671c5ee03d5fa"
+  },
+  {
+    "id": "cable-car",
+    "description": "Aerial cable car for a mountain attraction on a light blue background.",
+    "categories": [
+      "outdoor_adventure",
+      "zip_line",
+      "aerial_tramway"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6A1.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ffb59605e6f51371075e141a7f2a5a93683eb14b9d5a7891f06b087fa4156711"
+  },
+  {
+    "id": "skier",
+    "description": "Skier for downhill skiing on a light blue background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F7.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1d0b2b26372dee535319cf12068d094b88882de932b2ae57c3eb469285e1db13"
+  },
+  {
+    "id": "snowboarder",
+    "description": "Snowboarder for snow sports on a light blue background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3C2.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3b233f24a17afe59172c0499fb8379f7c36fa3877b887ffeb4da84f07016b94f"
+  },
+  {
+    "id": "kayak",
+    "description": "Canoe for paddling or river trips on a light blue background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6F6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b89573f748b4fdebf10ac128c8d1f149ebb1a1b6abb1eeb0d9789482f12cd616"
+  },
+  {
+    "id": "mountain-bike",
+    "description": "Mountain biker for a cycling attraction on a light blue background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6B5.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "fa2b7c715153ffcb536bd5904b7ab566ce49ccac1df4d1634634b95cd4b07741"
+  },
+  {
+    "id": "tent",
+    "description": "Tent for an outdoor base or adventure park on a light blue background.",
+    "categories": [
+      "outdoor_adventure",
+      "adventure_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26FA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "495349ec386f21e98ca7a1e0d8cb38cfba231ae88a176f999ed013316dbc3ce8"
+  },
+  {
+    "id": "farm",
+    "description": "Corn for a farm attraction or corn maze on a light blue background.",
+    "categories": [
+      "rural_attractions",
+      "farm",
+      "attraction_farm",
+      "maze",
+      "corn_maze"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "67aef8dd26efd63e179ccc815dbd9dd084933c64f884a3dd76565f26ef9d1528"
+  },
+  {
+    "id": "tractor",
+    "description": "Tractor for a farm attraction on a light blue background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F69C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e7a9dd58321d12f87050d428a5751a157c90de78e7d48f0e3966c25bc0bd43b9"
+  },
+  {
+    "id": "wheat",
+    "description": "Grain for a rural or harvest attraction on a light blue background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "014b6cd63786cf2e3603b7b3d0d6128ae686777524df36b55a35b500becc958b"
+  },
+  {
+    "id": "apple",
+    "description": "Apple for an orchard attraction on a light blue background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F34E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9a97135e6d97e679bb7649369b9a7c48ae7cd47cbcb468faa6ce1b681e3cc89b"
+  },
+  {
+    "id": "horse",
+    "description": "Horse for an equestrian or ranch attraction on a light blue background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F40E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "741cc7063258d8fe2e73e1f2f0fbde05a299c59a0f4611c237a8289b9568e40a"
+  },
+  {
+    "id": "honeybee",
+    "description": "Bee for a honey farm or pollinator attraction on a light blue background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F41D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9414e23549c1b2b6125f52b32185da537a802d1e91529191f054feba75810436"
+  },
+  {
+    "id": "theater",
+    "description": "Theater masks on a light blue background.",
+    "categories": [
+      "theaters_and_performance",
+      "theatre",
+      "theatre_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AD.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3daaadfe7fe9ead8db69d42773346f5fa404345fc63cc750283f39fbd51f3b67"
+  },
+  {
+    "id": "cinema",
+    "description": "Film clapperboard for a movie theater on a light blue background.",
+    "categories": [
+      "theaters_and_performance",
+      "cinema",
+      "movie_theater",
+      "drive_in_theater"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "184a9dac74487d7c6ce6dddc4ec5f69063ac17a3527a9b05c25978db2900f9df"
+  },
+  {
+    "id": "music",
+    "description": "Musical note for a concert venue on a light blue background.",
+    "categories": [
+      "theaters_and_performance",
+      "music_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3B5.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ea2490d97d8de595bbb3095d9559ef2a5614bb3822fdbf6dc60cb0f2baea53a1"
+  },
+  {
+    "id": "microphone",
+    "description": "Microphone for a stage venue on a light blue background.",
+    "categories": [
+      "theaters_and_performance"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ee86f79c5283ef0a46a16dd85b016c08972907ac1f8da464cface86a288903c5"
+  },
+  {
+    "id": "ballet",
+    "description": "Ballet shoes for a dance venue on a light blue background.",
+    "categories": [
+      "theaters_and_performance",
+      "opera_and_ballet"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1FA70.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "8b322e67142fe5a420ad1686bf7a7bc8ffd087009e96da81bb08dad90e7c3998"
+  },
+  {
+    "id": "popcorn",
+    "description": "Popcorn for an outdoor or drive-in cinema on a light blue background.",
+    "categories": [
+      "theaters_and_performance"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F37F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7c4809f991b9d47a79949ed58d28e6f552f38916df595e68d5d4862ab7cc47d3"
+  },
+  {
+    "id": "ticket",
+    "description": "General-purpose admission ticket on a light blue background.",
+    "categories": [],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AB.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0edcf4fb2240211894d0a920ccda8a794d9a5ec9340555cef2ec7954df89d97d"
+  },
+  {
+    "id": "roller-coaster-sage",
+    "description": "Roller coaster on a pale green background.",
+    "categories": [
+      "theme_parks",
+      "theme_park",
+      "amusement_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A2.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5fd1b5676eb2a5ec1332a701ebdc1396df094209b5c6ea3f6f0522f98881d213"
+  },
+  {
+    "id": "ferris-wheel-sage",
+    "description": "Ferris wheel on a pale green background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A1.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1c8c9f018c6308877cc6b2a82fe6a557533c2b3397fa062282bc6cf8d419b98d"
+  },
+  {
+    "id": "park-ticket-sage",
+    "description": "Admission ticket on a pale green background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F39F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4c287e773430633d5a76eb25f91d2e0f7c6e90ba16e746ead815e37ddd6de4da"
+  },
+  {
+    "id": "camera-sage",
+    "description": "Camera with flash for attraction photography on a pale green background.",
+    "categories": [
+      "theme_parks",
+      "photo_pass"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4F8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2e9b0626d1776f2f8cc14591825fb7cf686de988fa7d197957d370b87af0ac2c"
+  },
+  {
+    "id": "park-castle-sage",
+    "description": "Fairy-tale castle for a castle-themed amusement park on a pale green background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3F0.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "62a131ac997b35d46eaf801cb4d7843bbd182d0fecb8f97c86d8c3ec4318d0cb"
+  },
+  {
+    "id": "water-wave-sage",
+    "description": "Blue wave on a pale green background.",
+    "categories": [
+      "water_parks",
+      "water_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F30A.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "793a6f0a7781f2184f7439d74d8ecb80fcec5f8dd7fc88b8a1b49a6f42c9d4e4"
+  },
+  {
+    "id": "swim-goggles-sage",
+    "description": "Swim goggles on a pale green background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F97D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "37f1ba4fb9a508e0346e71acb908d147d02e3048494b9ea8cd5ebbb6534cc9db"
+  },
+  {
+    "id": "swimmer-sage",
+    "description": "Swimmer on a pale green background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3CA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "fda74b3caae74aa7109cfceae61d8d88f3f868ed5a35697665f7453020f99331"
+  },
+  {
+    "id": "beach-umbrella-sage",
+    "description": "Beach and umbrella on a pale green background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3D6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f32208d6f86df0b970035379dcab4b28e6a4bc20c6a775c617f731cb1af528f6"
+  },
+  {
+    "id": "splash-sage",
+    "description": "Water drops on a pale green background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4A6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "36e39df2b1ded20108337de153e035af1a14e0b314dfab1afe877e2ee434c740"
+  },
+  {
+    "id": "surfboard-sage",
+    "description": "Surfer on a pale green background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3C4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "05c5090adb3e39b2cbbd4eac325f60f96b33ccaebee3b988985aa36d9131a322"
+  },
+  {
+    "id": "carousel-sage",
+    "description": "Carousel horse on a pale green background.",
+    "categories": [
+      "amusement_attractions",
+      "carousel",
+      "fairground"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A0.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f0ede96f83b186a4d1e51a8cc47f0120c1bd7ff508fac206a078879b34cf1c38"
+  },
+  {
+    "id": "circus-tent-sage",
+    "description": "Circus tent on a pale green background.",
+    "categories": [
+      "amusement_attractions",
+      "circus",
+      "circus_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ca455bbd206fb14491d11908ab48c31b316038fe8aca8fd7ed7b15f417e1acb1"
+  },
+  {
+    "id": "balloon-sage",
+    "description": "Carnival balloon on a pale green background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F388.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "edf25cc3f93196b7e97d84631206df589416bf59b63fef28727b62151cebbf3d"
+  },
+  {
+    "id": "fireworks-sage",
+    "description": "Fireworks for evening attractions on a pale green background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F386.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a92b0fb737315c82ea9ab2d1e719d78d97910bed57f3366a8d7fd70e2a634b97"
+  },
+  {
+    "id": "jack-o-lantern-sage",
+    "description": "Jack-o-lantern for a haunted attraction on a pale green background.",
+    "categories": [
+      "amusement_attractions",
+      "haunted_house"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F383.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "dbcf6c506858e9fc70d5bb8a9cfe46cf659ea1272b3f92516153294b7a0df5c8"
+  },
+  {
+    "id": "juggler-sage",
+    "description": "Juggler on a pale green background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F939.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a90b8f8c6f6ade735de9aac0820330ea0d08825301c2772cb978d23d6ef5e620"
+  },
+  {
+    "id": "bumper-confetti-sage",
+    "description": "Confetti ball for a fair or celebration on a pale green background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F38A.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "879173c493c892880e813fa53725f896ac931d88c037e2c7499fb068ad2c060b"
+  },
+  {
+    "id": "lion-sage",
+    "description": "Lion on a pale green background.",
+    "categories": [
+      "animal_attractions",
+      "zoo",
+      "wildlife_sanctuary"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F981.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c2da87b341eba8f95709482733193313a9f0edb2c364393d07c912b4eccdd693"
+  },
+  {
+    "id": "tropical-fish-sage",
+    "description": "Tropical fish on a pale green background.",
+    "categories": [
+      "animal_attractions",
+      "aquarium"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F420.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e7e73417d7495a914de9f4e8f6ec07ad95de102b741b1180ee99818b0782b1fa"
+  },
+  {
+    "id": "elephant-sage",
+    "description": "Elephant for a wildlife or safari park on a pale green background.",
+    "categories": [
+      "animal_attractions",
+      "safari_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F418.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f742d417699ba468c9662735fbf5b1248335116b5126bfd2476f2823d6873022"
+  },
+  {
+    "id": "goat-sage",
+    "description": "Goat for a petting zoo on a pale green background.",
+    "categories": [
+      "animal_attractions",
+      "petting_zoo"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F410.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "af458d15f5002055cf4f85ec7bf5347613f08e91ee315bf20970372d6fafd2b2"
+  },
+  {
+    "id": "butterfly-sage",
+    "description": "Butterfly for an insect exhibit or wildlife garden on a pale green background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F98B.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "757eafb4242f5adc96538027633bd2d57ab6eb7ef71befe388580ba3cf48137b"
+  },
+  {
+    "id": "penguin-sage",
+    "description": "Penguin for an animal or marine exhibit on a pale green background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F427.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "63e54d835da6c897a86d2d2155d88b26072d5d7ba7474a3a051bf165b64de8aa"
+  },
+  {
+    "id": "dolphin-sage",
+    "description": "Dolphin for a marine animal attraction on a pale green background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F42C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "8b7614ffbbd33fc56d3e768254f87d842d0eb44a3052e951266575ae9792098f"
+  },
+  {
+    "id": "turtle-sage",
+    "description": "Turtle for a reptile or marine exhibit on a pale green background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F422.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a2f93836e50ed4ed031318e031377b7d33e5e532f133ba43ff625569388cb598"
+  },
+  {
+    "id": "museum-sage",
+    "description": "Classical museum building on a pale green background.",
+    "categories": [
+      "museums",
+      "museum",
+      "art_gallery"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DB.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "20dfd7eb5182168e36323cf593ba0aafc1897bf451ab07383b69cb4a7c42e502"
+  },
+  {
+    "id": "paint-palette-sage",
+    "description": "Paint palette for art museums and galleries on a pale green background.",
+    "categories": [
+      "museums",
+      "gallery"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0640da81f0c7802f5f28b96582d35fd618a93c051e178be4d48f8659ecae335f"
+  },
+  {
+    "id": "framed-painting-sage",
+    "description": "Framed picture for an art exhibition on a pale green background.",
+    "categories": [
+      "museums",
+      "art_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F5BC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "451ba35ca8f3b4a50fade7488db813a5f14430cabc68c45f8208b0191d70da1d"
+  },
+  {
+    "id": "fossil-sage",
+    "description": "Bone for a natural history collection on a pale green background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9B4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "08c7be5c0373516253c3fd7b5dffaba708dd089a99a5f2e8d226044db268c0cc"
+  },
+  {
+    "id": "vintage-airplane-sage",
+    "description": "Airplane for an aviation museum on a pale green background.",
+    "categories": [
+      "museums",
+      "aviation_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/2708.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "495ee8dc1324cefcf6170eeb313094e74cc100cfd4f9e2d85c697c2530576063"
+  },
+  {
+    "id": "steam-engine-sage",
+    "description": "Steam locomotive for a railway museum on a pale green background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F682.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "30e65fbacde2084ad9c44dd7699edea30cddc1ce1a4559eef15afa38dcd08186"
+  },
+  {
+    "id": "anchor-sage",
+    "description": "Anchor for a maritime museum on a pale green background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/2693.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5cf35da2ca026934a75f86b1c6df3055389fd06ac9d8fddc4f7673dca37b5806"
+  },
+  {
+    "id": "telescope-sage",
+    "description": "Telescope for observatories and planetariums on a pale green background.",
+    "categories": [
+      "science_attractions",
+      "observatory",
+      "planetarium"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F52D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7b2d178ab45cf3e9ec622b3906f15dc1a5e2e901983c8a06613b5c7189a86a51"
+  },
+  {
+    "id": "microscope-sage",
+    "description": "Microscope for a science center on a pale green background.",
+    "categories": [
+      "science_attractions",
+      "science",
+      "science_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F52C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2819327f7a006f6a51e3312ebafe9fa9bf7ed25b013f583f06be76cea16c050c"
+  },
+  {
+    "id": "planet-sage",
+    "description": "Ringed planet for an astronomy exhibit on a pale green background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1FA90.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9def8f877f7b56379247caf09a93d980f7d352792d90c198de12e1894b4f07ed"
+  },
+  {
+    "id": "space-rocket-sage",
+    "description": "Rocket for a space center on a pale green background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F680.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ddc760c81babcac60c8292dbe84dbd2a7cfb2bfaeb71886da0039e85049d7aad"
+  },
+  {
+    "id": "test-tube-sage",
+    "description": "Test tube for an interactive science exhibit on a pale green background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9EA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e10d8db0043cebd2409313ec614c475a4cf73c55cca93c2535c123e4683d3612"
+  },
+  {
+    "id": "dna-sage",
+    "description": "DNA strand for a biology exhibition on a pale green background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9EC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "684b6437485467e353565206438e0eab0b69f0d7869021ae1dceba8d270be5f5"
+  },
+  {
+    "id": "robot-sage",
+    "description": "Robot for robotics or technology centers on a pale green background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F916.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7103d99ab56a3d3a67296c22201592ea2eefc9565f0bf15960eb12f1d1d98238"
+  },
+  {
+    "id": "castle-sage",
+    "description": "Historic castle or palace on a pale green background.",
+    "categories": [
+      "historic_attractions",
+      "castle",
+      "fort",
+      "palace"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3EF.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "289876f67d0209a2d233f28e4dd49a0c8fd6efaad492fe4c5f518054c3f6199b"
+  },
+  {
+    "id": "historic-columns-sage",
+    "description": "Ancient pottery for an archeological site on a pale green background.",
+    "categories": [
+      "historic_attractions",
+      "archeological_site",
+      "archaeological_site"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3FA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b2d11205fcd46345bc14689e51ad9d297cb9d81c83ac678ebbeeb25a32f33649"
+  },
+  {
+    "id": "landmark-sage",
+    "description": "Statue for a monument on a pale green background.",
+    "categories": [
+      "historic_attractions",
+      "monument"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F5FD.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "08ecf405eaf6ec05d93185518a5b87cb06d641e945215996de7a033f64383b0e"
+  },
+  {
+    "id": "scroll-sage",
+    "description": "Rolled document for a history or heritage site on a pale green background.",
+    "categories": [
+      "historic_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4DC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "783dd9524c840ed51ed8b4c7e27d76cd8392b817aae6d11c7d95cb257310c236"
+  },
+  {
+    "id": "old-building-sage",
+    "description": "Old building for historic buildings or ruins on a pale green background.",
+    "categories": [
+      "historic_attractions",
+      "ruins",
+      "ruin"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "56a650752bb6da795cc8fc0a9c7239232d49f069f9d55d6497892a05f6e9eb46"
+  },
+  {
+    "id": "compass-sage",
+    "description": "Compass for a historic navigation or travel site on a pale green background.",
+    "categories": [
+      "historic_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9ED.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5d09f73621b70f828145f432898ae5205f7153068e0b7158bf2db5c24511e3ac"
+  },
+  {
+    "id": "candle-sage",
+    "description": "Candle for memorials and commemorative venues on a pale green background.",
+    "categories": [
+      "historic_attractions",
+      "memorial_site"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F56F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a85f61f899c38cb346139a55672d2be879d24095fb5043b73320754de7c9a356"
+  },
+  {
+    "id": "garden-sage",
+    "description": "Sunflower for botanical gardens on a pale green background.",
+    "categories": [
+      "gardens_and_nature",
+      "botanical_garden",
+      "botanical"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33B.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b90d1fc52d191e4e003535b0ec7237b38ddaac9514a192dc2d695b51cf6fdbe5"
+  },
+  {
+    "id": "tree-sage",
+    "description": "Tree for a nature reserve on a pale green background.",
+    "categories": [
+      "gardens_and_nature",
+      "nature_reserve"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F333.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b0001aaa23ee3f1711481d9caacce3f68cf85b5dff219ea7ac66a00b8feb266d"
+  },
+  {
+    "id": "national-park-sage",
+    "description": "Mountain landscape for a park on a pale green background.",
+    "categories": [
+      "gardens_and_nature",
+      "national_park",
+      "state_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "31e36e3bf966b17034206aa91540921edb22ca45013d787900ca4ae89d4f80e0"
+  },
+  {
+    "id": "viewpoint-sage",
+    "description": "Sunrise over mountains for a scenic viewpoint on a pale green background.",
+    "categories": [
+      "gardens_and_nature",
+      "viewpoint",
+      "scenic_viewpoint"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F304.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0e8e9f82f861390529b0e3af780a2d039ef8487e1bf9e81fc4a95e56e99b1790"
+  },
+  {
+    "id": "palm-tree-sage",
+    "description": "Palm tree for a tropical garden on a pale green background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F334.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "39705c29e1db6167b61ba40f1d69166c4d579da5d134a17392b2c1ae270ce98e"
+  },
+  {
+    "id": "cherry-blossom-sage",
+    "description": "Cherry blossom for a flower garden on a pale green background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F338.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "8316d251381745bb0d10d5ca033460f9750231170641ee74bab0ac376f895aaf"
+  },
+  {
+    "id": "fungus-sage",
+    "description": "Mushroom for a woodland or outdoor nature attraction on a pale green background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F344.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a9a5654b309e8cd42edc52dfe4922f7be67b4d06681da2095a3d027ff0b5b3c3"
+  },
+  {
+    "id": "games-sage",
+    "description": "Arcade joystick on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "arcade",
+      "amusement_arcade",
+      "indoor_play"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F579.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "6493ff0bb74d580c66dac68244345e69bae5fb91466e3b2ff14fc93cdffcd397"
+  },
+  {
+    "id": "bowling-sage",
+    "description": "Bowling ball and pins on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "bowling_alley"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3B3.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0ff817d222850d51be5ad9eb25dfdbd2697d403424c74b34a037da8a0853e9e8"
+  },
+  {
+    "id": "miniature-golf-sage",
+    "description": "Golf hole for miniature golf on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "miniature_golf",
+      "miniature_golf_course"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F3.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f02d7039c5f983fd7a8cdd2d2303af026f712c6f0a8a37c0b80e330b368c8e9f"
+  },
+  {
+    "id": "puzzle-sage",
+    "description": "Jigsaw piece for an escape room on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "escape_game",
+      "escape_room"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9E9.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0b3fb068d7e523ded18baa9fe9eaf27590c033e7aa834924be3d83ec0e399a9d"
+  },
+  {
+    "id": "go-kart-sage",
+    "description": "Racing car for a go-kart track on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "karting",
+      "go_kart_track"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3CE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "8811154bab3bf9b230ab55ee4213d45e60526b93748c5b180a1ffe7a6b9555da"
+  },
+  {
+    "id": "ice-skating-sage",
+    "description": "Ice skate for a rink on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "ice_rink",
+      "skating_rink"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9064fafce448e0f3eafbfb64e37acf9f53351c53cacf38503f2a3e9dee418761"
+  },
+  {
+    "id": "roller-skating-sage",
+    "description": "Roller skate for an indoor skating venue on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "roller_skating_rink"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6FC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e4e1074beae0b7e832be8e6d560996bb4784286bd6b4e35e96b1578709b28e82"
+  },
+  {
+    "id": "target-game-sage",
+    "description": "Bullseye for a target or laser game on a pale green background.",
+    "categories": [
+      "family_entertainment"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AF.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "06675140a9e237f2092798d75b2f2165ff10625080c2c6dcfba15aedb3b70182"
+  },
+  {
+    "id": "video-game-sage",
+    "description": "Game controller for interactive gaming venues on a pale green background.",
+    "categories": [
+      "family_entertainment"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b58ed7a4f1e537c9adbc9ae93ddf52c7519d4f9bb356812c29fd950b40812557"
+  },
+  {
+    "id": "trampoline-sage",
+    "description": "Cartwheel for a trampoline or gymnastics venue on a pale green background.",
+    "categories": [
+      "family_entertainment",
+      "trampoline_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F938.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4bd97bb0a4650f6f0244da3e1642e801200a3c16001069e7de006689702bba68"
+  },
+  {
+    "id": "mountains-sage",
+    "description": "Snow-capped mountain for alpine recreation on a pale green background.",
+    "categories": [
+      "outdoor_adventure",
+      "ski_resort",
+      "ski_resort_area",
+      "winter_sports"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3D4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "393e50bd14ab7b2f3fea87c954a90fda3cf25fd062eea4deba4ac3c07125e289"
+  },
+  {
+    "id": "climbing-sage",
+    "description": "Climber for a climbing venue on a pale green background.",
+    "categories": [
+      "outdoor_adventure",
+      "climbing",
+      "rock_climbing_gym"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9D7.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ad862cb02fe22c0ee93393bc54f1cfed9bceda34e62ce353758d4b8e38cbd835"
+  },
+  {
+    "id": "cable-car-sage",
+    "description": "Aerial cable car for a mountain attraction on a pale green background.",
+    "categories": [
+      "outdoor_adventure",
+      "zip_line",
+      "aerial_tramway"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6A1.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e0a2d2834b4458a343a32b9c918f043a4b82102dbd747c357344844e32db219e"
+  },
+  {
+    "id": "skier-sage",
+    "description": "Skier for downhill skiing on a pale green background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F7.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "d37986ca289a6e12287e393bedd8979497f9434d85344ededbd7881925a0ea26"
+  },
+  {
+    "id": "snowboarder-sage",
+    "description": "Snowboarder for snow sports on a pale green background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3C2.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1a5b3e410f14590132832247b3d252199eb0896f9dc2dd6da700c5e4e9c4ad81"
+  },
+  {
+    "id": "kayak-sage",
+    "description": "Canoe for paddling or river trips on a pale green background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6F6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3afdab40f2f4da7fee12e488bed3db5a59287dd1f86439f80a2fd69471b2a433"
+  },
+  {
+    "id": "mountain-bike-sage",
+    "description": "Mountain biker for a cycling attraction on a pale green background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6B5.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "09a6e310c72ddc43ab8ed98bad75144f8a60efd60e8f3785f29f8b1f10b371ef"
+  },
+  {
+    "id": "tent-sage",
+    "description": "Tent for an outdoor base or adventure park on a pale green background.",
+    "categories": [
+      "outdoor_adventure",
+      "adventure_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26FA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ab82dfcc83029baa286bb0fbac9a28e2f35dd1667a334769aade41b95b1793e2"
+  },
+  {
+    "id": "farm-sage",
+    "description": "Corn for a farm attraction or corn maze on a pale green background.",
+    "categories": [
+      "rural_attractions",
+      "farm",
+      "attraction_farm",
+      "maze",
+      "corn_maze"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "efb6d231e5f7456e19a0e8cac77b689af087e46d83600aaa17b6b20260a287f5"
+  },
+  {
+    "id": "tractor-sage",
+    "description": "Tractor for a farm attraction on a pale green background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F69C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e558a86bfaec5de9b50634d6b4790523307cb085164ec06f0591fd161691aff8"
+  },
+  {
+    "id": "wheat-sage",
+    "description": "Grain for a rural or harvest attraction on a pale green background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5f9fd332133bec18923eadf348c8cbe2feb0c31f2aca078f7f9e70e60e04b1c2"
+  },
+  {
+    "id": "apple-sage",
+    "description": "Apple for an orchard attraction on a pale green background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F34E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f0c56793f5b06543bef62638b6e57ad843255428593c341ca38845dece6a3814"
+  },
+  {
+    "id": "horse-sage",
+    "description": "Horse for an equestrian or ranch attraction on a pale green background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F40E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "93c7b3c8c9c744f9fb4ed650164440e090d420a59ec3f04c98ec3182f78d751a"
+  },
+  {
+    "id": "honeybee-sage",
+    "description": "Bee for a honey farm or pollinator attraction on a pale green background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F41D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "13a475fd60d71019d9a981fe4d84f5303ae76d5bf76de257f522e4b80a2c69a2"
+  },
+  {
+    "id": "theater-sage",
+    "description": "Theater masks on a pale green background.",
+    "categories": [
+      "theaters_and_performance",
+      "theatre",
+      "theatre_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AD.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "50c1a4d97d6ab29c94c7fd280e688f77adbab9ffbb1176c564c7e78f66bddfa5"
+  },
+  {
+    "id": "cinema-sage",
+    "description": "Film clapperboard for a movie theater on a pale green background.",
+    "categories": [
+      "theaters_and_performance",
+      "cinema",
+      "movie_theater",
+      "drive_in_theater"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "60229585885e65be6736308a30d8b2f93dde2959553679443f9f88561dc85953"
+  },
+  {
+    "id": "music-sage",
+    "description": "Musical note for a concert venue on a pale green background.",
+    "categories": [
+      "theaters_and_performance",
+      "music_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3B5.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "66daafb3ae309452dcd91edcf443f959019728d018340c8b8f64c3b00302c86a"
+  },
+  {
+    "id": "microphone-sage",
+    "description": "Microphone for a stage venue on a pale green background.",
+    "categories": [
+      "theaters_and_performance"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "08b2e460f2bb4e0b49fccb0f50f25a3bf142e27d98655dbf810e5eb7b6f9bedb"
+  },
+  {
+    "id": "ballet-sage",
+    "description": "Ballet shoes for a dance venue on a pale green background.",
+    "categories": [
+      "theaters_and_performance",
+      "opera_and_ballet"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1FA70.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a16542d35b74b4b806c2e59a6b974f4414fe873cdafd6b98475aa9d4bf975976"
+  },
+  {
+    "id": "popcorn-sage",
+    "description": "Popcorn for an outdoor or drive-in cinema on a pale green background.",
+    "categories": [
+      "theaters_and_performance"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F37F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "65936ffa2823e78c418a68219e9af29e2863b7320e6e8ce23175de5915d6919d"
+  },
+  {
+    "id": "ticket-sage",
+    "description": "General-purpose admission ticket on a pale green background.",
+    "categories": [],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AB.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c4f75cff0d13ec5f7bc630c25cbc1dc8861992cde8965a1e2d2fe4ed4f8abde0"
+  },
+  {
+    "id": "roller-coaster-peach",
+    "description": "Roller coaster on a soft peach background.",
+    "categories": [
+      "theme_parks",
+      "theme_park",
+      "amusement_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A2.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9298ccc5a051266cfede3bb1e59be791630e6aec735d230675a8a8a38b9fbe36"
+  },
+  {
+    "id": "ferris-wheel-peach",
+    "description": "Ferris wheel on a soft peach background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A1.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "190992e3f8d7448d083fd2fbf42fe066b5ef5053b71bd14630d4e0e2a7953012"
+  },
+  {
+    "id": "park-ticket-peach",
+    "description": "Admission ticket on a soft peach background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F39F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "8f45f417772ffd10285e935877622bcadf79bf71a754a6c01bf962daac38b431"
+  },
+  {
+    "id": "camera-peach",
+    "description": "Camera with flash for attraction photography on a soft peach background.",
+    "categories": [
+      "theme_parks",
+      "photo_pass"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4F8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "39f88d2ae3176f23d26c67ea8e61c03dcffad4287b0344b9f8f0880cb5b95121"
+  },
+  {
+    "id": "park-castle-peach",
+    "description": "Fairy-tale castle for a castle-themed amusement park on a soft peach background.",
+    "categories": [
+      "theme_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3F0.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "937e1bff9272ba34172f148e9aa4cd10bad4312cd68724acd1b15429c4649133"
+  },
+  {
+    "id": "water-wave-peach",
+    "description": "Blue wave on a soft peach background.",
+    "categories": [
+      "water_parks",
+      "water_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F30A.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "57a41bf763fef48d1e48cb865028637bbbaad2d7a1f2bab50ac0fd585b9199bf"
+  },
+  {
+    "id": "swim-goggles-peach",
+    "description": "Swim goggles on a soft peach background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F97D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "6acceccc1067a26ac2631cf3ed25cb6f7f98d613e86c0b0edc780af60339d09d"
+  },
+  {
+    "id": "swimmer-peach",
+    "description": "Swimmer on a soft peach background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3CA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "88644b13768515065a2c7eb9b6850cebcadea3ed9559f383d843ae2442feb1cd"
+  },
+  {
+    "id": "beach-umbrella-peach",
+    "description": "Beach and umbrella on a soft peach background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3D6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0c6bd74fca0cbcc9f310832a6512efa0ade8270cb4dfb453c947b9ca32b66858"
+  },
+  {
+    "id": "splash-peach",
+    "description": "Water drops on a soft peach background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4A6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2302c0f047b2c9161e67239eb0bfef6b1217ad2b69d7eba38021f04bd9cdaa87"
+  },
+  {
+    "id": "surfboard-peach",
+    "description": "Surfer on a soft peach background.",
+    "categories": [
+      "water_parks"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3C4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2e579c161d6669d22bd931fd79e21ad5c7f3bd213d1a4626ffcdfcbc914dbc53"
+  },
+  {
+    "id": "carousel-peach",
+    "description": "Carousel horse on a soft peach background.",
+    "categories": [
+      "amusement_attractions",
+      "carousel",
+      "fairground"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A0.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "630ea468eaeecddd917808e6cb6974787073aec4a72042e93c478f2f7273644f"
+  },
+  {
+    "id": "circus-tent-peach",
+    "description": "Circus tent on a soft peach background.",
+    "categories": [
+      "amusement_attractions",
+      "circus",
+      "circus_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "02ea4a6af2c7056853baa37467ebc975b13b8d0a34fe106455f4b9fdcc65fe5c"
+  },
+  {
+    "id": "balloon-peach",
+    "description": "Carnival balloon on a soft peach background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F388.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ab15d1cf55404d056744b1a965787170069cf8ff886902634c405a6a9a3e1da2"
+  },
+  {
+    "id": "fireworks-peach",
+    "description": "Fireworks for evening attractions on a soft peach background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F386.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1b3494970030c8096853bea28500521f4790332ed6478cd0d59565accb192253"
+  },
+  {
+    "id": "jack-o-lantern-peach",
+    "description": "Jack-o-lantern for a haunted attraction on a soft peach background.",
+    "categories": [
+      "amusement_attractions",
+      "haunted_house"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F383.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "660325ddabe130b43bac7093b74c848d5fd0ca8728734c003512424dfb2dd053"
+  },
+  {
+    "id": "juggler-peach",
+    "description": "Juggler on a soft peach background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F939.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9ec5d5b9a1f014cf00ed60f4dbb66c84fdf673784bf8d04c370a36d610b0a2c2"
+  },
+  {
+    "id": "bumper-confetti-peach",
+    "description": "Confetti ball for a fair or celebration on a soft peach background.",
+    "categories": [
+      "amusement_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F38A.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "afa83169b84d998725f69afb7da2a85227aa070e4616a843ceec4b08c37254a6"
+  },
+  {
+    "id": "lion-peach",
+    "description": "Lion on a soft peach background.",
+    "categories": [
+      "animal_attractions",
+      "zoo",
+      "wildlife_sanctuary"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F981.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "265eefddc485e9c1e4d1718550130c22cdc104f61d3d0bb1ea87f687e883b095"
+  },
+  {
+    "id": "tropical-fish-peach",
+    "description": "Tropical fish on a soft peach background.",
+    "categories": [
+      "animal_attractions",
+      "aquarium"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F420.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "778b32eed1778070e84673be0b4a7b4d035f4a95bc607dbb79199e376e07fc2a"
+  },
+  {
+    "id": "elephant-peach",
+    "description": "Elephant for a wildlife or safari park on a soft peach background.",
+    "categories": [
+      "animal_attractions",
+      "safari_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F418.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c7ce0ea7cec300e60f1cda6c76db0e1fdf71292d4272084d4c56d50621de7a6b"
+  },
+  {
+    "id": "goat-peach",
+    "description": "Goat for a petting zoo on a soft peach background.",
+    "categories": [
+      "animal_attractions",
+      "petting_zoo"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F410.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1cfb8648565f5e25398ca87703a7f16898c739b361cb16de5cf9e96c69b0a3cb"
+  },
+  {
+    "id": "butterfly-peach",
+    "description": "Butterfly for an insect exhibit or wildlife garden on a soft peach background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F98B.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ce6da5b5fcc8d86bc1bd55248aae33e1d1a4fff364f43339252dba44d852f7fb"
+  },
+  {
+    "id": "penguin-peach",
+    "description": "Penguin for an animal or marine exhibit on a soft peach background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F427.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "2a75611297598da9ff0373c3075b73420c66d6830eb68622d7b982a916fe848f"
+  },
+  {
+    "id": "dolphin-peach",
+    "description": "Dolphin for a marine animal attraction on a soft peach background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F42C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5369961d4d7ce8150efbf760e74f15fd19fc10002c5be68a066b5d984bd32694"
+  },
+  {
+    "id": "turtle-peach",
+    "description": "Turtle for a reptile or marine exhibit on a soft peach background.",
+    "categories": [
+      "animal_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F422.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7d6e9474e4aef473902b57d5d85b3d7ff94ed552136401b708abca26637de657"
+  },
+  {
+    "id": "museum-peach",
+    "description": "Classical museum building on a soft peach background.",
+    "categories": [
+      "museums",
+      "museum",
+      "art_gallery"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DB.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a204c89ca16a014ad6764ff2e607a3ae5ce1d691eacb6b4fa434830e0b464a2f"
+  },
+  {
+    "id": "paint-palette-peach",
+    "description": "Paint palette for art museums and galleries on a soft peach background.",
+    "categories": [
+      "museums",
+      "gallery"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "6f3626cf99355db7861f95f344be903def9fa1a7c9395dad45d594c228c71fa3"
+  },
+  {
+    "id": "framed-painting-peach",
+    "description": "Framed picture for an art exhibition on a soft peach background.",
+    "categories": [
+      "museums",
+      "art_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F5BC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "18aef12a6313c8a8b9ec3c75f282d07ab0833a45e009b488c494754dbe997deb"
+  },
+  {
+    "id": "fossil-peach",
+    "description": "Bone for a natural history collection on a soft peach background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9B4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c640da039ea6a9dafc7fb9993c4ef3cf1a9b4585e5192f4a67334862c4eea63e"
+  },
+  {
+    "id": "vintage-airplane-peach",
+    "description": "Airplane for an aviation museum on a soft peach background.",
+    "categories": [
+      "museums",
+      "aviation_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/2708.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "7cfd9e9cee9e31a64da5eb7dbb74a022a104a7e469e50a86758eac9bd13e8b4a"
+  },
+  {
+    "id": "steam-engine-peach",
+    "description": "Steam locomotive for a railway museum on a soft peach background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F682.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c6bf9ffdec4ad28d054f84a18cd45791d32a576375b41360cb44453c41d4d246"
+  },
+  {
+    "id": "anchor-peach",
+    "description": "Anchor for a maritime museum on a soft peach background.",
+    "categories": [
+      "museums"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/2693.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "33b673cfa5f62a29e06f61340ca57b301ecc5a1f12f00a80522220d5b8e377d2"
+  },
+  {
+    "id": "telescope-peach",
+    "description": "Telescope for observatories and planetariums on a soft peach background.",
+    "categories": [
+      "science_attractions",
+      "observatory",
+      "planetarium"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F52D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "0da036c4f166fe8586c91dc086623195822b0f081a99b417804b922a59b69cd3"
+  },
+  {
+    "id": "microscope-peach",
+    "description": "Microscope for a science center on a soft peach background.",
+    "categories": [
+      "science_attractions",
+      "science",
+      "science_museum"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F52C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "409fd6430154b741f81080f88dd0de65a1a339f66e8a35c75500ae292d9093ff"
+  },
+  {
+    "id": "planet-peach",
+    "description": "Ringed planet for an astronomy exhibit on a soft peach background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1FA90.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "288ef6faa65b146e7e4d9e621f563d386bded4d7f96bcde8f1f4df407fd416ab"
+  },
+  {
+    "id": "space-rocket-peach",
+    "description": "Rocket for a space center on a soft peach background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F680.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "089a1bc20d97e3b21ca9d41b6bf4eb0fc1afaecb3adf5a7d0d437791f5eda7e6"
+  },
+  {
+    "id": "test-tube-peach",
+    "description": "Test tube for an interactive science exhibit on a soft peach background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9EA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b1da3f5910e96d49edbb573dbdca16299f9749742a8a9bb223af04ebd88533d0"
+  },
+  {
+    "id": "dna-peach",
+    "description": "DNA strand for a biology exhibition on a soft peach background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9EC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "bfd32656792c68ac6c41b03bd8fbb36d64e57e2cea83392a81e3487326d99178"
+  },
+  {
+    "id": "robot-peach",
+    "description": "Robot for robotics or technology centers on a soft peach background.",
+    "categories": [
+      "science_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F916.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "bd0e563c8dafeb3a8ab25b58af5ccc655e12e67db67f46f79a4fd196354a6a81"
+  },
+  {
+    "id": "castle-peach",
+    "description": "Historic castle or palace on a soft peach background.",
+    "categories": [
+      "historic_attractions",
+      "castle",
+      "fort",
+      "palace"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3EF.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "1a8b10ff910894400d3ba1b92bdbaab4cd9e967ffe9a59af0d896ef4db76e83d"
+  },
+  {
+    "id": "historic-columns-peach",
+    "description": "Ancient pottery for an archeological site on a soft peach background.",
+    "categories": [
+      "historic_attractions",
+      "archeological_site",
+      "archaeological_site"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3FA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a80848f715c4ffcd0684c83517c3a4674d815d0964a54e410902ddb0896ca446"
+  },
+  {
+    "id": "landmark-peach",
+    "description": "Statue for a monument on a soft peach background.",
+    "categories": [
+      "historic_attractions",
+      "monument"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F5FD.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "6cfd74b42c94b30f615243e597997ea95993fe0ec0964fe06d6668922969dc1b"
+  },
+  {
+    "id": "scroll-peach",
+    "description": "Rolled document for a history or heritage site on a soft peach background.",
+    "categories": [
+      "historic_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F4DC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "db5043cc713501b8f37a93ffa4c2c48ede1106f726324c6ad5a7d9947244ece4"
+  },
+  {
+    "id": "old-building-peach",
+    "description": "Old building for historic buildings or ruins on a soft peach background.",
+    "categories": [
+      "historic_attractions",
+      "ruins",
+      "ruin"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9d2cc29cfe8ca969f1d16a06ba90b11d9f71432eeeae0cccda1fbdbe414b958d"
+  },
+  {
+    "id": "compass-peach",
+    "description": "Compass for a historic navigation or travel site on a soft peach background.",
+    "categories": [
+      "historic_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9ED.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "af7df117ffd5eacf5d23570b5257718e4e5df492ef56204f5bb0ef7a648d980c"
+  },
+  {
+    "id": "candle-peach",
+    "description": "Candle for memorials and commemorative venues on a soft peach background.",
+    "categories": [
+      "historic_attractions",
+      "memorial_site"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F56F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f267e100892674905dcaacfbaa6d2eae4f1552d207e517f43e3d42d7c36b7ae0"
+  },
+  {
+    "id": "garden-peach",
+    "description": "Sunflower for botanical gardens on a soft peach background.",
+    "categories": [
+      "gardens_and_nature",
+      "botanical_garden",
+      "botanical"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33B.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "42bbcdb45abab5bfa3dfc1548b4f2a824dd127c0842a5dc9f603d2c068eec5d5"
+  },
+  {
+    "id": "tree-peach",
+    "description": "Tree for a nature reserve on a soft peach background.",
+    "categories": [
+      "gardens_and_nature",
+      "nature_reserve"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F333.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "15dc39c004a1ea2a5f8ab849007ba22e8f44f471da5885f27e539cc62fdfd00e"
+  },
+  {
+    "id": "national-park-peach",
+    "description": "Mountain landscape for a park on a soft peach background.",
+    "categories": [
+      "gardens_and_nature",
+      "national_park",
+      "state_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3DE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e39f5c6ba4f74f91cdd9fbabaebaa114e72205e19ddefca5abfd4a81c9148399"
+  },
+  {
+    "id": "viewpoint-peach",
+    "description": "Sunrise over mountains for a scenic viewpoint on a soft peach background.",
+    "categories": [
+      "gardens_and_nature",
+      "viewpoint",
+      "scenic_viewpoint"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F304.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4391b5c01b59d5814651df31451602933809a5f72a91a9d8a13bb1d0f756bfd6"
+  },
+  {
+    "id": "palm-tree-peach",
+    "description": "Palm tree for a tropical garden on a soft peach background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F334.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "28af88f079d81a44be87ba475178506396d951d53748588261d6fe6c87445ca4"
+  },
+  {
+    "id": "cherry-blossom-peach",
+    "description": "Cherry blossom for a flower garden on a soft peach background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F338.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "924e06691a6d47209c1586eb4d22b1722eb6f32e02b5cc7b8f9cd2b22ae54562"
+  },
+  {
+    "id": "fungus-peach",
+    "description": "Mushroom for a woodland or outdoor nature attraction on a soft peach background.",
+    "categories": [
+      "gardens_and_nature"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F344.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "37f04cc76ca6dc7b24db594f2d1dd12240e8abc3ad040db198462096318d5fa0"
+  },
+  {
+    "id": "games-peach",
+    "description": "Arcade joystick on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "arcade",
+      "amusement_arcade",
+      "indoor_play"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F579.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "df98dc42652ea41583fb28e5c713719104b8f7f01b20e2319878027ab29507c3"
+  },
+  {
+    "id": "bowling-peach",
+    "description": "Bowling ball and pins on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "bowling_alley"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3B3.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "901193cf8a15d5fde5740a7c1973b3c82baa00dadea6108aa9dd9f6f8a395edc"
+  },
+  {
+    "id": "miniature-golf-peach",
+    "description": "Golf hole for miniature golf on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "miniature_golf",
+      "miniature_golf_course"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F3.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4d98e7e25239d8378708a74f6f2302f9acd294aeab44ac5a7388b696a3705976"
+  },
+  {
+    "id": "puzzle-peach",
+    "description": "Jigsaw piece for an escape room on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "escape_game",
+      "escape_room"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9E9.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "8f4b010e125affc12ee49c9ddfb817d6db29fac836a2bfed8e837bf95e51e0f2"
+  },
+  {
+    "id": "go-kart-peach",
+    "description": "Racing car for a go-kart track on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "karting",
+      "go_kart_track"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3CE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "e11a53a2991ae529e012030362506f93dc6033a31b05fc10d958f9ed7a090ba4"
+  },
+  {
+    "id": "ice-skating-peach",
+    "description": "Ice skate for a rink on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "ice_rink",
+      "skating_rink"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F8.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "216359de7da0073e35b91c81a2f9a26275a6f070469239831a901663a3a35bf2"
+  },
+  {
+    "id": "roller-skating-peach",
+    "description": "Roller skate for an indoor skating venue on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "roller_skating_rink"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6FC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5045ef2ff01fb09fa4fe98d380df83f41fdb4396c1422c2ddebe1b9e2dbfa882"
+  },
+  {
+    "id": "target-game-peach",
+    "description": "Bullseye for a target or laser game on a soft peach background.",
+    "categories": [
+      "family_entertainment"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AF.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "d6dd6e7ede340d82604a8103be906a0c93d5089f8b1cf1d9880a8aca5fcdc701"
+  },
+  {
+    "id": "video-game-peach",
+    "description": "Game controller for interactive gaming venues on a soft peach background.",
+    "categories": [
+      "family_entertainment"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AE.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "5b69b88540c8a9d4c710586bedd3ebc8a48c1ce6f27f24601810715c842f7c86"
+  },
+  {
+    "id": "trampoline-peach",
+    "description": "Cartwheel for a trampoline or gymnastics venue on a soft peach background.",
+    "categories": [
+      "family_entertainment",
+      "trampoline_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F938.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "f2a309896088786d4e68fd1a2feac2113f5b47606dd3e16033d6d39183e7a2d0"
+  },
+  {
+    "id": "mountains-peach",
+    "description": "Snow-capped mountain for alpine recreation on a soft peach background.",
+    "categories": [
+      "outdoor_adventure",
+      "ski_resort",
+      "ski_resort_area",
+      "winter_sports"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3D4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9f9c010cea2901d7d7db0a9512cc4d161423e01585fba42bce23bccf1ba48bf3"
+  },
+  {
+    "id": "climbing-peach",
+    "description": "Climber for a climbing venue on a soft peach background.",
+    "categories": [
+      "outdoor_adventure",
+      "climbing",
+      "rock_climbing_gym"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F9D7.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "fa732c5bb1326712de05537c1c44fe42f888a724f87a8f72cf28299e015861d4"
+  },
+  {
+    "id": "cable-car-peach",
+    "description": "Aerial cable car for a mountain attraction on a soft peach background.",
+    "categories": [
+      "outdoor_adventure",
+      "zip_line",
+      "aerial_tramway"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6A1.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "58197f14eb4bba2b5b134ad01a7516bcfa2987dd7e803d9063fc7cf0f23d3518"
+  },
+  {
+    "id": "skier-peach",
+    "description": "Skier for downhill skiing on a soft peach background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26F7.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "ab4a3e86a99254a4263a4714702e7144929a72a7bf25894986cc853a28d21683"
+  },
+  {
+    "id": "snowboarder-peach",
+    "description": "Snowboarder for snow sports on a soft peach background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3C2.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "966c90c562d9d8b2aaa5af8ae0d6645b61ef4c0b930c21fcb15ba8075c50096a"
+  },
+  {
+    "id": "kayak-peach",
+    "description": "Canoe for paddling or river trips on a soft peach background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6F6.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "fc12c96cbeef85b8578074d329e31c3061dd2e0e0fe66e334a2d960af64e7b5f"
+  },
+  {
+    "id": "mountain-bike-peach",
+    "description": "Mountain biker for a cycling attraction on a soft peach background.",
+    "categories": [
+      "outdoor_adventure"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F6B5.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "907cd9cb728805a299dc8ddce9497748b4d2220731c56bada10b734d6f57d2f0"
+  },
+  {
+    "id": "tent-peach",
+    "description": "Tent for an outdoor base or adventure park on a soft peach background.",
+    "categories": [
+      "outdoor_adventure",
+      "adventure_park"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/26FA.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "cc40fd5eb74843716d0169b7dfbff2fcc5d8cca4bf51c624e93c9d27301c476c"
+  },
+  {
+    "id": "farm-peach",
+    "description": "Corn for a farm attraction or corn maze on a soft peach background.",
+    "categories": [
+      "rural_attractions",
+      "farm",
+      "attraction_farm",
+      "maze",
+      "corn_maze"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "9d454c10616384d006c19854f28aa477439195f6f770f021ee863535f923963b"
+  },
+  {
+    "id": "tractor-peach",
+    "description": "Tractor for a farm attraction on a soft peach background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F69C.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "95496a8c74585c304eb455cece58baab09301b29dfa486cca9ea68db56953e89"
+  },
+  {
+    "id": "wheat-peach",
+    "description": "Grain for a rural or harvest attraction on a soft peach background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F33E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a937865cef83ecfb1a52eba2036c9a1e3e0f02d9761127b78a46dc8a3a449832"
+  },
+  {
+    "id": "apple-peach",
+    "description": "Apple for an orchard attraction on a soft peach background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F34E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "b2e10fbe8ca6d1d7522629418218374c5e43644ecc95a38ee5e2c0c5ca89631a"
+  },
+  {
+    "id": "horse-peach",
+    "description": "Horse for an equestrian or ranch attraction on a soft peach background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F40E.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3ca6f755af7760caf7de28864642a27b9f2d0abba7cf82609edc727015c2986c"
+  },
+  {
+    "id": "honeybee-peach",
+    "description": "Bee for a honey farm or pollinator attraction on a soft peach background.",
+    "categories": [
+      "rural_attractions"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F41D.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "48e18193df1a19822a12ac148b09225d4e4681dc450d68c03b9729537023c76f"
+  },
+  {
+    "id": "theater-peach",
+    "description": "Theater masks on a soft peach background.",
+    "categories": [
+      "theaters_and_performance",
+      "theatre",
+      "theatre_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AD.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "58f904798d746a68f9de242abc71a845494eb712c6776ee3e3ff7318d42b4fc2"
+  },
+  {
+    "id": "cinema-peach",
+    "description": "Film clapperboard for a movie theater on a soft peach background.",
+    "categories": [
+      "theaters_and_performance",
+      "cinema",
+      "movie_theater",
+      "drive_in_theater"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AC.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4779ecb182978e234ee69d1de3c5645c13280e8f23ec5e9da61f04677a02716a"
+  },
+  {
+    "id": "music-peach",
+    "description": "Musical note for a concert venue on a soft peach background.",
+    "categories": [
+      "theaters_and_performance",
+      "music_venue"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3B5.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "8927c54fe33463458ad06acf60b2d719855e5adbcb4f1b4dce3168fa4b379fe8"
+  },
+  {
+    "id": "microphone-peach",
+    "description": "Microphone for a stage venue on a soft peach background.",
+    "categories": [
+      "theaters_and_performance"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3A4.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "d6c5b64e0355ad770264d4eefc6515f88824a7622a1f99b2b2c1d80575da8dc0"
+  },
+  {
+    "id": "ballet-peach",
+    "description": "Ballet shoes for a dance venue on a soft peach background.",
+    "categories": [
+      "theaters_and_performance",
+      "opera_and_ballet"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1FA70.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "529464f7e2f7944c4c7b1cd694eab3bc6b0c9d24ba1a3349434ec347e9b79b7b"
+  },
+  {
+    "id": "popcorn-peach",
+    "description": "Popcorn for an outdoor or drive-in cinema on a soft peach background.",
+    "categories": [
+      "theaters_and_performance"
+    ],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F37F.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3dbddfa0e70f047b21cd7d8b35fc95e37cf3f5e9b5a4746df8ec587db71e75e5"
+  },
+  {
+    "id": "ticket-peach",
+    "description": "General-purpose admission ticket on a soft peach background.",
+    "categories": [],
+    "sourceURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/618x618/1F3AB.png",
+    "credit": "OpenMoji, adapted by CardOnCue",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "c12d7cac54a868c963e8af5321a293dce8108b8e72f7458cb993bd6c7cf9ae43"
+  }
+]

@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "Лога на библиотеката",
+    "library_artwork_change_icon": "Промяна на иконата на картата",
+    "library_artwork_unavailable": "Недостъпно",
+    "library_artwork_full_logo": "Пълно лого",
+    "library_artwork_site_icon": "Икона на сайта",
+    "library_artwork_horizontal_logo": "Хоризонтално лого",
+    "library_artwork_stacked_logo": "Вертикално лого"
   },
   "add_manually": [
     "Въведи карта ръчно",

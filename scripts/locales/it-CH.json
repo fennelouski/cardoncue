@@ -54,7 +54,14 @@
     "photo_import_done": "Fine",
     "add_card_tab_camera": "Fotocamera",
     "add_card_tab_photos": "Foto",
-    "add_card_tab_manual": "Manuale"
+    "add_card_tab_manual": "Manuale",
+    "library_artwork_section": "Loghi della biblioteca",
+    "library_artwork_change_icon": "Cambia l’icona della tessera",
+    "library_artwork_unavailable": "Non disponibile",
+    "library_artwork_full_logo": "Logo completo",
+    "library_artwork_site_icon": "Icona del sito",
+    "library_artwork_horizontal_logo": "Logo orizzontale",
+    "library_artwork_stacked_logo": "Logo verticale"
   },
   "add_manually": [
     "Inserisci carta manualmente",

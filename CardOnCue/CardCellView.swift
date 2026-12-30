@@ -21,7 +21,16 @@ struct CardCellView: View {
             if isCompactRow {
                 HStack(spacing: 12) {
                     issuerMark(size: 44, accent: palette.accent)
-                    title(using: style)
+                    VStack(alignment: .leading, spacing: 3) {
+                        title(using: style)
+                        if let locationName, locationName != card.name {
+                            Text(locationName)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    .layoutPriority(1)
                     Spacer(minLength: 8)
                     statusSymbols
                 }
@@ -38,12 +47,20 @@ struct CardCellView: View {
                 .padding(14)
             }
 
-            metadata(accent: palette.accent)
-                .font(.caption.weight(.medium))
-                .padding(.horizontal, isCompactRow ? 12 : 14)
-                .padding(.vertical, 9)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(palette.footer))
+            HStack(alignment: .bottom, spacing: 8) {
+                metadata(accent: palette.accent)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if hasConfiguredLocations {
+                    Image(systemName: "mappin.circle.fill")
+                        .foregroundStyle(palette.accent)
+                        .accessibilityLabel(Text("Location"))
+                        .accessibilityIdentifier("cards.locationPin")
+                }
+            }
+            .font(.caption.weight(.medium))
+            .padding(.horizontal, isCompactRow ? 12 : 14)
+            .padding(.vertical, 9)
+            .background(Color(palette.footer))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .foregroundStyle(palette.ink)
@@ -77,7 +94,7 @@ struct CardCellView: View {
         let textStyle: Font.TextStyle = isCompactRow ? .headline : .title3
         return Text(card.name)
             .font(style?.titleFont(textStyle) ?? .system(textStyle, weight: .semibold))
-            .lineLimit(environment.dynamicTypeSize.isAccessibilitySize ? nil : (isCompactRow ? 1 : 2))
+            .lineLimit(environment.dynamicTypeSize.isAccessibilitySize ? nil : 2)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -120,8 +137,19 @@ struct CardCellView: View {
 
     private var subtitle: (text: String, symbol: String) {
         if let cardholder = card.cardholderName { return (cardholder, "person.fill") }
-        if let location = card.locationName, !location.isEmpty { return (location, "mappin") }
+        if !isCompactRow, let locationName { return (locationName, "mappin") }
         return (card.barcodeType.displayName, card.cueIdentifyingSymbol)
+    }
+
+    private var locationName: String? {
+        [card.metadata["reminderLocationName"], card.locationName]
+            .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .first { !$0.isEmpty }
+    }
+
+    private var hasConfiguredLocations: Bool {
+        card.hasConfiguredLocations
+            || (AlbertHeijnDirectory.matchesCard(card) && !AlbertHeijnReminderStores.bundled.isEmpty)
     }
 }
 
@@ -166,10 +194,8 @@ struct CardLibraryPalette {
     }
 }
 
-/// A merchant tint and recognizable glyph when no usable saved asset is available.
-/// A user's chosen symbol or locally accessible image takes priority.
+/// A merchant's published artwork, or the user's explicitly chosen card icon.
 struct CueCardMark: View {
-    @ObservedObject private var catalog = CardCueBrandCatalog.shared
     let card: CardModel
     let size: CGFloat
     var usesLightTile = false
@@ -181,22 +207,21 @@ struct CueCardMark: View {
                 .background(usesLightTile ? Color.white : .clear, in: RoundedRectangle(cornerRadius: size * 0.23))
                 .accessibilityHidden(true)
         } else {
-            CardCueMerchantGlyph(source: .card(card), size: size, fallbackSymbol: card.categories.first?.sfSymbol,
-                                 usesLightTile: usesLightTile)
+            CardCueMerchantGlyph(source: .card(card), size: size, categorySymbol: card.categories.first?.sfSymbol)
         }
     }
 
     private func showsSavedIcon(_ icon: CardIcon) -> Bool {
         switch icon.type {
         case .automatic: return false
+        case .libraryArtwork: return !icon.value.isEmpty
         case .sfSymbol:
             guard !icon.value.isEmpty else { return false }
-            if icon.colorHex != nil || icon.backgroundColorHex != nil || card.metadata["cueIconSource"] == "user" {
-                return true
-            }
-            return card.cueBrandStyle == nil && icon.value != CardCategory.card.sfSymbol
+            return icon.colorHex != nil || icon.backgroundColorHex != nil || card.metadata["cueIconSource"] == "user"
         case .text, .emoji: return !icon.value.isEmpty
         case .image, .drawing:
+            let isSavedCustomIcon = (icon.value as NSString).lastPathComponent == "\(card.id)_icon.jpg"
+            guard isSavedCustomIcon || card.metadata["cueIconSource"] == "user" else { return false }
             return CardImageStorageService.shared.loadIconImage(icon.value) != nil
         }
     }

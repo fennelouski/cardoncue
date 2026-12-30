@@ -13,11 +13,11 @@ struct LocationPermissionView: View {
             VStack(spacing: 0) {
                 // Fixed Header Section
                 VStack(spacing: 16) {
-                    Image("AppLogo")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                    Image(systemName: "location.circle.fill")
+                        .font(.system(size: 72))
+                        .foregroundStyle(Color.appBlue)
                         .frame(width: 120, height: 120)
-                        .cornerRadius(20)
+                        .accessibilityHidden(true)
 
                     Text("Location-Aware Cards")
                         .font(.title)

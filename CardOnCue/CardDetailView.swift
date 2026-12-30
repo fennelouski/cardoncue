@@ -319,6 +319,8 @@ struct CardDetailView: View {
                         )
                 }
                 .disabled(!isEditing)
+                .accessibilityLabel("library_artwork_change_icon")
+                .accessibilityHidden(!isEditing)
                 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(card.name)
@@ -868,8 +870,7 @@ struct CardDetailView: View {
                 ForEach(networks) { network in
                     VStack(spacing: 8) {
                         HStack(spacing: 12) {
-                            CardCueMerchantGlyph(source: .merchant(network.name), size: 30,
-                                                 fallbackSymbol: network.category.icon)
+                            CardCueMerchantGlyph(source: .merchant(network.name), size: 30)
 
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(network.name)
@@ -1287,9 +1288,8 @@ struct CardDetailView: View {
         if (nameChanged || locationChanged), card.metadata["cueIconSource"] != "user",
            let icon = card.getIcon(), icon.type == .sfSymbol, icon.value == previousCategoryIcon,
            icon.colorHex == nil, icon.backgroundColorHex == nil {
-            let fallback = CardIcon.sfSymbol((card.categories.first ?? .card).sfSymbol)
-            card.setIcon(fallback)
-            editedIcon = fallback
+            card.setIcon(.automatic())
+            editedIcon = .automatic()
         }
 
         // Save OCR data if edited

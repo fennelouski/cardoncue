@@ -54,7 +54,14 @@
     "photo_import_done": "Done",
     "add_card_tab_camera": "Camera",
     "add_card_tab_photos": "Photos",
-    "add_card_tab_manual": "Manual"
+    "add_card_tab_manual": "Manual",
+    "library_artwork_section": "গ্রন্থাগারের লোগো",
+    "library_artwork_change_icon": "কার্ডের আইকন বদলান",
+    "library_artwork_unavailable": "পাওয়া যাচ্ছে না",
+    "library_artwork_full_logo": "সম্পূর্ণ লোগো",
+    "library_artwork_site_icon": "ওয়েবসাইটের আইকন",
+    "library_artwork_horizontal_logo": "অনুভূমিক লোগো",
+    "library_artwork_stacked_logo": "উল্লম্ব লোগো"
   },
   "add_manually": [
     "কার্ড ম্যানুয়ালি লিখুন",

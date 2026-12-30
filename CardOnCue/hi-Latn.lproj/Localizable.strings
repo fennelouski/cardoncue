@@ -87,3 +87,12 @@
 "card_works_here_toast" = "Added “%@” — thanks!";
 "location_unavailable" = "Location unavailable right now";
 "nearby_location" = "Nearby location";
+
+/* Library artwork */
+"library_artwork_section" = "Library ke logo";
+"library_artwork_change_icon" = "Card ka icon badlein";
+"library_artwork_unavailable" = "Uplabdh nahin";
+"library_artwork_full_logo" = "Poora logo";
+"library_artwork_site_icon" = "Website ka icon";
+"library_artwork_horizontal_logo" = "Aada logo";
+"library_artwork_stacked_logo" = "Khada logo";
