@@ -229,17 +229,7 @@ struct ManualEntryView: View {
 
         Task {
             do {
-                // Get or create master key
-                var masterKey = try keychainService.getMasterKey()
-                if masterKey == nil {
-                    masterKey = try keychainService.generateAndStoreMasterKey()
-                }
-
-                guard let key = masterKey else {
-                    throw NSError(domain: "CardOnCue", code: -1, userInfo: [
-                        NSLocalizedDescriptionKey: "Failed to get encryption key"
-                    ])
-                }
+                let key = try keychainService.keyForSavingCard(in: modelContext)
 
                 // Parse tags
                 let tagArray = tags

@@ -5,6 +5,22 @@ import ImageIO
 import SwiftData
 import UniformTypeIdentifiers
 
+private final class FixtureKeychain: KeychainService {
+    var available: SymmetricKey?
+    var locked = false
+    var creations = 0
+    override func getMasterKey() throws -> SymmetricKey? {
+        if locked { throw KeychainError.unexpectedData }
+        return available
+    }
+    override func generateAndStoreMasterKey() throws -> SymmetricKey {
+        creations += 1
+        let key = SymmetricKey(size: .bits256)
+        available = key
+        return key
+    }
+}
+
 @main
 struct CardOfflineChecks {
     enum Failure: Error { case checkFailed(String) }
@@ -20,6 +36,9 @@ struct CardOfflineChecks {
         let key = SymmetricKey(data: Data(repeating: 91, count: 32)) // synthetic test key only
         let wrongKey = SymmetricKey(data: Data(repeating: 99, count: 32))
         if arguments[1] == "write" {
+            let keys = FixtureKeychain()
+            let firstKey = try keys.keyForSavingCard(in: context)
+            try expect(keys.keyForSavingCard(in: context) == firstKey && keys.creations == 1, "empty store provisions once")
             var draft = CompanionCardDraft()
             draft.name = "Fixture card"
             draft.code = "00012003"
@@ -43,6 +62,8 @@ struct CardOfflineChecks {
             draft.notes = "Manual edit while offline"
             try draft.save(in: context, editing: card) { throw Failure.checkFailed("unavailable key must not be read for metadata-only edit") }
             try expect(card.id == originalID && card.payloadEncrypted == ciphertext, "same card and preserved ciphertext")
+        } else if arguments[1].hasSuffix("Share") {
+            try shareChecks(arguments[1], folder: folder, context: context, key: key)
         } else if arguments[1] == "migrate" || arguments[1] == "verifyMigration" {
             try migrationChecks(source: context, folder: folder, sourceKey: key,
                                 verifyOnly: arguments[1] == "verifyMigration")
@@ -115,6 +136,45 @@ struct CardOfflineChecks {
                    "original card was not migrated in place or overwritten")
         let sourceCount = try source.fetch(FetchDescriptor<CardModel>()).count
         try expect(sourceCount == 1, "source record preserved")
+    }
+
+    @MainActor
+    static func shareChecks(_ phase: String, folder: URL, context: ModelContext, key: SymmetricKey) throws {
+        let inbox = SharedCardInbox(directory: folder.appendingPathComponent("Inbox"))
+        let keys = FixtureKeychain()
+        if phase == "stageShare" {
+            _ = try inbox.stage(attachment: folder.appendingPathComponent("private-original-name.png"))
+        }
+        let drafts = try inbox.items()
+        try expect(drafts.count == 1, "one staged image survives deferral and interrupted cleanup")
+        let draft = drafts[0]
+        func commit() throws -> CardModel {
+            try SharedCardImport.commit(draft, in: context, keys: keys, userID: "fixture", name: " Fixture ",
+                                        code: "000SHARE42", format: .qr, memberID: "0001", networkIDs: [])
+        }
+        switch phase {
+        case "stageShare":
+            try expect((try? commit()) == nil && keys.creations == 0, "existing store cannot mint a replacement key")
+            keys.locked = true
+            try expect((try? commit()) == nil && keys.creations == 0, "locked store fails closed")
+            try expect(context.fetch(FetchDescriptor<CardModel>()).count == 1, "failed import leaves store alone")
+            try expect(inbox.items() == drafts, "keep image for retry")
+        case "commitShare":
+            keys.available = key
+            let saved = try commit()
+            try expect(saved.name == "Fixture" && !saved.isGeofenceEnabled, "reviewed name and no implicit reminder")
+            try expect(saved.originalImageURL == nil, "no permanent share image")
+            // Deliberately exit before removing the staged file.
+        default:
+            keys.locked = true
+            let existing = try commit()
+            try expect(existing.decryptPayload(masterKey: key) == "000SHARE42", "exact shared payload after relaunch")
+            try expect(existing.metadata["memberId"] == "0001", "exact shared member ID")
+            try expect(context.fetch(FetchDescriptor<CardModel>()).count == 2, "retry does not duplicate the card")
+            try inbox.remove(draft)
+            try inbox.remove(draft)
+            try expect(inbox.items().isEmpty, "cleanup idempotent")
+        }
     }
 
     static func branchChecks() throws {

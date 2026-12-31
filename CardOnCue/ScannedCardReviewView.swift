@@ -633,17 +633,7 @@ struct ScannedCardReviewView: View {
 
         Task {
             do {
-                // Get or create master key
-                var masterKey = try keychainService.getMasterKey()
-                if masterKey == nil {
-                    masterKey = try keychainService.generateAndStoreMasterKey()
-                }
-
-                guard let key = masterKey else {
-                    throw NSError(domain: "CardOnCue", code: -1, userInfo: [
-                        NSLocalizedDescriptionKey: "Failed to get encryption key"
-                    ])
-                }
+                let key = try keychainService.keyForSavingCard(in: modelContext)
 
                 // Parse tags
                 let tagArray = tags
@@ -728,13 +718,8 @@ struct ScannedCardReviewView: View {
                 let keepEnhancement = useProcessedImage
                 let originalToSave = capturedImage ?? processed?.original
                 if let original = originalToSave {
-                    if let originalURL = try? await imageStorage.saveImage(
-                        original,
-                        cardId: card.id,
-                        isProcessed: false
-                    ) {
-                        card.originalImageURL = originalURL.lastPathComponent
-                    }
+                    let originalURL = try await imageStorage.saveImage(original, cardId: card.id, isProcessed: false)
+                    card.originalImageURL = originalURL.lastPathComponent
                 }
 
                 // Save processed image if available

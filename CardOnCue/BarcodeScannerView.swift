@@ -680,17 +680,7 @@ struct BarcodeScannerView: View {
         do {
             let keychainService = KeychainService()
 
-            // Get or create master key
-            var masterKey = try keychainService.getMasterKey()
-            if masterKey == nil {
-                masterKey = try keychainService.generateAndStoreMasterKey()
-            }
-
-            guard let key = masterKey else {
-                throw NSError(domain: "CardOnCue", code: -1, userInfo: [
-                    NSLocalizedDescriptionKey: "Failed to get encryption key"
-                ])
-            }
+            let key = try keychainService.keyForSavingCard(in: modelContext)
 
             // Get location data (from batch context or parsed data)
             let locationName: String?
@@ -741,9 +731,8 @@ struct BarcodeScannerView: View {
 
             // Save images
             let imageStorage = CardImageStorageService.shared
-            if let originalURL = try? await imageStorage.saveImage(capturedImage, cardId: card.id, isProcessed: false) {
-                card.originalImageURL = originalURL.lastPathComponent
-            }
+            let originalURL = try await imageStorage.saveImage(capturedImage, cardId: card.id, isProcessed: false)
+            card.originalImageURL = originalURL.lastPathComponent
 
             // Save card to SwiftData
             try await MainActor.run {

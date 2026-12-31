@@ -26,7 +26,7 @@ struct CardOnCueApp: App {
 
     init() {
         store = Result {
-            if OnboardingService.motionQA {
+            if KeychainService.usesTemporaryLibrary {
                 let schema = Schema([CardModel.self, CardLocation.self, SavedLocation.self])
                 let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true,
                                                        cloudKitDatabase: .none)
@@ -35,7 +35,7 @@ struct CardOnCueApp: App {
             return try CardCloudSync.localContainer()
         }
         // Register the location delegate when iOS launches the app for a region event.
-        if case .success(let container) = store, !CardCloudSync.isPreviewEnabled, !OnboardingService.motionQA {
+        if case .success(let container) = store, !CardCloudSync.isPreviewEnabled, !KeychainService.usesTemporaryLibrary {
             GeofenceManager.shared.configure(modelContext: container.mainContext)
         }
     }
@@ -46,11 +46,11 @@ struct CardOnCueApp: App {
                 MainView(cloudActivity: cloudSync.activity,
                          syncAvailable: CardCloudSync.isPreviewEnabled, syncEnabled: $syncEnabled)
                     .task {
-                        guard !OnboardingService.motionQA else { return }
+                        guard !KeychainService.usesTemporaryLibrary else { return }
                         await CardCueBrandCatalog.shared.refreshIfDue()
                     }
                     .onChange(of: scenePhase) { _, phase in
-                        guard phase == .active, !OnboardingService.motionQA else { return }
+                        guard phase == .active, !KeychainService.usesTemporaryLibrary else { return }
                         Task { await CardCueBrandCatalog.shared.refreshIfDue() }
                     }
                 .modelContainer(modelContainer)
@@ -64,6 +64,13 @@ struct CardOnCueApp: App {
                     // API_BASE_URL Info.plist key (per build config); otherwise
                     // it uses the production default.
                     guard !CardCloudSync.isPreviewEnabled && !OnboardingService.motionQA else { return }
+                    #if DEBUG
+                    if KeychainService.usesTemporaryLibrary {
+                        DemoDataSeeder.seed(into: modelContainer.mainContext)
+                        onboardingService.completeOnboarding()
+                        return
+                    }
+                    #endif
                     let keychainService = KeychainService()
                     let configuredBaseURL = (Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String)
                         .flatMap { $0.isEmpty ? nil : $0 } ?? APIClient.defaultBaseURL
@@ -72,20 +79,6 @@ struct CardOnCueApp: App {
                         keychainService: keychainService
                     )
                     apiClient = client
-
-                    #if DEBUG
-                    // Populate a realistic card set for App Store screenshots.
-                    // Opt-in only — see DemoDataSeeder.isRequested.
-                    if DemoDataSeeder.isRequested {
-                        DemoDataSeeder.seed(into: modelContainer.mainContext)
-                        // Land directly on the populated card list: suppress onboarding and
-                        // the post-onboarding location/notification permission sheets so the
-                        // screenshot shows content, not a system-style prompt.
-                        UserDefaults.standard.set(true, forKey: "hasSeenLocationPrompt")
-                        UserDefaults.standard.set(true, forKey: "hasSeenNotificationPrompt")
-                        onboardingService.completeOnboarding()
-                    }
-                    #endif
                 }
                 .environmentObject(GeofenceManager.shared)
             } else {
@@ -103,27 +96,12 @@ struct CardOnCueApp: App {
 /// Seeds a realistic set of cards so App Store screenshots show a populated app.
 ///
 /// DEBUG-only and opt-in — it never runs in a Release build and never runs unless the
-/// `--seed-demo-data` launch argument is passed:
+/// demo launch argument, environment flag or development preference is enabled.
 ///
 ///     xcrun simctl launch <udid> com.nathanfennel.CardOnCue --seed-demo-data
 ///
-/// Seeding is idempotent: existing cards are cleared first, so repeat launches produce
-/// the same screenshots.
+/// This runs only against a fresh, in-memory store.
 enum DemoDataSeeder {
-
-    /// Accepts any of three triggers, because `simctl launch` forwards neither
-    /// `--`-prefixed arguments nor `SIMCTL_CHILD_` environment variables reliably
-    /// across Xcode versions. The defaults key is the one that always works:
-    ///
-    ///     xcrun simctl spawn <udid> defaults write com.nathanfennel.CardOnCue \
-    ///         CardOnCueSeedDemoData -bool YES
-    static var isRequested: Bool {
-        let info = ProcessInfo.processInfo
-        return info.arguments.contains("--seed-demo-data")
-            || info.environment["CARDONCUE_SEED_DEMO"] == "1"
-            || UserDefaults.standard.bool(forKey: "CardOnCueSeedDemoData")
-    }
-
     /// Records the outcome where the host can read it:
     /// `<app data container>/Documents/demo-seed-result.txt`
     private static func writeMarker(_ text: String) {
@@ -183,11 +161,9 @@ enum DemoDataSeeder {
     @MainActor
     static func seed(into context: ModelContext) {
         do {
-            // Clear first so repeated launches are idempotent.
-            try context.delete(model: CardModel.self)
-
-            let keychain = KeychainService()
-            let masterKey = try keychain.getMasterKey() ?? keychain.generateAndStoreMasterKey()
+            guard KeychainService.usesTemporaryLibrary,
+                  try context.fetch(FetchDescriptor<CardModel>()).isEmpty else { return }
+            let masterKey = try KeychainService().keyForSavingCard(in: context)
 
             for spec in specs {
                 let card = try CardModel.createWithEncryptedPayload(

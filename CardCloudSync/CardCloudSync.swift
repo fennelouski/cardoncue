@@ -10,7 +10,7 @@ final class CardCloudSync: ObservableObject {
     // production schema checks pass. Preview never opens the user's real library.
     nonisolated static var isPreviewEnabled: Bool {
         #if DEBUG
-        ProcessInfo.processInfo.arguments.contains("--cardoncue-icloud-preview")
+        !KeychainService.usesTemporaryLibrary && ProcessInfo.processInfo.arguments.contains("--cardoncue-icloud-preview")
         #else
         false
         #endif

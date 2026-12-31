@@ -29,7 +29,7 @@ class OnboardingService: ObservableObject {
     func completeOnboarding() {
         guard !hasCompletedOnboarding else { return }
         hasCompletedOnboarding = true
-        guard !Self.motionQA else { return }
+        guard !KeychainService.usesTemporaryLibrary else { return }
         UserDefaults.standard.set(true, forKey: onboardingCompletedKey)
         UserDefaults.standard.synchronize()
     }

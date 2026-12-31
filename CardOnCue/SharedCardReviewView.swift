@@ -82,7 +82,7 @@ struct SharedCardReviewView: View {
     @MainActor
     private func prefill() async {
         defer { busy = false }
-        if let saved = try? alreadySaved() {
+        if let saved = try? SharedCardImport.saved(draft, in: context) {
             // Recover an interrupted post-save cleanup without creating another card.
             try? SharedCardInbox.system().remove(draft)
             savedCard = saved
@@ -101,44 +101,13 @@ struct SharedCardReviewView: View {
     }
 
     @MainActor
-    private func alreadySaved() throws -> CardModel? {
-        let tag = draft.id.uuidString
-        // Keep the schema unchanged and the retry token local with the card.
-        return try context.fetch(FetchDescriptor<CardModel>()).first { $0.metadata["sharedImportID"] == tag }
-    }
-
-    @MainActor
     private func save() {
         do {
-            if let existing = try alreadySaved() {
-                try? SharedCardInbox.system().remove(draft)
-                savedCard = existing
-                return
-            }
-            let keychain = KeychainService()
-            let key: SymmetricKey
-            if let existing = try keychain.getMasterKey() {
-                key = existing
-            } else {
-                // An unavailable key must not replace the key expected by existing cards.
-                let current = try context.fetch(FetchDescriptor<CardModel>())
-                guard !current.contains(where: { !$0.payloadEncrypted.isEmpty }) else {
-                    throw KeychainService.KeychainError.unexpectedData
-                }
-                key = try keychain.generateAndStoreMasterKey()
-            }
-            var metadata = ["sharedImportID": draft.id.uuidString, "geofenceEnabled": "false"]
-            if !memberID.isEmpty { metadata["memberId"] = memberID }
             let confirmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
             let networkIDs = AlbertHeijnDirectory.matches(confirmedName) ? [AlbertHeijnDirectory.networkID] : []
-            let card = try CardModel.createWithEncryptedPayload(
-                userId: AppUser.id, name: confirmedName,
-                barcodeType: type, payload: code, masterKey: key,
-                networkIds: networkIDs, metadata: metadata
-            )
-            context.insert(card)
-            do { try context.save() }
-            catch { context.rollback(); throw error }
+            let card = try SharedCardImport.commit(draft, in: context, keys: KeychainService(),
+                                                   userID: AppUser.id, name: confirmedName, code: code,
+                                                   format: type, memberID: memberID, networkIDs: networkIDs)
             // The staged source is not a permanent attachment and is never uploaded.
             try? SharedCardInbox.system().remove(draft)
             reminders.syncCardsToWatch()

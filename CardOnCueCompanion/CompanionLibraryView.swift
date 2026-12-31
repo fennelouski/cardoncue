@@ -232,13 +232,7 @@ private struct CompanionCardEditor: View {
                     Button("Save") {
                         do {
                             let updated = try draft.save(in: context, editing: card) {
-                                if let existing = try keychain.getMasterKey() { return existing }
-                                // An existing encrypted store with a missing key is not reset.
-                                let encryptedCards = try context.fetch(FetchDescriptor<CardModel>())
-                                guard !encryptedCards.contains(where: { !$0.payloadEncrypted.isEmpty }) else {
-                                    throw KeychainService.KeychainError.unexpectedData
-                                }
-                                return try keychain.generateAndStoreMasterKey()
+                                try keychain.keyForSavingCard(in: context)
                             }
                             saved(updated)
                             dismiss()

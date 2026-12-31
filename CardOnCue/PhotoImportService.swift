@@ -77,16 +77,7 @@ enum PhotoImportService {
     ) async throws {
         let keychainService = KeychainService()
 
-        var masterKey = try keychainService.getMasterKey()
-        if masterKey == nil {
-            masterKey = try keychainService.generateAndStoreMasterKey()
-        }
-
-        guard let key = masterKey else {
-            throw NSError(domain: "CardOnCue", code: -1, userInfo: [
-                NSLocalizedDescriptionKey: "Failed to get encryption key"
-            ])
-        }
+        let key = try keychainService.keyForSavingCard(in: modelContext)
 
         let card = try CardModel.createWithEncryptedPayload(
             userId: AppUser.id,
@@ -113,9 +104,8 @@ enum PhotoImportService {
         card.barcodeBoundingBox = barcode.boundingBox
 
         let imageStorage = CardImageStorageService.shared
-        if let originalURL = try? await imageStorage.saveImage(capturedImage, cardId: card.id, isProcessed: false) {
-            card.originalImageURL = originalURL.lastPathComponent
-        }
+        let originalURL = try await imageStorage.saveImage(capturedImage, cardId: card.id, isProcessed: false)
+        card.originalImageURL = originalURL.lastPathComponent
 
         modelContext.insert(card)
         guard PersistenceHelper.save(modelContext, label: "PhotoImportService.saveCard") else {

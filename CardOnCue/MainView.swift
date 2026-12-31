@@ -115,7 +115,7 @@ struct MainView: View {
     }
 
     private func refreshInbox() {
-        guard !CardCloudSync.isPreviewEnabled && !OnboardingService.motionQA else { return }
+        guard !CardCloudSync.isPreviewEnabled && !KeychainService.usesTemporaryLibrary else { return }
         pending = (try? SharedCardInbox.system().items()) ?? []
     }
 }

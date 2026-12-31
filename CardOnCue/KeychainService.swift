@@ -4,6 +4,21 @@ import CryptoKit
 
 /// Keychain service for secure storage of encryption keys and tokens
 class KeychainService {
+    // Synthetic screenshots and motion QA must never share the real library,
+    // key, Watch snapshot or Photos inbox. A new process gets a new fixture key.
+    nonisolated static let usesTemporaryLibrary: Bool = {
+        #if DEBUG && os(iOS)
+        let info = ProcessInfo.processInfo
+        return info.arguments.contains("--qa-cardoncue-motion")
+            || info.arguments.contains("--seed-demo-data")
+            || info.environment["CARDONCUE_SEED_DEMO"] == "1"
+            || UserDefaults.standard.bool(forKey: "CardOnCueSeedDemoData")
+        #else
+        return false
+        #endif
+    }()
+    private static let fixtureKey = SymmetricKey(size: .bits256)
+
     private let serviceName =
         ProcessInfo.processInfo.arguments.contains("--cardoncue-icloud-preview") && KeychainService.isDebug
         ? "app.cardoncue.CardOnCue.iCloudPreview" : "app.cardoncue.CardOnCue"
@@ -55,6 +70,7 @@ class KeychainService {
 
     /// Get or generate master encryption key
     func getMasterKey() throws -> SymmetricKey? {
+        if Self.usesTemporaryLibrary { return Self.fixtureKey }
         guard let keyData = try getData(for: .masterKey) else { return nil }
         guard keyData.count == 32 else { throw KeychainError.unexpectedData }
         return SymmetricKey(data: keyData)
