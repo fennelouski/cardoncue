@@ -835,8 +835,10 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
     private var barcodeFirstDetectedAt: Date?
     private var detectedBarcodePayload: String?
 
-    // Auto-select timeout (if user doesn't press button within 3 seconds)
-    private var autoSelectTimer: Timer?
+    private var autoSelection: Task<Void, Never>?
+    private var scanStartedAt = Date.distantFuture
+    private var captureRotation: AVCaptureDevice.RotationCoordinator?
+    private var captureObservation: NSKeyValueObservation?
 
     // Dynamic frame throttling for performance
     // These are accessed from nonisolated delegate methods, so marked as nonisolated(unsafe)
@@ -846,8 +848,8 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
     nonisolated(unsafe) private var averageProcessingTime: TimeInterval = 0.0
     private let maxProcessingTime: TimeInterval = 0.1  // 100ms budget per frame
     
-    // Flag to check if scanning is complete (accessed from nonisolated context)
-    nonisolated(unsafe) private var isScanComplete = false
+    // Read and updated on the main queue, including after asynchronous recognition.
+    private var isScanComplete = false
 
     override init() {
         super.init()
@@ -997,7 +999,7 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
             metadataOutput.setMetadataObjectsDelegate(self, queue: DispatchQueue.main)
 
             // Set supported barcode types
-            metadataOutput.metadataObjectTypes = [
+            let requested: [AVMetadataObject.ObjectType] = [
                 .qr,
                 .code128,
                 .pdf417,
@@ -1007,6 +1009,7 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
                 .code39,
                 .itf14
             ]
+            metadataOutput.metadataObjectTypes = requested.filter { metadataOutput.availableMetadataObjectTypes.contains($0) }
 
             // Add video data output for frame capture
             let videoDataOutput = AVCaptureVideoDataOutput()
@@ -1022,6 +1025,17 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
             }
 
             self.session.commitConfiguration()
+            if let connection = videoDataOutput.connection(with: .video) {
+                let rotation = AVCaptureDevice.RotationCoordinator(device: videoDevice, previewLayer: nil)
+                self.captureRotation = rotation
+                self.captureObservation = rotation.observe(\.videoRotationAngleForHorizonLevelCapture,
+                                                           options: [.initial, .new]) { [weak self] coordinator, _ in
+                    let angle = coordinator.videoRotationAngleForHorizonLevelCapture
+                    self?.sessionQueue.async {
+                        if connection.isVideoRotationAngleSupported(angle) { connection.videoRotationAngle = angle }
+                    }
+                }
+            }
         }
     }
 
@@ -1040,9 +1054,10 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
             self.barcodeFirstDetectedAt = nil
             self.detectedBarcodePayload = nil
             self.frameBuffer.removeAll()
-            self.autoSelectTimer?.invalidate()
-            self.autoSelectTimer = nil
+            self.autoSelection?.cancel()
+            self.autoSelection = nil
             self.barcodeConfidence = 0.0
+            self.scanStartedAt = Date()
             self.isScanning = true
         }
         
@@ -1065,8 +1080,8 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
             self.isScanning = false
-            // Reset completion flag so scanner can be restarted
-            self.isScanComplete = false
+            self.autoSelection?.cancel()
+            self.scanStartedAt = .distantFuture
         }
     }
 
@@ -1080,8 +1095,8 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
         barcodeFirstDetectedAt = nil
         detectedBarcodePayload = nil
         frameBuffer.removeAll()
-        autoSelectTimer?.invalidate()
-        autoSelectTimer = nil
+        autoSelection?.cancel()
+        autoSelection = nil
         isScanComplete = false
         barcodeConfidence = 0.0
         startScanning()
@@ -1089,36 +1104,21 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
 
     // Called when user confirms they want to use the detected barcode
     func confirmBarcodeSelection() {
-        guard let payload = detectedBarcodePayload else { return }
-
-        // Find all frames with matching barcode payload
-        let matchingFrames = frameBuffer.filter { frame in
-            frame.barcodeData?.payload == payload
+        guard isScanning, !isScanComplete, let payload = detectedBarcodePayload,
+              let format = detectedType, let detectedAt = barcodeFirstDetectedAt else { return }
+        let selection = CameraFrameSelection(payload: payload, format: format, detectedAt: detectedAt)
+        let index = selection.bestIndex(in: frameBuffer, now: Date()) { frame in
+            guard let barcode = frame.barcodeData else { return nil }
+            return (barcode.payload, barcode.barcodeType, frame.timestamp, frame.qualityScore)
         }
-
-        // If we have matching frames, select the one with highest quality
-        if let bestFrame = matchingFrames.max(by: { $0.qualityScore < $1.qualityScore }) {
-            bestCapturedImage = bestFrame.image
-            bestBarcodeBoundingBox = bestFrame.barcodeData?.boundingBox
-            scannedCode = payload
-            detectedType = bestFrame.barcodeData?.barcodeType
-            scanSuccess = true
-            isScanComplete = true
-            stopScanning()
-        } else {
-            // Fallback: use the most recent frame even without barcode data
-            // This handles cases where Vision framework hasn't detected the barcode yet
-            // but AVFoundation metadata output has
-            if let recentFrame = frameBuffer.last {
-                bestCapturedImage = recentFrame.image
-                bestBarcodeBoundingBox = recentFrame.barcodeData?.boundingBox
-                scannedCode = payload
-                detectedType = detectedType  // Use the type from metadata detection
-                scanSuccess = true
-                isScanComplete = true
-                stopScanning()
-            }
-        }
+        let frame = index.map { frameBuffer[$0] }
+        bestCapturedImage = frame?.image
+        bestBarcodeBoundingBox = frame?.barcodeData?.boundingBox
+        // A metadata-only read still opens review, never rapid auto-save.
+        isScanComplete = true
+        scanSuccess = true
+        scannedCode = payload
+        stopScanning()
     }
 
     // Manage frame buffer - keep only recent frames
@@ -1136,7 +1136,7 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
     }
 
     deinit {
-        autoSelectTimer?.invalidate()
+        autoSelection?.cancel()
         NotificationCenter.default.removeObserver(self)
     }
 
@@ -1178,25 +1178,17 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
         return frameBuffer.last?.image
     }
 
-    /// Get the correct image orientation based on device orientation (nonisolated)
-    nonisolated private func getImageOrientationNonisolated() -> UIImage.Orientation {
-        // Default to right orientation (portrait) since we can't access UIDevice from nonisolated context
-        // This is safe as the app is portrait-only
-        return .right
-    }
 }
 
 // MARK: - Video Data Delegate
 
 extension BarcodeScannerViewModel: AVCaptureVideoDataOutputSampleBufferDelegate {
     nonisolated func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-        // Don't process if we've already confirmed a selection
-        guard !isScanComplete else { return }
-        
         // Adaptive frame throttling: only process every Nth frame
         frameCounter += 1
         guard frameCounter % (frameSkipCount + 1) == 0 else { return }
         
+        let timestamp = Date()
         // Convert sample buffer to UIImage
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else {
             return
@@ -1212,10 +1204,9 @@ extension BarcodeScannerViewModel: AVCaptureVideoDataOutputSampleBufferDelegate 
             return
         }
 
-        // Get correct orientation based on device orientation (nonisolated access)
-        let orientation = self.getImageOrientationNonisolated()
-        let image = UIImage(cgImage: cgImage, scale: 1.0, orientation: orientation)
-        let timestamp = Date()
+        // AVFoundation rotates the video output, so Vision and the persisted
+        // image use the same pixel coordinates on a rotated iPad.
+        let image = UIImage(cgImage: cgImage)
         let processingStartTime = Date()
         
         // Evaluate barcode quality in this frame asynchronously
@@ -1238,7 +1229,7 @@ extension BarcodeScannerViewModel: AVCaptureVideoDataOutputSampleBufferDelegate 
             // Add to buffer and adjust throttling on main actor
             await MainActor.run {
                 // Double-check we haven't completed scanning
-                guard !self.isScanComplete else { return }
+                guard self.isScanning, !self.isScanComplete, timestamp >= self.scanStartedAt else { return }
                 self.addToFrameBuffer(frame)
                 self.adjustThrottlingBasedOnPerformance(processingTime)
                 
@@ -1267,9 +1258,6 @@ extension BarcodeScannerViewModel: AVCaptureMetadataOutputObjectsDelegate {
         didOutput metadataObjects: [AVMetadataObject],
         from connection: AVCaptureConnection
     ) {
-        // Ignore if already completed
-        guard !isScanComplete else { return }
-
         // Get first barcode
         guard let metadataObject = metadataObjects.first as? AVMetadataMachineReadableCodeObject,
               let code = metadataObject.stringValue else {
@@ -1279,30 +1267,23 @@ extension BarcodeScannerViewModel: AVCaptureMetadataOutputObjectsDelegate {
         // Map AVMetadataObject type to BarcodeType
         let barcodeType = mapToBarcodeType(metadataObject.type)
 
-        // Update state to show Continue button (but keep scanning!)
-        // Access MainActor-isolated properties from MainActor
-        Task { @MainActor in
-            // Haptic feedback
-            let generator = UINotificationFeedbackGenerator()
-            generator.notificationOccurred(.success)
-            
-            // Double-check we haven't completed scanning
-            guard !self.barcodeDetected && self.scannedCode == nil else { return }
-            
+        let detectedAt = Date()
+        Task { @MainActor [weak self] in
+            guard let self, self.isScanning, !self.isScanComplete,
+                  detectedAt >= self.scanStartedAt, !self.barcodeDetected, self.scannedCode == nil else { return }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
             self.barcodeDetected = true
             self.detectedBarcodePayload = code
             self.detectedType = barcodeType
-            self.barcodeFirstDetectedAt = Date()
+            self.barcodeFirstDetectedAt = detectedAt
 
-            // Start auto-select timer
-            // Use instant confirmation (0.1s) for rapid/batch mode to minimize delays
-            // Use 1.5s for standard mode to give user time to see the Continue button
-            let timerInterval: TimeInterval = 0.1  // Instant for all modes now
-            self.autoSelectTimer = Timer.scheduledTimer(withTimeInterval: timerInterval, repeats: false) { [weak self] _ in
-                guard let self = self else { return }
-                Task { @MainActor in
-                    self.confirmBarcodeSelection()
-                }
+            // Give Vision time to supply a matching frame. Repeated metadata
+            // callbacks and a manual Continue tap cannot commit twice.
+            self.autoSelection?.cancel()
+            self.autoSelection = Task { @MainActor [weak self] in
+                do { try await Task.sleep(for: .milliseconds(350)) } catch { return }
+                guard !Task.isCancelled else { return }
+                self?.confirmBarcodeSelection()
             }
         }
     }
@@ -1336,34 +1317,48 @@ extension BarcodeScannerViewModel: AVCaptureMetadataOutputObjectsDelegate {
 struct CameraPreviewView: UIViewRepresentable {
     let session: AVCaptureSession
 
-    func makeUIView(context: Context) -> UIView {
-        let view = UIView(frame: .zero)
-        view.backgroundColor = .black
+    final class Surface: UIView {
+        override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
+        var preview: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+        private var rotation: AVCaptureDevice.RotationCoordinator?
+        private var observation: NSKeyValueObservation?
 
-        let previewLayer = AVCaptureVideoPreviewLayer(session: session)
-        previewLayer.videoGravity = .resizeAspectFill
+        func attach(_ session: AVCaptureSession) {
+            preview.videoGravity = .resizeAspectFill
+            preview.session = session
+            NotificationCenter.default.addObserver(self, selector: #selector(updateRotation),
+                                                   name: AVCaptureSession.didStartRunningNotification, object: session)
+            updateRotation()
+        }
 
-        view.layer.addSublayer(previewLayer)
-        context.coordinator.previewLayer = previewLayer
-
-        return view
-    }
-
-    func updateUIView(_ uiView: UIView, context: Context) {
-        if let previewLayer = context.coordinator.previewLayer {
-            DispatchQueue.main.async {
-                previewLayer.frame = uiView.bounds
+        @objc private func updateRotation() {
+            guard Thread.isMainThread else {
+                DispatchQueue.main.async { [weak self] in self?.updateRotation() }
+                return
+            }
+            guard let input = preview.session?.inputs.compactMap({ $0 as? AVCaptureDeviceInput }).first else { return }
+            let coordinator = AVCaptureDevice.RotationCoordinator(device: input.device, previewLayer: preview)
+            rotation = coordinator
+            observation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview,
+                                               options: [.initial, .new]) { [weak self] coordinator, _ in
+                let angle = coordinator.videoRotationAngleForHorizonLevelPreview
+                DispatchQueue.main.async {
+                    guard let connection = self?.preview.connection,
+                          connection.isVideoRotationAngleSupported(angle) else { return }
+                    connection.videoRotationAngle = angle
+                }
             }
         }
     }
 
-    func makeCoordinator() -> Coordinator {
-        Coordinator()
+    func makeUIView(context: Context) -> Surface {
+        let view = Surface(frame: .zero)
+        view.backgroundColor = .black
+        view.attach(session)
+        return view
     }
 
-    class Coordinator {
-        var previewLayer: AVCaptureVideoPreviewLayer?
-    }
+    func updateUIView(_ view: Surface, context: Context) {}
 }
 #endif // !os(visionOS)
 

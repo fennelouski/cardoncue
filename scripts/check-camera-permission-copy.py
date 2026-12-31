@@ -19,7 +19,12 @@ ids = re.findall(r"([0-9A-F]{24}) /\* ([^*]+) \*/", group)
 assert len(ids) == len(locales) and {n for i, n in ids} == set(locales)
 assert len({i for i, n in ids}) == len(locales)
 assert {x.parent.name[:-6] for x in app.glob("*.lproj/InfoPlist.strings")} == set(locales)
-base = plistlib.loads((app / "Info.plist").read_bytes())["NSCameraUsageDescription"]
+info = plistlib.loads((app / "Info.plist").read_bytes())
+assert set(info["UISupportedInterfaceOrientations~ipad"]) == {
+    "UIInterfaceOrientation" + orientation
+    for orientation in ("Portrait", "PortraitUpsideDown", "LandscapeLeft", "LandscapeRight")
+}
+base = info["NSCameraUsageDescription"]
 assert base == "Use your camera to scan card barcodes. A photo may be saved with the card."
 for locale in locales:
     path = app / (locale + ".lproj") / "InfoPlist.strings"
