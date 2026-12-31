@@ -16,11 +16,23 @@ Version 1.0 is not ready for review until iPhone, iPad, Mac and Vision Pro on th
 2. Create on iPhone offline, reconnect, then open the exact barcode on all companions. Add and edit from Mac and Vision Pro; verify the iPhone and iPad reflect both without manual sync. Verify code edits, icons, manual/imported cards and archive/restore.
 3. Verify two offline edits, key arriving after data, fresh install, interruption and duplicate avoidance, locked device, iCloud disabled, and switching accounts. Never change or inspect real account data for test evidence.
 4. Verify signed Photos Share import and show the release's real device screenshots. Review the public privacy policy and App Store answers against actual network destinations.
-5. Source-side readiness now includes a separately opt-in, Debug-only cloud preview and three host-side checks. These are **not production sync or a migration release gate pass**:
-   - `scripts/check-card-cloud-preview.sh`: 14 synthetic merge/tombstone decisions and 32 actual snapshot checks (host model storage adapter only). The snapshot rejects invalid schema/identity/format, duplicate or invalid branch pins, malformed icons and any received file-backed icon path before local mutation. A local file-backed icon, attachment paths and device-local geofence state remain local.
-   - `scripts/check-offline-card-storage.sh`: five separate processes write/edit/read the actual temporary SwiftData store, then copy a synthetic encrypted card to a second independent local store using a different test key, retry by stable identity, reopen both stores, and verify exact code, metadata, source ciphertext/identity and receiver-only fields. No real device store, account, Keychain or network is accessed.
-   - Compile/run `scripts/CardSyncEnvelopeChecks.swift` in a temporary directory for the nine synthetic legacy-envelope checks: original key retained, wrong/missing keys, wrong identity, tampering and unsupported versions rejected. This is a prototype, not an installed sync-key or migration service.
 
-   The production app remains deliberately blocked from enabling or advertising cross-device sync until the actual signed-device, account isolation, attachment and key recovery, existing-library migration, and schema provisioning requirements above pass independently.
+## Repeatable local evidence
+
+Run these checks from the repository root with installed Apple SDKs. They use synthetic cards. The [isolated preview](CARD-CLOUD-PREVIEW.md) remains separate from production acceptance.
+
+| Command | Coverage |
+| --- | --- |
+| `bash scripts/check-card-replicas.sh` | Six launch modes and 47 assertions on temporary SwiftData stores. Includes upgrading a closed copy of the three-model schema, independent writers, delayed keys, interrupted writes, account change, attachment protection, explicit deletions, store loss and stale records. The network and synchronizable keys use test doubles. |
+| `bash scripts/check-card-cloud-preview.sh` | 14 merge cases, three journal processes and 45 snapshot checks with a host storage adapter. Includes scalar icons, invalid paths, private pins and device consent. |
+| `bash scripts/check-offline-card-storage.sh` | Eight processes exercise saved cards, copy and retry with independent keys, Watch snapshots, and interruption between Share save and cleanup. |
+| `bash scripts/check-camera-frames.sh` | Frame selection and mapping between AVFoundation and Vision on synthetic inputs. |
+| `python3 scripts/check-camera-permission-copy.py` | Localized camera prompt presence, Xcode references and iPad orientation declarations. |
+| `bash scripts/check-card-privacy.sh` and `bash scripts/check-card-api-url.sh` | Private pin call sites, intercepted directory and feedback requests, URL construction and validation. |
+| `python3 scripts/check-card-sdks.py --watch-modules <watch-products-directory>` | Serial SDK typechecking of five targets and additional Debug checks for all three cloud targets. Requires an existing watchOS QRCodeGenerator module. No archive, link, packaging or signing. |
+
+Compile `scripts/CardSyncEnvelopeChecks.swift` with `xcrun swiftc -parse-as-library` to a temporary executable and run it for nine historical prototype assertions. The V2 checks above exercise the current implementation.
+
+Keep Release local until signed continuity, account isolation, attachment support, key recovery, migration of existing libraries and schema provisioning pass. Verify the exact signed candidate separately.
 
 References: [SwiftData and CloudKit](https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices), [synchronizable Keychain items](https://developer.apple.com/documentation/security/ksecattrsynchronizable).

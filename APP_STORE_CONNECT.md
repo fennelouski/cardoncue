@@ -34,7 +34,7 @@ CardOnCue record with iOS, macOS, and visionOS versions.
 | **Minimum iOS** | 17.0 |
 | **Minimum watchOS** | 10.0 |
 | **Devices** | iPhone + iPad (`TARGETED_DEVICE_FAMILY = 1,2`) + Apple Watch |
-| **Content rights** | Does not contain, show, or access third-party content |
+| **Content rights** | Verify rights for catalog artwork, merchant information and map data before answering |
 
 > **Category note:** the app stores loyalty/membership cards and gift-card balances. *Utilities* is the safest primary. Avoid *Finance* as primary — it invites extra financial-services scrutiny during review.
 
@@ -54,8 +54,7 @@ The app ships **85 localizations** (`CardOnCue/*.lproj`). You do **not** need Ap
 
 ### Promotional text (170 max, editable without a new build)
 ```
-Never fumble for a membership card again. CardOnCue surfaces the right barcode
-the moment you walk into the store — private, offline, and instant.
+Save your membership cards, show a barcode offline, and choose the places where you’d like a reminder.
 ```
 
 ### Description
@@ -65,13 +64,10 @@ warehouse club memberships, library cards, gym passes, loyalty programs and
 one-time passes.
 
 WALKS YOU THROUGH CHECKOUT
-Arrive at a store and CardOnCue notifies you with the right card already open and
-ready to scan. No searching, no screenshots, no holding up the line.
+Choose a place for a reminder. When you arrive, tap the alert to open your saved card.
 
 BUILT FOR REAL SCANNERS
-CardOnCue doesn't just store a photo of your card. It reads the barcode and
-regenerates a crisp, high-contrast code on screen, so checkout scanners actually
-read it — even from a cracked screen or a faded original.
+Show a high-contrast barcode at checkout, even when you’re offline.
 
 ADD CARDS IN SECONDS
 Scan a barcode with the camera, import an existing photo from your library, or
@@ -82,8 +78,7 @@ PRIVATE BY DESIGN
 Your iPhone encrypts saved barcode values and checks for nearby reminders on the device. You choose which places to save and whether to receive alerts.
 
 ON YOUR WRIST
-Your cards sync to Apple Watch, so you can raise your wrist and scan without
-taking your phone out at all.
+Use your paired Apple Watch to show supported barcodes from your iPhone.
 
 ALSO INCLUDED
 • Organize cards with categories, icons and custom artwork
@@ -91,14 +86,14 @@ ALSO INCLUDED
 • Gift-card balance tracking with receipt photos
 • Archive cards you no longer use
 • Full dark mode support
-• Works completely offline
+• Open saved cards offline
 ```
 
 ### Keywords (100 char max, comma-separated, no spaces)
 ```
 loyalty,membership,barcode,card,wallet,scanner,gym,library,costco,rewards,gift,QR,pass,store
 ```
-(93 characters.)
+(92 characters.)
 
 ### URLs
 | Field | URL |
@@ -142,9 +137,7 @@ Use [Apple’s capability definitions](https://developer.apple.com/help/app-stor
 
 ## 6. Export compliance
 
-`Info.plist` already sets `ITSAppUsesNonExemptEncryption = false`, so App Store Connect will **not** prompt on each upload.
-
-This is correct: the app uses AES-GCM and Keychain via Apple's own CryptoKit/Security frameworks purely to protect local user data, which falls under the standard exemption. No CCATS/ERN filing is required.
+`CardOnCue/Info.plist` declares `ITSAppUsesNonExemptEncryption = false`. Confirm the signed products and actual encryption flows against [Apple’s export guidance](https://developer.apple.com/documentation/security/complying_with_encryption_export_regulations) before answering. The local source declaration alone does not determine the result.
 
 ---
 
@@ -153,11 +146,10 @@ This is correct: the app uses AES-GCM and Keychain via Apple's own CryptoKit/Sec
 Paste into **App Review Information → Notes**:
 
 ```
-CardOnCue stores membership and loyalty card barcodes locally and shows the right
-card when you arrive at a saved store location.
+CardOnCue stores barcodes locally. A user can tap a nearby reminder to open a saved card.
 
-NO ACCOUNT IS REQUIRED. There is no login, so no demo account is needed. All
-features are available immediately on launch.
+No account is required for local card storage. Reminders require permission.
+Store lookup uses the network. Scan feedback is sent only when the user taps Send.
 
 WHY THE APP REQUESTS "ALWAYS" LOCATION:
 The core feature is a geofence reminder. The app registers CoreLocation region
@@ -178,9 +170,7 @@ The generated barcode renders immediately. A location can be attached from the
 card detail screen to exercise the geofence feature.
 
 APPLE WATCH:
-The watch app mirrors saved cards from the iPhone over WatchConnectivity and
-renders the barcode on the wrist. It requires the iPhone app to have at least one
-card saved.
+The paired Watch receives active cards over WatchConnectivity. Use a synthetic QR card to test presentation on the wrist.
 ```
 
 ---
@@ -219,8 +209,7 @@ xcrun simctl launch booted com.nathanfennel.CardOnCue
 # capture at native resolution
 xcrun simctl io booted screenshot ~/Desktop/shots/iphone-6.9-01.png
 ```
-Use **Simulator → Device → Erase All Content and Settings** between runs to get a
-clean first-launch/onboarding state.
+For a synthetic library, launch a disposable Debug installation with `--seed-demo-data`. It uses a fresh in-memory library. Check the final localized copy and rendered screenshots separately on the selected release build.
 
 > **Note:** screenshots are intentionally **not** committed to this repo.
 

@@ -14,12 +14,20 @@ There is no new network prerequisite for card management. Existing iOS SwiftData
 schema, default store location, and keychain service are unchanged. The master
 key remains device-only and must never be overwritten during recovery; first
 key creation uses keychain add, and a read error is not treated as absence.
-Mac and Vision intentionally use device-local SwiftData. The former project's
-CloudKit entitlement file was not referenced by the iOS build; it is still not
-activated by this branch. Enabling CloudKit alone would synchronize ciphertext
-without a usable key. Before promising a cross-device library, design and
-verify key transfer/recovery and migrations with existing records and conflicts.
-No server sync, account, or automatic remote merge was enabled by this work.
+Release uses a local SwiftData store on every platform. The [Debug previews](CARD-CLOUD-PREVIEW.md)
+use separate stores and keys. The V2 replica tests exercise synthetic data only.
+Signed key recovery and production migration still need verification.
+
+## Watch snapshots
+
+The phone sends a complete active-card snapshot over WatchConnectivity. A key
+failure or invalid row postpones the update. An empty active library clears
+the Watch. The Watch reads the [received application context](https://developer.apple.com/documentation/watchconnectivity/wcsession/receivedapplicationcontext)
+and stores only a selected card ID in its own defaults. It removes the two
+previous barcode caches. The transport still carries barcode values.
+Verify actual transport, offline relaunch, large libraries, edit refresh and
+notification taps on a paired device. An unknown or expired reminder cannot
+restore a missing card. A tap before a usable snapshot may be ignored.
 
 ## Share sheet
 
