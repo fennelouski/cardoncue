@@ -384,7 +384,7 @@ final class GeofenceManager: NSObject, ObservableObject {
     }
 
     private func pushCardsToWatch() {
-        guard let modelContext else { return }
+        guard let modelContext, !modelContext.hasChanges else { return }
 
         do {
             let descriptor = FetchDescriptor<CardModel>(
@@ -394,28 +394,11 @@ final class GeofenceManager: NSObject, ObservableObject {
                 sortBy: [SortDescriptor(\CardModel.updatedAt, order: .reverse)]
             )
             let cards = try modelContext.fetch(descriptor)
-            let syncedCards = try cards.compactMap { card -> WatchSyncCardDTO? in
-                guard let masterKey = try keychainService.getMasterKey() else { return nil }
-                let payload = try card.decryptPayload(masterKey: masterKey)
-                return WatchSyncCardDTO(
-                    id: card.id,
-                    cardName: card.name,
-                    barcodeType: card.barcodeType.rawValue,
-                    payload: payload,
-                    locationName: card.locationName,
-                    availableCardsCount: cards.count
-                )
-            }
-
-            let snapshot = WatchSyncSnapshotDTO(cards: syncedCards, syncedAt: Date().timeIntervalSince1970)
-            let payloadData = try JSONEncoder().encode(snapshot)
-            let appContext: [String: Any] = [
-                "cardsPayload": payloadData
-            ]
-            try WCSession.default.updateApplicationContext(appContext)
-            print("✅ Synced \(syncedCards.count) cards to watch")
+            let payloadData = try WatchCardSnapshot.encode(cards, keys: keychainService)
+            try WCSession.default.updateApplicationContext(["cardsPayload": payloadData])
         } catch {
-            print("⚠️ Failed to sync cards to watch: \(error.localizedDescription)")
+            // Retry the latest committed library on next activation or foreground.
+            print("Watch card update deferred")
         }
     }
 
@@ -461,20 +444,6 @@ extension GeofenceManager: WCSessionDelegate {
         session.activate()
     }
     #endif
-}
-
-private struct WatchSyncSnapshotDTO: Codable {
-    let cards: [WatchSyncCardDTO]
-    let syncedAt: TimeInterval
-}
-
-private struct WatchSyncCardDTO: Codable {
-    let id: String
-    let cardName: String
-    let barcodeType: String
-    let payload: String
-    let locationName: String?
-    let availableCardsCount: Int
 }
 
 // MARK: - CLLocationManagerDelegate

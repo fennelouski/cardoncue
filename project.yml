@@ -79,6 +79,7 @@ targets:
         excludes:
           - "*.md"
       - path: CardOnCue/LinearBarcodeRenderer.swift
+      - path: CardOnCue/WatchCardSnapshot.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.CardOnCue.watchkitapp

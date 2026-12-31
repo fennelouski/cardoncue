@@ -39,6 +39,7 @@
 		3E5CE9A84530B509231C2623 /* IconSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E547A49B563DB378CC25A8 /* IconSelectionView.swift */; };
 		402E1648366354DCF56EE851 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */; };
 		434643D1C99BB2F63B0E78D1 /* LinearBarcodeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */; };
+		3B20943D1F5FBBBD0860A57B /* WatchCardSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B21E67C79DB3CC0FDAE24F6 /* WatchCardSnapshot.swift */; };
 		45510F437535CA9D7DE6FA84 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE87D01EE38614D078379113 /* EmptyStateView.swift */; };
 		45A9A1710C08F465E4556BAF /* CardCloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F471884A4731F357319D17 /* CardCloudSync.swift */; };
 		4747B0B53FE74FAB78180F5A /* CardIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7B7F76D53E0163B53279B6 /* CardIcon.swift */; };
@@ -56,6 +57,7 @@
 		5B7746313CC9BFE6F472F8F6 /* LocationPermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F9355AA6292D771E3C670C /* LocationPermissionView.swift */; };
 		5DA7A8DAE5EDDA5DFA42394F /* CardCloudSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3653F507701A3AB419A8D8EF /* CardCloudSnapshot.swift */; };
 		5F5178D6E0DBEEDF0C0DA800 /* LinearBarcodeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */; };
+		4B82C529947D72C46D65A13E /* WatchCardSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B21E67C79DB3CC0FDAE24F6 /* WatchCardSnapshot.swift */; };
 		5F7DF3C267FE04A36362568E /* LocationSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E8C6490938862FC2B75D5E /* LocationSearchService.swift */; };
 		5FA2EA2C600F4A31A890BCEA /* CardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCE93D779A2B5D10C49EAB1 /* CardModel.swift */; };
 		601FA54BF9C0ED2EF87DD938 /* APIClientEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = D985E45CAD719FB034DD0FC9 /* APIClientEnvironment.swift */; };
@@ -317,6 +319,7 @@
 		676101172AABC554E89EDAE4 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		67698B0BC5E66B694336A8F1 /* hi-Latn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "hi-Latn"; path = "hi-Latn.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinearBarcodeRenderer.swift; sourceTree = "<group>"; };
+		9B21E67C79DB3CC0FDAE24F6 /* WatchCardSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCardSnapshot.swift; sourceTree = "<group>"; };
 		69F86B0DCC34EA9AB2EB6CF6 /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/Localizable.strings; sourceTree = "<group>"; };
 		6AD2DDE34A702A843F6E8040 /* ManualEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualEntryView.swift; sourceTree = "<group>"; };
 		6E265FE4097EC5117DE506ED /* be */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = be; path = be.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -607,6 +610,7 @@
 				D4BE04FE32056A8436EFF24B /* Info.plist */,
 				8F57E1BE137EC09BBCB9D5C9 /* KeychainService.swift */,
 				689500A3A07C4DC3EFE8AAF2 /* LinearBarcodeRenderer.swift */,
+				9B21E67C79DB3CC0FDAE24F6 /* WatchCardSnapshot.swift */,
 				470CBC9EEAD7ADD38BCF21DE /* Localizable.strings */,
 				C4D7186CBDFD4803A3FD32A9 /* InfoPlist.strings */,
 				B1F6AFEC3601BD3738C80A29 /* Location.swift */,
@@ -1157,6 +1161,7 @@
 				3E5CE9A84530B509231C2623 /* IconSelectionView.swift in Sources */,
 				868DE566ED30130E51DB9F62 /* KeychainService.swift in Sources */,
 				5F5178D6E0DBEEDF0C0DA800 /* LinearBarcodeRenderer.swift in Sources */,
+				4B82C529947D72C46D65A13E /* WatchCardSnapshot.swift in Sources */,
 				1F42BF65CC8D9361C9128CF8 /* Location.swift in Sources */,
 				D4A5A94308D1E3AEDBF74DBE /* LocationCacheService.swift in Sources */,
 				5B7746313CC9BFE6F472F8F6 /* LocationPermissionView.swift in Sources */,
@@ -1220,6 +1225,7 @@
 				ACA0EC1605654E226DE1AEF5 /* CardOnCueWatchApp.swift in Sources */,
 				C4FE6C43E3A05C0944E857C8 /* ContentView.swift in Sources */,
 				434643D1C99BB2F63B0E78D1 /* LinearBarcodeRenderer.swift in Sources */,
+				3B20943D1F5FBBBD0860A57B /* WatchCardSnapshot.swift in Sources */,
 				1082738660F19B36D46D8DDB /* WatchAppColors.swift in Sources */,
 				02C326357EE6EF8DAFF1B83D /* WatchBarcodeImageView.swift in Sources */,
 				5A10CFC341CD6C5408768E0D /* WatchBarcodeRenderer.swift in Sources */,

@@ -37,23 +37,18 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
     // Called when user taps on a notification
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        guard response.actionIdentifier == UNNotificationDefaultActionIdentifier else { return }
         if Self.isExpiredReminder(response.notification) {
             center.removeDeliveredNotifications(withIdentifiers: [response.notification.request.identifier])
             return
         }
         let userInfo = response.notification.request.content.userInfo
 
-        // Never log the notification payload.
-        #if DEBUG
-        print("📱 Notification tapped (action: \(userInfo["action"] as? String ?? "none"))")
-        #endif
-
         // Parse notification action
         if let action = userInfo["action"] as? String {
             switch action {
             case "openCard":
                 if let cardId = userInfo["cardId"] as? String {
-                    print("📱 Opening card: \(cardId)")
                     await MainActor.run {
                         pendingAction = .openCard(cardId)
                         pendingCardId = cardId
@@ -68,7 +63,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                 }
 
             case "selectCard":
-                print("📱 Opening card selector")
                 await MainActor.run {
                     pendingAction = .selectCard
 
@@ -84,7 +78,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                 if let cardId = userInfo["cardId"] as? String,
                    let locationName = userInfo["locationName"] as? String,
                    let availableCardsCount = userInfo["availableCardsCount"] as? Int {
-                    print("📱 Starting Live Activity for: \(cardId) at \(locationName)")
                     await MainActor.run {
                         pendingAction = .startLiveActivity(cardId, locationName, availableCardsCount)
 
@@ -101,12 +94,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                     }
                 }
 
-            default:
-                print("⚠️ Unknown notification action: \(action)")
+            default: break
             }
         } else if let cardId = userInfo["cardId"] as? String {
             // Legacy fallback - just cardId without action
-            print("📱 Opening card (legacy): \(cardId)")
             await MainActor.run {
                 pendingAction = .openCard(cardId)
                 pendingCardId = cardId
@@ -121,8 +112,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     }
 
     private static func isExpiredReminder(_ notification: UNNotification) -> Bool {
-        guard notification.request.identifier.hasPrefix(GeofenceManager.notificationPrefix),
-              let expiresAt = notification.request.content.userInfo["expiresAt"] as? TimeInterval else { return false }
+        let info = notification.request.content.userInfo
+        guard notification.request.identifier.hasPrefix(GeofenceManager.notificationPrefix)
+                || info["action"] as? String == "openCard" else { return false }
+        guard let expiresAt = info["expiresAt"] as? TimeInterval, expiresAt.isFinite else { return true }
         return Date().timeIntervalSince1970 >= expiresAt
     }
 

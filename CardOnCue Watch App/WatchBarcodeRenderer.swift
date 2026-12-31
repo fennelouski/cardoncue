@@ -8,7 +8,7 @@ import WatchKit
 class WatchBarcodeRenderer {
     static let shared = WatchBarcodeRenderer()
 
-    private var imageCache: [String: CGImage] = [:]
+    private var imageCache: [Data: CGImage] = [:]
     private let cacheQueue = DispatchQueue(label: "com.cardoncue.barcodeCache", attributes: .concurrent)
 
     enum BarcodeError: Error {
@@ -20,7 +20,7 @@ class WatchBarcodeRenderer {
     private init() {}
 
     func render(payload: String, type: BarcodeType, size: CGSize) throws -> CGImage {
-        let cacheKey = "\(payload)_\(type.rawValue)_\(size.width)x\(size.height)"
+        let cacheKey = Data("\(type.rawValue)_\(size.width)x\(size.height)_\(payload)".utf8)
 
         if let cached = cacheQueue.sync(execute: { imageCache[cacheKey] }) {
             return cached

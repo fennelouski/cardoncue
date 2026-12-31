@@ -10,7 +10,8 @@ struct WatchBarcodeImageView: View {
     let brightness: Double
     
     @State private var barcodeImage: CGImage?
-    @State private var isLoading = true
+    @State private var completed: WatchRenderKey?
+    private var request: WatchRenderKey { WatchRenderKey(payload: payload, format: barcodeType) }
     @State private var error: String?
     
     var body: some View {
@@ -27,7 +28,7 @@ struct WatchBarcodeImageView: View {
                     )
                     .cornerRadius(8)
                 
-                if isLoading {
+                if completed != request {
                     VStack(spacing: 8) {
                         ProgressView()
                             .progressViewStyle(.circular)
@@ -62,76 +63,19 @@ struct WatchBarcodeImageView: View {
                 }
             }
         }
-        .onAppear {
-            loadBarcodeImage()
-        }
-        .onChange(of: payload) {
-            loadBarcodeImage()
-        }
-        .onChange(of: barcodeType) {
-            loadBarcodeImage()
-        }
-    }
-    
-    private func loadBarcodeImage() {
-        // Don't reload if we already have the image for this payload/type
-        guard barcodeImage == nil || isLoading else { return }
-        
-        isLoading = true
-        error = nil
-        
-        // Resolve the inputs on the main actor before hopping to a background task,
-        // so the detached closure never reaches back into main actor-isolated state.
-        let barcodeTypeEnum = mapBarcodeType(barcodeType)
-        let payloadToRender = payload
-
-        // Load asynchronously to avoid blocking UI
-        Task.detached(priority: .userInitiated) {
-            do {
-                // Use optimal size for watch screens (larger for better scanner readability)
-                let optimalSize = CGSize(width: 250, height: 250)
-                let image = try WatchBarcodeRenderer.shared.render(
-                    payload: payloadToRender,
-                    type: barcodeTypeEnum,
-                    size: optimalSize
-                )
-                
-                await MainActor.run {
-                    withAnimation(.easeIn(duration: 0.2)) {
-                        self.barcodeImage = image
-                        self.isLoading = false
-                    }
-                }
-            } catch {
-                await MainActor.run {
-                    self.error = "Unable to generate barcode"
-                    self.isLoading = false
-                }
-            }
-        }
-    }
-    
-    private func mapBarcodeType(_ type: String) -> BarcodeType {
-        switch type.lowercased() {
-        case "qr":
-            return .qr
-        case "code128":
-            return .code128
-        case "pdf417":
-            return .pdf417
-        case "aztec":
-            return .aztec
-        case "ean13":
-            return .ean13
-        case "upc_a":
-            return .upcA
-        case "code39":
-            return .code39
-        case "itf":
-            return .itf
-        default:
-            return .qr
+        .task(id: request) {
+            let current = request
+            let code = payload
+            let format = BarcodeType(rawValue: barcodeType)
+            let image = await Task.detached(priority: .userInitiated) { () -> CGImage? in
+                guard let format else { return nil }
+                return try? WatchBarcodeRenderer.shared.render(payload: code, type: format,
+                                                              size: CGSize(width: 250, height: 250))
+            }.value
+            guard !Task.isCancelled else { return }
+            barcodeImage = image
+            error = image == nil ? "Unable to generate barcode" : nil
+            completed = current
         }
     }
 }
-

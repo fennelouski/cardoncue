@@ -78,6 +78,7 @@ struct CardOfflineChecks {
             try expect(card.decryptPayload(masterKey: key) == "00012003", "original code still decrypts")
             try branchChecks()
             try inboxChecks(folder)
+            try watchChecks(key: key)
         }
         print("PASS \(arguments[1])")
     }
@@ -175,6 +176,76 @@ struct CardOfflineChecks {
             try inbox.remove(draft)
             try expect(inbox.items().isEmpty, "cleanup idempotent")
         }
+    }
+
+    @MainActor
+    static func watchChecks(key: SymmetricKey) throws {
+        let render = WatchRenderKey(payload: "000A", format: "qr")
+        try expect(render != WatchRenderKey(payload: "000B", format: "qr"), "edited payload invalidates image")
+        try expect(render != WatchRenderKey(payload: "000A", format: "code128"), "edited format invalidates image")
+        try expect(WatchRenderKey(payload: "é", format: "qr") != WatchRenderKey(payload: "e\u{301}", format: "qr"),
+                   "distinct payload bytes trigger a fresh image")
+        let suite = "CardOnCue-Watch-Fixture-" + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set("obsolete", forKey: "watchLastDisplayedCard")
+        defaults.set("obsolete", forKey: "watchSyncedCards")
+        let keys = FixtureKeychain()
+        keys.available = key
+        let a = try CardModel.createWithEncryptedPayload(userId: "fixture", name: "A", barcodeType: .qr,
+                                                          payload: "000A", masterKey: key)
+        let b = try CardModel.createWithEncryptedPayload(userId: "fixture", name: "B", barcodeType: .code128,
+                                                          payload: "000B", masterKey: key)
+        var wallet = WatchWallet(defaults: defaults)
+        try expect(defaults.object(forKey: "watchLastDisplayedCard") == nil &&
+                   defaults.object(forKey: "watchSyncedCards") == nil, "retire legacy plaintext Watch caches")
+        func deliver() throws {
+            try wallet.receive(WatchCardSnapshot.encode([a, b], keys: keys), defaults: defaults)
+        }
+        try deliver()
+        wallet.select(b.id, defaults: defaults)
+        wallet = WatchWallet(defaults: defaults)
+        try deliver()
+        try expect(wallet.selection == b.id && wallet.cards.count == 2, "reopen from latest paired context")
+        b.payloadEncrypted = try AES.GCM.seal(Data("000EDIT".utf8), using: key).combined!
+        try deliver()
+        try expect(wallet.cards.last?.payload == "000EDIT", "updated code replaces selected card")
+        let tap: [AnyHashable: Any] = ["action": "openCard", "cardId": b.id, "expiresAt": 2.0, "payload": "stale"]
+        try expect(wallet.reminder(tap, now: 1) == b.id && wallet.reminder(tap, now: 2) == nil, "tap and expiry")
+        for bad in [nil, Double.nan, Double.infinity] as [Double?] {
+            var stale = tap
+            stale["expiresAt"] = bad
+            try expect(wallet.reminder(stale, now: 1) == nil, "expiry must exist and be finite")
+        }
+        try expect(wallet.reminder(["action": "startLiveActivity", "cardId": b.id, "payload": "old"], now: 1) == b.id
+                   && wallet.cards.last?.payload == "000EDIT", "legacy reminders only select")
+        keys.available = nil
+        try expect((try? deliver()) == nil && wallet.cards.count == 2, "missing key cannot send false empty")
+        keys.available = SymmetricKey(size: .bits256)
+        try expect((try? deliver()) == nil && wallet.cards.count == 2, "wrong key cannot replace snapshot")
+        keys.available = key
+        try expect((try? WatchCardSnapshot.encode([a, a], keys: keys)) == nil, "duplicate IDs rejected")
+        try expect((try? wallet.receive(Data([1]), defaults: defaults)) == nil && wallet.selection == b.id,
+                   "invalid data preserves selection")
+        b.archivedAt = .now
+        try deliver()
+        try expect(wallet.selection == a.id && wallet.cards.count == 1 && wallet.reminder(tap, now: 1) == nil,
+                   "no archived card on Watch or stale tap")
+        a.archivedAt = .now
+        keys.locked = true
+        try deliver()
+        try expect(wallet.cards.isEmpty && wallet.selection == nil, "true empty wallet needs no key")
+        wallet = WatchWallet(defaults: defaults)
+        try deliver()
+        try expect(wallet.cards.isEmpty && wallet.selection == nil, "no stale card after relaunch")
+        a.archivedAt = nil
+        keys.locked = false
+        try deliver()
+        try deliver()
+        try expect(wallet.selection == a.id && wallet.cards.count == 1, "restore once across repeated snapshots")
+        let saved = defaults.persistentDomain(forName: suite) ?? [:]
+        try expect(saved.count == 1 && saved.values.first as? String == a.id, "only selection ID persisted")
+        print("PASS Watch snapshot, key failure, edit, archive, restore, expiry and selection privacy")
     }
 
     static func branchChecks() throws {

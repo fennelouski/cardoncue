@@ -85,6 +85,7 @@ struct MainView: View {
             if value == .active {
                 refreshInbox()
                 geofenceManager.refreshAfterReminderEdit()
+                geofenceManager.syncCardsToWatch()
             }
         }
         .sheet(item: $selectedDraft, onDismiss: refreshInbox) { draft in

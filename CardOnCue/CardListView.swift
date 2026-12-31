@@ -440,8 +440,8 @@ struct CardListView: View {
     }
 
     private func openNotificationCard(id: String) {
-        guard let card = cards.first(where: { $0.id == id }) else { return }
         AppDelegate.shared?.clearPendingAction()
+        guard let card = cards.first(where: { $0.id == id && $0.archivedAt == nil }) else { return }
         showingMethodPicker = false
         activeMethod = nil
         notificationCard = card
