@@ -1,243 +1,101 @@
 import SwiftUI
-import SwiftData
 import CoreLocation
 
-/// Subtle, non-blocking footer shown under the barcode while a user is *using*
-/// a card (view mode). Two low-friction signals:
-///  1. "Did it scan?" thumbs feedback that expands into a "tell us more" note.
-///  2. "This card works here" — one tap submits the current location to the
-///     existing user-submitted-location approval queue.
+/// Feedback is sent only after confirmation. Saving a pin uses the same private
+/// editor as the rest of the card, with no card or location reporting API.
 struct CardUsageFooterView: View {
-    @Environment(\.modelContext) private var modelContext
     @Environment(\.apiClient) private var apiClient
     let card: CardModel
+    let addLocation: () -> Void
 
-    private let keychainService = KeychainService()
-
-    // Scan feedback
-    private enum ScanPhase { case ask, responded, note, done }
-    @State private var scanPhase: ScanPhase = .ask
-    @State private var worked: Bool? = nil
-    @State private var noteText: String = ""
-    @State private var submissionId = UUID().uuidString
-    @State private var scanFeedbackHidden: Bool
-
-    // Works-here
-    private enum ReportState { case idle, reporting, done }
-    @State private var reportState: ReportState = .idle
-
-    @State private var toastMessage: String?
-
-    init(card: CardModel) {
-        self.card = card
-        // Don't nag: hide the thumbs once this card has already been rated.
-        // ponytail: hide-once per card; revisit if we want periodic re-prompts
-        _scanFeedbackHidden = State(
-            initialValue: UserDefaults.standard.bool(forKey: "scanFeedback_\(card.id)")
-        )
-    }
+    @State private var worked: Bool?
+    @State private var note = ""
+    @State private var submission = UUID()
+    @State private var sending = false
+    @State private var failed = false
+    @State private var sent = false
 
     var body: some View {
         VStack(spacing: 8) {
-            if !scanFeedbackHidden {
-                scanFeedbackRow
+            if sent {
+                Text(NSLocalizedString("scan_feedback_thanks", comment: "Thanks for the feedback"))
+            } else if let apiClient, !UserDefaults.standard.bool(forKey: "scanFeedback_\(card.id)") {
+                feedback(client: apiClient)
+                    .disabled(sending)
             }
-            worksHereRow
-            if let toastMessage {
-                Text(toastMessage)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(Color.appLightGray, in: Capsule())
-                    .transition(.opacity)
+            Button(action: addLocation) {
+                Label("Add a location", systemImage: "mappin.and.ellipse")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
         }
         .font(.footnote)
         .padding(.top, 4)
     }
 
-    // MARK: - Scan feedback
-
     @ViewBuilder
-    private var scanFeedbackRow: some View {
-        switch scanPhase {
-        case .ask:
-            HStack(spacing: 16) {
-                Text(NSLocalizedString("scan_feedback_prompt", comment: "Did the barcode scan?"))
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button {
-                    respond(worked: true)
-                } label: {
-                    Image(systemName: "hand.thumbsup.fill")
-                        .foregroundStyle(Color.appGreen.opacity(0.6))
-                }
-                .accessibilityLabel(Text(NSLocalizedString("scan_feedback_yes", comment: "It scanned")))
-                Button {
-                    respond(worked: false)
-                } label: {
-                    Image(systemName: "hand.thumbsdown.fill")
-                        .foregroundStyle(Color.red.opacity(0.5))
-                }
-                .accessibilityLabel(Text(NSLocalizedString("scan_feedback_no", comment: "It didn't scan")))
-            }
-            .buttonStyle(.plain)
-        case .responded:
-            HStack {
-                Text(NSLocalizedString("scan_feedback_thanks", comment: "Thanks for the feedback"))
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button(NSLocalizedString("scan_feedback_more", comment: "Tell us more")) {
-                    withAnimation { scanPhase = .note }
-                }
-            }
-        case .note:
-            HStack(spacing: 8) {
-                TextField(
-                    NSLocalizedString("scan_feedback_note_placeholder", comment: "What happened?"),
-                    text: $noteText
-                )
-                .textFieldStyle(.roundedBorder)
-                Button(NSLocalizedString("scan_feedback_send", comment: "Send")) {
-                    sendNote()
-                }
-                .disabled(noteText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            }
-        case .done:
-            HStack {
-                Text(NSLocalizedString("scan_feedback_thanks", comment: "Thanks for the feedback"))
-                    .foregroundStyle(.secondary)
-                Spacer()
-            }
+    private func feedback(client: APIClient) -> some View {
+        HStack {
+            Text(NSLocalizedString("scan_feedback_prompt", comment: "Did it scan?"))
+            Spacer()
+            choice(true, title: "scan_feedback_yes", symbol: "hand.thumbsup")
+            choice(false, title: "scan_feedback_no", symbol: "hand.thumbsdown")
         }
-    }
-
-    private func respond(worked: Bool) {
-        self.worked = worked
-        submitFeedback(note: nil)
-        withAnimation { scanPhase = .responded }
-    }
-
-    private func sendNote() {
-        let trimmed = noteText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        submitFeedback(note: trimmed)
-        withAnimation { scanPhase = .done }
-    }
-
-    /// Fire-and-forget. Uses a stable `submissionId` so the note upserts onto the
-    /// same server row as the initial thumb tap.
-    private func submitFeedback(note: String?) {
-        guard let worked else { return }
-        UserDefaults.standard.set(true, forKey: "scanFeedback_\(card.id)")
-        let client = apiClient
-        let sid = submissionId
-        let cardId = card.id
-        let barcodeType = card.barcodeType.rawValue
-        let deviceId = AppUser.id
-        Task {
-            try? await client?.submitScanFeedback(
-                submissionId: sid,
-                deviceId: deviceId,
-                cardId: cardId,
-                barcodeType: barcodeType,
-                worked: worked,
-                note: note
-            )
-        }
-    }
-
-    // MARK: - Works-here
-
-    private var worksHereRow: some View {
-        Button {
-            reportWorksHere()
-        } label: {
-            HStack(spacing: 6) {
-                if reportState == .reporting {
-                    ProgressView().controlSize(.mini)
+        if let worked {
+            HStack {
+                TextField(NSLocalizedString("scan_feedback_note_placeholder", comment: "What happened?"),
+                          text: $note)
+                    .textFieldStyle(.roundedBorder)
+                if sending {
+                    ProgressView()
                 } else {
-                    Image(systemName: reportState == .done ? "checkmark.circle.fill" : "mappin.and.ellipse")
+                    Button(NSLocalizedString("scan_feedback_send", comment: "Send")) {
+                        send(worked: worked, client: client)
+                    }
                 }
-                Text(reportState == .done
-                     ? NSLocalizedString("card_works_here_done", comment: "Reported")
-                     : NSLocalizedString("card_works_here", comment: "This card works here"))
-                Spacer()
             }
-            .foregroundStyle(reportState == .done ? Color.appGreen : Color.appBlue)
+            Button("Cancel", role: .cancel) {
+                self.worked = nil
+                note = ""
+                failed = false
+            }
+            if failed {
+                Text(NSLocalizedString("scan_feedback_submit_failed", comment: "Try again"))
+            }
+        }
+    }
+
+    private func choice(_ value: Bool, title: String, symbol: String) -> some View {
+        Button {
+            worked = value
+            failed = false
+        } label: {
+            Image(systemName: worked == value ? symbol + ".fill" : symbol)
+                .frame(width: 44, height: 44)
         }
         .buttonStyle(.plain)
-        .disabled(reportState != .idle)
+        .accessibilityLabel(Text(NSLocalizedString(title, comment: "Scan outcome")))
+        .accessibilityAddTraits(worked == value ? .isSelected : [])
     }
 
-    private func reportWorksHere() {
-        reportState = .reporting
-        let client = apiClient
-        Task {
-            guard let location = await OneShotLocation().current() else {
-                showToast(NSLocalizedString("location_unavailable", comment: "Location unavailable"))
-                reportState = .idle
-                return
-            }
-            let (name, address) = await reverseGeocode(location)
-            var reported = false
-            if let client {
-                do {
-                    let serverCardId = try await CardServerSync.ensureServerCardId(
-                        card: card,
-                        apiClient: client,
-                        keychainService: keychainService
-                    )
-                    _ = try await client.reportCardLocation(
-                        cardId: serverCardId,
-                        locationName: name,
-                        address: address,
-                        latitude: location.coordinate.latitude,
-                        longitude: location.coordinate.longitude,
-                        notes: nil,
-                        source: "card_location"
-                    )
-                    reported = true
-                    PersistenceHelper.save(modelContext, label: "CardUsageFooter.worksHere")
-                } catch {
-                    print("⚠️ works-here report failed: \(error)")
+    private func send(worked: Bool, client: APIClient) {
+        guard !sending else { return }
+        let request = ScanFeedbackRequest(submission: submission, type: card.barcodeType,
+                                          worked: worked, note: note)
+        let localKey = "scanFeedback_\(card.id)"
+        sending = true
+        failed = false
+        Task { @MainActor in
+            defer { sending = false }
+            do {
+                guard try await client.submitScanFeedback(request).success else {
+                    failed = true
+                    return
                 }
+                sent = true
+                UserDefaults.standard.set(true, forKey: localKey)
+            } catch {
+                failed = true
             }
-            if reported {
-                reportState = .done
-                showToast(String(
-                    format: NSLocalizedString("card_works_here_toast", comment: "Added <name> — thanks!"),
-                    name
-                ))
-            } else {
-                reportState = .idle
-                showToast(NSLocalizedString("scan_feedback_submit_failed", comment: "Couldn't submit"))
-            }
-        }
-    }
-
-    private func reverseGeocode(_ location: CLLocation) async -> (name: String, address: String?) {
-        let fallback = NSLocalizedString("nearby_location", comment: "Nearby location")
-        guard let placemark = try? await CLGeocoder().reverseGeocodeLocation(location).first else {
-            return (fallback, nil)
-        }
-        let name = placemark.name ?? placemark.thoroughfare ?? fallback
-        var parts: [String] = []
-        if let v = placemark.thoroughfare { parts.append(v) }
-        if let v = placemark.locality { parts.append(v) }
-        if let v = placemark.administrativeArea { parts.append(v) }
-        if let v = placemark.postalCode { parts.append(v) }
-        return (name, parts.isEmpty ? nil : parts.joined(separator: ", "))
-    }
-
-    // MARK: - Toast
-
-    private func showToast(_ message: String) {
-        withAnimation { toastMessage = message }
-        Task {
-            try? await Task.sleep(nanoseconds: 2_800_000_000)
-            await MainActor.run { withAnimation { toastMessage = nil } }
         }
     }
 }

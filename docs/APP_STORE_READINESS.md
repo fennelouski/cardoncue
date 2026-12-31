@@ -64,7 +64,7 @@ is authorized by this checklist.
   the iCloud preview is not a release capability. Nearby reminder matching and
   notifications run on-device, with optional permissions. Identify every
   authenticated or unauthenticated backend call (including brand lookup,
-  explicit scan feedback and any optional location submission), its exact
+  explicit scan feedback and public directory requests), its exact
   fields and retention. Do not claim either all data stays local or production
   CloudKit sync without the supporting evidence.
 - [ ] **Screenshots** for required device sizes, description, keywords,

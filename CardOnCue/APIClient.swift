@@ -188,7 +188,7 @@ class APIClient {
     /// Production base URL, used as a safe fallback for an invalid override.
     static let defaultBaseURL = "https://cardoncue.nathanfennel.com/api"
 
-    init(baseURL: String, keychainService: KeychainService) {
+    init(baseURL: String, keychainService: KeychainService, session: URLSession? = nil) {
         // A release override must be a complete HTTPS origin/path, not a
         // relative URL, cleartext host, or a URL containing credentials.
         #if DEBUG
@@ -199,7 +199,11 @@ class APIClient {
         self.baseURL = CardOnCueAPIURL.validatedBase(baseURL, allowLocalHTTP: allowLocalHTTP)
             ?? URL(string: APIClient.defaultBaseURL)!
         self.keychainService = keychainService
-        self.session = URLSession.shared
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpShouldSetCookies = false
+        configuration.httpCookieStorage = nil
+        configuration.urlCredentialStorage = nil
+        self.session = session ?? URLSession(configuration: configuration)
     }
 
     // MARK: - Authentication
@@ -318,78 +322,13 @@ class APIClient {
 
     // MARK: - Network Locations
 
-    func getNetworkLocations(networkId: String, near: (lat: Double, lon: Double)?, limit: Int = 50) async throws -> NetworkLocationsResponse {
-        var query = [URLQueryItem(name: "limit", value: String(limit))]
-        if let near {
-            query.append(URLQueryItem(name: "near", value: "\(near.lat),\(near.lon)"))
-        }
-        return try await get(["v1", "networks", networkId, "locations"], query: query)
+    func getNetworkLocations(networkId: String, limit: Int = 50) async throws -> NetworkLocationsResponse {
+        let query = [URLQueryItem(name: "limit", value: String(limit))]
+        return try await get(["v1", "networks", networkId, "locations"], query: query, authenticated: false)
     }
 
-    // MARK: - Card sync (Postgres row for location submissions)
-
-    @discardableResult
-    func syncCard(_ card: EncryptedCard) async throws -> String {
-        let endpoint = ["v1", "cards", "sync"]
-        let request = CardSyncRequest(
-            id: card.id,
-            name: card.name,
-            barcodeType: card.barcodeType,
-            payloadEncrypted: card.payloadEncrypted,
-            tags: card.tags,
-            networkIds: card.networkIds,
-            metadata: card.metadata
-        )
-        let response: CardSyncResponse = try await post(endpoint, body: request)
-        return response.card.id
-    }
-
-    // MARK: - Location submissions
-
-    func reportCardLocation(
-        cardId: String,
-        locationName: String,
-        address: String?,
-        latitude: Double?,
-        longitude: Double?,
-        notes: String?,
-        source: String = "add_place"
-    ) async throws -> ReportCardLocationResponse {
-        let endpoint = ["v1", "cards", cardId, "locations"]
-        let request = ReportCardLocationRequest(
-            locationName: locationName,
-            address: address,
-            latitude: latitude,
-            longitude: longitude,
-            notes: notes,
-            source: source
-        )
-        return try await post(endpoint, body: request)
-    }
-
-    // MARK: - Scan feedback
-
-    /// Records whether an in-app barcode scanned. Best-effort and unauthenticated
-    /// so it works even when the user isn't signed in. Call twice with the same
-    /// `submissionId` (thumb tap, then note) — the server upserts into one row.
-    @discardableResult
-    func submitScanFeedback(
-        submissionId: String,
-        deviceId: String,
-        cardId: String,
-        barcodeType: String,
-        worked: Bool,
-        note: String?
-    ) async throws -> ScanFeedbackResponse {
-        let request = ScanFeedbackRequest(
-            submissionId: submissionId,
-            deviceId: deviceId,
-            cardId: cardId,
-            barcodeType: barcodeType,
-            worked: worked,
-            note: note
-        )
-        return try await post(["v1", "scan-feedback"], body: request, authenticated: false)
+    func submitScanFeedback(_ request: ScanFeedbackRequest) async throws -> ScanFeedbackResponse {
+        try await post(["v1", "scan-feedback"], body: request, authenticated: false)
     }
 
     // MARK: - Brand Icon Resolution
@@ -542,58 +481,27 @@ struct CardCreateRequest: Codable {
     let metadata: [String: String]
 }
 
-struct CardSyncRequest: Codable {
-    let id: String
-    let name: String
-    let barcodeType: BarcodeType
-    let payloadEncrypted: String
-    let tags: [String]
-    let networkIds: [String]
-    let metadata: [String: String]
-}
-
-struct CardSyncResponse: Codable {
-    let success: Bool
-    let card: SyncedCardRef
-
-    struct SyncedCardRef: Codable {
-        let id: String
-    }
-}
-
-struct ScanFeedbackRequest: Codable {
+/// The existing endpoint requires a card_id. Scope this opaque reference to a
+/// single submitted response, including retries. Never pass a wallet identity.
+struct ScanFeedbackRequest: Encodable {
     let submissionId: String
-    let deviceId: String
     let cardId: String
     let barcodeType: String
     let worked: Bool
     let note: String?
+
+    init(submission: UUID, type: BarcodeType, worked: Bool, note: String) {
+        submissionId = submission.uuidString
+        cardId = submission.uuidString
+        barcodeType = type.rawValue
+        self.worked = worked
+        let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.note = trimmed.isEmpty ? nil : String(trimmed.prefix(2000))
+    }
 }
 
 struct ScanFeedbackResponse: Codable {
     let success: Bool
-}
-
-struct ReportCardLocationRequest: Codable {
-    let locationName: String
-    let address: String?
-    let latitude: Double?
-    let longitude: Double?
-    let notes: String?
-    let source: String
-}
-
-struct ReportCardLocationResponse: Codable {
-    let success: Bool
-    let duplicate: Bool?
-    let location: ReportedLocation?
-
-    struct ReportedLocation: Codable {
-        let id: String
-        let locationName: String
-        let status: String?
-        let reportCount: Int?
-    }
 }
 
 private struct CardResponse: Codable {

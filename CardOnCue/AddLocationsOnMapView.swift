@@ -18,15 +18,15 @@ private struct PendingPin: Identifiable, Equatable {
 
 /// Interactive map for adding many card locations in one session. Tap the map to
 /// drop a pin (reverse-geocoded for a name) or search for a named place. "Save all"
-/// writes every pin to `card.locations`, which feeds GeofenceManager automatically.
+/// stores private places only. Reminder enrollment is a separate user action.
 struct AddLocationsOnMapView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.apiClient) private var apiClient
 
     let card: CardModel
 
-    private let keychainService = KeychainService()
+    @State private var saveFailed = false
+    @State private var resolving = 0
 
     @StateObject private var search = LocationSearchService()
     @State private var camera: MapCameraPosition = .userLocation(fallback: .automatic)
@@ -49,6 +49,9 @@ struct AddLocationsOnMapView: View {
                 }
             }
             .onAppear { search.modelContext = modelContext }
+            .alert("Couldn’t save the location", isPresented: $saveFailed) {
+                Button("OK", role: .cancel) {}
+            }
         }
     }
 
@@ -180,7 +183,7 @@ struct AddLocationsOnMapView: View {
                         .background(pending.isEmpty ? Color.gray : Color.appBlue)
                         .cornerRadius(10)
                 }
-                .disabled(pending.isEmpty)
+                .disabled(pending.isEmpty || resolving > 0)
             }
             .padding(.horizontal)
             .padding(.bottom, 8)
@@ -213,14 +216,22 @@ struct AddLocationsOnMapView: View {
     }
 
     private func selectSuggestion(_ suggestion: MKLocalSearchCompletion) {
-        let name = search.selectLocation(suggestion)
         searchText = ""
         search.searchQuery = ""
         searchFocused = false
-        // MKLocalSearch resolves coordinates asynchronously; mirror LocationSearchField's delay.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            guard let coord = search.selectedCoordinate else { return }
-            pending.append(PendingPin(name: name, address: search.selectedAddress,
+        // Bind each completion to its own result. A fixed delay could save the
+        // previous search's coordinates with a different branch name.
+        resolving += 1
+        Task { @MainActor in
+            defer { resolving -= 1 }
+            let request = MKLocalSearch.Request(completion: suggestion)
+            guard let result = try? await MKLocalSearch(request: request).start().mapItems.first,
+                  CLLocationCoordinate2DIsValid(result.placemark.coordinate) else {
+                saveFailed = true
+                return
+            }
+            let coord = result.placemark.coordinate
+            pending.append(PendingPin(name: result.name ?? suggestion.title, address: result.placemark.title,
                                       latitude: coord.latitude, longitude: coord.longitude))
             camera = .region(MKCoordinateRegion(center: coord,
                                                 latitudinalMeters: 800, longitudinalMeters: 800))
@@ -245,26 +256,11 @@ struct AddLocationsOnMapView: View {
             }
         }
         card.updatedAt = Date()
-        PersistenceHelper.save(modelContext, label: "AddLocationsOnMapView.saveAll")
-
-        // Best-effort submit to the crowdsource pipeline (non-fatal; mirrors AddPlaceViewForCardModel).
-        if let client = apiClient {
-            Task {
-                do {
-                    let serverCardId = try await CardServerSync.ensureServerCardId(
-                        card: card, apiClient: client, keychainService: keychainService)
-                    for pin in saved {
-                        _ = try? await client.reportCardLocation(
-                            cardId: serverCardId, locationName: pin.name, address: pin.address,
-                            latitude: pin.latitude, longitude: pin.longitude,
-                            notes: nil, source: "add_place")
-                    }
-                } catch {
-                    print("⚠️ Map location submit failed (saved locally): \(error)")
-                }
-            }
+        guard PersistenceHelper.save(modelContext, label: "AddLocationsOnMapView.saveAll") else {
+            modelContext.rollback()
+            saveFailed = true
+            return
         }
-
         dismiss()
     }
 }

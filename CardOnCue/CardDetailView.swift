@@ -2,13 +2,6 @@ import SwiftUI
 import SwiftData
 import CryptoKit
 
-struct AddedPlaceInfo {
-    let name: String
-    let latitude: Double?
-    let longitude: Double?
-    let address: String?
-}
-
 private struct BarcodeScreenBrightness: UIViewRepresentable {
     let isBoosted: Bool
 
@@ -54,7 +47,6 @@ private struct BarcodeScreenBrightness: UIViewRepresentable {
 struct CardDetailView: View {
     @ObservedObject private var catalog = CardCueBrandCatalog.shared
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.apiClient) private var apiClient
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     let card: CardModel
@@ -73,7 +65,6 @@ struct CardDetailView: View {
     @State private var editedNote: String = ""
     @State private var editedIcon: CardIcon? = nil
     @State private var showingRescan = false
-    @State private var showingAddPlace = false
     @State private var showingMapPicker = false
     @State private var showingIconSelection = false
     @State private var networks: [Network] = []
@@ -219,30 +210,6 @@ struct CardDetailView: View {
         }
         .sheet(isPresented: $showingMapPicker) {
             AddLocationsOnMapView(card: card)
-        }
-        .sheet(isPresented: $showingAddPlace) {
-            AddPlaceViewForCardModel(card: card) { place in
-                editedLocationName = place.name
-                if let lat = place.latitude, let lon = place.longitude {
-                    let newLoc = CardLocation(
-                        latitude: lat,
-                        longitude: lon,
-                        name: place.name,
-                        address: place.address
-                    )
-                    if card.locations == nil {
-                        card.locations = []
-                    }
-                    newLoc.card = card
-                    card.locations?.append(newLoc)
-                    modelContext.insert(newLoc)
-                    card.updatedAt = Date()
-                    PersistenceHelper.save(modelContext, label: "CardDetailView.addPlace")
-                }
-                Task {
-                    await checkDatabaseForPlace(place.name)
-                }
-            }
         }
         .onAppear {
             editedName = card.name
@@ -434,7 +401,7 @@ struct CardDetailView: View {
             if isEditing {
                 brightnessControlSection
             } else {
-                CardUsageFooterView(card: card)
+                CardUsageFooterView(card: card) { showingUserProvidedLocation = true }
             }
         }
         .onAppear {
@@ -914,18 +881,6 @@ struct CardDetailView: View {
                     }
                 }
 
-                Button(action: {
-                    showingAddPlace = true
-                }) {
-                    HStack {
-                        Image(systemName: "plus.circle.fill")
-                        Text("Add Another Place")
-                    }
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .foregroundColor(.appBlue)
-                    .padding(.top, 8)
-                }
             }
         }
         .padding()
@@ -1688,207 +1643,6 @@ struct RescanConfirmationView: View {
     }
 }
 #endif
-
-// Add Place view for CardModel
-struct AddPlaceViewForCardModel: View {
-    @Environment(\.dismiss) var dismiss
-    @Environment(\.modelContext) private var modelContext
-    @Environment(\.apiClient) private var apiClient
-    let card: CardModel
-    let onPlaceAdded: (AddedPlaceInfo) -> Void
-
-    private let keychainService = KeychainService()
-
-    @State private var placeName: String = ""
-    @State private var locationLatitude: Double? = nil
-    @State private var locationLongitude: Double? = nil
-    @State private var locationAddress: String? = nil
-    @State private var notes: String = ""
-    @State private var isSubmitting = false
-    @State private var showError = false
-    @State private var errorMessage = ""
-    @State private var showSuccess = false
-
-    var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 24) {
-                    // Location Search with autocomplete
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "location.fill")
-                                .foregroundColor(.appBlue)
-                                .frame(width: 20)
-                            Text("Location")
-                                .font(.subheadline)
-                                .fontWeight(.medium)
-                                .foregroundColor(.appBlue)
-                        }
-
-                        LocationSearchField(
-                            locationName: $placeName,
-                            latitude: $locationLatitude,
-                            longitude: $locationLongitude,
-                            address: $locationAddress,
-                            placeholder: "Search for a place",
-                            modelContext: modelContext
-                        )
-                    }
-
-                    // Address Display (auto-populated, read-only)
-                    if let address = locationAddress, !address.isEmpty {
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack(spacing: 8) {
-                                Image(systemName: "mappin.and.ellipse")
-                                    .foregroundColor(.appBlue)
-                                    .frame(width: 20)
-                                Text("Address")
-                                    .font(.subheadline)
-                                    .fontWeight(.medium)
-                                    .foregroundColor(.appBlue)
-                            }
-
-                            Text(address)
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                                .padding()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.appBlue.opacity(0.05))
-                                .cornerRadius(12)
-                        }
-                    }
-
-                    // Notes (Optional)
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "note.text")
-                                .foregroundColor(.appBlue)
-                                .frame(width: 20)
-                            Text("Notes (Optional)")
-                                .font(.subheadline)
-                                .fontWeight(.medium)
-                                .foregroundColor(.appBlue)
-                        }
-
-                        TextEditor(text: $notes)
-                            .frame(height: 100)
-                            .padding(8)
-                            .background(Color.white)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .stroke(Color.gray.opacity(0.2), lineWidth: 1)
-                            )
-                            .cornerRadius(12)
-                    }
-
-                    // Privacy notice
-                    Text("Help us improve our service by sharing where you use this card. This information is anonymous and won't include any card details.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .padding(.horizontal, 4)
-
-                    // Submit button
-                    Button(action: submitPlace) {
-                        HStack {
-                            Spacer()
-                            if isSubmitting {
-                                ProgressView()
-                                    .progressViewStyle(CircularProgressViewStyle())
-                                    .tint(.white)
-                            } else {
-                                Text("Add Place")
-                                    .fontWeight(.semibold)
-                                    .foregroundColor(.white)
-                            }
-                            Spacer()
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(placeName.isEmpty || isSubmitting ? Color.gray.opacity(0.3) : Color.appBlue)
-                        .cornerRadius(12)
-                    }
-                    .disabled(placeName.isEmpty || isSubmitting)
-                }
-                .padding()
-            }
-            .background(Color.appBackground.ignoresSafeArea())
-            .navigationTitle("Add Place")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") {
-                        dismiss()
-                    }
-                }
-            }
-            .alert("Error", isPresented: $showError) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(errorMessage)
-            }
-            .alert("Success", isPresented: $showSuccess) {
-                Button("OK", role: .cancel) {
-                    onPlaceAdded(
-                        AddedPlaceInfo(
-                            name: placeName,
-                            latitude: locationLatitude,
-                            longitude: locationLongitude,
-                            address: locationAddress
-                        )
-                    )
-                    dismiss()
-                }
-            } message: {
-                Text("Place added successfully. Thank you for contributing!")
-            }
-        }
-    }
-
-    private func submitPlace() {
-        guard !placeName.isEmpty else { return }
-
-        isSubmitting = true
-
-        Task {
-            var reportedToServer = false
-
-            if let client = apiClient {
-                do {
-                    let serverCardId = try await CardServerSync.ensureServerCardId(
-                        card: card,
-                        apiClient: client,
-                        keychainService: keychainService
-                    )
-                    _ = try await client.reportCardLocation(
-                        cardId: serverCardId,
-                        locationName: placeName,
-                        address: locationAddress,
-                        latitude: locationLatitude,
-                        longitude: locationLongitude,
-                        notes: notes.isEmpty ? nil : notes,
-                        source: "add_place"
-                    )
-                    reportedToServer = true
-                    await MainActor.run {
-                        _ = PersistenceHelper.save(modelContext, label: "CardDetailView.serverCardId")
-                    }
-                } catch {
-                    print("⚠️ Location report failed (saved locally): \(error)")
-                }
-            }
-
-            await MainActor.run {
-                isSubmitting = false
-                if reportedToServer || apiClient == nil {
-                    showSuccess = true
-                } else {
-                    // Still add locally when offline / unauthorized
-                    showSuccess = true
-                }
-            }
-        }
-    }
-}
 
 struct DetailInfoRow: View {
     let label: String

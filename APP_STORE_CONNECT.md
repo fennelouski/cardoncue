@@ -79,9 +79,7 @@ type a number in by hand. Smart text recognition fills in the card name and
 details for you.
 
 PRIVATE BY DESIGN
-Your card data is encrypted on your device and your location never leaves it.
-CardOnCue does not track where you go, does not keep location history, and has
-no ads or trackers. Geofencing runs entirely on your iPhone.
+Your iPhone encrypts saved barcode values and checks for nearby reminders on the device. You choose which places to save and whether to receive alerts.
 
 ON YOUR WRIST
 Your cards sync to Apple Watch, so you can raise your wrist and scan without
@@ -121,29 +119,26 @@ The first release of CardOnCue.
 
 ## 4. App Privacy ("nutrition label")
 
-Answer these in App Store Connect → App Privacy. Based on the shipped code:
+Treat this as a source review, not a completed declaration. Confirm the exact signed build, service retention, recipients and linkage against [Apple’s privacy definitions](https://developer.apple.com/app-store/app-privacy-details/) before entering answers.
 
-| Data type | Collected? | Notes |
-|---|---|---|
-| **Precise location** | **Not collected** | Used **only on-device** for region monitoring. Never transmitted, never stored as history. Declare as "not collected" — on-device-only use does not count as collection. |
-| **Contact info / identifiers** | **Not collected** | There is no account system in the shipping build. |
-| **Photos** | **Not collected** | Imported images stay on device (`CardImageStorageService`). |
-| **Purchases / financial info** | **Not collected** | Gift-card balances are entered by the user and stored locally/iCloud. |
-| **Usage data / analytics** | **Not collected** | No analytics SDK is linked. |
-| **Diagnostics** | **Not collected** | No crash reporter is linked. |
+| Flow | Evidence and checks |
+|---|---|
+| Private places and reminders | Region matching and distance sorting run on the phone. The directory gets a network identifier and result limit. Map searches and reverse geocoding use Apple services. Inspect those requests separately. Private pins never trigger a CardOnCue card or location report. |
+| Scan feedback | Only Send submits the outcome, format, per-response UUID and any typed note. The endpoint retains feedback. Assess product interaction, user content, retention and server logs. The local hide flag uses the card ID. That ID and the installation ID are absent from the request. |
+| Camera, Photos and Share | A scan or photo import may save an original and an enhanced image. Share stages a protected local image until save or discard. Review backup behavior, paired Watch transfer and the signed app group. |
+| Network services | Check catalog and artwork downloads, provider logs, redirects and external links. There is no active view call to the legacy cloud card creation, template matching or brand discovery methods. Recheck before release. Debug iCloud preview is separate. |
 
-**Tracking:** No. The app does not use IDFA and links no ad/attribution SDKs — do **not** add `NSUserTrackingUsageDescription` and answer "No" to tracking.
-
-> ⚠️ **One thing to confirm before you submit.** `APIClient.discoverGiftCardBrand()` posts the **card name** (and optionally barcode + metadata) to `cardoncue.vercel.app`, which forwards it to Anthropic's API for brand identification. `matchCardTemplate()` can send an image hash and OCR text signature. If either path is reachable in the shipped build, you must disclose it — most conservatively as **"Other User Content — App Functionality — not linked to identity."** If you disable those calls for 1.0, the table above stands as written.
+Run `bash scripts/check-card-privacy.sh` to intercept synthetic requests locally. The test does not establish live server behavior or change a declaration.
 
 ---
 
 ## 5. Age rating
 
-Answer **None** to every content question → **4+**.
-No user-generated content, no web browsing, no gambling, no unrestricted web access.
+Use [Apple’s capability definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/) and answer for the submitted build. Do not preselect an age result.
 
----
+* Shared Location appears absent in this revision. Private reminders, local pin editing and directory lookup have no person or group recipient. Reassess if a community reporting feature returns.
+* Scan feedback goes to the service privately. Confirm the reviewed directory does not broadly distribute user submissions. No social feed or person-to-person messaging was found.
+* Verify links open externally and the release has no unrestricted in-app browser. Check the remaining content questions and regional results against the actual catalog.
 
 ## 6. Export compliance
 
@@ -168,12 +163,10 @@ WHY THE APP REQUESTS "ALWAYS" LOCATION:
 The core feature is a geofence reminder. The app registers CoreLocation region
 monitoring for stores the user has saved to a card, and posts a LOCAL notification
 when the user arrives so the card is ready to scan at checkout. This requires
-Always authorization to work while the app is backgrounded. Location is processed
-entirely on device — it is never uploaded, never stored as history, and there is
-no location tracking of any kind.
+Always authorization to work while the app is backgrounded. Reminder matching runs on the device. Map search and reverse geocoding use Apple services.
 
 WHY THE APP REQUESTS CAMERA:
-To scan the barcode/QR code on a physical membership card (AVFoundation + Vision).
+To scan a physical membership card. A photo may be saved with the card.
 
 WHY THE APP REQUESTS PHOTO LIBRARY:
 So the user can import an existing photo of a card instead of scanning it.
@@ -214,7 +207,7 @@ scales down for smaller devices.
 3. **Barcode detail** — a large, crisp, scannable barcode
 4. **Scan a card** — the scanner with the confidence meter
 5. **Apple Watch** — barcode on the wrist
-6. **Privacy** — the "your location never leaves your device" message
+6. **Privacy** — choosing private reminder locations
 
 ### Capturing them
 ```bash
@@ -263,13 +256,13 @@ because the scheme embeds the Watch app.
 ## 10. Pre-submission checklist
 
 - [ ] `DEVELOPMENT_TEAM` set on all four targets
-- [ ] App ID has **iCloud** (container `iCloud.com.cardoncue.app`) enabled
+- [ ] Signed continuity and migration checks passed before any production iCloud change
 - [ ] App ID does **not** need Push Notifications (the app uses local notifications only — the unused `remote-notification` background mode and `aps-environment` entitlement were removed)
 - [ ] Version 1.0 / Build 1 (bump the build for every upload)
 - [ ] Screenshots uploaded for iPhone 6.9" and iPad 13"
 - [ ] Privacy Policy URL reachable
-- [ ] App Privacy answers completed (see §4, including the brand-discovery caveat)
-- [ ] Age rating completed → 4+
+- [ ] App Privacy answers completed (see §4, including feedback and service review)
+- [ ] Age questions reviewed against the signed build and regional results recorded
 - [ ] App Review notes pasted (see §7)
 - [ ] Description contains **no** claim of account/cloud sync (not functional — see §0)
 - [ ] Tested a fresh install: onboarding → add card manually → barcode renders

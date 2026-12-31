@@ -89,9 +89,9 @@ struct CardLocationsView: View {
 
                             // Add-all shortcut
                             Button {
-                                addAllNearby()
+                                addAllLocations()
                             } label: {
-                                Label("Add all \(networkName) locations nearby", systemImage: "plus.circle.fill")
+                                Label("Save all", systemImage: "plus.circle.fill")
                                     .font(.subheadline)
                                     .foregroundColor(.appBlue)
                             }
@@ -197,13 +197,9 @@ struct CardLocationsView: View {
 
         Task {
             do {
-                let near: (lat: Double, lon: Double)? = userLocation.map { (lat: $0.coordinate.latitude, lon: $0.coordinate.longitude) }
-
-                let response = try await apiClient.getNetworkLocations(
-                    networkId: networkId,
-                    near: near,
-                    limit: 100
-                )
+                // Only the public network ID goes to the directory. Sort the returned
+                // sample locally without sharing the user's coordinates.
+                let response = try await apiClient.getNetworkLocations(networkId: networkId, limit: 1000)
 
                 await MainActor.run {
                     // Convert to locations with distance
@@ -285,8 +281,8 @@ struct CardLocationsView: View {
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
     }
 
-    /// Add every nearby location that isn't already attached.
-    private func addAllNearby() {
+    /// Add every listed location that isn't already attached.
+    private func addAllLocations() {
         for location in locations where !isAdded(location) {
             attach(location)
         }
