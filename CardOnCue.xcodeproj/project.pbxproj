@@ -85,6 +85,7 @@
 		8855FD31EF8FD709B0CFA324 /* BarcodeQualityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EEA307738C59C562519D23 /* BarcodeQualityService.swift */; };
 		89015CA9B9D741FECB072AAB /* CompanionCardDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = C375F8662CCCC479ACF3ABD3 /* CompanionCardDraft.swift */; };
 		89AA092CAD261ED610FCBBF0 /* CardCloudMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C4D0A76C0C7DF450FDD98EB /* CardCloudMerge.swift */; };
+		DA4CD237F84D5B9CC940D73B /* CardCloudJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD807B861285071DAE30CE27 /* CardCloudJournal.swift */; };
 		022469AB35786B744F33F0DC /* CardLibraryKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5020B49DADA2296EEC1B8A9C /* CardLibraryKey.swift */; };
 		8B1533AF1DB183060D4E6454 /* CardListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42380183E05A9FBCB3120C6 /* CardListView.swift */; };
 		8C1F7A5783A1CCE86FA5B9AA /* CardOnCueApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51503CEB261161B228C2C594 /* CardOnCueApp.swift */; };
@@ -97,6 +98,7 @@
 		930C346736115F1748985E03 /* ManualEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AD2DDE34A702A843F6E8040 /* ManualEntryView.swift */; };
 		968AB2FAC57795D558516460 /* CardOnCueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D356CD07E3E38B7414529032 /* CardOnCueTests.swift */; };
 		98C4D3A08B4F06F2914B1F3C /* CardCloudMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C4D0A76C0C7DF450FDD98EB /* CardCloudMerge.swift */; };
+		D78C7B3C5997D65701D7C13C /* CardCloudJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD807B861285071DAE30CE27 /* CardCloudJournal.swift */; };
 		A8EB5D82D83ABC4B592A6175 /* CardLibraryKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5020B49DADA2296EEC1B8A9C /* CardLibraryKey.swift */; };
 		9CF41FBECF10B5D0EE9D4120 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A88347F45C20F4D2C57CDD /* BarcodeScannerView.swift */; };
 		9EF6358E2AE40EE164233AA4 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE87D01EE38614D078379113 /* EmptyStateView.swift */; };
@@ -133,6 +135,7 @@
 		E67974EA5E45928B8196C109 /* IconSelectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AB3A9AF5FAC17F84E42BC73 /* IconSelectionSheet.swift */; };
 		E7BB34F0781A82C56D3274C3 /* DrawingPadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F203612E1E177E7A244A120 /* DrawingPadView.swift */; };
 		E9D0580E9421CBA1A04DC78F /* CardCloudMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C4D0A76C0C7DF450FDD98EB /* CardCloudMerge.swift */; };
+		8E6BF180C4AA290548EA8F15 /* CardCloudJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD807B861285071DAE30CE27 /* CardCloudJournal.swift */; };
 		A5E0F634F8E8DE20B425A5B3 /* CardLibraryKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5020B49DADA2296EEC1B8A9C /* CardLibraryKey.swift */; };
 		EC9DD450EAEC287331864EEB /* CardUsageFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D677E4D802B9A73C7405DA /* CardUsageFooterView.swift */; };
 		EEDD3343AD049615026E6104 /* PhotoLibraryImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5F8405D48F8D6641F394B8 /* PhotoLibraryImportView.swift */; };
@@ -344,6 +347,7 @@
 		8867038AC4CCE1F6960B0BC2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8B3A63E2964A14B7130056FC /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		8C4D0A76C0C7DF450FDD98EB /* CardCloudMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCloudMerge.swift; sourceTree = "<group>"; };
+		FD807B861285071DAE30CE27 /* CardCloudJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardCloudJournal.swift; sourceTree = "<group>"; };
 		5020B49DADA2296EEC1B8A9C /* CardLibraryKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardLibraryKey.swift; sourceTree = "<group>"; };
 		8C820E0B1CD67FC024AC18EF /* it-CH */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "it-CH"; path = "it-CH.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		8F043C06A07F50AC18044359 /* CardOnCue Vision UI Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "CardOnCue Vision UI Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -519,6 +523,7 @@
 			isa = PBXGroup;
 			children = (
 				8C4D0A76C0C7DF450FDD98EB /* CardCloudMerge.swift */,
+				FD807B861285071DAE30CE27 /* CardCloudJournal.swift */,
 				5020B49DADA2296EEC1B8A9C /* CardLibraryKey.swift */,
 				3653F507701A3AB419A8D8EF /* CardCloudSnapshot.swift */,
 				11F471884A4731F357319D17 /* CardCloudSync.swift */,
@@ -1063,6 +1068,7 @@
 			files = (
 				53B69602546B8EAC385869D2 /* BarcodeType.swift in Sources */,
 				E9D0580E9421CBA1A04DC78F /* CardCloudMerge.swift in Sources */,
+				8E6BF180C4AA290548EA8F15 /* CardCloudJournal.swift in Sources */,
 				A5E0F634F8E8DE20B425A5B3 /* CardLibraryKey.swift in Sources */,
 				A2D6BCEE8AF34816A1CB41A7 /* CardCloudSnapshot.swift in Sources */,
 				8E2D46019AA841F9F48B73CF /* CardCloudSync.swift in Sources */,
@@ -1119,6 +1125,7 @@
 				8395A736B9AE717A99D85961 /* CardCellView.swift in Sources */,
 				88F3DF21ADD244FFA2871A05 /* AttractionPlaceholder.swift in Sources */,
 				89AA092CAD261ED610FCBBF0 /* CardCloudMerge.swift in Sources */,
+				DA4CD237F84D5B9CC940D73B /* CardCloudJournal.swift in Sources */,
 				022469AB35786B744F33F0DC /* CardLibraryKey.swift in Sources */,
 				371279CE9CC93F56FB6B6A85 /* CardCloudSnapshot.swift in Sources */,
 				BDDCC87ADCDAC0EF614DE57D /* CardCloudSync.swift in Sources */,
@@ -1186,6 +1193,7 @@
 			files = (
 				BEF3BA49AA4FB9DDFAB8A18F /* BarcodeType.swift in Sources */,
 				98C4D3A08B4F06F2914B1F3C /* CardCloudMerge.swift in Sources */,
+				D78C7B3C5997D65701D7C13C /* CardCloudJournal.swift in Sources */,
 				A8EB5D82D83ABC4B592A6175 /* CardLibraryKey.swift in Sources */,
 				5DA7A8DAE5EDDA5DFA42394F /* CardCloudSnapshot.swift in Sources */,
 				45A9A1710C08F465E4556BAF /* CardCloudSync.swift in Sources */,

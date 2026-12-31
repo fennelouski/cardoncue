@@ -50,7 +50,8 @@ import Foundation
         check((try? right.decryptPayload(masterKey: leftKey)) == nil, "wrong local key cannot decrypt")
         check(right.name == left.name && right.barcodeType == .code128, "name and code type")
         check(right.tags == left.tags && right.networkIds == left.networkIds, "tags and network IDs")
-        check(right.metadata == left.metadata, "synthetic card metadata")
+        check(right.metadata == left.metadata.merging(["geofenceEnabled": "false"]) { _, new in new },
+              "exact metadata plus a disabled receiver reminder")
         check(right.validFrom == left.validFrom && right.validTo == left.validTo && right.oneTime, "validity and one-time semantics")
         check(right.usedAt == left.usedAt && right.archivedAt == left.archivedAt && right.createdAt == left.createdAt, "usage archived and created dates")
         check(right.locationLatitude == 52.0 && right.locationLongitude == 4.0 && right.locationRadius == 150 && right.locationName == "Synthetic branch", "primary pin")
@@ -62,6 +63,39 @@ import Foundation
         check(right.isGeofenceActive && right.prefersCroppedBarcode, "local permission/display state retained")
         let reEncoded = try CardCloudSnapshot(right, key: rightKey).encoded()
         check(reEncoded == snapshot, "stable snapshot identity and deterministic branch order")
+
+        // A legacy sender may include old per-device fields. Neither a Share
+        // retry token nor consent can be supplied by another device.
+        left.metadata["sharedImportID"] = "synthetic-source-import"
+        left.metadata["serverCardId"] = "synthetic-source-server"
+        left.isGeofenceEnabled = true
+        let portable = try CardCloudSnapshot(left, key: leftKey)
+        check(portable.metadata == decoded.metadata, "strip local identifiers and consent on export")
+        var legacy = decoded
+        legacy.metadata = left.metadata
+        let legacyBytes = try JSONEncoder().encode(legacy)
+        let filtered = try CardCloudSnapshot.received(legacyBytes, id: left.id)
+        check(filtered.metadata == decoded.metadata, "ignore legacy inbound private fields")
+        mustFail("outer record ID must match") { _ = try CardCloudSnapshot.received(legacyBytes, id: first) }
+        right.metadata["sharedImportID"] = "receiver-import"
+        right.metadata["serverCardId"] = "receiver-server"
+        try legacy.apply(to: right, localKey: rightKey, context: ModelContext())
+        check(right.metadata["sharedImportID"] == "receiver-import" && right.metadata["serverCardId"] == "receiver-server",
+              "preserve receiver import and local reporting identity")
+        check(!right.isGeofenceEnabled, "sender cannot enable recipient's reminders")
+        right.isGeofenceEnabled = true
+        legacy.metadata["geofenceEnabled"] = "false"
+        try legacy.apply(to: right, localKey: rightKey, context: ModelContext())
+        check(right.isGeofenceEnabled, "unchanged pin retains independent local opt-in")
+        legacy.metadata["reminderLatitude"] = "52.0"
+        legacy.metadata["reminderLongitude"] = "4.2"
+        legacy.metadata["reminderLocationSource"] = "userProvided"
+        try legacy.apply(to: right, localKey: rightKey, context: ModelContext())
+        check(!right.isGeofenceEnabled && right.confirmedReminderTarget?.longitude == 4.2,
+              "a new private pin transfers without permission")
+        legacy.metadata["reminderLatitude"] = "nan"
+        mustFail("reject nonfinite reminder") { try legacy.apply(to: right, localKey: rightKey, context: ModelContext()) }
+        check(right.confirmedReminderTarget?.latitude == 52, "invalid pin leaves prior pin intact")
 
         // Existing custom image and drawing paths must never be replaced by a remote scalar icon.
         right.setIcon(.image("synthetic-local-icon.jpg"))

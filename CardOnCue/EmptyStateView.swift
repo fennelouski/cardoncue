@@ -256,8 +256,8 @@ struct CueJourneyCard: View {
 extension CardCloudSync.Activity {
     var needsAttention: Bool {
         switch self {
-        case .waiting, .accountChanged, .conflicts: return true
-        case .idle, .synced: return false
+        case .waiting, .waitingForKey, .accountChanged, .conflicts: return true
+        case .idle, .queued, .synced: return false
         }
     }
 }
@@ -294,6 +294,8 @@ struct CardCueSyncSettings: View {
         switch activity {
         case .idle: return Text("Checking iCloud")
         case .synced: return Text("Synced")
+        case .queued: return Text("Waiting to send changes")
+        case .waitingForKey: return Text("Waiting for the card key")
         case .waiting: return Text("Waiting for iCloud")
         case .accountChanged: return Text("Paused because your Apple Account changed")
         case .conflicts(let count): return Text("\(count) conflicts kept on this device")

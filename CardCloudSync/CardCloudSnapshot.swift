@@ -38,6 +38,10 @@ struct CardCloudLocation: Codable {
 }
 
 struct CardCloudSnapshot: Codable {
+    // Import retry tokens, legacy reporting IDs and reminder consent never
+    // identify a card on a second device. Private branch coordinates do sync.
+    private static let localFields: Set<String> = ["sharedImportID", "serverCardId", "geofenceEnabled"]
+
     var schema = 1
     var id: String
     var name: String
@@ -71,7 +75,7 @@ struct CardCloudSnapshot: Codable {
         validTo = card.validTo
         oneTime = card.oneTime
         usedAt = card.usedAt
-        metadata = card.metadata
+        metadata = card.metadata.filter { !Self.localFields.contains($0.key) }
         createdAt = card.createdAt
         archivedAt = card.archivedAt
         locationLatitude = card.locationLatitude
@@ -109,6 +113,13 @@ struct CardCloudSnapshot: Codable {
                   && $0.radius.isFinite && $0.radius > 0 }) else {
             throw CocoaError(.fileReadCorruptFile)
         }
+        if metadata["reminderLatitude"] != nil || metadata["reminderLongitude"] != nil ||
+            metadata["reminderLocationSource"] != nil {
+            guard metadata["reminderLocationSource"] == "userProvided",
+                  let lat = Double(metadata["reminderLatitude"] ?? ""),
+                  let lon = Double(metadata["reminderLongitude"] ?? ""),
+                  coordinate(lat, lon) else { throw CocoaError(.fileReadCorruptFile) }
+        }
         if let iconData {
             guard let data = Data(base64Encoded: iconData),
                   let icon = try? JSONDecoder().decode(CardIcon.self, from: data),
@@ -118,10 +129,20 @@ struct CardCloudSnapshot: Codable {
         }
     }
 
+    static func received(_ data: Data, id: String) throws -> Self {
+        var snapshot = try JSONDecoder().decode(Self.self, from: data)
+        guard snapshot.id == id else { throw CocoaError(.fileReadCorruptFile) }
+        snapshot.metadata = snapshot.metadata.filter { !localFields.contains($0.key) }
+        try snapshot.validate()
+        return snapshot
+    }
+
     func encoded() throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
-        return try encoder.encode(self)
+        var portable = self
+        portable.metadata = metadata.filter { !Self.localFields.contains($0.key) }
+        return try encoder.encode(portable)
     }
 
     func apply(to card: CardModel, localKey: SymmetricKey, context: ModelContext) throws {
@@ -130,6 +151,15 @@ struct CardCloudSnapshot: Codable {
         guard let sealed = try AES.GCM.seal(Data(barcode.utf8), using: localKey).combined else {
             throw CocoaError(.fileWriteUnknown)
         }
+        let isNew = card.payloadEncrypted.isEmpty
+        let changedPin = ["reminderLatitude", "reminderLongitude", "reminderLocationSource"].contains {
+            card.metadata[$0] != metadata[$0]
+        }
+        var device = card.metadata.filter { Self.localFields.contains($0.key) }
+        if isNew || changedPin || Set(card.networkIds) != Set(networkIds) {
+            device["geofenceEnabled"] = "false"
+        }
+
         card.name = name
         card.barcodeTypeRaw = format
         card.payloadEncrypted = sealed
@@ -139,7 +169,7 @@ struct CardCloudSnapshot: Codable {
         card.validTo = validTo
         card.oneTime = oneTime
         card.usedAt = usedAt
-        card.metadata = metadata
+        card.metadata = metadata.filter { !Self.localFields.contains($0.key) }.merging(device) { _, local in local }
         card.createdAt = createdAt
         card.archivedAt = archivedAt
         card.locationLatitude = locationLatitude

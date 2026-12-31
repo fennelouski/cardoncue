@@ -128,7 +128,7 @@ struct CardOfflineChecks {
         try expect(destination.decryptPayload(masterKey: receiverKey) == "00012003", "receiver uses its own key")
         try expect((try? destination.decryptPayload(masterKey: sourceKey)) == nil, "old key cannot decrypt rewrapped copy")
         try expect(destination.payloadEncrypted != originalCiphertext, "receiver ciphertext differs")
-        try expect(destination.name == original.name && destination.metadata == original.metadata, "name and metadata exact")
+        try expect(destination.name == original.name && destination.metadata == original.metadata.merging(["geofenceEnabled": "false"]) { _, new in new }, "name and metadata exact")
         try expect(destination.originalImageURL == "synthetic-local-only.jpg", "receiver-only image path retained")
         try expect(destination.userId == "synthetic-second-account-local-id", "receiver-local identity retained")
         try expect(CardCloudSnapshot(destination, key: receiverKey).encoded() == expected, "snapshot round trip after actual store reopen")

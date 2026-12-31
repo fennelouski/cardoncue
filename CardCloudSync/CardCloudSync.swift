@@ -24,17 +24,12 @@ final class CardCloudSync: ObservableObject {
     private static let maxPayload = 850_000
 
     enum Activity: Equatable {
-        case idle, synced, waiting, accountChanged, conflicts(Int)
+        case idle, synced, queued, waiting, waitingForKey, accountChanged, conflicts(Int)
     }
 
     static let preferenceKey = "CardCue.iCloudSyncEnabled"
     @Published private(set) var activity: Activity = .idle
     private var reconciling = false
-
-    struct State: Codable {
-        var account: String
-        var baseline: [String: String] = [:]
-    }
 
     private enum Failure: Error { case accountUnavailable, accountChanged, invalidRecord, unmanagedDeletion }
 
@@ -60,11 +55,15 @@ final class CardCloudSync: ObservableObject {
                 }
                 reconciling = true
                 defer { reconciling = false }
-                let conflicts = try await reconcile(store, cloud: cloud)
+                let result = try await reconcile(store, cloud: cloud)
                 guard !Task.isCancelled else { return }
-                activity = conflicts == 0 ? .synced : .conflicts(conflicts)
+                activity = result
                 nextPause = .seconds(8)
-            } catch Failure.accountChanged {
+            } catch is KeychainService.KeychainError {
+                guard !Task.isCancelled else { return }
+                activity = .waitingForKey
+                nextPause = .seconds(20)
+            } catch Failure.accountChanged, CardCloudJournal.Failure.accountChanged {
                 guard !Task.isCancelled else { return }
                 activity = .accountChanged
                 nextPause = .seconds(30)
@@ -95,15 +94,31 @@ final class CardCloudSync: ObservableObject {
         guard try await currentAccount(cloud) == account else { throw Failure.accountChanged }
     }
 
-    private func reconcile(_ store: ModelContainer, cloud: CKContainer) async throws -> Int {
+    private func reconcile(_ store: ModelContainer, cloud: CKContainer) async throws -> Activity {
         let account = try await currentAccount(cloud)
-        var state: State
-        if let saved = UserDefaults.standard.data(forKey: Self.defaultsKey) {
-            state = try JSONDecoder().decode(State.self, from: saved)
-            guard state.account == account else { throw Failure.accountChanged }
+        let binding = try UserDefaults.standard.data(forKey: Self.defaultsKey).map {
+            try JSONDecoder().decode(CardCloudJournal.Binding.self, from: $0)
+        }
+        guard binding == nil || binding?.account == account else { throw Failure.accountChanged }
+
+        let directory = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                     appropriateFor: nil, create: true)
+        let url = directory.appendingPathComponent("CardOnCue-iCloud-Preview.journal")
+        let keychain = KeychainService()
+        let key: SymmetricKey
+        if let existing = try keychain.getMasterKey() {
+            key = existing
         } else {
-            state = State(account: account)
-            try persist(state)
+            guard binding == nil, !FileManager.default.fileExists(atPath: url.path) else {
+                throw KeychainService.KeychainError.itemNotFound
+            }
+            key = try keychain.keyForSavingCard(in: store.mainContext)
+        }
+        var state = try CardCloudJournal.open(at: url, account: account, key: key, binding: binding)
+        if binding?.journalRequired != true {
+            try state.save(at: url, key: key)
+            let marker = CardCloudJournal.Binding(account: account, journalRequired: true)
+            UserDefaults.standard.set(try JSONEncoder().encode(marker), forKey: Self.defaultsKey)
         }
 
         let database = cloud.privateCloudDatabase
@@ -112,7 +127,7 @@ final class CardCloudSync: ObservableObject {
         switch zoneResult {
         case .success: break
         case .failure(let error):
-            guard (error as? CKError)?.code == .zoneNotFound, state.baseline.isEmpty else { throw error }
+            guard (error as? CKError)?.code == .zoneNotFound, state.confirmed.isEmpty, state.pending.isEmpty else { throw error }
             try await verify(account, on: cloud)
             _ = try await database.save(zone)
         case nil: throw Failure.invalidRecord
@@ -139,8 +154,7 @@ final class CardCloudSync: ObservableObject {
         // Apply through the visible context so its Queries see the pull.
         // Defer if an editor has an uncommitted local change.
         let context = store.mainContext
-        guard !context.hasChanges else { return 1 }
-        let keychain = KeychainService()
+        guard !context.hasChanges else { return .queued }
         var localCards: [String: CardModel] = [:]
         for card in try context.fetch(FetchDescriptor<CardModel>()) {
             guard UUID(uuidString: card.id) != nil, localCards[card.id] == nil else {
@@ -149,25 +163,13 @@ final class CardCloudSync: ObservableObject {
             localCards[card.id] = card
         }
 
-        let key: SymmetricKey
-        if let existing = try keychain.getMasterKey() {
-            key = existing
-        } else {
-            guard localCards.isEmpty, state.baseline.isEmpty else {
-                throw KeychainService.KeychainError.itemNotFound
-            }
-            // A newly enrolled device can rewrap incoming snapshots, but this
-            // device never recreates a key for its already-encrypted library.
-            key = try keychain.generateAndStoreMasterKey()
-        }
-
         // Abort if known records disappeared from a reset zone. Local data stays intact.
-        guard Set(state.baseline.keys).isSubset(of: Set(records.keys)) else {
+        guard state.confirmed.isSubset(of: Set(records.keys)) else {
             throw Failure.unmanagedDeletion
         }
 
         var conflicts = 0
-        let ids = Set(localCards.keys).union(records.keys).sorted()
+        let ids = Set(localCards.keys).union(records.keys).union(state.pending.keys).sorted()
         // Phase 1 computes changes. It saves individual pulls before any await.
         var writes: [(id: String, payload: Data?, fingerprint: String?)] = []
         for id in ids {
@@ -175,7 +177,11 @@ final class CardCloudSync: ObservableObject {
             let serverDeleted = (record?[Self.tombstoneKey] as? NSNumber)?.boolValue == true
             let remoteData = record?.encryptedValues[Self.payloadKey] as? Data
             if record != nil, !serverDeleted, remoteData == nil { throw Failure.invalidRecord }
-            let remote = serverDeleted ? nil : remoteData
+            guard (remoteData?.count ?? 0) <= Self.maxPayload, !serverDeleted || remoteData == nil else {
+                throw Failure.invalidRecord
+            }
+            let snapshot = try remoteData.map { try CardCloudSnapshot.received($0, id: id) }
+            let remote = try snapshot?.encoded()
             let card = localCards[id]
             let localData: Data?
             do {
@@ -187,10 +193,15 @@ final class CardCloudSync: ObservableObject {
             let localHash = localData.map { Self.fingerprint($0, key: key) }
             let serverHash = remote.map { Self.fingerprint($0, key: key) }
 
-            switch CardCloudMergeAction.decide(local: localHash, server: serverHash,
-                                            baseline: state.baseline[id], serverDeleted: serverDeleted) {
+            // Normalize a previously confirmed V1 payload only when the exact
+            // server bytes still match this device's old confirmation.
+            if let remoteData, remoteData != remote,
+               state.baseline[id] == Self.fingerprint(remoteData, key: key), let serverHash {
+                state.confirm(id, fingerprint: serverHash)
+            }
+            switch try state.decide(id, local: localHash, remote: serverHash, tombstone: serverDeleted) {
             case .leave:
-                state.baseline[id] = serverHash
+                state.settle(id, remote: serverHash, tombstone: serverDeleted)
             case .conflict:
                 conflicts += 1
             case .upload:
@@ -201,9 +212,14 @@ final class CardCloudSync: ObservableObject {
                 writes.append((id, localData, localHash))
             case .download:
                 do {
-                    if let remote {
-                        let snapshot = try JSONDecoder().decode(CardCloudSnapshot.self, from: remote)
-                        guard snapshot.id == id else { throw Failure.invalidRecord }
+                    if let snapshot {
+                        // A locally retained custom icon cannot round-trip a
+                        // different scalar icon. Keep both versions for review.
+                        if let card, let icon = card.getIcon(), icon.type == .image || icon.type == .drawing,
+                           snapshot.iconData != nil || snapshot.iconName != card.iconName {
+                            conflicts += 1
+                            continue
+                        }
                         let target = card ?? CardModel(id: id, userId: "", name: "", barcodeType: .qr,
                                                        payloadEncrypted: Data())
                         if card == nil { context.insert(target) }
@@ -223,20 +239,24 @@ final class CardCloudSync: ObservableObject {
                     context.rollback()
                     throw error
                 }
-                state.baseline[id] = serverHash
+                state.settle(id, remote: serverHash, tombstone: serverDeleted)
             }
         }
-        try persist(state)
-
+        try state.save(at: url, key: key)
+        var deferred = false
+        let expected = writes.isEmpty ? [:] : try localFingerprints(context, key: key)
         for write in writes {
             try await verify(account, on: cloud)
             // Re-check a queued save against the latest local snapshot after awaits.
             let latestContext = store.mainContext
-            guard !latestContext.hasChanges else { continue }
+            guard !latestContext.hasChanges else { return .queued }
             let id = write.id
             let latest = try latestContext.fetch(FetchDescriptor<CardModel>()).first { $0.id == id }
             let hash = try latest.map { Self.fingerprint(try CardCloudSnapshot($0, key: key).encoded(), key: key) }
-            guard hash == write.fingerprint else { continue }
+            guard hash == write.fingerprint else { deferred = true; continue }
+            state.enqueue(id, fingerprint: write.fingerprint)
+            try state.save(at: url, key: key)
+            activity = .queued
 
             let cloudID = CKRecord.ID(recordName: id, zoneID: zone.zoneID)
             let record = records[id] ?? CKRecord(recordType: Self.recordType, recordID: cloudID)
@@ -250,14 +270,23 @@ final class CardCloudSync: ObservableObject {
                 conflicts += 1
                 continue
             }
-            state.baseline[id] = write.fingerprint
-            try persist(state)
+            try await verify(account, on: cloud)
+            state.confirm(id, fingerprint: write.fingerprint)
+            try state.save(at: url, key: key)
         }
-        return conflicts
+        if conflicts > 0 { return .conflicts(conflicts) }
+        guard !deferred, state.pending.isEmpty, !context.hasChanges,
+              try (writes.isEmpty || localFingerprints(context, key: key) == expected) else { return .queued }
+        return .synced
     }
 
-    private func persist(_ state: State) throws {
-        UserDefaults.standard.set(try JSONEncoder().encode(state), forKey: Self.defaultsKey)
+    private func localFingerprints(_ context: ModelContext, key: SymmetricKey) throws -> [String: String] {
+        var result: [String: String] = [:]
+        for card in try context.fetch(FetchDescriptor<CardModel>()) {
+            guard result[card.id] == nil else { throw Failure.invalidRecord }
+            result[card.id] = Self.fingerprint(try CardCloudSnapshot(card, key: key).encoded(), key: key)
+        }
+        return result
     }
 
     private static func fingerprint(_ data: Data, key: SymmetricKey) -> String {
