@@ -30,7 +30,6 @@ struct ScannedCardReviewView: View {
     @State private var locationLongitude: Double? = nil
     @State private var locationAddress: String? = nil
     @State private var isPersonNameAutoPopulated: Bool = false
-    @State private var isLocationAutoPopulated: Bool = false
 
     @State private var isLoading: Bool = false
     @State private var showingError: Bool = false
@@ -190,7 +189,6 @@ struct ScannedCardReviewView: View {
                                         get: { emailAddress.isEmpty ? nil : emailAddress },
                                         set: { emailAddress = $0 ?? "" }
                                     ),
-                                    isAutoPopulated: isLocationAutoPopulated,
                                     modelContext: modelContext
                                 )
                             }
@@ -603,11 +601,6 @@ struct ScannedCardReviewView: View {
            let confidence = parsed.personNameConfidence, confidence > 0.7 {
             personName = name
             isPersonNameAutoPopulated = true
-        }
-
-        if locationName.isEmpty, let firstLocation = parsed.suggestedLocations.first {
-            locationName = firstLocation.name
-            isLocationAutoPopulated = true
         }
 
         guard cardName.isEmpty else { return }

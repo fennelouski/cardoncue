@@ -118,7 +118,7 @@ Treat this as a source review, not a completed declaration. Confirm the exact si
 
 | Flow | Evidence and checks |
 |---|---|
-| Private places and reminders | Region matching and distance sorting run on the phone. The directory gets a network identifier and result limit. Map searches and reverse geocoding use Apple services. Inspect those requests separately. Private pins never trigger a CardOnCue card or location report. |
+| Private places and reminders | Region matching and distance sorting run on the phone. The directory gets a network identifier and result limit. The local OCR parser does not request map matches. User-initiated map searches and reverse geocoding use Apple services. Inspect those requests separately. Private pins never trigger a CardOnCue card or location report. |
 | Scan feedback | Only Send submits the outcome, format, per-response UUID and any typed note. The endpoint retains feedback. Assess product interaction, user content, retention and server logs. The local hide flag uses the card ID. That ID and the installation ID are absent from the request. |
 | Camera, Photos and Share | A scan or photo import may save an original and an enhanced image. Share stages a protected local image until save or discard. Review backup behavior, paired Watch transfer and the signed app group. |
 | Network services | Check catalog and artwork downloads, provider logs, redirects and external links. There is no active view call to the legacy cloud card creation, template matching or brand discovery methods. Recheck before release. Debug iCloud preview is separate. |

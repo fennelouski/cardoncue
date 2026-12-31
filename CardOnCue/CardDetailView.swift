@@ -1090,10 +1090,7 @@ struct CardDetailView: View {
         Task {
             do {
                 let ocrResult = try await VisionOCRService.shared.analyzeCardImage(image, includeBarcodes: false)
-                let analysis = await CardDataParser.shared.parseFromVisionOCR(
-                    ocrResult,
-                    includeLocationSuggestions: false
-                )
+                let analysis = await CardDataParser.shared.parseFromVisionOCR(ocrResult)
                 let ocrData = analysis.ocrData
 
                 await MainActor.run {

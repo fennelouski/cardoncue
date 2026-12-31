@@ -38,6 +38,11 @@ class OCRSegmentDetector {
 
         // 2. Member ID (from OCR result or detect)
         if let memberId = ocrResult.memberId, !memberId.isEmpty {
+            // The supplied value may still appear in the printed lines. Consume
+            // those lines before phone, PIN, season or address classification.
+            for (index, line) in textLines.enumerated() where line.contains(memberId) {
+                usedLineIndices.insert(index)
+            }
             segments.append(OCRField(
                 type: .memberId,
                 value: memberId,
@@ -307,18 +312,17 @@ class OCRSegmentDetector {
     }
 
     private func detectAddress(from lines: [String], usedIndices: Set<Int>) -> (field: OCRField, usedIndices: Set<Int>)? {
-        // Look for address keywords: street numbers, street types, city/state patterns
-        let addressKeywords = ["st", "street", "ave", "avenue", "rd", "road", "blvd", "boulevard", "drive", "dr", "lane", "ln"]
+        let streetSuffix = #"(?i)\b(?:st|street|ave|avenue|rd|road|blvd|boulevard|drive|dr|lane|ln)\b"#
 
         var addressLines: [(index: Int, text: String)] = []
 
         for (index, line) in lines.enumerated() where !usedIndices.contains(index) {
-            let lowercased = line.lowercased()
-
-            // Check for street address patterns
-            let hasStreetNumber = line.range(of: #"^\d+"#, options: .regularExpression) != nil
-            let hasStreetKeyword = addressKeywords.contains { lowercased.contains($0) }
-            let hasZipCode = line.range(of: #"\b\d{5}(?:-\d{4})?\b"#, options: .regularExpression) != nil
+            // A number alone, or a substring such as “st” in “Customer”,
+            // provides no evidence that the line describes a street.
+            guard line.contains(where: { $0.isLetter }) else { continue }
+            let hasStreetNumber = line.range(of: #"^\d{1,6}\s+\p{L}"#, options: .regularExpression) != nil
+            let hasStreetKeyword = line.range(of: streetSuffix, options: .regularExpression) != nil
+            let hasZipCode = line.range(of: #"\b\d{5}(?:-\d{4})?$"#, options: .regularExpression) != nil
 
             if hasStreetNumber || hasStreetKeyword || hasZipCode {
                 addressLines.append((index: index, text: line))

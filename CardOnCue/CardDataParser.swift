@@ -1,24 +1,21 @@
+import CoreGraphics
 import Foundation
-import CoreLocation
-import MapKit
 
 struct ParsedCardData {
     var cardName: String?
     var personName: String?
     var personNameConfidence: Float?
     var extractedLocationNames: [String]
-    var suggestedLocations: [LocationSuggestion]
     var rawText: [String]
     /// Filled by Apple Intelligence when available (see `CardIntelligence`).
     var membershipLevel: String?
     var expirationDate: Date?
 
-    init(cardName: String? = nil, personName: String? = nil, personNameConfidence: Float? = nil, extractedLocationNames: [String] = [], suggestedLocations: [LocationSuggestion] = [], rawText: [String] = []) {
+    init(cardName: String? = nil, personName: String? = nil, personNameConfidence: Float? = nil, extractedLocationNames: [String] = [], rawText: [String] = []) {
         self.cardName = cardName
         self.personName = personName
         self.personNameConfidence = personNameConfidence
         self.extractedLocationNames = extractedLocationNames
-        self.suggestedLocations = suggestedLocations
         self.rawText = rawText
     }
 }
@@ -27,22 +24,6 @@ struct CardScanAnalysis {
     let parsed: ParsedCardData
     let ocrData: OCRData
     let barcodeBoundingBox: CGRect?
-}
-
-struct LocationSuggestion: Identifiable, Hashable {
-    let id = UUID()
-    let name: String
-    let address: String
-    let coordinate: CLLocationCoordinate2D?
-    let distance: Double?
-
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-
-    static func == (lhs: LocationSuggestion, rhs: LocationSuggestion) -> Bool {
-        lhs.id == rhs.id
-    }
 }
 
 class CardDataParser {
@@ -68,8 +49,7 @@ class CardDataParser {
 
     func parseFromVisionOCR(
         _ ocrResult: VisionOCRService.OCRResult,
-        barcodePayload: String? = nil,
-        includeLocationSuggestions: Bool = true
+        barcodePayload: String? = nil
     ) async -> CardScanAnalysis {
         let textLines = ocrResult.allText.components(separatedBy: .newlines)
         var parsed = ParsedCardData(
@@ -83,24 +63,13 @@ class CardDataParser {
 
         parsed.extractedLocationNames = extractLocationNames(from: textLines)
 
-        // Apple Intelligence (on device) overrides the heuristics where it is confident,
-        // before the location search so the search uses the corrected brand name.
+        // OCR text may include account numbers, names and private addresses.
+        // Keep it local. The user can start a separate search in the place editor.
         await CardIntelligence.refine(&parsed, ocrText: ocrResult.allText)
 
         let segments = OCRSegmentDetector.shared.detectSegments(from: ocrResult, parsedData: parsed)
-        if includeLocationSuggestions {
-            let detectedAddress = segments.first { $0.type == .address }?.value
-            let locationQueries = [parsed.cardName].compactMap { $0 } + parsed.extractedLocationNames
-            let nearby = await GeofenceManager.shared.currentLocation
-            parsed.suggestedLocations = await findLocations(
-                for: locationQueries,
-                near: nearby,
-                detectedAddress: detectedAddress
-            )
-        }
-
         let barcodeBox = barcodePayload.flatMap { payload in
-            ocrResult.detectedBarcodes.first { $0.value == payload }?.boundingBox
+            ocrResult.detectedBarcodes.first { $0.value?.utf8.elementsEqual(payload.utf8) == true }?.boundingBox
         }
         return CardScanAnalysis(
             parsed: parsed,
@@ -265,143 +234,5 @@ class CardDataParser {
         }
 
         return Array(locations)
-    }
-
-    /// Find locations based on multiple query strings
-    private func findLocations(for queries: [String], near location: CLLocation?, detectedAddress: String?) async -> [LocationSuggestion] {
-        var seenQueries = Set<String>()
-        let distinctQueries = queries.filter { query in
-            let key = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            return !key.isEmpty && seenQueries.insert(key).inserted
-        }.prefix(3)
-
-        let allSuggestions = await withTaskGroup(of: (Int, [LocationSuggestion]).self) { group in
-            if let address = detectedAddress {
-                group.addTask { (0, await self.geocodeAddress(address, near: location)) }
-            }
-            for (index, query) in distinctQueries.enumerated() {
-                group.addTask { (index + 1, await self.searchLocation(query: query, near: location)) }
-            }
-            var results: [(Int, [LocationSuggestion])] = []
-            for await result in group {
-                results.append(result)
-            }
-            // Keep address matches first, followed by issuer and other text queries.
-            return results.sorted { $0.0 < $1.0 }.flatMap { $0.1 }
-        }
-
-        // Deduplicate by name and address, sort by distance
-        var seen = Set<String>()
-        let uniqueSuggestions = allSuggestions.filter { suggestion in
-            let key = "\(suggestion.name)-\(suggestion.address)"
-            if seen.contains(key) {
-                return false
-            }
-            seen.insert(key)
-            return true
-        }
-
-        // Sort by distance if available, otherwise keep original order
-        let sorted = uniqueSuggestions.sorted { lhs, rhs in
-            if let lhsDistance = lhs.distance, let rhsDistance = rhs.distance {
-                return lhsDistance < rhsDistance
-            }
-            return false
-        }
-
-        return Array(sorted.prefix(5))
-    }
-
-    /// Search for a single location query
-    private func searchLocation(query: String, near location: CLLocation?) async -> [LocationSuggestion] {
-        guard !query.isEmpty else { return [] }
-
-        return await withCheckedContinuation { continuation in
-            let request = MKLocalSearch.Request()
-            request.naturalLanguageQuery = query
-
-            if let location = location {
-                request.region = MKCoordinateRegion(
-                    center: location.coordinate,
-                    latitudinalMeters: 10000,
-                    longitudinalMeters: 10000
-                )
-            }
-
-            let search = MKLocalSearch(request: request)
-            search.start { response, error in
-                guard let response = response, error == nil else {
-                    continuation.resume(returning: [])
-                    return
-                }
-
-                let suggestions = response.mapItems.prefix(3).compactMap { item -> LocationSuggestion? in
-                    guard let name = item.name else { return nil }
-
-                    let address = [
-                        item.placemark.thoroughfare,
-                        item.placemark.locality,
-                        item.placemark.administrativeArea
-                    ].compactMap { $0 }.joined(separator: ", ")
-
-                    let distance: Double? = {
-                        if let location = location {
-                            return item.placemark.location?.distance(from: location)
-                        }
-                        return nil
-                    }()
-
-                    return LocationSuggestion(
-                        name: name,
-                        address: address,
-                        coordinate: item.placemark.coordinate,
-                        distance: distance
-                    )
-                }
-
-                continuation.resume(returning: Array(suggestions))
-            }
-        }
-    }
-
-    /// Geocode a full address string
-    private func geocodeAddress(_ address: String, near location: CLLocation?) async -> [LocationSuggestion] {
-        return await withCheckedContinuation { continuation in
-            let geocoder = CLGeocoder()
-
-            geocoder.geocodeAddressString(address) { placemarks, error in
-                guard let placemarks = placemarks, error == nil else {
-                    continuation.resume(returning: [])
-                    return
-                }
-
-                let suggestions = placemarks.prefix(3).compactMap { placemark -> LocationSuggestion? in
-                    let name = [placemark.name, placemark.thoroughfare].compactMap { $0 }.first ?? "Unknown"
-
-                    let address = [
-                        placemark.thoroughfare,
-                        placemark.locality,
-                        placemark.administrativeArea,
-                        placemark.postalCode
-                    ].compactMap { $0 }.joined(separator: ", ")
-
-                    let distance: Double? = {
-                        if let location = location, let placemarkLocation = placemark.location {
-                            return placemarkLocation.distance(from: location)
-                        }
-                        return nil
-                    }()
-
-                    return LocationSuggestion(
-                        name: name,
-                        address: address,
-                        coordinate: placemark.location?.coordinate,
-                        distance: distance
-                    )
-                }
-
-                continuation.resume(returning: Array(suggestions))
-            }
-        }
     }
 }

@@ -90,6 +90,16 @@ final class OCRExtractionTests: XCTestCase {
         XCTAssertTrue(results["Label Filtering"] ?? false, "Label-only text should be filtered out")
     }
 
+    func testMemberNumberDoesNotBecomeAnAddress() {
+        let input = VisionOCRService.OCRResult(
+            allText: "Fixture Club\n000123456\n345 Oak Street\nSampletown, CO 80027",
+            cardName: "Fixture Club", memberId: "000123456", barcodeNumber: "000123456",
+            confidence: 1, detectedBarcodes: [])
+        let segments = OCRSegmentDetector.shared.detectSegments(from: input, parsedData: nil)
+        XCTAssertEqual(segments.filter { $0.type == .memberId }.map(\.value), ["000123456"])
+        XCTAssertEqual(segments.filter { $0.type == .address }.map(\.value), ["345 Oak Street, Sampletown, CO 80027"])
+    }
+
     // MARK: - Mock Data
 
     private func createMockElitchGardensOCRResult() -> VisionOCRService.OCRResult {
@@ -249,7 +259,7 @@ final class OCRExtractionTests: XCTestCase {
         print("=" + String(repeating: "=", count: 60))
         print("📋 This test validates:")
         print("   1. Card name = 'Louisville Public Library' (not 'Tabasco')")
-        print("   2. Address detected and geocoded")
+        print("   2. Address detected locally")
         print("   3. Phone number = '(303) 335-4849'")
         print("   4. Website = 'https://Louisville-Library.org'")
         print("   5. Barcode processable")
@@ -276,8 +286,7 @@ final class OCRExtractionTests: XCTestCase {
         print("\n🔍 Test 2: Address Detection via OCRSegmentDetector")
         let analysis = await CardDataParser.shared.parseFromVisionOCR(
             mockOCRResult,
-            barcodePayload: mockOCRResult.barcodeNumber,
-            includeLocationSuggestions: false
+            barcodePayload: mockOCRResult.barcodeNumber
         )
         let segments = analysis.ocrData.segments
 
@@ -301,7 +310,7 @@ final class OCRExtractionTests: XCTestCase {
         print("\n🔍 Test 3: Location Name Extraction (no network required)")
         let extractedNames = analysis.parsed.extractedLocationNames
         let tabascoPrevented = !extractedNames.contains("Tabasco")
-        results["Location Geocoding"] = tabascoPrevented
+        results["Local place extraction"] = tabascoPrevented
 
         if tabascoPrevented {
             print("   ✅ 'Tabasco' not extracted as a location name (extractedNames: \(extractedNames))")
@@ -375,7 +384,7 @@ final class OCRExtractionTests: XCTestCase {
         // Assert all tests passed
         XCTAssertTrue(results["Card Name"] ?? false, "Card name should be 'Louisville Public Library'")
         XCTAssertTrue(results["Address Detection"] ?? false, "Address should be detected with street, city, state, zip")
-        XCTAssertTrue(results["Location Geocoding"] ?? false, "Location should geocode to Louisville, CO (not Tabasco, Mexico)")
+        XCTAssertTrue(results["Local place extraction"] ?? false, "Unrelated OCR text should not be a place candidate")
         XCTAssertTrue(results["Phone Detection"] ?? false, "Phone number should be detected and formatted")
         XCTAssertTrue(results["Website Detection"] ?? false, "Website should be detected with hyphen support")
         XCTAssertTrue(results["Barcode Number"] ?? false, "Barcode number should be extracted")

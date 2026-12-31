@@ -27,6 +27,7 @@ class RapidSaveService {
         ocrResult: VisionOCRService.OCRResult,
         parsedData: ParsedCardData,
         batchContext: BatchLocationContext?,
+        decodedPayload: String,
         threshold: Float = 0.85
     ) async -> SaveDecision {
 
@@ -34,7 +35,8 @@ class RapidSaveService {
         let compositeConfidence = calculateCompositeConfidence(
             ocrConfidence: ocrResult.confidence,
             parsedData: parsedData,
-            batchContext: batchContext
+            batchContext: batchContext,
+            printedMatch: Self.matchesPrintedCode(decodedPayload, text: ocrResult.allText)
         )
 
         // Determine if auto-save is appropriate
@@ -65,11 +67,18 @@ class RapidSaveService {
 
     // MARK: - Confidence Calculation
 
-    /// Calculate composite confidence score from multiple factors
+    /// Compare the visible numeric text with a separate barcode decode.
+    /// A longer identifier with the same prefix or missing zeroes cannot match.
+    static func matchesPrintedCode(_ payload: String, text: String) -> Bool {
+        guard payload.utf8.count >= 8, payload.utf8.allSatisfy({ (48...57).contains($0) }) else { return false }
+        return text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).contains { $0 == payload }
+    }
+
     private func calculateCompositeConfidence(
         ocrConfidence: Float,
         parsedData: ParsedCardData,
-        batchContext: BatchLocationContext?
+        batchContext: BatchLocationContext?,
+        printedMatch: Bool
     ) -> Float {
 
         var score: Float = 0.0
@@ -86,8 +95,8 @@ class RapidSaveService {
         if batchContext != nil {
             // Batch context provides known location (15% boost)
             score += 0.15
-        } else if !parsedData.suggestedLocations.isEmpty {
-            // Location detected from OCR (10% boost)
+        } else if printedMatch {
+            // Local corroboration replaces the automatic map lookup.
             score += 0.10
         }
 
@@ -132,19 +141,13 @@ class RapidSaveService {
             return location.locationName
         }
 
-        // Priority 4: Location from OCR
-        // Example: "Louisville Public Library"
-        if let location = parsedData.suggestedLocations.first {
-            return location.name
-        }
-
-        // Priority 5: Brand only
+        // Priority 4: Brand only
         // Example: "Costco"
         if let brand = parsedData.cardName {
             return brand
         }
 
-        // Priority 6: Person name + "Card"
+        // Priority 5: Person name + "Card"
         // Example: "John Smith's Card"
         if let person = parsedData.personName {
             return "\(person)'s Card"

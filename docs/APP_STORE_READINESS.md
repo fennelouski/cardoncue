@@ -115,8 +115,11 @@ is authorized by this checklist.
 
 ## 9. Known follow-ups (code, not strictly blocking)
 
-- [ ] `OCRExtractionTests` has pre-existing failing tests (OCR segment-detection
-  accuracy) unrelated to v1 work — fix or update expectations.
+- [ ] Rerun the historically failing native `OCRExtractionTests` on the candidate.
+  The host text fixtures in `scripts/check-card-ocr.sh` cover local parsing and
+  exclusion of member numbers from addresses. They do not run the Vision camera,
+  on-device refinement or XCTest. Verify that only user-initiated map searches
+  and pin actions request map results. Scans must not trigger address geocoding.
 - [ ] `LocationService.swift` is dormant/unused (kept because it defines
   `RegionRefreshRequest` used by `APIClient.refreshRegions`). Consider removing
   it and the unused region-refresh endpoint, or wiring it up intentionally.

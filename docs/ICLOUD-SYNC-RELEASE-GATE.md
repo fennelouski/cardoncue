@@ -26,6 +26,7 @@ Run these checks from the repository root with installed Apple SDKs. They use sy
 | `bash scripts/check-card-replicas.sh` | Six launch modes and 47 assertions on temporary SwiftData stores. Includes upgrading a closed copy of the three-model schema, independent writers, delayed keys, interrupted writes, account change, attachment protection, explicit deletions, store loss and stale records. The network and synchronizable keys use test doubles. |
 | `bash scripts/check-card-cloud-preview.sh` | 14 merge cases, three journal processes and 45 snapshot checks with a host storage adapter. Includes scalar icons, invalid paths, private pins and device consent. |
 | `bash scripts/check-offline-card-storage.sh` | Eight processes exercise saved cards, copy and retry with independent keys, Watch snapshots, and interruption between Share save and cleanup. |
+| `bash scripts/check-card-ocr.sh` | 24 checks with synthetic text through the local parser, segment detector and rapid save rules. No Vision inference, location service or model runs. |
 | `bash scripts/check-camera-frames.sh` | Frame selection and mapping between AVFoundation and Vision on synthetic inputs. |
 | `python3 scripts/check-camera-permission-copy.py` | Localized camera prompt presence, Xcode references and iPad orientation declarations. |
 | `bash scripts/check-card-privacy.sh` and `bash scripts/check-card-api-url.sh` | Private pin call sites, intercepted directory and feedback requests, URL construction and validation. |

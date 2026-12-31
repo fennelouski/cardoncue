@@ -39,6 +39,7 @@ enum PhotoImportService {
                 ocrResult: ocrResult,
                 parsedData: scan.parsed,
                 batchContext: nil,
+                decodedPayload: barcode.payload,
                 threshold: autoSaveThreshold
             )
 
@@ -90,12 +91,6 @@ enum PhotoImportService {
             oneTime: false
         )
 
-        if let location = analysis.parsed.suggestedLocations.first {
-            card.locationName = location.name
-            card.locationLatitude = location.coordinate?.latitude
-            card.locationLongitude = location.coordinate?.longitude
-            card.setMetadata(location.address, for: "locationAddress")
-        }
         card.setMetadata(analysis.parsed.personName, for: "personName")
         card.setMetadata(analysis.parsed.cardName, for: "cueIssuerName")
         card.setMetadata(analysis.ocrData.segments.first { $0.type == .website }?.value, for: "websiteUrl")

@@ -597,8 +597,7 @@ struct BarcodeScannerView: View {
                 let batchLocation = rapidState?.batchLocation
                 let analysis = await CardDataParser.shared.parseFromVisionOCR(
                     ocrResult,
-                    barcodePayload: boundingBox == nil ? code : nil,
-                    includeLocationSuggestions: batchLocation == nil
+                    barcodePayload: boundingBox == nil ? code : nil
                 )
 
                 // 3. Evaluate save decision
@@ -606,6 +605,7 @@ struct BarcodeScannerView: View {
                     ocrResult: ocrResult,
                     parsedData: analysis.parsed,
                     batchContext: batchLocation,
+                    decodedPayload: code,
                     threshold: rapidState?.autoSaveThreshold ?? 0.85
                 )
 
@@ -682,29 +682,6 @@ struct BarcodeScannerView: View {
 
             let key = try keychainService.keyForSavingCard(in: modelContext)
 
-            // Get location data (from batch context or parsed data)
-            let locationName: String?
-            let latitude: Double?
-            let longitude: Double?
-            let address: String?
-
-            if let batchLoc = batchLocation {
-                locationName = batchLoc.locationName
-                latitude = batchLoc.latitude
-                longitude = batchLoc.longitude
-                address = batchLoc.address
-            } else if let firstLocation = analysis.parsed.suggestedLocations.first {
-                locationName = firstLocation.name
-                latitude = firstLocation.coordinate?.latitude
-                longitude = firstLocation.coordinate?.longitude
-                address = firstLocation.address
-            } else {
-                locationName = nil
-                latitude = nil
-                longitude = nil
-                address = nil
-            }
-
             // Create card
             let card = try CardModel.createWithEncryptedPayload(
                 userId: AppUser.id,
@@ -717,11 +694,11 @@ struct BarcodeScannerView: View {
                 oneTime: false
             )
 
-            // Set additional fields
-            card.locationName = locationName
-            card.locationLatitude = latitude
-            card.locationLongitude = longitude
-            card.setMetadata(address, for: "locationAddress")
+            // Only attach a place the user selected for this batch.
+            card.locationName = batchLocation?.locationName
+            card.locationLatitude = batchLocation?.latitude
+            card.locationLongitude = batchLocation?.longitude
+            card.setMetadata(batchLocation?.address, for: "locationAddress")
             card.setMetadata(analysis.parsed.personName, for: "personName")
             card.setMetadata(analysis.parsed.cardName, for: "cueIssuerName")
             card.setMetadata(analysis.ocrData.segments.first { $0.type == .website }?.value, for: "websiteUrl")
