@@ -156,7 +156,12 @@ struct CardCloudSnapshot: Codable {
             card.metadata[$0] != metadata[$0]
         }
         var device = card.metadata.filter { Self.localFields.contains($0.key) }
-        if isNew || changedPin || Set(card.networkIds) != Set(networkIds) {
+        // Automatic store reminders can be selected by title, brand or either
+        // network identifier. Remote changes cannot extend consent to a new merchant.
+        let changedMerchant = card.name != name || Set(card.networkIds) != Set(networkIds)
+            || card.metadata["brandName"] != metadata["brandName"]
+            || card.metadata["networkId"] != metadata["networkId"]
+        if isNew || changedPin || changedMerchant {
             device["geofenceEnabled"] = "false"
         }
 

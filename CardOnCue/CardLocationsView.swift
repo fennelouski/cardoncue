@@ -222,6 +222,8 @@ struct CardLocationsView: View {
 
                     // Sort by distance
                     locations.sort { ($0.distance ?? Double.infinity) < ($1.distance ?? Double.infinity) }
+                    // Preserve the previous 100-place display and bulk-save limit.
+                    locations = Array(locations.prefix(100))
 
                     isLoading = false
                 }

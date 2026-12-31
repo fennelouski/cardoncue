@@ -87,6 +87,17 @@ import Foundation
         legacy.metadata["geofenceEnabled"] = "false"
         try legacy.apply(to: right, localKey: rightKey, context: ModelContext())
         check(right.isGeofenceEnabled, "unchanged pin retains independent local opt-in")
+        for field in ["name", "brandName", "networkId", "networkIds"] {
+            var merchant = legacy
+            if field == "name" { merchant.name = "Bonuskaart" }
+            else if field == "networkIds" { merchant.networkIds = ["different"] }
+            else { merchant.metadata[field] = "different" }
+            right.isGeofenceEnabled = true
+            try merchant.apply(to: right, localKey: rightKey, context: ModelContext())
+            check(!right.isGeofenceEnabled, "remote merchant edit requires local consent for " + field)
+            try legacy.apply(to: right, localKey: rightKey, context: ModelContext())
+        }
+        right.isGeofenceEnabled = true
         legacy.metadata["reminderLatitude"] = "52.0"
         legacy.metadata["reminderLongitude"] = "4.2"
         legacy.metadata["reminderLocationSource"] = "userProvided"
