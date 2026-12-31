@@ -159,9 +159,11 @@ struct CardDetailView: View {
                 dismiss()
             }
             Button("Permanently Delete", role: .destructive) {
-                modelContext.delete(card)
-                PersistenceHelper.save(modelContext, label: "CardDetailView.delete")
-                dismiss()
+                if PersistenceHelper.deleteCard(card, in: modelContext) { dismiss() }
+                else {
+                    errorMessage = String(localized: "Couldn’t delete the card. Try again.")
+                    showingError = true
+                }
             }
         } message: {
             Text("Move \"\(card.name)\" to the archive so you can restore it later, or permanently delete it.")

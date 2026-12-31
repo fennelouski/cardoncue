@@ -45,6 +45,7 @@ struct CardOnCueApp: App {
             if case .success(let modelContainer) = store {
                 MainView(cloudActivity: cloudSync.activity,
                          syncAvailable: CardCloudSync.isPreviewEnabled, syncEnabled: $syncEnabled)
+                    .cardCloudPreviewBanner()
                     .task {
                         guard !KeychainService.usesTemporaryLibrary else { return }
                         await CardCueBrandCatalog.shared.refreshIfDue()

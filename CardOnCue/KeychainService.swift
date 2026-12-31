@@ -19,21 +19,31 @@ class KeychainService {
     }()
     private static let fixtureKey = SymmetricKey(size: .bits256)
 
-    private let serviceName =
-        ProcessInfo.processInfo.arguments.contains("--cardoncue-icloud-preview") && KeychainService.isDebug
-        ? "app.cardoncue.CardOnCue.iCloudPreview" : "app.cardoncue.CardOnCue"
-
-    private static let previewKeyCreated = "CardCloudSync.preview.localKeyCreated.v1"
-
-    private var isPreview: Bool { serviceName == "app.cardoncue.CardOnCue.iCloudPreview" }
-
-    private static var isDebug: Bool {
+    nonisolated static var sealedPreview: Bool {
         #if DEBUG
-        true
+        !usesTemporaryLibrary && ProcessInfo.processInfo.arguments.contains("--cardoncue-sealed-preview")
         #else
         false
         #endif
     }
+
+    nonisolated static var cloudPreview: Bool {
+        #if DEBUG
+        sealedPreview || (!usesTemporaryLibrary && ProcessInfo.processInfo.arguments.contains("--cardoncue-icloud-preview"))
+        #else
+        false
+        #endif
+    }
+
+    private var serviceName: String {
+        if Self.sealedPreview { return "app.cardoncue.CardOnCue.SealedPreviewV2" }
+        return Self.cloudPreview ? "app.cardoncue.CardOnCue.iCloudPreview" : "app.cardoncue.CardOnCue"
+    }
+
+    private static var previewKeyCreated: String {
+        sealedPreview ? "CardCloudSync.preview.localKeyCreated.v2" : "CardCloudSync.preview.localKeyCreated.v1"
+    }
+    private var isPreview: Bool { Self.cloudPreview }
 
     enum KeychainError: LocalizedError {
         case unexpectedData

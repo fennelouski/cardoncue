@@ -20,6 +20,7 @@ struct CardOnCueCompanionApp: App {
             case .success(let container):
                 CompanionLibraryView(cloudActivity: cloudSync.activity,
                                      syncAvailable: CardCloudSync.isPreviewEnabled, syncEnabled: $syncEnabled)
+                    .cardCloudPreviewBanner()
                     .task {
                         await CardCueBrandCatalog.shared.refreshIfDue()
                     }

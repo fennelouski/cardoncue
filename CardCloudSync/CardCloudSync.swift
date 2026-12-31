@@ -4,23 +4,34 @@ import CryptoKit
 import Foundation
 import SwiftData
 
+/// Included only in the isolated V2 store. The marker and the explicit
+/// user deletion commit together. A missing store alone cannot erase a peer.
+@Model
+final class CardCloudDeletion {
+    var cardID: String
+    init(cardID: String) { self.cardID = cardID }
+}
+
 @MainActor
 final class CardCloudSync: ObservableObject {
     // Replication is developer-preview only until signed native account QA and
     // production schema checks pass. Preview never opens the user's real library.
     nonisolated static var isPreviewEnabled: Bool {
         #if DEBUG
-        !KeychainService.usesTemporaryLibrary && ProcessInfo.processInfo.arguments.contains("--cardoncue-icloud-preview")
+        KeychainService.cloudPreview
         #else
         false
         #endif
     }
 
     static let containerID = "iCloud.com.cardoncue.app"
-    private static let recordType = "CardOnCueCardPreviewV1"
-    private static let payloadKey = "cardSnapshotV1"
+    private static let sealed = KeychainService.sealedPreview
+    private static let storeName = sealed ? "CardOnCue-Sealed-Preview-V2" : "CardOnCue-iCloud-Preview"
+    private static let zonePrefix = sealed ? "CardOnCueSealedPreviewV2-" : "CardOnCuePreviewV1-"
+    private static let recordType = sealed ? "CardOnCueSealedCardV2" : "CardOnCueCardPreviewV1"
+    private static let payloadKey = sealed ? "sealedSnapshotV2" : "cardSnapshotV1"
     private static let tombstoneKey = "isDeleted"
-    private static let defaultsKey = "CardCloudSync.preview.state.v1"
+    private static let defaultsKey = sealed ? "CardCloudSync.preview.state.v2" : "CardCloudSync.preview.state.v1"
     private static let maxPayload = 850_000
 
     enum Activity: Equatable {
@@ -34,13 +45,22 @@ final class CardCloudSync: ObservableObject {
     private enum Failure: Error { case accountUnavailable, accountChanged, invalidRecord, unmanagedDeletion }
 
     static func localContainer() throws -> ModelContainer {
-        let schema = Schema([CardModel.self, CardLocation.self, SavedLocation.self])
+        let schema = if sealed {
+            Schema([CardModel.self, CardLocation.self, SavedLocation.self, CardCloudDeletion.self])
+        } else {
+            Schema([CardModel.self, CardLocation.self, SavedLocation.self])
+        }
         let configuration = if isPreviewEnabled {
-            ModelConfiguration("CardOnCue-iCloud-Preview", schema: schema, cloudKitDatabase: .none)
+            ModelConfiguration(storeName, schema: schema, cloudKitDatabase: .none)
         } else {
             ModelConfiguration(schema: schema, cloudKitDatabase: .none)
         }
         return try ModelContainer(for: schema, configurations: [configuration])
+    }
+
+    static func stageUserDeletion(_ card: CardModel, in context: ModelContext) {
+        if sealed { context.insert(CardCloudDeletion(cardID: card.id)) }
+        context.delete(card)
     }
 
     func whileActive(_ store: ModelContainer) async {
@@ -59,7 +79,7 @@ final class CardCloudSync: ObservableObject {
                 guard !Task.isCancelled else { return }
                 activity = result
                 nextPause = .seconds(8)
-            } catch is KeychainService.KeychainError {
+            } catch is KeychainService.KeychainError, CardCloudEnvelope.Failure.waitingForKey {
                 guard !Task.isCancelled else { return }
                 activity = .waitingForKey
                 nextPause = .seconds(20)
@@ -103,7 +123,7 @@ final class CardCloudSync: ObservableObject {
 
         let directory = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                      appropriateFor: nil, create: true)
-        let url = directory.appendingPathComponent("CardOnCue-iCloud-Preview.journal")
+        let url = directory.appendingPathComponent(Self.storeName + ".journal")
         let keychain = KeychainService()
         let key: SymmetricKey
         if let existing = try keychain.getMasterKey() {
@@ -114,7 +134,7 @@ final class CardCloudSync: ObservableObject {
             }
             key = try keychain.keyForSavingCard(in: store.mainContext)
         }
-        var state = try CardCloudJournal.open(at: url, account: account, key: key, binding: binding)
+        let state = try CardCloudJournal.open(at: url, account: account, key: key, binding: binding)
         if binding?.journalRequired != true {
             try state.save(at: url, key: key)
             let marker = CardCloudJournal.Binding(account: account, journalRequired: true)
@@ -122,7 +142,7 @@ final class CardCloudSync: ObservableObject {
         }
 
         let database = cloud.privateCloudDatabase
-        let zone = CKRecordZone(zoneName: "CardOnCuePreviewV1-\(account.prefix(24))")
+        let zone = CKRecordZone(zoneName: Self.zonePrefix + account.prefix(24))
         let zoneResult = try await database.recordZones(for: [zone.zoneID])[zone.zoneID]
         switch zoneResult {
         case .success: break
@@ -149,8 +169,51 @@ final class CardCloudSync: ObservableObject {
             guard batch.deletions.isEmpty else { throw Failure.unmanagedDeletion }
             token = batch.moreComing ? batch.changeToken : nil
         } while token != nil
-        try await verify(account, on: cloud)
 
+        let incoming = try records.mapValues { record -> WireRecord in
+            guard let flag = record[Self.tombstoneKey] as? NSNumber, flag == 0 || flag == 1 else {
+                throw Failure.invalidRecord
+            }
+            return WireRecord(deleted: flag.boolValue, data: record.encryptedValues[Self.payloadKey] as? Data)
+        }
+        let keys: CardCloudKeyStore?
+        #if DEBUG
+        keys = Self.sealed ? PreviewCloudKeys() : nil
+        #else
+        keys = nil
+        #endif
+        guard Self.sealed == (keys != nil) else { throw Failure.invalidRecord }
+        return try await apply(incoming, store: store, journal: state, at: url, key: key, keys: keys,
+                               verify: { try await self.verify(account, on: cloud) }) { id, wire in
+            let cloudID = CKRecord.ID(recordName: id, zoneID: zone.zoneID)
+            let record = records[id] ?? CKRecord(recordType: Self.recordType, recordID: cloudID)
+            record[Self.tombstoneKey] = NSNumber(value: wire.deleted)
+            record.encryptedValues[Self.payloadKey] = wire.data as NSData?
+            try Task.checkCancellation()
+            let outcome = try await database.modifyRecords(saving: [record], deleting: [],
+                                                           savePolicy: .ifServerRecordUnchanged)
+            guard let result = outcome.saveResults[cloudID] else { throw Failure.invalidRecord }
+            do { _ = try result.get() } catch let error as CKError where error.code == .serverRecordChanged {
+                return false
+            }
+            return true
+        }
+    }
+
+    struct WireRecord {
+        let deleted: Bool
+        let data: Data?
+    }
+
+    /// Reconcile the complete record set. The transport owns account checks
+    /// and conditional saves. Host tests exercise this same code without CKContainer.
+    func apply(_ records: [String: WireRecord], store: ModelContainer, journal: CardCloudJournal,
+               at url: URL, key: SymmetricKey, keys: CardCloudKeyStore?,
+               verify: () async throws -> Void,
+               upload: (String, WireRecord) async throws -> Bool) async throws -> Activity {
+        var state = journal
+        let account = state.account
+        try await verify()
         // Apply through the visible context so its Queries see the pull.
         // Defer if an editor has an uncommitted local change.
         let context = store.mainContext
@@ -170,17 +233,31 @@ final class CardCloudSync: ObservableObject {
 
         var conflicts = 0
         let ids = Set(localCards.keys).union(records.keys).union(state.pending.keys).sorted()
-        // Phase 1 computes changes. It saves individual pulls before any await.
+        let deletions = keys == nil ? Set<String>() : Set(try context.fetch(FetchDescriptor<CardCloudDeletion>()).map(\.cardID))
+        // Validate every envelope before the first local mutation. A missing
+        // writer key cannot turn a partial pull into a series of local updates.
+        var snapshots: [String: CardCloudSnapshot] = [:]
+        for (id, record) in records {
+            guard UUID(uuidString: id) != nil else { throw Failure.invalidRecord }
+            let serverDeleted = record.deleted
+            let wire = record.data
+            guard (wire?.count ?? 0) <= Self.maxPayload else { throw Failure.invalidRecord }
+            let remoteData: Data?
+            if let keys {
+                guard let wire else { throw Failure.invalidRecord }
+                remoteData = try CardCloudEnvelope.decode(wire, record: id, deleted: serverDeleted,
+                                                         account: account, keys: keys)
+            } else {
+                guard serverDeleted == (wire == nil) else { throw Failure.invalidRecord }
+                remoteData = wire
+            }
+            snapshots[id] = try remoteData.map { try CardCloudSnapshot.received($0, id: id) }
+        }
         var writes: [(id: String, payload: Data?, fingerprint: String?)] = []
         for id in ids {
-            let record = records[id]
-            let serverDeleted = (record?[Self.tombstoneKey] as? NSNumber)?.boolValue == true
-            let remoteData = record?.encryptedValues[Self.payloadKey] as? Data
-            if record != nil, !serverDeleted, remoteData == nil { throw Failure.invalidRecord }
-            guard (remoteData?.count ?? 0) <= Self.maxPayload, !serverDeleted || remoteData == nil else {
-                throw Failure.invalidRecord
-            }
-            let snapshot = try remoteData.map { try CardCloudSnapshot.received($0, id: id) }
+            let serverDeleted = records[id]?.deleted ?? false
+            let remoteData = keys == nil ? records[id]?.data : nil
+            let snapshot = snapshots[id]
             let remote = try snapshot?.encoded()
             let card = localCards[id]
             let localData: Data?
@@ -199,7 +276,18 @@ final class CardCloudSync: ObservableObject {
                state.baseline[id] == Self.fingerprint(remoteData, key: key), let serverHash {
                 state.confirm(id, fingerprint: serverHash)
             }
-            switch try state.decide(id, local: localHash, remote: serverHash, tombstone: serverDeleted) {
+            let decision = try state.decide(id, local: localHash, remote: serverHash, tombstone: serverDeleted)
+            if keys != nil {
+                // Deleting an unconfirmed card cannot remove a different writer's
+                // first record. Never recreate a locally deleted identity either.
+                let missingIntent = decision == .upload && card == nil && !deletions.contains(id)
+                let wouldRestore = deletions.contains(id) && (card != nil || (decision == .download && !serverDeleted))
+                if missingIntent || wouldRestore {
+                    conflicts += 1
+                    continue
+                }
+            }
+            switch decision {
             case .leave:
                 state.settle(id, remote: serverHash, tombstone: serverDeleted)
             case .conflict:
@@ -242,11 +330,11 @@ final class CardCloudSync: ObservableObject {
                 state.settle(id, remote: serverHash, tombstone: serverDeleted)
             }
         }
-        try state.save(at: url, key: key)
+        if state != journal { try state.save(at: url, key: key) }
         var deferred = false
         let expected = writes.isEmpty ? [:] : try localFingerprints(context, key: key)
         for write in writes {
-            try await verify(account, on: cloud)
+            try await verify()
             // Re-check a queued save against the latest local snapshot after awaits.
             let latestContext = store.mainContext
             guard !latestContext.hasChanges else { return .queued }
@@ -254,23 +342,28 @@ final class CardCloudSync: ObservableObject {
             let latest = try latestContext.fetch(FetchDescriptor<CardModel>()).first { $0.id == id }
             let hash = try latest.map { Self.fingerprint(try CardCloudSnapshot($0, key: key).encoded(), key: key) }
             guard hash == write.fingerprint else { deferred = true; continue }
+            let wire: Data?
+            if let keys {
+                let needsWriter = state.writerID == nil
+                let writer = try state.writer(using: keys)
+                // Persist the unique writer before a lookup that may be delayed.
+                if needsWriter { try state.save(at: url, key: key) }
+                wire = try CardCloudEnvelope.encode(write.payload, record: id, writer: writer, account: account, keys: keys)
+            } else {
+                wire = write.payload
+            }
+            guard (wire?.count ?? 0) <= Self.maxPayload else { conflicts += 1; continue }
             state.enqueue(id, fingerprint: write.fingerprint)
             try state.save(at: url, key: key)
             activity = .queued
 
-            let cloudID = CKRecord.ID(recordName: id, zoneID: zone.zoneID)
-            let record = records[id] ?? CKRecord(recordType: Self.recordType, recordID: cloudID)
-            record[Self.tombstoneKey] = NSNumber(value: write.payload == nil)
-            record.encryptedValues[Self.payloadKey] = write.payload as NSData?
             try Task.checkCancellation()
-            let outcome = try await database.modifyRecords(saving: [record], deleting: [],
-                                                           savePolicy: .ifServerRecordUnchanged)
-            guard let result = outcome.saveResults[cloudID] else { throw Failure.invalidRecord }
-            do { _ = try result.get() } catch let error as CKError where error.code == .serverRecordChanged {
+            let accepted = try await upload(id, WireRecord(deleted: write.payload == nil, data: wire))
+            try await verify()
+            guard accepted else {
                 conflicts += 1
                 continue
             }
-            try await verify(account, on: cloud)
             state.confirm(id, fingerprint: write.fingerprint)
             try state.save(at: url, key: key)
         }

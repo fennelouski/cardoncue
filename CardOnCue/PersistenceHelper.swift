@@ -13,6 +13,17 @@ import os
 enum PersistenceHelper {
     private static let logger = Logger(subsystem: "app.cardoncue.CardOnCue", category: "Persistence")
 
+    @MainActor
+    static func deleteCard(_ card: CardModel, in context: ModelContext) -> Bool {
+        CardCloudSync.stageUserDeletion(card, in: context)
+        guard save(context, label: "deleteCard") else {
+            context.rollback()
+            return false
+        }
+        GeofenceManager.shared.refreshAfterReminderEdit()
+        return true
+    }
+
     /// Saves the model context, logging any failure. Returns true on success.
     /// No-ops (and returns true) when there are no pending changes.
     @discardableResult
@@ -30,9 +41,7 @@ enum PersistenceHelper {
     }
 }
 
-/// Stable local owner identifier for cards. Data is already scoped to the
-/// user's private CloudKit database; this is just a consistent owner tag that
-/// survives relaunches (replaces the old hardcoded "local").
+/// Local owner tag for saved cards. It is excluded from cross-device snapshots.
 enum AppUser {
     private static let key = "localUserId"
 

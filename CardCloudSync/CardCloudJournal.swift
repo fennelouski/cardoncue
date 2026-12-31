@@ -4,7 +4,7 @@ import Foundation
 /// The SwiftData library holds the latest encrypted local card. This sidecar
 /// records the exact write that may have reached CloudKit before interruption.
 /// Never replay an older card body over the current local edit.
-struct CardCloudJournal: Codable {
+struct CardCloudJournal: Codable, Equatable {
     enum Failure: Error { case accountChanged, invalidJournal, unmanagedDeletion }
     struct Intent: Codable, Equatable {
         let fingerprint: String? // nil is a deletion, distinct from no intent
@@ -13,6 +13,7 @@ struct CardCloudJournal: Codable {
     private var schema = 1
     private(set) var account: String
     private(set) var baseline: [String: String]
+    private(set) var writerID: UUID?
     private(set) var deleted: Set<String> = []
     private(set) var pending: [String: Intent] = [:]
 
@@ -46,6 +47,14 @@ struct CardCloudJournal: Codable {
 
     private static func context(_ account: String) -> Data {
         Data("CardOnCue.preview.journal.v1/\(account)".utf8)
+    }
+
+    mutating func writer(using keys: CardCloudKeyStore) throws -> UUID {
+        if let writerID { return writerID }
+        let id = UUID()
+        try keys.add(account: account, id: id, key: SymmetricKey(size: .bits256))
+        writerID = id
+        return id
     }
 
     var confirmed: Set<String> { Set(baseline.keys).union(deleted) }

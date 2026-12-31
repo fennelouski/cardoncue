@@ -7,14 +7,14 @@ trap 'rm -rf "$scratch"' EXIT
 xcrun swiftc CardCloudSync/CardCloudMerge.swift scripts/CardCloudMergeChecks.swift -o "$scratch/merge"
 "$scratch/merge"
 
-xcrun swiftc CardCloudSync/{CardCloudMerge,CardCloudJournal}.swift scripts/CardCloudJournalChecks.swift -o "$scratch/journal-check"
+xcrun swiftc CardCloudSync/{CardCloudMerge,CardCloudJournal,CardCloudEnvelope}.swift scripts/CardCloudJournalChecks.swift -o "$scratch/journal-check"
 for phase in stage recover verify; do "$scratch/journal-check" "$phase" "$scratch"; done
 
 # Preserve actual CardModel properties and methods, replacing only SwiftData
 # storage/macros for hosts that cannot invoke the Xcode Swift plugin server.
 sed -e '/^import SwiftData$/d' -e '/^@Model$/d' -e '/^ * @Relationship/d' CardOnCue/CardModel.swift > "$scratch/Model.swift"
 sed -e '/^import SwiftData$/d' -e '/^@Model$/d' CardOnCue/SavedLocation.swift > "$scratch/SavedLocation.swift"
-sed '/^import SwiftData$/d' CardCloudSync/CardCloudSync.swift > "$scratch/Sync.swift"
+sed -e '/^import SwiftData$/d' -e '/^@Model$/d' CardCloudSync/CardCloudSync.swift > "$scratch/Sync.swift"
 sed '/^import SwiftData$/d' CardCloudSync/CardLibraryKey.swift > "$scratch/LibraryKey.swift"
 sed '/^import SwiftData$/d' CardCloudSync/CardCloudSnapshot.swift > "$scratch/Snapshot.swift"
 cat > "$scratch/Stubs.swift" <<'SWIFT'
@@ -32,7 +32,7 @@ class ModelContext {
     func rollback() {}
 }
 SWIFT
-xcrun swiftc -D DEBUG "$scratch"/*.swift CardCloudSync/{CardCloudMerge,CardCloudJournal}.swift \
+xcrun swiftc -D DEBUG "$scratch"/*.swift CardCloudSync/{CardCloudMerge,CardCloudJournal,CardCloudEnvelope}.swift \
     CardOnCue/{KeychainService,CardIcon,BarcodeType,OCRData,CardProcessingMetadata}.swift \
     scripts/CardCloudSnapshotChecks.swift -o "$scratch/snapshot"
 "$scratch/snapshot"

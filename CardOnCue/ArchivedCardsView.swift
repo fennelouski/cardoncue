@@ -10,6 +10,7 @@ struct ArchivedCardsView: View {
     }, sort: \CardModel.archivedAt, order: .reverse)
     private var archivedCards: [CardModel]
 
+    @State private var deleteFailed = false
     @State private var showingPermanentDeleteConfirm = false
     @State private var cardToDelete: CardModel?
 
@@ -80,12 +81,14 @@ struct ArchivedCardsView: View {
                     Button("Done") { dismiss() }
                 }
             }
+            .alert("Couldn’t delete the card. Try again.", isPresented: $deleteFailed) {
+                Button("OK", role: .cancel) {}
+            }
             .alert("Permanently Delete?", isPresented: $showingPermanentDeleteConfirm) {
                 Button("Cancel", role: .cancel) { cardToDelete = nil }
                 Button("Delete Forever", role: .destructive) {
                     if let card = cardToDelete {
-                        modelContext.delete(card)
-                        PersistenceHelper.save(modelContext, label: "ArchivedCardsView.delete")
+                        deleteFailed = !PersistenceHelper.deleteCard(card, in: modelContext)
                         cardToDelete = nil
                     }
                 }

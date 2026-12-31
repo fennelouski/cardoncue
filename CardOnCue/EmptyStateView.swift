@@ -253,6 +253,27 @@ struct CueJourneyCard: View {
     }
 }
 
+extension View {
+    @ViewBuilder
+    func cardCloudPreviewBanner() -> some View {
+        #if DEBUG
+        if CardCloudSync.isPreviewEnabled {
+            safeAreaInset(edge: .top, spacing: 0) {
+                Text(verbatim: KeychainService.sealedPreview
+                    ? "iCloud preview V2 · Synthetic cards only"
+                    : "iCloud preview V1 · Synthetic cards only")
+                    .font(.caption.bold())
+                    .padding(6)
+                    .frame(maxWidth: .infinity)
+                    .background(.yellow.opacity(0.3))
+            }
+        } else { self }
+        #else
+        self
+        #endif
+    }
+}
+
 extension CardCloudSync.Activity {
     var needsAttention: Bool {
         switch self {

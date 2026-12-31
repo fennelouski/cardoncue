@@ -130,6 +130,7 @@ class RapidScanningState {
     }
 
     /// Undo the most recent scan
+    @MainActor
     func undoLastScan(modelContext: ModelContext) {
         guard let lastScan = recentScans.first else { return }
 
@@ -143,8 +144,7 @@ class RapidScanningState {
 
         if let cards = try? modelContext.fetch(descriptor),
            let cardToDelete = cards.first {
-            modelContext.delete(cardToDelete)
-            try? modelContext.save()
+            guard PersistenceHelper.deleteCard(cardToDelete, in: modelContext) else { return }
         }
 
         // Remove from recent scans
