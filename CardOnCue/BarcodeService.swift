@@ -104,16 +104,9 @@ class BarcodeService: NSObject, ObservableObject {
             session.addOutput(metadataOutput)
 
             metadataOutput.setMetadataObjectsDelegate(self, queue: DispatchQueue.main)
-            metadataOutput.metadataObjectTypes = [
-                .qr,
-                .code128,
-                .pdf417,
-                .aztec,
-                .ean13,
-                .upce,
-                .code39,
-                .itf14
-            ]
+            metadataOutput.metadataObjectTypes = metadataOutput.availableMetadataObjectTypes.filter {
+                CameraBarcodeFormats.metadata[$0] != nil
+            }
         } else {
             throw BarcodeError.cameraNotAvailable
         }
@@ -144,20 +137,6 @@ class BarcodeService: NSObject, ObservableObject {
         scanCompletion = nil
         isScanning = false
     }
-
-    private func mapMetadataType(_ type: AVMetadataObject.ObjectType) -> BarcodeType? {
-        switch type {
-        case .qr: return .qr
-        case .code128: return .code128
-        case .pdf417: return .pdf417
-        case .aztec: return .aztec
-        case .ean13: return .ean13
-        case .upce: return .upcA
-        case .code39: return .code39
-        case .itf14: return .itf
-        default: return nil
-        }
-    }
 }
 
 // MARK: - AVCaptureMetadataOutputObjectsDelegate
@@ -170,14 +149,10 @@ extension BarcodeService: AVCaptureMetadataOutputObjectsDelegate {
         }
 
         Task { @MainActor in
-            // Stop scanning
+            guard let completion = self.scanCompletion, self.captureSession?.outputs.contains(where: { $0 === output }) == true,
+                  let barcodeType = CameraBarcodeFormats.metadata[metadataObject.type] else { return }
+            // stopScanning clears the callback. Retain it just for this result.
             self.stopScanning()
-
-            // Map type
-            guard let barcodeType = mapMetadataType(metadataObject.type) else {
-                scanCompletion?(.failure(BarcodeError.scanFailed))
-                return
-            }
 
             // Create result
             let scanned = ScannedBarcode(
@@ -188,7 +163,7 @@ extension BarcodeService: AVCaptureMetadataOutputObjectsDelegate {
             )
 
             // Call completion
-            scanCompletion?(.success(scanned))
+            completion(.success(scanned))
         }
     }
 }

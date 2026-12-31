@@ -999,18 +999,9 @@ class BarcodeScannerViewModel: NSObject, ObservableObject {
             metadataOutput.setMetadataObjectsDelegate(self, queue: DispatchQueue.main)
 
             // Set supported barcode types
-            let requested: [AVMetadataObject.ObjectType] = [
-                .qr,
-                .code128,
-                .pdf417,
-                .aztec,
-                .ean13,
-                .upce,
-                .code39,
-                .itf14
-            ]
-            metadataOutput.metadataObjectTypes = requested.filter { metadataOutput.availableMetadataObjectTypes.contains($0) }
-
+            metadataOutput.metadataObjectTypes = metadataOutput.availableMetadataObjectTypes.filter {
+                CameraBarcodeFormats.metadata[$0] != nil
+            }
             // Add video data output for frame capture
             let videoDataOutput = AVCaptureVideoDataOutput()
             videoDataOutput.setSampleBufferDelegate(self, queue: self.frameProcessingQueue)
@@ -1265,7 +1256,7 @@ extension BarcodeScannerViewModel: AVCaptureMetadataOutputObjectsDelegate {
         }
 
         // Map AVMetadataObject type to BarcodeType
-        let barcodeType = mapToBarcodeType(metadataObject.type)
+        guard let barcodeType = CameraBarcodeFormats.metadata[metadataObject.type] else { return }
 
         let detectedAt = Date()
         Task { @MainActor [weak self] in
@@ -1285,29 +1276,6 @@ extension BarcodeScannerViewModel: AVCaptureMetadataOutputObjectsDelegate {
                 guard !Task.isCancelled else { return }
                 self?.confirmBarcodeSelection()
             }
-        }
-    }
-
-    nonisolated private func mapToBarcodeType(_ type: AVMetadataObject.ObjectType) -> BarcodeType {
-        switch type {
-        case .qr:
-            return .qr
-        case .code128:
-            return .code128
-        case .pdf417:
-            return .pdf417
-        case .aztec:
-            return .aztec
-        case .ean13:
-            return .ean13
-        case .upce:
-            return .upcA
-        case .code39:
-            return .code39
-        case .itf14:
-            return .itf
-        default:
-            return .qr
         }
     }
 }

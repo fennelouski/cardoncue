@@ -1,7 +1,19 @@
 import Foundation
+import AVFoundation
+import Vision
 
 @main struct FrameChecks {
     static func main() {
+        let matches: [(AVMetadataObject.ObjectType, VNBarcodeSymbology, BarcodeType?)] = [
+            (.qr, .qr, .qr), (.code128, .code128, .code128), (.pdf417, .pdf417, .pdf417),
+            (.aztec, .aztec, .aztec), (.ean13, .ean13, .ean13), (.code39, .code39, .code39),
+            (.itf14, .itf14, .itf), (.upce, .upce, nil), (.ean8, .ean8, nil), (.dataMatrix, .dataMatrix, nil)
+        ]
+        for (metadata, vision, expected) in matches {
+            precondition(CameraBarcodeFormats.metadata[metadata] == expected)
+            precondition(CameraBarcodeFormats.vision[vision] == expected)
+        }
+        print("PASS 10 AVFoundation and Vision format pairs including unsupported codes")
         typealias Frame = (String, BarcodeType, Date, Double)
         let time = Date(timeIntervalSince1970: 10)
         var count = 0

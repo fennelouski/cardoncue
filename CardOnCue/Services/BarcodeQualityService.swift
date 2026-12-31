@@ -28,7 +28,7 @@ class BarcodeQualityService {
             var detectedBarcodes: [DetectedBarcodeData] = []
 
             for observation in results {
-                if let barcodeType = convertSymbology(observation.symbology),
+                if let barcodeType = CameraBarcodeFormats.vision[observation.symbology],
                    let payload = observation.payloadStringValue {
                     let detected = DetectedBarcodeData(
                         barcodeType: barcodeType,
@@ -98,33 +98,8 @@ class BarcodeQualityService {
 
     // MARK: - Symbology Conversion
 
-    /// Converts Vision framework symbology to our BarcodeType enum
-    private func convertSymbology(_ symbology: VNBarcodeSymbology) -> BarcodeType? {
-        switch symbology {
-        case .qr:
-            return .qr
-        case .code128:
-            return .code128
-        case .pdf417:
-            return .pdf417
-        case .aztec:
-            return .aztec
-        case .ean13:
-            return .ean13
-        case .upce:
-            return .upcA
-        case .code39:
-            return .code39
-        case .itf14:
-            return .itf
-        default:
-            // Unsupported barcode type
-            return nil
-        }
-    }
-
     private func matchesBarcodeType(_ symbology: VNBarcodeSymbology, expectedType: BarcodeType) -> Bool {
-        guard let convertedType = convertSymbology(symbology) else {
+        guard let convertedType = CameraBarcodeFormats.vision[symbology] else {
             return false
         }
         return convertedType == expectedType

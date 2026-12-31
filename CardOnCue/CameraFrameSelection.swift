@@ -1,4 +1,20 @@
 import Foundation
+@preconcurrency import AVFoundation
+import Vision
+
+/// Keep both detection paths aligned. The renderer has no UPC-E mode.
+/// Never re-label its short payload as UPC-A or guess QR for other formats.
+enum CameraBarcodeFormats {
+    static let metadata: [AVMetadataObject.ObjectType: BarcodeType] = [
+        .qr: .qr, .code128: .code128, .pdf417: .pdf417, .aztec: .aztec,
+        .ean13: .ean13, .code39: .code39, .itf14: .itf
+    ]
+
+    static let vision: [VNBarcodeSymbology: BarcodeType] = [
+        .qr: .qr, .code128: .code128, .pdf417: .pdf417, .aztec: .aztec,
+        .ean13: .ean13, .code39: .code39, .itf14: .itf
+    ]
+}
 
 /// AVFoundation can identify a code before Vision finishes processing video.
 /// An unrelated photo must never be saved just because it was the last frame.
