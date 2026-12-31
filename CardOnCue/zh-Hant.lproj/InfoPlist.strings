@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "使用相機掃描卡片條碼。照片可能會隨卡片一併儲存。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "允許在背景使用位置，即使已關閉 CardOnCue，也能在抵達時收到卡片提醒。";
+"NSLocationWhenInUseUsageDescription" = "使用你的位置尋找附近的商店，並提醒你使用卡片。";
+"NSPhotoLibraryUsageDescription" = "從照片圖庫匯入卡片照片。";

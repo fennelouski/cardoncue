@@ -624,7 +624,7 @@ struct CardDetailView: View {
                 // Only show meaningful information - removed useless "Type Code 39"
                 if let validTo = card.validTo {
                     DetailInfoRow(
-                        label: "Expires",
+                        label: "Expires On",
                         value: validTo.formatted(date: .abbreviated, time: .omitted),
                         valueColor: card.isExpired ? Color.red : .primary
                     )
@@ -632,8 +632,8 @@ struct CardDetailView: View {
                 
                 if card.oneTime {
                     DetailInfoRow(
-                        label: "One-Time Use",
-                        value: card.usedAt != nil ? "Used" : "Available",
+                        label: "One-Time Use Card",
+                        value: card.usedAt != nil ? String(localized: "Used") : String(localized: "Available"),
                         valueColor: card.usedAt != nil ? Color.red : Color.green
                     )
                 }
@@ -1042,14 +1042,14 @@ struct CardDetailView: View {
         
         do {
             guard let masterKey = try keychainService.getMasterKey() else {
-                errorMessage = "Unable to decrypt card. Master key not found."
+                errorMessage = String(localized: "Card code unavailable on this device")
                 showingError = true
                 return
             }
             
             decryptedPayload = try card.decryptPayload(masterKey: masterKey)
         } catch {
-            errorMessage = "Failed to decrypt card: \(error.localizedDescription)"
+            errorMessage = String(localized: "Card code unavailable on this device")
             showingError = true
         }
     }
@@ -1074,13 +1074,13 @@ struct CardDetailView: View {
 
     private func extractTextFromImage() {
         guard let imageURLString = card.displayImageURL else {
-            errorMessage = "No card image available to extract text from"
+            errorMessage = String(localized: "No card image available")
             showingError = true
             return
         }
 
         guard let image = CardImageStorageService.shared.loadStoredImage(imageURLString) else {
-            errorMessage = "Failed to load card image"
+            errorMessage = String(localized: "No card image available")
             showingError = true
             return
         }
@@ -1109,7 +1109,7 @@ struct CardDetailView: View {
             } catch {
                 await MainActor.run {
                     isExtractingText = false
-                    errorMessage = "Failed to extract text: \(error.localizedDescription)"
+                    errorMessage = String(localized: "Couldn’t read the card image")
                     showingError = true
                 }
             }
@@ -1308,14 +1308,14 @@ struct CardDetailView: View {
         
         do {
             guard let masterKey = try keychainService.getMasterKey() else {
-                errorMessage = "Unable to encrypt card. Master key not found."
+                errorMessage = String(localized: "Card code unavailable on this device")
                 showingError = true
                 return
             }
             
             // Encrypt the new payload
             guard let data = payload.data(using: .utf8) else {
-                errorMessage = "Invalid payload data"
+                errorMessage = String(localized: "Unable to display barcode")
                 showingError = true
                 return
             }
@@ -1340,7 +1340,7 @@ struct CardDetailView: View {
             // Save to SwiftData context
             PersistenceHelper.save(modelContext, label: "CardDetailView.updateBarcode")
         } catch {
-            errorMessage = "Failed to update barcode: \(error.localizedDescription)"
+            errorMessage = String(localized: "Couldn’t save the card")
             showingError = true
         }
     }
@@ -1644,7 +1644,7 @@ struct RescanConfirmationView: View {
 #endif
 
 struct DetailInfoRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
     var valueColor: Color = .primary
     

@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "CardOnCue-д тавтай морил";
-"welcome_subtitle" = "Гишүүнчлэлийн картын таны дижитал түрийвч";
-"welcome_description" = "Гишүүнчлэлийн картаа дахин хэзээ ч битгий мартаарай. CardOnCue таны бүх урамшууллын картыг нэг аюулгүй, хувийн газарт хадгална.";
-
-"scan_store_title" = "Скан хийж хадгалах";
-"scan_store_subtitle" = "Картаа хялбархан нэмээрэй";
-"scan_store_description" = "Биеийн картуудын зураасан кодыг скан хийхийн тулд камераа ашиглаарай эсвэл гараар оруулна уу. Бүх өгөгдөл шифрлэгдэж төхөөрөмж дээр аюулгүй хадгалагдана.";
-
-"location_aware_title" = "Байршил мэдэх";
-"location_aware_subtitle" = "Автомат картын санал";
-"location_aware_description" = "Дэлгүүрт ирэхэд CardOnCue холбогдох гишүүнчлэлийн картыг автоматаар харуулна. Түрийвчээс хайх шаардлагагүй!";
-
-"privacy_first_title" = "Нууцлал эхэнд";
-"privacy_first_subtitle" = "Таны өгөгдөл таных";
-"privacy_first_description" = "Карт төхөөрөмж дээр локал шифрлэгддэг. Байршлын өгөгдөл хэзээ ч хадгалагдахгүй эсвэл хяналт тавигдахгүй. Та өгөгдлөө бүрэн хянана.";
-
-/* Authentication */
-"sign_in_title" = "Нэвтрэх";
-"email_placeholder" = "Имэйлээ оруулна уу";
-"send_code_button" = "Нэвтрэх код илгээх";
-"verification_title" = "Баталгаажуулах код оруулна уу";
-"code_placeholder" = "6 оронтой код оруулна уу";
-"verify_button" = "Баталгаажуулах";
-"back_button" = "Буцах";
-
-/* Empty State */
-"no_cards_title" = "Одоохондоо карт байхгүй";
-"no_cards_subtitle" = "Эхний гишүүнчлэлийн картаа скан хийж эхэлнэ үү";
-"scan_camera_title" = "Кameraар скан хийх";
-"scan_camera_description" = "Кamerыг зураасан код эсвэл QR код руу чиглүүлнэ үү";
-"enter_manually_title" = "Гараар оруулах";
-"enter_manually_description" = "Скан ажиллахгүй бол картын дугаарыг бичнэ үү";
-"secure_private_title" = "Аюулгүй, хувийн";
-"secure_private_description" = "Таны картууд шифрлэгдэж локал хадгалагдана";
-"scan_first_card" = "Эхний картаа скан хийнэ үү";
-"add_first_card" = "Эхний картаа нэмнэ үү";
-"add_manually" = "Карт гараар оруулах";
-"camera_permission_required" = "Карт скан хийхийн тулд камерын зөвшөөрөл шаардлагатай";
-
-/* Navigation */
-"my_cards" = "Миний картууд";
-"scan_card" = "Карт скан хийх";
-"add_manually" = "Гараар нэмэх";
-"import_photo" = "Зургаас импортлох";
-
-/* Photo Import */
-"import_photo_title" = "Зургаас импортлох";
-"import_photo_description" = "Зураасан кодтой зураг сонгоно уу";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Дараах";
-"skip_button" = "Алгасах";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Эхний картаа нэмнэ үү";
+"add_manually" = "Гараар нэмэх";
+"back_button" = "Буцах";
+"camera_permission_required" = "Карт скан хийхийн тулд камерын зөвшөөрөл шаардлагатай";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "6 оронтой код оруулна уу";
+"email_placeholder" = "Имэйлээ оруулна уу";
+"enter_manually_description" = "Скан ажиллахгүй бол картын дугаарыг бичнэ үү";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Гараар оруулах";
 "get_started" = "Эхлэх";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Номын сангийн лого";
+"import_photo" = "Зургаас импортлох";
+"import_photo_description" = "Зураасан кодтой зураг сонгоно уу";
+"import_photo_title" = "Зургаас импортлох";
 "library_artwork_change_icon" = "Картын дүрсийг солих";
-"library_artwork_unavailable" = "Боломжгүй";
 "library_artwork_full_logo" = "Бүрэн лого";
-"library_artwork_site_icon" = "Веб сайтын дүрс";
 "library_artwork_horizontal_logo" = "Хэвтээ лого";
+"library_artwork_section" = "Номын сангийн лого";
+"library_artwork_site_icon" = "Веб сайтын дүрс";
 "library_artwork_stacked_logo" = "Босоо лого";
+"library_artwork_unavailable" = "Боломжгүй";
+"location_aware_description" = "Дэлгүүрт ирэхэд CardOnCue холбогдох гишүүнчлэлийн картыг автоматаар харуулна. Түрийвчээс хайх шаардлагагүй!";
+"location_aware_subtitle" = "Автомат картын санал";
+"location_aware_title" = "Байршил мэдэх";
+"my_cards" = "Миний картууд";
+"next_button" = "Дараах";
+"no_cards_subtitle" = "Эхний гишүүнчлэлийн картаа скан хийж эхэлнэ үү";
+"no_cards_title" = "Одоохондоо карт байхгүй";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Карт төхөөрөмж дээр локал шифрлэгддэг. Байршлын өгөгдөл хэзээ ч хадгалагдахгүй эсвэл хяналт тавигдахгүй. Та өгөгдлөө бүрэн хянана.";
+"privacy_first_subtitle" = "Таны өгөгдөл таных";
+"privacy_first_title" = "Нууцлал эхэнд";
+"scan_camera_description" = "Кamerыг зураасан код эсвэл QR код руу чиглүүлнэ үү";
+"scan_camera_title" = "Кameraар скан хийх";
+"scan_card" = "Карт скан хийх";
+"scan_first_card" = "Эхний картаа скан хийнэ үү";
+"scan_store_description" = "Биеийн картуудын зураасан кодыг скан хийхийн тулд камераа ашиглаарай эсвэл гараар оруулна уу. Бүх өгөгдөл шифрлэгдэж төхөөрөмж дээр аюулгүй хадгалагдана.";
+"scan_store_subtitle" = "Картаа хялбархан нэмээрэй";
+"scan_store_title" = "Скан хийж хадгалах";
+"secure_private_description" = "Таны картууд шифрлэгдэж локал хадгалагдана";
+"secure_private_title" = "Аюулгүй, хувийн";
+"send_code_button" = "Нэвтрэх код илгээх";
+"sign_in_title" = "Нэвтрэх";
+"skip_button" = "Алгасах";
+"verification_title" = "Баталгаажуулах код оруулна уу";
+"verify_button" = "Баталгаажуулах";
+"welcome_description" = "Гишүүнчлэлийн картаа дахин хэзээ ч битгий мартаарай. CardOnCue таны бүх урамшууллын картыг нэг аюулгүй, хувийн газарт хадгална.";
+"welcome_subtitle" = "Гишүүнчлэлийн картын таны дижитал түрийвч";
+"welcome_title" = "CardOnCue-д тавтай морил";

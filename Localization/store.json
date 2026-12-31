@@ -1,0 +1,1302 @@
+{
+  "ar-SA": {
+    "iOS": {
+      "description": "اجمع بطاقات العضوية والولاء في مكان واحد. ابحث بالاسم أو الوسم، وانسخ الأرقام، وأرشف البطاقات التي لم تعد تستخدمها.\n\nامسح الرمز الشريطي أو اختر صورة أو أدخل الرقم يدويًا. اعرض الرمز دون اتصال بالإنترنت. اضغط على التذكير عند وصولك إلى المكان الذي اخترته لفتح البطاقة. يمكنك أيضًا عرض الرموز المدعومة على ساعة Apple Watch المقترنة.",
+      "keywords": "بطاقات,عضوية,ولاء,باركود,محفظة,نقاط",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "امسح الرمز الشريطي أو اختر صورة أو أدخل الرقم يدويًا.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "اجمع بطاقات العضوية والولاء في مكان واحد. ابحث بالاسم أو الوسم، وانسخ الأرقام، وأرشف البطاقات التي لم تعد تستخدمها.\n\nاحفظ بيانات البطاقات على هذا الجهاز واعثر عليها حتى دون اتصال بالإنترنت.",
+      "keywords": "بطاقات,عضوية,ولاء,باركود,محفظة,نقاط",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "احفظ بيانات البطاقات على هذا الجهاز واعثر عليها حتى دون اتصال بالإنترنت.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "بطاقاتك في مكان واحد",
+    "visionOS": {
+      "description": "اجمع بطاقات العضوية والولاء في مكان واحد. ابحث بالاسم أو الوسم، وانسخ الأرقام، وأرشف البطاقات التي لم تعد تستخدمها.\n\nاحفظ بيانات البطاقات على هذا الجهاز واعثر عليها حتى دون اتصال بالإنترنت.",
+      "keywords": "بطاقات,عضوية,ولاء,باركود,محفظة,نقاط",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "احفظ بيانات البطاقات على هذا الجهاز واعثر عليها حتى دون اتصال بالإنترنت.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "bn-BD": {
+    "iOS": {
+      "description": "সদস্যপদ ও লয়্যালটি কার্ড একসঙ্গে রাখুন। নাম বা ট্যাগ দিয়ে খুঁজুন, নম্বর কপি করুন এবং অব্যবহৃত কার্ড আর্কাইভে রাখুন।\n\nবারকোড স্ক্যান করুন, ছবি বাছুন অথবা নিজে নম্বর লিখুন। ইন্টারনেট ছাড়াই বারকোড দেখান। বেছে নেওয়া জায়গায় পৌঁছে রিমাইন্ডারে ট্যাপ করে কার্ড খুলুন। পেয়ার করা Apple Watch-এও সমর্থিত কোড দেখা যায়।",
+      "keywords": "সদস্যপদ,বারকোড,ওয়ালেট,পয়েন্ট",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "বারকোড স্ক্যান করুন, ছবি বাছুন অথবা নিজে নম্বর লিখুন।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "সদস্যপদ ও লয়্যালটি কার্ড একসঙ্গে রাখুন। নাম বা ট্যাগ দিয়ে খুঁজুন, নম্বর কপি করুন এবং অব্যবহৃত কার্ড আর্কাইভে রাখুন।\n\nএই ডিভাইসে কার্ডের তথ্য সেভ করুন এবং অফলাইনেও খুঁজে নিন।",
+      "keywords": "সদস্যপদ,বারকোড,ওয়ালেট,পয়েন্ট",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "এই ডিভাইসে কার্ডের তথ্য সেভ করুন এবং অফলাইনেও খুঁজে নিন।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "সব কার্ড এক জায়গায়",
+    "visionOS": {
+      "description": "সদস্যপদ ও লয়্যালটি কার্ড একসঙ্গে রাখুন। নাম বা ট্যাগ দিয়ে খুঁজুন, নম্বর কপি করুন এবং অব্যবহৃত কার্ড আর্কাইভে রাখুন।\n\nএই ডিভাইসে কার্ডের তথ্য সেভ করুন এবং অফলাইনেও খুঁজে নিন।",
+      "keywords": "সদস্যপদ,বারকোড,ওয়ালেট,পয়েন্ট",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "এই ডিভাইসে কার্ডের তথ্য সেভ করুন এবং অফলাইনেও খুঁজে নিন।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ca": {
+    "iOS": {
+      "description": "Agrupa les targetes de soci i de fidelització. Cerca per nom o etiqueta, copia un número i arxiva les targetes que ja no fas servir.\n\nEscaneja un codi de barres, tria una foto o introdueix el número a mà. Mostra el codi sense connexió. Toca el recordatori quan arribis al lloc triat per obrir la targeta. L’Apple Watch enllaçat també mostra els codis compatibles.",
+      "keywords": "soci,fidelització,codi de barres,cartera,punts",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Escaneja un codi de barres, tria una foto o introdueix el número a mà.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Agrupa les targetes de soci i de fidelització. Cerca per nom o etiqueta, copia un número i arxiva les targetes que ja no fas servir.\n\nDesa les dades de les targetes en aquest dispositiu i consulta-les fins i tot sense connexió.",
+      "keywords": "soci,fidelització,codi de barres,cartera,punts",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Desa les dades de les targetes en aquest dispositiu i consulta-les fins i tot sense connexió.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Totes les targetes a mà",
+    "visionOS": {
+      "description": "Agrupa les targetes de soci i de fidelització. Cerca per nom o etiqueta, copia un número i arxiva les targetes que ja no fas servir.\n\nDesa les dades de les targetes en aquest dispositiu i consulta-les fins i tot sense connexió.",
+      "keywords": "soci,fidelització,codi de barres,cartera,punts",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Desa les dades de les targetes en aquest dispositiu i consulta-les fins i tot sense connexió.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "cs": {
+    "iOS": {
+      "description": "Mějte členské a věrnostní karty pohromadě. Hledejte podle názvu nebo štítku, kopírujte čísla a archivujte nepoužívané karty.\n\nNaskenujte čárový kód, vyberte fotku nebo zadejte číslo ručně. Ukažte kód i bez internetu. Klepnutím na připomínku na vybraném místě otevřete kartu. Podporované kódy zobrazíte i na spárovaných Apple Watch.",
+      "keywords": "členství,věrnostní karty,čárový kód,peněženka,body",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Naskenujte čárový kód, vyberte fotku nebo zadejte číslo ručně.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Mějte členské a věrnostní karty pohromadě. Hledejte podle názvu nebo štítku, kopírujte čísla a archivujte nepoužívané karty.\n\nUložte údaje o kartách do tohoto zařízení a najděte je i bez internetu.",
+      "keywords": "členství,věrnostní karty,čárový kód,peněženka,body",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Uložte údaje o kartách do tohoto zařízení a najděte je i bez internetu.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Všechny karty pohromadě",
+    "visionOS": {
+      "description": "Mějte členské a věrnostní karty pohromadě. Hledejte podle názvu nebo štítku, kopírujte čísla a archivujte nepoužívané karty.\n\nUložte údaje o kartách do tohoto zařízení a najděte je i bez internetu.",
+      "keywords": "členství,věrnostní karty,čárový kód,peněženka,body",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Uložte údaje o kartách do tohoto zařízení a najděte je i bez internetu.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "da": {
+    "iOS": {
+      "description": "Saml medlemskort og kundekort. Søg efter navn eller mærke, kopiér et nummer, og arkivér kort, du ikke længere bruger.\n\nScan en stregkode, vælg et foto, eller indtast nummeret manuelt. Vis stregkoden offline. Tryk på påmindelsen på det valgte sted for at åbne kortet. Du kan også se understøttede koder på dit parrede Apple Watch.",
+      "keywords": "medlemskort,kundekort,stregkode,pung,bonuspoint",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scan en stregkode, vælg et foto, eller indtast nummeret manuelt.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Saml medlemskort og kundekort. Søg efter navn eller mærke, kopiér et nummer, og arkivér kort, du ikke længere bruger.\n\nGem dine kortoplysninger på denne enhed, og find dem igen uden internet.",
+      "keywords": "medlemskort,kundekort,stregkode,pung,bonuspoint",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Gem dine kortoplysninger på denne enhed, og find dem igen uden internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Alle dine kort samlet",
+    "visionOS": {
+      "description": "Saml medlemskort og kundekort. Søg efter navn eller mærke, kopiér et nummer, og arkivér kort, du ikke længere bruger.\n\nGem dine kortoplysninger på denne enhed, og find dem igen uden internet.",
+      "keywords": "medlemskort,kundekort,stregkode,pung,bonuspoint",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Gem dine kortoplysninger på denne enhed, og find dem igen uden internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "de-DE": {
+    "iOS": {
+      "description": "Verwalte Mitglieds- und Kundenkarten an einem Ort. Suche nach Namen oder Tags, kopiere eine Nummer und archiviere Karten, die du nicht mehr nutzt.\n\nScanne einen Barcode, wähle ein Foto aus oder gib die Nummer von Hand ein. Zeige gespeicherte Barcodes offline. Tippe am gewählten Ort auf die Erinnerung, um die Karte zu öffnen. Auch die gekoppelte Apple Watch zeigt unterstützte Codes an.",
+      "keywords": "Kundenkarte,Mitgliedsausweis,Barcode,Geldbörse,Treuepunkte",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scanne einen Barcode, wähle ein Foto aus oder gib die Nummer von Hand ein.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Verwalte Mitglieds- und Kundenkarten an einem Ort. Suche nach Namen oder Tags, kopiere eine Nummer und archiviere Karten, die du nicht mehr nutzt.\n\nSpeichere Kartendaten auf diesem Gerät und rufe sie auch offline ab.",
+      "keywords": "Kundenkarte,Mitgliedsausweis,Barcode,Geldbörse,Treuepunkte",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Speichere Kartendaten auf diesem Gerät und rufe sie auch offline ab.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Alle Karten an einem Ort",
+    "visionOS": {
+      "description": "Verwalte Mitglieds- und Kundenkarten an einem Ort. Suche nach Namen oder Tags, kopiere eine Nummer und archiviere Karten, die du nicht mehr nutzt.\n\nSpeichere Kartendaten auf diesem Gerät und rufe sie auch offline ab.",
+      "keywords": "Kundenkarte,Mitgliedsausweis,Barcode,Geldbörse,Treuepunkte",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Speichere Kartendaten auf diesem Gerät und rufe sie auch offline ab.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "el": {
+    "iOS": {
+      "description": "Συγκέντρωσε τις κάρτες μέλους και επιβράβευσης. Αναζήτησε με όνομα ή ετικέτα, αντέγραψε έναν αριθμό και αρχειοθέτησε τις κάρτες που δεν χρησιμοποιείς πια.\n\nΣάρωσε έναν γραμμωτό κώδικα, επίλεξε μια φωτογραφία ή πληκτρολόγησε τον αριθμό. Δείξε τον κωδικό χωρίς σύνδεση. Άγγιξε την υπενθύμιση στο μέρος που επέλεξες για να ανοίξεις την κάρτα. Το ζευγοποιημένο Apple Watch εμφανίζει επίσης τους υποστηριζόμενους κωδικούς.",
+      "keywords": "κάρτες,μέλος,πόντοι,πορτοφόλι,γραμμωτός κώδικας",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Σάρωσε έναν γραμμωτό κώδικα, επίλεξε μια φωτογραφία ή πληκτρολόγησε τον αριθμό.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Συγκέντρωσε τις κάρτες μέλους και επιβράβευσης. Αναζήτησε με όνομα ή ετικέτα, αντέγραψε έναν αριθμό και αρχειοθέτησε τις κάρτες που δεν χρησιμοποιείς πια.\n\nΑποθήκευσε τα στοιχεία των καρτών σε αυτή τη συσκευή και βρες τα ακόμη και χωρίς σύνδεση.",
+      "keywords": "κάρτες,μέλος,πόντοι,πορτοφόλι,γραμμωτός κώδικας",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Αποθήκευσε τα στοιχεία των καρτών σε αυτή τη συσκευή και βρες τα ακόμη και χωρίς σύνδεση.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Οι κάρτες σου σε ένα μέρος",
+    "visionOS": {
+      "description": "Συγκέντρωσε τις κάρτες μέλους και επιβράβευσης. Αναζήτησε με όνομα ή ετικέτα, αντέγραψε έναν αριθμό και αρχειοθέτησε τις κάρτες που δεν χρησιμοποιείς πια.\n\nΑποθήκευσε τα στοιχεία των καρτών σε αυτή τη συσκευή και βρες τα ακόμη και χωρίς σύνδεση.",
+      "keywords": "κάρτες,μέλος,πόντοι,πορτοφόλι,γραμμωτός κώδικας",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Αποθήκευσε τα στοιχεία των καρτών σε αυτή τη συσκευή και βρες τα ακόμη και χωρίς σύνδεση.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "en-AU": {
+    "iOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nScan a barcode, choose a photo or enter the number by hand. Show a saved barcode offline. Tap a reminder at a place you choose to open the card. A paired Apple Watch can show supported codes.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scan a barcode, choose a photo or enter the number by hand.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Your cards in one place",
+    "visionOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "en-CA": {
+    "iOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nScan a barcode, choose a photo or enter the number by hand. Show a saved barcode offline. Tap a reminder at a place you choose to open the card. A paired Apple Watch can show supported codes.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scan a barcode, choose a photo or enter the number by hand.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Your cards in one place",
+    "visionOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "en-GB": {
+    "iOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nScan a barcode, choose a photo or enter the number by hand. Show a saved barcode offline. Tap a reminder at a place you choose to open the card. A paired Apple Watch can show supported codes.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scan a barcode, choose a photo or enter the number by hand.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Your cards in one place",
+    "visionOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "en-US": {
+    "iOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nScan a barcode, choose a photo or enter the number by hand. Show a saved barcode offline. Tap a reminder at a place you choose to open the card. A paired Apple Watch can show supported codes.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scan a barcode, choose a photo or enter the number by hand.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Your cards in one place",
+    "visionOS": {
+      "description": "Keep membership and loyalty cards in one place. Search by name or tag, copy a number, and archive cards you no longer use.\n\nSave card details on this device and find them even when you’re offline.",
+      "keywords": "membership,loyalty,barcode,wallet,rewards,library",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Save card details on this device and find them even when you’re offline.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "es-ES": {
+    "iOS": {
+      "description": "Guarda tus tarjetas de socio y de fidelización. Busca por nombre o etiqueta, copia un número y archiva las tarjetas que ya no usas.\n\nEscanea un código de barras, elige una foto o introduce el número a mano. Muestra un código sin conexión. Toca el aviso al llegar al lugar elegido para abrir la tarjeta. El Apple Watch enlazado también muestra los códigos compatibles.",
+      "keywords": "socio,fidelización,código de barras,cartera,puntos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Escanea un código de barras, elige una foto o introduce el número a mano.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Guarda tus tarjetas de socio y de fidelización. Busca por nombre o etiqueta, copia un número y archiva las tarjetas que ya no usas.\n\nGuarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "keywords": "socio,fidelización,código de barras,cartera,puntos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Guarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Tus tarjetas en un solo lugar",
+    "visionOS": {
+      "description": "Guarda tus tarjetas de socio y de fidelización. Busca por nombre o etiqueta, copia un número y archiva las tarjetas que ya no usas.\n\nGuarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "keywords": "socio,fidelización,código de barras,cartera,puntos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Guarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "es-MX": {
+    "iOS": {
+      "description": "Organiza tus tarjetas de membresía y lealtad. Busca por nombre o etiqueta, copia un número y archiva las tarjetas que ya no usas.\n\nEscanea un código de barras, elige una foto o ingresa el número a mano. Muestra un código sin conexión. Toca el recordatorio al llegar al lugar elegido para abrir la tarjeta. El Apple Watch enlazado también muestra los códigos compatibles.",
+      "keywords": "membresía,lealtad,código de barras,cartera,puntos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Escanea un código de barras, elige una foto o ingresa el número a mano.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Organiza tus tarjetas de membresía y lealtad. Busca por nombre o etiqueta, copia un número y archiva las tarjetas que ya no usas.\n\nGuarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "keywords": "membresía,lealtad,código de barras,cartera,puntos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Guarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Tus tarjetas en un solo lugar",
+    "visionOS": {
+      "description": "Organiza tus tarjetas de membresía y lealtad. Busca por nombre o etiqueta, copia un número y archiva las tarjetas que ya no usas.\n\nGuarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "keywords": "membresía,lealtad,código de barras,cartera,puntos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Guarda los datos de tus tarjetas en este dispositivo y consúltalos incluso sin conexión.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "fi": {
+    "iOS": {
+      "description": "Kerää jäsen- ja kanta-asiakaskortit yhteen. Hae nimellä tai tunnisteella, kopioi numero ja arkistoi kortit, joita et enää käytä.\n\nSkannaa viivakoodi, valitse kuva tai syötä numero käsin. Näytä viivakoodi ilman verkkoyhteyttä. Avaa kortti napauttamalla muistutusta valitsemassasi paikassa. Voit näyttää tuetut koodit myös laiteparin Apple Watchissa.",
+      "keywords": "jäsenkortti,kanta-asiakas,viivakoodi,lompakko,bonukset",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Skannaa viivakoodi, valitse kuva tai syötä numero käsin.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Kerää jäsen- ja kanta-asiakaskortit yhteen. Hae nimellä tai tunnisteella, kopioi numero ja arkistoi kortit, joita et enää käytä.\n\nTallenna korttitiedot tähän laitteeseen ja löydä ne myös ilman verkkoyhteyttä.",
+      "keywords": "jäsenkortti,kanta-asiakas,viivakoodi,lompakko,bonukset",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Tallenna korttitiedot tähän laitteeseen ja löydä ne myös ilman verkkoyhteyttä.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Kaikki korttisi yhdessä",
+    "visionOS": {
+      "description": "Kerää jäsen- ja kanta-asiakaskortit yhteen. Hae nimellä tai tunnisteella, kopioi numero ja arkistoi kortit, joita et enää käytä.\n\nTallenna korttitiedot tähän laitteeseen ja löydä ne myös ilman verkkoyhteyttä.",
+      "keywords": "jäsenkortti,kanta-asiakas,viivakoodi,lompakko,bonukset",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Tallenna korttitiedot tähän laitteeseen ja löydä ne myös ilman verkkoyhteyttä.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "fr-CA": {
+    "iOS": {
+      "description": "Regroupez vos cartes de membre et de fidélité. Cherchez par nom ou étiquette, copiez un numéro et archivez les cartes que vous n’utilisez plus.\n\nNumérisez un code à barres, choisissez une photo ou entrez le numéro. Affichez un code à barres hors ligne. Touchez un rappel au lieu choisi pour ouvrir la carte. Les codes compatibles s’affichent aussi sur votre Apple Watch jumelée.",
+      "keywords": "fidélité,adhésion,code à barres,portefeuille,récompenses",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Numérisez un code à barres, choisissez une photo ou entrez le numéro.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Regroupez vos cartes de membre et de fidélité. Cherchez par nom ou étiquette, copiez un numéro et archivez les cartes que vous n’utilisez plus.\n\nEnregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "keywords": "fidélité,adhésion,code à barres,portefeuille,récompenses",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Enregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Vos cartes au même endroit",
+    "visionOS": {
+      "description": "Regroupez vos cartes de membre et de fidélité. Cherchez par nom ou étiquette, copiez un numéro et archivez les cartes que vous n’utilisez plus.\n\nEnregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "keywords": "fidélité,adhésion,code à barres,portefeuille,récompenses",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Enregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "fr-FR": {
+    "iOS": {
+      "description": "Regroupez vos cartes de membre et de fidélité. Recherchez par nom ou étiquette, copiez un numéro et archivez les cartes que vous n’utilisez plus.\n\nScannez un code-barres, choisissez une photo ou saisissez le numéro. Affichez un code-barres hors ligne. Touchez un rappel au lieu choisi pour ouvrir la carte. Les codes compatibles s’affichent aussi sur votre Apple Watch jumelée.",
+      "keywords": "fidélité,adhésion,code-barres,portefeuille,récompenses",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scannez un code-barres, choisissez une photo ou saisissez le numéro.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Regroupez vos cartes de membre et de fidélité. Recherchez par nom ou étiquette, copiez un numéro et archivez les cartes que vous n’utilisez plus.\n\nEnregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "keywords": "fidélité,adhésion,code-barres,portefeuille,récompenses",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Enregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Vos cartes au même endroit",
+    "visionOS": {
+      "description": "Regroupez vos cartes de membre et de fidélité. Recherchez par nom ou étiquette, copiez un numéro et archivez les cartes que vous n’utilisez plus.\n\nEnregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "keywords": "fidélité,adhésion,code-barres,portefeuille,récompenses",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Enregistrez les détails de vos cartes sur cet appareil et retrouvez-les même hors ligne.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "gu-IN": {
+    "iOS": {
+      "description": "સભ્યપદ અને લૉયલ્ટી કાર્ડ એકસાથે રાખો. નામ કે ટૅગથી શોધો, નંબર કૉપિ કરો અને વપરાશમાં ન હોય તેવાં કાર્ડ આર્કાઇવ કરો.\n\nબારકોડ સ્કૅન કરો, ફોટો પસંદ કરો અથવા નંબર જાતે દાખલ કરો. ઇન્ટરનેટ વગર પણ બારકોડ બતાવો. પસંદ કરેલી જગ્યાએ પહોંચીને રિમાઇન્ડર પર ટૅપ કરી કાર્ડ ખોલો. જોડેલી Apple Watch પર પણ સમર્થિત કોડ જોઈ શકાય છે.",
+      "keywords": "સભ્યપદ,બારકોડ,વૉલેટ,પૉઇન્ટ",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "બારકોડ સ્કૅન કરો, ફોટો પસંદ કરો અથવા નંબર જાતે દાખલ કરો.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "સભ્યપદ અને લૉયલ્ટી કાર્ડ એકસાથે રાખો. નામ કે ટૅગથી શોધો, નંબર કૉપિ કરો અને વપરાશમાં ન હોય તેવાં કાર્ડ આર્કાઇવ કરો.\n\nઆ ડિવાઇસ પર કાર્ડની વિગતો સાચવો અને ઑફલાઇન પણ શોધો.",
+      "keywords": "સભ્યપદ,બારકોડ,વૉલેટ,પૉઇન્ટ",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "આ ડિવાઇસ પર કાર્ડની વિગતો સાચવો અને ઑફલાઇન પણ શોધો.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "બધાં કાર્ડ એક જ જગ્યાએ",
+    "visionOS": {
+      "description": "સભ્યપદ અને લૉયલ્ટી કાર્ડ એકસાથે રાખો. નામ કે ટૅગથી શોધો, નંબર કૉપિ કરો અને વપરાશમાં ન હોય તેવાં કાર્ડ આર્કાઇવ કરો.\n\nઆ ડિવાઇસ પર કાર્ડની વિગતો સાચવો અને ઑફલાઇન પણ શોધો.",
+      "keywords": "સભ્યપદ,બારકોડ,વૉલેટ,પૉઇન્ટ",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "આ ડિવાઇસ પર કાર્ડની વિગતો સાચવો અને ઑફલાઇન પણ શોધો.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "he": {
+    "iOS": {
+      "description": "כרטיסי חבר ומועדון במקום אחד. אפשר לחפש לפי שם או תגית, להעתיק מספר ולשמור בארכיון כרטיסים שכבר אינם בשימוש.\n\nאפשר לסרוק ברקוד, לבחור תמונה או להקליד את המספר. אפשר להציג ברקוד גם ללא אינטרנט. נגיעה בתזכורת במקום שבחרת תפתח את הכרטיס. אפשר להציג ברקודים נתמכים גם ב־Apple Watch המקושר.",
+      "keywords": "כרטיסים,מועדון,ברקוד,ארנק,נקודות",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "אפשר לסרוק ברקוד, לבחור תמונה או להקליד את המספר.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "כרטיסי חבר ומועדון במקום אחד. אפשר לחפש לפי שם או תגית, להעתיק מספר ולשמור בארכיון כרטיסים שכבר אינם בשימוש.\n\nפרטי הכרטיסים נשמרים במכשיר הזה וזמינים גם ללא אינטרנט.",
+      "keywords": "כרטיסים,מועדון,ברקוד,ארנק,נקודות",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "פרטי הכרטיסים נשמרים במכשיר הזה וזמינים גם ללא אינטרנט.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "כל הכרטיסים במקום אחד",
+    "visionOS": {
+      "description": "כרטיסי חבר ומועדון במקום אחד. אפשר לחפש לפי שם או תגית, להעתיק מספר ולשמור בארכיון כרטיסים שכבר אינם בשימוש.\n\nפרטי הכרטיסים נשמרים במכשיר הזה וזמינים גם ללא אינטרנט.",
+      "keywords": "כרטיסים,מועדון,ברקוד,ארנק,נקודות",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "פרטי הכרטיסים נשמרים במכשיר הזה וזמינים גם ללא אינטרנט.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "hi": {
+    "iOS": {
+      "description": "सदस्यता और लॉयल्टी कार्ड एक जगह रखें। नाम या टैग से खोजें, नंबर कॉपी करें और जिन कार्ड का इस्तेमाल नहीं करते उन्हें संग्रह में रखें।\n\nबारकोड स्कैन करें, फ़ोटो चुनें या नंबर खुद दर्ज करें। इंटरनेट के बिना भी बारकोड दिखाएँ। चुनी हुई जगह पर रिमाइंडर टैप करके कार्ड खोलें। पेयर की गई Apple Watch पर भी समर्थित कोड देख सकते हैं।",
+      "keywords": "सदस्यता,बारकोड,वॉलेट,अंक",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "बारकोड स्कैन करें, फ़ोटो चुनें या नंबर खुद दर्ज करें।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "सदस्यता और लॉयल्टी कार्ड एक जगह रखें। नाम या टैग से खोजें, नंबर कॉपी करें और जिन कार्ड का इस्तेमाल नहीं करते उन्हें संग्रह में रखें।\n\nइस डिवाइस पर कार्ड की जानकारी सहेजें और ऑफ़लाइन भी खोजें।",
+      "keywords": "सदस्यता,बारकोड,वॉलेट,अंक",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "इस डिवाइस पर कार्ड की जानकारी सहेजें और ऑफ़लाइन भी खोजें।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "सभी कार्ड एक जगह",
+    "visionOS": {
+      "description": "सदस्यता और लॉयल्टी कार्ड एक जगह रखें। नाम या टैग से खोजें, नंबर कॉपी करें और जिन कार्ड का इस्तेमाल नहीं करते उन्हें संग्रह में रखें।\n\nइस डिवाइस पर कार्ड की जानकारी सहेजें और ऑफ़लाइन भी खोजें।",
+      "keywords": "सदस्यता,बारकोड,वॉलेट,अंक",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "इस डिवाइस पर कार्ड की जानकारी सहेजें और ऑफ़लाइन भी खोजें।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "hr": {
+    "iOS": {
+      "description": "Okupite članske kartice i kartice vjernosti. Pretražujte prema nazivu ili oznaci, kopirajte brojeve i arhivirajte kartice koje više ne koristite.\n\nSkenirajte crtični kod, odaberite fotografiju ili ručno unesite broj. Prikažite kod bez interneta. Na odabranom mjestu dodirnite podsjetnik da biste otvorili karticu. Podržane kodove prikazuje i upareni Apple Watch.",
+      "keywords": "članstvo,vjernost,crtični kod,novčanik,bodovi",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Skenirajte crtični kod, odaberite fotografiju ili ručno unesite broj.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Okupite članske kartice i kartice vjernosti. Pretražujte prema nazivu ili oznaci, kopirajte brojeve i arhivirajte kartice koje više ne koristite.\n\nSpremite podatke o karticama na ovaj uređaj i pronađite ih i bez interneta.",
+      "keywords": "članstvo,vjernost,crtični kod,novčanik,bodovi",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Spremite podatke o karticama na ovaj uređaj i pronađite ih i bez interneta.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Sve kartice na jednom mjestu",
+    "visionOS": {
+      "description": "Okupite članske kartice i kartice vjernosti. Pretražujte prema nazivu ili oznaci, kopirajte brojeve i arhivirajte kartice koje više ne koristite.\n\nSpremite podatke o karticama na ovaj uređaj i pronađite ih i bez interneta.",
+      "keywords": "članstvo,vjernost,crtični kod,novčanik,bodovi",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Spremite podatke o karticama na ovaj uređaj i pronađite ih i bez interneta.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "hu": {
+    "iOS": {
+      "description": "Gyűjtsd egy helyre tagsági és hűségkártyáidat. Keress név vagy címke alapján, másolj ki egy számot, és archiváld a már nem használt kártyákat.\n\nOlvass be egy vonalkódot, válassz fotót, vagy írd be a számot. Mutasd fel a kódot internet nélkül is. A kiválasztott helyen koppints az emlékeztetőre a kártya megnyitásához. A támogatott kódokat a párosított Apple Watch is megjeleníti.",
+      "keywords": "tagság,hűségkártya,vonalkód,pénztárca,pontgyűjtés",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Olvass be egy vonalkódot, válassz fotót, vagy írd be a számot.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Gyűjtsd egy helyre tagsági és hűségkártyáidat. Keress név vagy címke alapján, másolj ki egy számot, és archiváld a már nem használt kártyákat.\n\nMentsd a kártyaadatokat erre az eszközre, így internet nélkül is megtalálod őket.",
+      "keywords": "tagság,hűségkártya,vonalkód,pénztárca,pontgyűjtés",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Mentsd a kártyaadatokat erre az eszközre, így internet nélkül is megtalálod őket.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Minden kártyád egy helyen",
+    "visionOS": {
+      "description": "Gyűjtsd egy helyre tagsági és hűségkártyáidat. Keress név vagy címke alapján, másolj ki egy számot, és archiváld a már nem használt kártyákat.\n\nMentsd a kártyaadatokat erre az eszközre, így internet nélkül is megtalálod őket.",
+      "keywords": "tagság,hűségkártya,vonalkód,pénztárca,pontgyűjtés",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Mentsd a kártyaadatokat erre az eszközre, így internet nélkül is megtalálod őket.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "id": {
+    "iOS": {
+      "description": "Kumpulkan kartu anggota dan kartu loyalitas. Cari berdasarkan nama atau label, salin nomor, dan arsipkan kartu yang sudah tidak dipakai.\n\nPindai kode bar, pilih foto, atau masukkan nomor secara manual. Tampilkan kode tanpa internet. Ketuk pengingat di tempat yang Anda pilih untuk membuka kartu. Apple Watch yang dipasangkan juga dapat menampilkan kode yang didukung.",
+      "keywords": "kartu,anggota,loyalitas,kode bar,dompet,poin",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Pindai kode bar, pilih foto, atau masukkan nomor secara manual.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Kumpulkan kartu anggota dan kartu loyalitas. Cari berdasarkan nama atau label, salin nomor, dan arsipkan kartu yang sudah tidak dipakai.\n\nSimpan detail kartu di perangkat ini dan temukan kembali meski tanpa internet.",
+      "keywords": "kartu,anggota,loyalitas,kode bar,dompet,poin",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Simpan detail kartu di perangkat ini dan temukan kembali meski tanpa internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Semua kartu di satu tempat",
+    "visionOS": {
+      "description": "Kumpulkan kartu anggota dan kartu loyalitas. Cari berdasarkan nama atau label, salin nomor, dan arsipkan kartu yang sudah tidak dipakai.\n\nSimpan detail kartu di perangkat ini dan temukan kembali meski tanpa internet.",
+      "keywords": "kartu,anggota,loyalitas,kode bar,dompet,poin",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Simpan detail kartu di perangkat ini dan temukan kembali meski tanpa internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "it": {
+    "iOS": {
+      "description": "Riunisci tessere associative e carte fedeltà. Cerca per nome o tag, copia un numero e archivia le carte che non usi più.\n\nScansiona un codice a barre, scegli una foto o inserisci il numero a mano. Mostra un codice anche offline. Tocca il promemoria nel luogo scelto per aprire la carta. Puoi vedere i codici supportati anche su Apple Watch abbinato.",
+      "keywords": "tessere,fedeltà,codice a barre,portafoglio,punti",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scansiona un codice a barre, scegli una foto o inserisci il numero a mano.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Riunisci tessere associative e carte fedeltà. Cerca per nome o tag, copia un numero e archivia le carte che non usi più.\n\nSalva i dati delle carte su questo dispositivo e ritrovali anche senza connessione.",
+      "keywords": "tessere,fedeltà,codice a barre,portafoglio,punti",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Salva i dati delle carte su questo dispositivo e ritrovali anche senza connessione.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Le tue carte in un solo posto",
+    "visionOS": {
+      "description": "Riunisci tessere associative e carte fedeltà. Cerca per nome o tag, copia un numero e archivia le carte che non usi più.\n\nSalva i dati delle carte su questo dispositivo e ritrovali anche senza connessione.",
+      "keywords": "tessere,fedeltà,codice a barre,portafoglio,punti",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Salva i dati delle carte su questo dispositivo e ritrovali anche senza connessione.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ja": {
+    "iOS": {
+      "description": "会員証やポイントカードをまとめて管理。名前やタグで検索して番号をコピーしたり、使わなくなったカードをアーカイブしたりできます。\n\nバーコードをスキャンしたり、写真を選んだり、番号を手入力したりしてカードを追加できます。 オフラインでもバーコードを表示できます。指定した場所でリマインダーをタップするとカードが開きます。対応するコードはペアリングしたApple Watchでも表示できます。",
+      "keywords": "会員証,ポイントカード,バーコード,図書館,スタンプカード",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "バーコードをスキャンしたり、写真を選んだり、番号を手入力したりしてカードを追加できます。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "会員証やポイントカードをまとめて管理。名前やタグで検索して番号をコピーしたり、使わなくなったカードをアーカイブしたりできます。\n\nカードの情報をこのデバイスに保存して、オフラインでも検索できます。",
+      "keywords": "会員証,ポイントカード,バーコード,図書館,スタンプカード",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "カードの情報をこのデバイスに保存して、オフラインでも検索できます。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "会員証やポイントカードをひとまとめに",
+    "visionOS": {
+      "description": "会員証やポイントカードをまとめて管理。名前やタグで検索して番号をコピーしたり、使わなくなったカードをアーカイブしたりできます。\n\nカードの情報をこのデバイスに保存して、オフラインでも検索できます。",
+      "keywords": "会員証,ポイントカード,バーコード,図書館,スタンプカード",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "カードの情報をこのデバイスに保存して、オフラインでも検索できます。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "kn-IN": {
+    "iOS": {
+      "description": "ಸದಸ್ಯತ್ವ ಮತ್ತು ಲಾಯಲ್ಟಿ ಕಾರ್ಡ್‌ಗಳನ್ನು ಒಟ್ಟಿಗೆ ಇಡಿ. ಹೆಸರು ಅಥವಾ ಟ್ಯಾಗ್ ಮೂಲಕ ಹುಡುಕಿ, ಸಂಖ್ಯೆ ನಕಲಿಸಿ ಮತ್ತು ಬಳಸದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡಿ.\n\nಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಬಾರ್‌ಕೋಡ್ ತೋರಿಸಿ. ಆಯ್ಕೆ ಮಾಡಿದ ಸ್ಥಳದಲ್ಲಿ ಜ್ಞಾಪನೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಕಾರ್ಡ್ ತೆರೆಯಿರಿ. ಜೋಡಿಸಿದ Apple Watch ನಲ್ಲೂ ಬೆಂಬಲಿತ ಕೋಡ್‌ಗಳನ್ನು ತೋರಿಸಬಹುದು.",
+      "keywords": "ಸದಸ್ಯತ್ವ,ಬಾರ್‌ಕೋಡ್,ವಾಲೆಟ್",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "ಸದಸ್ಯತ್ವ ಮತ್ತು ಲಾಯಲ್ಟಿ ಕಾರ್ಡ್‌ಗಳನ್ನು ಒಟ್ಟಿಗೆ ಇಡಿ. ಹೆಸರು ಅಥವಾ ಟ್ಯಾಗ್ ಮೂಲಕ ಹುಡುಕಿ, ಸಂಖ್ಯೆ ನಕಲಿಸಿ ಮತ್ತು ಬಳಸದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡಿ.\n\nಈ ಸಾಧನದಲ್ಲಿ ಕಾರ್ಡ್ ವಿವರಗಳನ್ನು ಉಳಿಸಿ ಮತ್ತು ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಹುಡುಕಿ.",
+      "keywords": "ಸದಸ್ಯತ್ವ,ಬಾರ್‌ಕೋಡ್,ವಾಲೆಟ್",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ಈ ಸಾಧನದಲ್ಲಿ ಕಾರ್ಡ್ ವಿವರಗಳನ್ನು ಉಳಿಸಿ ಮತ್ತು ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಹುಡುಕಿ.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "ಎಲ್ಲ ಕಾರ್ಡ್‌ಗಳು ಒಂದೇ ಕಡೆ",
+    "visionOS": {
+      "description": "ಸದಸ್ಯತ್ವ ಮತ್ತು ಲಾಯಲ್ಟಿ ಕಾರ್ಡ್‌ಗಳನ್ನು ಒಟ್ಟಿಗೆ ಇಡಿ. ಹೆಸರು ಅಥವಾ ಟ್ಯಾಗ್ ಮೂಲಕ ಹುಡುಕಿ, ಸಂಖ್ಯೆ ನಕಲಿಸಿ ಮತ್ತು ಬಳಸದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡಿ.\n\nಈ ಸಾಧನದಲ್ಲಿ ಕಾರ್ಡ್ ವಿವರಗಳನ್ನು ಉಳಿಸಿ ಮತ್ತು ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಹುಡುಕಿ.",
+      "keywords": "ಸದಸ್ಯತ್ವ,ಬಾರ್‌ಕೋಡ್,ವಾಲೆಟ್",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ಈ ಸಾಧನದಲ್ಲಿ ಕಾರ್ಡ್ ವಿವರಗಳನ್ನು ಉಳಿಸಿ ಮತ್ತು ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಹುಡುಕಿ.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ko": {
+    "iOS": {
+      "description": "회원증과 포인트 카드를 한곳에 모으세요. 이름이나 태그로 검색하고 번호를 복사하거나 더 이상 사용하지 않는 카드를 보관할 수 있습니다.\n\n바코드를 스캔하거나 사진을 선택하거나 번호를 직접 입력하세요. 인터넷 없이도 바코드를 보여 주세요. 선택한 장소에서 미리 알림을 탭하면 카드가 열립니다. 지원되는 코드는 페어링된 Apple Watch에서도 볼 수 있습니다.",
+      "keywords": "멤버십,회원증,바코드,포인트,도서관,적립카드",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "바코드를 스캔하거나 사진을 선택하거나 번호를 직접 입력하세요.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "회원증과 포인트 카드를 한곳에 모으세요. 이름이나 태그로 검색하고 번호를 복사하거나 더 이상 사용하지 않는 카드를 보관할 수 있습니다.\n\n이 기기에 카드 정보를 저장하고 오프라인에서도 검색하세요.",
+      "keywords": "멤버십,회원증,바코드,포인트,도서관,적립카드",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "이 기기에 카드 정보를 저장하고 오프라인에서도 검색하세요.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "한곳에 모은 멤버십 카드",
+    "visionOS": {
+      "description": "회원증과 포인트 카드를 한곳에 모으세요. 이름이나 태그로 검색하고 번호를 복사하거나 더 이상 사용하지 않는 카드를 보관할 수 있습니다.\n\n이 기기에 카드 정보를 저장하고 오프라인에서도 검색하세요.",
+      "keywords": "멤버십,회원증,바코드,포인트,도서관,적립카드",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "이 기기에 카드 정보를 저장하고 오프라인에서도 검색하세요.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ml-IN": {
+    "iOS": {
+      "description": "അംഗത്വ കാർഡുകളും ലോയൽറ്റി കാർഡുകളും ഒരുമിച്ച് സൂക്ഷിക്കുക. പേരോ ടാഗോ ഉപയോഗിച്ച് തിരയുക, നമ്പർ പകർത്തുക, ഉപയോഗിക്കാത്ത കാർഡുകൾ ആർക്കൈവ് ചെയ്യുക.\n\nബാർകോഡ് സ്കാൻ ചെയ്യുക, ഫോട്ടോ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ നമ്പർ നേരിട്ട് നൽകുക. ഇന്റർനെറ്റ് ഇല്ലാതെയും ബാർകോഡ് കാണിക്കാം. തിരഞ്ഞെടുത്ത സ്ഥലത്തെത്തുമ്പോൾ ഓർമ്മപ്പെടുത്തലിൽ ടാപ്പ് ചെയ്ത് കാർഡ് തുറക്കാം. പെയർ ചെയ്ത Apple Watch-ലും പിന്തുണയ്ക്കുന്ന കോഡുകൾ കാണിക്കാം.",
+      "keywords": "അംഗത്വം,ബാർകോഡ്,വാലറ്റ്",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ബാർകോഡ് സ്കാൻ ചെയ്യുക, ഫോട്ടോ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ നമ്പർ നേരിട്ട് നൽകുക.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "അംഗത്വ കാർഡുകളും ലോയൽറ്റി കാർഡുകളും ഒരുമിച്ച് സൂക്ഷിക്കുക. പേരോ ടാഗോ ഉപയോഗിച്ച് തിരയുക, നമ്പർ പകർത്തുക, ഉപയോഗിക്കാത്ത കാർഡുകൾ ആർക്കൈവ് ചെയ്യുക.\n\nഈ ഉപകരണത്തിൽ കാർഡ് വിവരങ്ങൾ സൂക്ഷിച്ച് ഓഫ്‌ലൈനിലും കണ്ടെത്താം.",
+      "keywords": "അംഗത്വം,ബാർകോഡ്,വാലറ്റ്",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ഈ ഉപകരണത്തിൽ കാർഡ് വിവരങ്ങൾ സൂക്ഷിച്ച് ഓഫ്‌ലൈനിലും കണ്ടെത്താം.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "എല്ലാ കാർഡുകളും ഒരിടത്ത്",
+    "visionOS": {
+      "description": "അംഗത്വ കാർഡുകളും ലോയൽറ്റി കാർഡുകളും ഒരുമിച്ച് സൂക്ഷിക്കുക. പേരോ ടാഗോ ഉപയോഗിച്ച് തിരയുക, നമ്പർ പകർത്തുക, ഉപയോഗിക്കാത്ത കാർഡുകൾ ആർക്കൈവ് ചെയ്യുക.\n\nഈ ഉപകരണത്തിൽ കാർഡ് വിവരങ്ങൾ സൂക്ഷിച്ച് ഓഫ്‌ലൈനിലും കണ്ടെത്താം.",
+      "keywords": "അംഗത്വം,ബാർകോഡ്,വാലറ്റ്",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ഈ ഉപകരണത്തിൽ കാർഡ് വിവരങ്ങൾ സൂക്ഷിച്ച് ഓഫ്‌ലൈനിലും കണ്ടെത്താം.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "mr-IN": {
+    "iOS": {
+      "description": "सदस्यत्व आणि लॉयल्टी कार्ड एकत्र ठेवा. नाव किंवा टॅगने शोधा, क्रमांक कॉपी करा आणि न वापरणारी कार्ड संग्रहित करा.\n\nबारकोड स्कॅन करा, फोटो निवडा किंवा क्रमांक स्वतः लिहा. इंटरनेटशिवायही बारकोड दाखवा. निवडलेल्या ठिकाणी पोहोचल्यावर स्मरणपत्रावर टॅप करून कार्ड उघडा. जोडलेल्या Apple Watch वरही समर्थित कोड पाहता येतात.",
+      "keywords": "सदस्यत्व,बारकोड,वॉलेट,गुण",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "बारकोड स्कॅन करा, फोटो निवडा किंवा क्रमांक स्वतः लिहा.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "सदस्यत्व आणि लॉयल्टी कार्ड एकत्र ठेवा. नाव किंवा टॅगने शोधा, क्रमांक कॉपी करा आणि न वापरणारी कार्ड संग्रहित करा.\n\nया डिव्हाइसवर कार्डचे तपशील जतन करा आणि ऑफलाइनही शोधा.",
+      "keywords": "सदस्यत्व,बारकोड,वॉलेट,गुण",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "या डिव्हाइसवर कार्डचे तपशील जतन करा आणि ऑफलाइनही शोधा.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "सर्व कार्ड एकाच ठिकाणी",
+    "visionOS": {
+      "description": "सदस्यत्व आणि लॉयल्टी कार्ड एकत्र ठेवा. नाव किंवा टॅगने शोधा, क्रमांक कॉपी करा आणि न वापरणारी कार्ड संग्रहित करा.\n\nया डिव्हाइसवर कार्डचे तपशील जतन करा आणि ऑफलाइनही शोधा.",
+      "keywords": "सदस्यत्व,बारकोड,वॉलेट,गुण",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "या डिव्हाइसवर कार्डचे तपशील जतन करा आणि ऑफलाइनही शोधा.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ms": {
+    "iOS": {
+      "description": "Kumpulkan kad ahli dan kad kesetiaan. Cari mengikut nama atau tag, salin nombor dan arkibkan kad yang tidak lagi digunakan.\n\nImbas kod bar, pilih foto atau masukkan nombor secara manual. Paparkan kod tanpa internet. Ketik peringatan di tempat yang dipilih untuk membuka kad. Apple Watch yang dipasangkan juga boleh memaparkan kod yang disokong.",
+      "keywords": "keahlian,kesetiaan,kod bar,dompet,mata ganjaran",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Imbas kod bar, pilih foto atau masukkan nombor secara manual.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Kumpulkan kad ahli dan kad kesetiaan. Cari mengikut nama atau tag, salin nombor dan arkibkan kad yang tidak lagi digunakan.\n\nSimpan butiran kad pada peranti ini dan cari semula walaupun di luar talian.",
+      "keywords": "keahlian,kesetiaan,kod bar,dompet,mata ganjaran",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Simpan butiran kad pada peranti ini dan cari semula walaupun di luar talian.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Semua kad di satu tempat",
+    "visionOS": {
+      "description": "Kumpulkan kad ahli dan kad kesetiaan. Cari mengikut nama atau tag, salin nombor dan arkibkan kad yang tidak lagi digunakan.\n\nSimpan butiran kad pada peranti ini dan cari semula walaupun di luar talian.",
+      "keywords": "keahlian,kesetiaan,kod bar,dompet,mata ganjaran",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Simpan butiran kad pada peranti ini dan cari semula walaupun di luar talian.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "nl-NL": {
+    "iOS": {
+      "description": "Bewaar klantenpassen en lidmaatschapskaarten bij elkaar. Zoek op naam of tag, kopieer een nummer en archiveer passen die je niet meer gebruikt.\n\nScan een streepjescode, kies een foto of voer het nummer zelf in. Toon een opgeslagen code zonder internet. Tik op de herinnering op de gekozen plek om je kaart te openen. Je gekoppelde Apple Watch toont ook ondersteunde codes.",
+      "keywords": "klantenpas,lidmaatschap,streepjescode,portemonnee,spaarpunten",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scan een streepjescode, kies een foto of voer het nummer zelf in.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Bewaar klantenpassen en lidmaatschapskaarten bij elkaar. Zoek op naam of tag, kopieer een nummer en archiveer passen die je niet meer gebruikt.\n\nBewaar je kaartgegevens op dit apparaat en vind ze ook offline terug.",
+      "keywords": "klantenpas,lidmaatschap,streepjescode,portemonnee,spaarpunten",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Bewaar je kaartgegevens op dit apparaat en vind ze ook offline terug.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Al je kaarten bij elkaar",
+    "visionOS": {
+      "description": "Bewaar klantenpassen en lidmaatschapskaarten bij elkaar. Zoek op naam of tag, kopieer een nummer en archiveer passen die je niet meer gebruikt.\n\nBewaar je kaartgegevens op dit apparaat en vind ze ook offline terug.",
+      "keywords": "klantenpas,lidmaatschap,streepjescode,portemonnee,spaarpunten",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Bewaar je kaartgegevens op dit apparaat en vind ze ook offline terug.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "no": {
+    "iOS": {
+      "description": "Samle medlemskort og kundekort på ett sted. Søk etter navn eller etikett, kopier et nummer og arkiver kort du ikke bruker lenger.\n\nSkann en strekkode, velg et bilde eller skriv inn nummeret selv. Vis strekkoden uten nett. Trykk på påminnelsen på det valgte stedet for å åpne kortet. Du kan også se støttede koder på en sammenkoblet Apple Watch.",
+      "keywords": "medlemskort,kundekort,strekkode,lommebok,bonuspoeng",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Skann en strekkode, velg et bilde eller skriv inn nummeret selv.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Samle medlemskort og kundekort på ett sted. Søk etter navn eller etikett, kopier et nummer og arkiver kort du ikke bruker lenger.\n\nLagre kortopplysninger på denne enheten og finn dem igjen uten nett.",
+      "keywords": "medlemskort,kundekort,strekkode,lommebok,bonuspoeng",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Lagre kortopplysninger på denne enheten og finn dem igjen uten nett.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Alle kortene dine samlet",
+    "visionOS": {
+      "description": "Samle medlemskort og kundekort på ett sted. Søk etter navn eller etikett, kopier et nummer og arkiver kort du ikke bruker lenger.\n\nLagre kortopplysninger på denne enheten og finn dem igjen uten nett.",
+      "keywords": "medlemskort,kundekort,strekkode,lommebok,bonuspoeng",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Lagre kortopplysninger på denne enheten og finn dem igjen uten nett.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "or-IN": {
+    "iOS": {
+      "description": "ସଦସ୍ୟତା ଓ ଲୟାଲ୍ଟି କାର୍ଡ ଏକାଠି ରଖନ୍ତୁ। ନାମ କିମ୍ବା ଟ୍ୟାଗ୍ ଦ୍ୱାରା ଖୋଜନ୍ତୁ, ନମ୍ବର କପି କରନ୍ତୁ ଓ ବ୍ୟବହାର କରୁ ନଥିବା କାର୍ଡ ଆର୍କାଇଭ୍ କରନ୍ତୁ।\n\nବାରକୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ, ଫଟୋ ବାଛନ୍ତୁ କିମ୍ବା ନିଜେ ନମ୍ବର ଲେଖନ୍ତୁ। ଇଣ୍ଟରନେଟ୍ ବିନା ମଧ୍ୟ ବାରକୋଡ୍ ଦେଖାନ୍ତୁ। ବାଛିଥିବା ସ୍ଥାନରେ ପହଞ୍ଚିଲେ ରିମାଇଣ୍ଡର୍‌ରେ ଟ୍ୟାପ୍ କରି କାର୍ଡ ଖୋଲନ୍ତୁ। ଯୋଡ଼ା ହୋଇଥିବା Apple Watch ରେ ମଧ୍ୟ ସମର୍ଥିତ କୋଡ୍ ଦେଖିପାରିବେ।",
+      "keywords": "ସଦସ୍ୟତା,ବାରକୋଡ୍,ୱାଲେଟ୍",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ବାରକୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ, ଫଟୋ ବାଛନ୍ତୁ କିମ୍ବା ନିଜେ ନମ୍ବର ଲେଖନ୍ତୁ।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "ସଦସ୍ୟତା ଓ ଲୟାଲ୍ଟି କାର୍ଡ ଏକାଠି ରଖନ୍ତୁ। ନାମ କିମ୍ବା ଟ୍ୟାଗ୍ ଦ୍ୱାରା ଖୋଜନ୍ତୁ, ନମ୍ବର କପି କରନ୍ତୁ ଓ ବ୍ୟବହାର କରୁ ନଥିବା କାର୍ଡ ଆର୍କାଇଭ୍ କରନ୍ତୁ।\n\nଏହି ଡିଭାଇସ୍‌ରେ କାର୍ଡ ବିବରଣୀ ରଖନ୍ତୁ ଓ ଅଫଲାଇନ୍‌ରେ ମଧ୍ୟ ଖୋଜନ୍ତୁ।",
+      "keywords": "ସଦସ୍ୟତା,ବାରକୋଡ୍,ୱାଲେଟ୍",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ଏହି ଡିଭାଇସ୍‌ରେ କାର୍ଡ ବିବରଣୀ ରଖନ୍ତୁ ଓ ଅଫଲାଇନ୍‌ରେ ମଧ୍ୟ ଖୋଜନ୍ତୁ।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "ସବୁ କାର୍ଡ ଗୋଟିଏ ସ୍ଥାନରେ",
+    "visionOS": {
+      "description": "ସଦସ୍ୟତା ଓ ଲୟାଲ୍ଟି କାର୍ଡ ଏକାଠି ରଖନ୍ତୁ। ନାମ କିମ୍ବା ଟ୍ୟାଗ୍ ଦ୍ୱାରା ଖୋଜନ୍ତୁ, ନମ୍ବର କପି କରନ୍ତୁ ଓ ବ୍ୟବହାର କରୁ ନଥିବା କାର୍ଡ ଆର୍କାଇଭ୍ କରନ୍ତୁ।\n\nଏହି ଡିଭାଇସ୍‌ରେ କାର୍ଡ ବିବରଣୀ ରଖନ୍ତୁ ଓ ଅଫଲାଇନ୍‌ରେ ମଧ୍ୟ ଖୋଜନ୍ତୁ।",
+      "keywords": "ସଦସ୍ୟତା,ବାରକୋଡ୍,ୱାଲେଟ୍",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ଏହି ଡିଭାଇସ୍‌ରେ କାର୍ଡ ବିବରଣୀ ରଖନ୍ତୁ ଓ ଅଫଲାଇନ୍‌ରେ ମଧ୍ୟ ଖୋଜନ୍ତୁ।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "pa-IN": {
+    "iOS": {
+      "description": "ਮੈਂਬਰਸ਼ਿਪ ਅਤੇ ਲੌਇਲਟੀ ਕਾਰਡ ਇਕੱਠੇ ਰੱਖੋ। ਨਾਮ ਜਾਂ ਟੈਗ ਨਾਲ ਲੱਭੋ, ਨੰਬਰ ਕਾਪੀ ਕਰੋ ਅਤੇ ਨਾ ਵਰਤੇ ਜਾਂਦੇ ਕਾਰਡ ਆਰਕਾਈਵ ਕਰੋ।\n\nਬਾਰਕੋਡ ਸਕੈਨ ਕਰੋ, ਫ਼ੋਟੋ ਚੁਣੋ ਜਾਂ ਨੰਬਰ ਆਪ ਭਰੋ। ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਵੀ ਬਾਰਕੋਡ ਦਿਖਾਓ। ਚੁਣੀ ਥਾਂ ’ਤੇ ਪਹੁੰਚ ਕੇ ਰਿਮਾਈਂਡਰ ’ਤੇ ਟੈਪ ਕਰਕੇ ਕਾਰਡ ਖੋਲ੍ਹੋ। ਪੇਅਰ ਕੀਤੀ Apple Watch ’ਤੇ ਵੀ ਸਮਰਥਿਤ ਕੋਡ ਦਿਖਾ ਸਕਦੇ ਹੋ।",
+      "keywords": "ਮੈਂਬਰਸ਼ਿਪ,ਬਾਰਕੋਡ,ਬਟੂਆ,ਅੰਕ",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ਬਾਰਕੋਡ ਸਕੈਨ ਕਰੋ, ਫ਼ੋਟੋ ਚੁਣੋ ਜਾਂ ਨੰਬਰ ਆਪ ਭਰੋ।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "ਮੈਂਬਰਸ਼ਿਪ ਅਤੇ ਲੌਇਲਟੀ ਕਾਰਡ ਇਕੱਠੇ ਰੱਖੋ। ਨਾਮ ਜਾਂ ਟੈਗ ਨਾਲ ਲੱਭੋ, ਨੰਬਰ ਕਾਪੀ ਕਰੋ ਅਤੇ ਨਾ ਵਰਤੇ ਜਾਂਦੇ ਕਾਰਡ ਆਰਕਾਈਵ ਕਰੋ।\n\nਇਸ ਡਿਵਾਈਸ ’ਤੇ ਕਾਰਡ ਦੇ ਵੇਰਵੇ ਸੰਭਾਲੋ ਅਤੇ ਔਫਲਾਈਨ ਵੀ ਲੱਭੋ।",
+      "keywords": "ਮੈਂਬਰਸ਼ਿਪ,ਬਾਰਕੋਡ,ਬਟੂਆ,ਅੰਕ",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਕਾਰਡ ਦੇ ਵੇਰਵੇ ਸੰਭਾਲੋ ਅਤੇ ਔਫਲਾਈਨ ਵੀ ਲੱਭੋ।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "ਸਾਰੇ ਕਾਰਡ ਇੱਕੋ ਥਾਂ",
+    "visionOS": {
+      "description": "ਮੈਂਬਰਸ਼ਿਪ ਅਤੇ ਲੌਇਲਟੀ ਕਾਰਡ ਇਕੱਠੇ ਰੱਖੋ। ਨਾਮ ਜਾਂ ਟੈਗ ਨਾਲ ਲੱਭੋ, ਨੰਬਰ ਕਾਪੀ ਕਰੋ ਅਤੇ ਨਾ ਵਰਤੇ ਜਾਂਦੇ ਕਾਰਡ ਆਰਕਾਈਵ ਕਰੋ।\n\nਇਸ ਡਿਵਾਈਸ ’ਤੇ ਕਾਰਡ ਦੇ ਵੇਰਵੇ ਸੰਭਾਲੋ ਅਤੇ ਔਫਲਾਈਨ ਵੀ ਲੱਭੋ।",
+      "keywords": "ਮੈਂਬਰਸ਼ਿਪ,ਬਾਰਕੋਡ,ਬਟੂਆ,ਅੰਕ",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਕਾਰਡ ਦੇ ਵੇਰਵੇ ਸੰਭਾਲੋ ਅਤੇ ਔਫਲਾਈਨ ਵੀ ਲੱਭੋ।",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "pl": {
+    "iOS": {
+      "description": "Zbierz karty członkowskie i lojalnościowe. Wyszukuj według nazwy lub tagu, kopiuj numery i archiwizuj nieużywane karty.\n\nZeskanuj kod kreskowy, wybierz zdjęcie lub wpisz numer ręcznie. Pokaż kod bez internetu. Stuknij przypomnienie w wybranym miejscu, aby otworzyć kartę. Obsługiwane kody wyświetlisz też na połączonym zegarku Apple Watch.",
+      "keywords": "karta,członkostwo,lojalność,kod kreskowy,portfel,punkty",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Zeskanuj kod kreskowy, wybierz zdjęcie lub wpisz numer ręcznie.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Zbierz karty członkowskie i lojalnościowe. Wyszukuj według nazwy lub tagu, kopiuj numery i archiwizuj nieużywane karty.\n\nZapisz dane kart na tym urządzeniu i korzystaj z nich również bez internetu.",
+      "keywords": "karta,członkostwo,lojalność,kod kreskowy,portfel,punkty",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Zapisz dane kart na tym urządzeniu i korzystaj z nich również bez internetu.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Wszystkie karty razem",
+    "visionOS": {
+      "description": "Zbierz karty członkowskie i lojalnościowe. Wyszukuj według nazwy lub tagu, kopiuj numery i archiwizuj nieużywane karty.\n\nZapisz dane kart na tym urządzeniu i korzystaj z nich również bez internetu.",
+      "keywords": "karta,członkostwo,lojalność,kod kreskowy,portfel,punkty",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Zapisz dane kart na tym urządzeniu i korzystaj z nich również bez internetu.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "pt-BR": {
+    "iOS": {
+      "description": "Organize cartões de associado e de fidelidade. Busque por nome ou etiqueta, copie um número e arquive os cartões que não usa mais.\n\nEscaneie um código de barras, escolha uma foto ou digite o número. Mostre o código mesmo sem internet. Toque no lembrete ao chegar ao local escolhido para abrir o cartão. O Apple Watch emparelhado também exibe códigos compatíveis.",
+      "keywords": "fidelidade,associado,código de barras,carteira,pontos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Escaneie um código de barras, escolha uma foto ou digite o número.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Organize cartões de associado e de fidelidade. Busque por nome ou etiqueta, copie um número e arquive os cartões que não usa mais.\n\nSalve os dados dos cartões neste dispositivo e consulte tudo mesmo sem internet.",
+      "keywords": "fidelidade,associado,código de barras,carteira,pontos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Salve os dados dos cartões neste dispositivo e consulte tudo mesmo sem internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Seus cartões em um só lugar",
+    "visionOS": {
+      "description": "Organize cartões de associado e de fidelidade. Busque por nome ou etiqueta, copie um número e arquive os cartões que não usa mais.\n\nSalve os dados dos cartões neste dispositivo e consulte tudo mesmo sem internet.",
+      "keywords": "fidelidade,associado,código de barras,carteira,pontos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Salve os dados dos cartões neste dispositivo e consulte tudo mesmo sem internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "pt-PT": {
+    "iOS": {
+      "description": "Reúna cartões de sócio e de fidelização. Pesquise por nome ou etiqueta, copie um número e arquive os cartões que já não utiliza.\n\nLeia um código de barras, escolha uma fotografia ou introduza o número à mão. Mostre o código sem ligação à internet. Toque no lembrete ao chegar ao local escolhido para abrir o cartão. O Apple Watch emparelhado também mostra os códigos compatíveis.",
+      "keywords": "fidelização,sócio,código de barras,carteira,pontos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Leia um código de barras, escolha uma fotografia ou introduza o número à mão.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Reúna cartões de sócio e de fidelização. Pesquise por nome ou etiqueta, copie um número e arquive os cartões que já não utiliza.\n\nGuarde os dados dos cartões neste dispositivo e consulte-os mesmo sem ligação à internet.",
+      "keywords": "fidelização,sócio,código de barras,carteira,pontos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Guarde os dados dos cartões neste dispositivo e consulte-os mesmo sem ligação à internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Os seus cartões num só lugar",
+    "visionOS": {
+      "description": "Reúna cartões de sócio e de fidelização. Pesquise por nome ou etiqueta, copie um número e arquive os cartões que já não utiliza.\n\nGuarde os dados dos cartões neste dispositivo e consulte-os mesmo sem ligação à internet.",
+      "keywords": "fidelização,sócio,código de barras,carteira,pontos",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Guarde os dados dos cartões neste dispositivo e consulte-os mesmo sem ligação à internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ro": {
+    "iOS": {
+      "description": "Păstrează împreună cardurile de membru și de fidelitate. Caută după nume sau etichetă, copiază un număr și arhivează cardurile pe care nu le mai folosești.\n\nScanează un cod de bare, alege o fotografie sau introdu numărul manual. Arată codul și fără internet. Atinge mementoul în locul ales pentru a deschide cardul. Un Apple Watch asociat poate afișa și el codurile compatibile.",
+      "keywords": "membru,fidelitate,cod de bare,portofel,puncte",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Scanează un cod de bare, alege o fotografie sau introdu numărul manual.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Păstrează împreună cardurile de membru și de fidelitate. Caută după nume sau etichetă, copiază un număr și arhivează cardurile pe care nu le mai folosești.\n\nSalvează datele cardurilor pe acest dispozitiv și găsește-le chiar și fără internet.",
+      "keywords": "membru,fidelitate,cod de bare,portofel,puncte",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Salvează datele cardurilor pe acest dispozitiv și găsește-le chiar și fără internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Toate cardurile la un loc",
+    "visionOS": {
+      "description": "Păstrează împreună cardurile de membru și de fidelitate. Caută după nume sau etichetă, copiază un număr și arhivează cardurile pe care nu le mai folosești.\n\nSalvează datele cardurilor pe acest dispozitiv și găsește-le chiar și fără internet.",
+      "keywords": "membru,fidelitate,cod de bare,portofel,puncte",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Salvează datele cardurilor pe acest dispozitiv și găsește-le chiar și fără internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ru": {
+    "iOS": {
+      "description": "Соберите клубные и бонусные карты в одном месте. Ищите по названию или тегу, копируйте номера и отправляйте ненужные карты в архив.\n\nОтсканируйте штрихкод, выберите фото или введите номер вручную. Показывайте код без интернета. В выбранном месте коснитесь напоминания, чтобы открыть карту. Поддерживаемые коды можно показать и на сопряжённых Apple Watch.",
+      "keywords": "карты,штрихкод,кошелёк,бонусы,скидки",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Отсканируйте штрихкод, выберите фото или введите номер вручную.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Соберите клубные и бонусные карты в одном месте. Ищите по названию или тегу, копируйте номера и отправляйте ненужные карты в архив.\n\nСохраните данные карт на этом устройстве и находите их даже без интернета.",
+      "keywords": "карты,штрихкод,кошелёк,бонусы,скидки",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Сохраните данные карт на этом устройстве и находите их даже без интернета.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Все карты в одном месте",
+    "visionOS": {
+      "description": "Соберите клубные и бонусные карты в одном месте. Ищите по названию или тегу, копируйте номера и отправляйте ненужные карты в архив.\n\nСохраните данные карт на этом устройстве и находите их даже без интернета.",
+      "keywords": "карты,штрихкод,кошелёк,бонусы,скидки",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Сохраните данные карт на этом устройстве и находите их даже без интернета.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "sk": {
+    "iOS": {
+      "description": "Majte členské a vernostné karty pokope. Hľadajte podľa názvu alebo štítku, kopírujte čísla a archivujte nepoužívané karty.\n\nNaskenujte čiarový kód, vyberte fotku alebo zadajte číslo ručne. Zobrazte kód aj bez internetu. Klepnutím na pripomienku na vybranom mieste otvorte kartu. Podporované kódy zobrazíte aj na spárovaných Apple Watch.",
+      "keywords": "členstvo,vernostná karta,čiarový kód,peňaženka,body",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Naskenujte čiarový kód, vyberte fotku alebo zadajte číslo ručne.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Majte členské a vernostné karty pokope. Hľadajte podľa názvu alebo štítku, kopírujte čísla a archivujte nepoužívané karty.\n\nUložte údaje kariet do tohto zariadenia a nájdite ich aj bez internetu.",
+      "keywords": "členstvo,vernostná karta,čiarový kód,peňaženka,body",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Uložte údaje kariet do tohto zariadenia a nájdite ich aj bez internetu.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Všetky karty pokope",
+    "visionOS": {
+      "description": "Majte členské a vernostné karty pokope. Hľadajte podľa názvu alebo štítku, kopírujte čísla a archivujte nepoužívané karty.\n\nUložte údaje kariet do tohto zariadenia a nájdite ich aj bez internetu.",
+      "keywords": "členstvo,vernostná karta,čiarový kód,peňaženka,body",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Uložte údaje kariet do tohto zariadenia a nájdite ich aj bez internetu.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "sl-SI": {
+    "iOS": {
+      "description": "Zberite članske kartice in kartice zvestobe. Iščite po imenu ali oznaki, kopirajte številke in arhivirajte kartice, ki jih ne uporabljate več.\n\nOptično preberite črtno kodo, izberite fotografijo ali ročno vnesite številko. Kodo pokažite brez povezave. Na izbranem mestu tapnite opomnik, da odprete kartico. Podprte kode prikaže tudi seznanjena ura Apple Watch.",
+      "keywords": "članstvo,zvestoba,črtna koda,denarnica,točke",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Optično preberite črtno kodo, izberite fotografijo ali ročno vnesite številko.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Zberite članske kartice in kartice zvestobe. Iščite po imenu ali oznaki, kopirajte številke in arhivirajte kartice, ki jih ne uporabljate več.\n\nShranite podatke kartic v to napravo in jih poiščite tudi brez povezave.",
+      "keywords": "članstvo,zvestoba,črtna koda,denarnica,točke",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Shranite podatke kartic v to napravo in jih poiščite tudi brez povezave.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Vse kartice na enem mestu",
+    "visionOS": {
+      "description": "Zberite članske kartice in kartice zvestobe. Iščite po imenu ali oznaki, kopirajte številke in arhivirajte kartice, ki jih ne uporabljate več.\n\nShranite podatke kartic v to napravo in jih poiščite tudi brez povezave.",
+      "keywords": "članstvo,zvestoba,črtna koda,denarnica,točke",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Shranite podatke kartic v to napravo in jih poiščite tudi brez povezave.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "sv": {
+    "iOS": {
+      "description": "Samla medlemskort och kundkort. Sök på namn eller tagg, kopiera ett nummer och arkivera kort du inte använder längre.\n\nSkanna en streckkod, välj ett foto eller skriv in numret för hand. Visa streckkoden utan internet. Tryck på påminnelsen på den valda platsen för att öppna kortet. Parkopplad Apple Watch kan också visa koder som stöds.",
+      "keywords": "medlemskort,kundkort,streckkod,plånbok,bonuspoäng",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Skanna en streckkod, välj ett foto eller skriv in numret för hand.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Samla medlemskort och kundkort. Sök på namn eller tagg, kopiera ett nummer och arkivera kort du inte använder längre.\n\nSpara kortuppgifter på den här enheten och hitta dem även utan internet.",
+      "keywords": "medlemskort,kundkort,streckkod,plånbok,bonuspoäng",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Spara kortuppgifter på den här enheten och hitta dem även utan internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Alla dina kort på ett ställe",
+    "visionOS": {
+      "description": "Samla medlemskort och kundkort. Sök på namn eller tagg, kopiera ett nummer och arkivera kort du inte använder längre.\n\nSpara kortuppgifter på den här enheten och hitta dem även utan internet.",
+      "keywords": "medlemskort,kundkort,streckkod,plånbok,bonuspoäng",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Spara kortuppgifter på den här enheten och hitta dem även utan internet.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ta-IN": {
+    "iOS": {
+      "description": "உறுப்பினர் மற்றும் வெகுமதி அட்டைகளை ஒன்றாக வையுங்கள். பெயர் அல்லது குறிச்சொல் மூலம் தேடுங்கள், எண்ணை நகலெடுங்கள், பயன்படுத்தாத அட்டைகளைக் காப்பகத்தில் வையுங்கள்.\n\nபார்கோடை ஸ்கேன் செய்யுங்கள், படத்தைத் தேர்ந்தெடுங்கள் அல்லது எண்ணை உள்ளிடுங்கள். இணையமின்றியும் பார்கோடைக் காட்டலாம். தேர்ந்தெடுத்த இடத்தில் நினைவூட்டலைத் தட்டி அட்டையைத் திறக்கலாம். இணைக்கப்பட்ட Apple Watch சாதனத்திலும் ஆதரிக்கப்படும் குறியீடுகளைக் காட்டலாம்.",
+      "keywords": "உறுப்பினர்,பார்கோடு,புள்ளிகள்",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "பார்கோடை ஸ்கேன் செய்யுங்கள், படத்தைத் தேர்ந்தெடுங்கள் அல்லது எண்ணை உள்ளிடுங்கள்.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "உறுப்பினர் மற்றும் வெகுமதி அட்டைகளை ஒன்றாக வையுங்கள். பெயர் அல்லது குறிச்சொல் மூலம் தேடுங்கள், எண்ணை நகலெடுங்கள், பயன்படுத்தாத அட்டைகளைக் காப்பகத்தில் வையுங்கள்.\n\nஇந்தச் சாதனத்தில் அட்டை விவரங்களைச் சேமித்து இணையமின்றியும் தேடலாம்.",
+      "keywords": "உறுப்பினர்,பார்கோடு,புள்ளிகள்",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "இந்தச் சாதனத்தில் அட்டை விவரங்களைச் சேமித்து இணையமின்றியும் தேடலாம்.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "எல்லா அட்டைகளும் ஒரே இடத்தில்",
+    "visionOS": {
+      "description": "உறுப்பினர் மற்றும் வெகுமதி அட்டைகளை ஒன்றாக வையுங்கள். பெயர் அல்லது குறிச்சொல் மூலம் தேடுங்கள், எண்ணை நகலெடுங்கள், பயன்படுத்தாத அட்டைகளைக் காப்பகத்தில் வையுங்கள்.\n\nஇந்தச் சாதனத்தில் அட்டை விவரங்களைச் சேமித்து இணையமின்றியும் தேடலாம்.",
+      "keywords": "உறுப்பினர்,பார்கோடு,புள்ளிகள்",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "இந்தச் சாதனத்தில் அட்டை விவரங்களைச் சேமித்து இணையமின்றியும் தேடலாம்.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "te-IN": {
+    "iOS": {
+      "description": "సభ్యత్వ, లాయల్టీ కార్డులను ఒకచోట ఉంచండి. పేరు లేదా ట్యాగ్‌తో వెతకండి, నంబర్ కాపీ చేయండి, వాడని కార్డులను ఆర్కైవ్ చేయండి.\n\nబార్‌కోడ్ స్కాన్ చేయండి, ఫోటో ఎంచుకోండి లేదా నంబర్‌ను నమోదు చేయండి. ఇంటర్నెట్ లేకున్నా బార్‌కోడ్ చూపండి. ఎంచుకున్న ప్రదేశంలో రిమైండర్‌ను నొక్కి కార్డ్ తెరవండి. జత చేసిన Apple Watch లో కూడా మద్దతు ఉన్న కోడ్‌లను చూపవచ్చు.",
+      "keywords": "సభ్యత్వం,బార్‌కోడ్,వాలెట్",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "బార్‌కోడ్ స్కాన్ చేయండి, ఫోటో ఎంచుకోండి లేదా నంబర్‌ను నమోదు చేయండి.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "సభ్యత్వ, లాయల్టీ కార్డులను ఒకచోట ఉంచండి. పేరు లేదా ట్యాగ్‌తో వెతకండి, నంబర్ కాపీ చేయండి, వాడని కార్డులను ఆర్కైవ్ చేయండి.\n\nఈ పరికరంలో కార్డ్ వివరాలు సేవ్ చేసి ఆఫ్‌లైన్‌లోనూ వెతకండి.",
+      "keywords": "సభ్యత్వం,బార్‌కోడ్,వాలెట్",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ఈ పరికరంలో కార్డ్ వివరాలు సేవ్ చేసి ఆఫ్‌లైన్‌లోనూ వెతకండి.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "అన్ని కార్డులు ఒకే చోట",
+    "visionOS": {
+      "description": "సభ్యత్వ, లాయల్టీ కార్డులను ఒకచోట ఉంచండి. పేరు లేదా ట్యాగ్‌తో వెతకండి, నంబర్ కాపీ చేయండి, వాడని కార్డులను ఆర్కైవ్ చేయండి.\n\nఈ పరికరంలో కార్డ్ వివరాలు సేవ్ చేసి ఆఫ్‌లైన్‌లోనూ వెతకండి.",
+      "keywords": "సభ్యత్వం,బార్‌కోడ్,వాలెట్",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "ఈ పరికరంలో కార్డ్ వివరాలు సేవ్ చేసి ఆఫ్‌లైన్‌లోనూ వెతకండి.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "th": {
+    "iOS": {
+      "description": "รวมบัตรสมาชิกและบัตรสะสมแต้มไว้ด้วยกัน ค้นหาด้วยชื่อหรือแท็ก คัดลอกหมายเลข และเก็บบัตรที่ไม่ได้ใช้แล้วเข้าคลัง\n\nสแกนบาร์โค้ด เลือกรูปภาพ หรือป้อนหมายเลขด้วยตนเอง แสดงบาร์โค้ดได้แม้ไม่มีอินเทอร์เน็ต แตะการเตือนเมื่อถึงสถานที่ที่เลือกเพื่อเปิดบัตร และแสดงรหัสที่รองรับบน Apple Watch ที่จับคู่ไว้ได้ด้วย",
+      "keywords": "สมาชิก,บาร์โค้ด,สะสมแต้ม,ห้องสมุด",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "สแกนบาร์โค้ด เลือกรูปภาพ หรือป้อนหมายเลขด้วยตนเอง",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "รวมบัตรสมาชิกและบัตรสะสมแต้มไว้ด้วยกัน ค้นหาด้วยชื่อหรือแท็ก คัดลอกหมายเลข และเก็บบัตรที่ไม่ได้ใช้แล้วเข้าคลัง\n\nบันทึกข้อมูลบัตรในอุปกรณ์นี้และค้นหาได้แม้ออฟไลน์",
+      "keywords": "สมาชิก,บาร์โค้ด,สะสมแต้ม,ห้องสมุด",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "บันทึกข้อมูลบัตรในอุปกรณ์นี้และค้นหาได้แม้ออฟไลน์",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "รวมบัตรไว้ในที่เดียว",
+    "visionOS": {
+      "description": "รวมบัตรสมาชิกและบัตรสะสมแต้มไว้ด้วยกัน ค้นหาด้วยชื่อหรือแท็ก คัดลอกหมายเลข และเก็บบัตรที่ไม่ได้ใช้แล้วเข้าคลัง\n\nบันทึกข้อมูลบัตรในอุปกรณ์นี้และค้นหาได้แม้ออฟไลน์",
+      "keywords": "สมาชิก,บาร์โค้ด,สะสมแต้ม,ห้องสมุด",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "บันทึกข้อมูลบัตรในอุปกรณ์นี้และค้นหาได้แม้ออฟไลน์",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "tr": {
+    "iOS": {
+      "description": "Üyelik ve sadakat kartlarınızı bir arada tutun. Ada veya etikete göre arayın, numara kopyalayın ve artık kullanmadığınız kartları arşivleyin.\n\nBarkodu tarayın, bir fotoğraf seçin veya numarayı elle girin. Kodu çevrimdışıyken de gösterin. Seçtiğiniz yerde karta erişmek için anımsatmaya dokunun. Desteklenen kodları eşlenmiş Apple Watch’unuzda da gösterebilirsiniz.",
+      "keywords": "üyelik,sadakat,barkod,cüzdan,puan,indirim",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Barkodu tarayın, bir fotoğraf seçin veya numarayı elle girin.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Üyelik ve sadakat kartlarınızı bir arada tutun. Ada veya etikete göre arayın, numara kopyalayın ve artık kullanmadığınız kartları arşivleyin.\n\nKart bilgilerini bu aygıta kaydedin ve internet bağlantısı olmadan da bulun.",
+      "keywords": "üyelik,sadakat,barkod,cüzdan,puan,indirim",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Kart bilgilerini bu aygıta kaydedin ve internet bağlantısı olmadan da bulun.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Tüm kartlarınız bir arada",
+    "visionOS": {
+      "description": "Üyelik ve sadakat kartlarınızı bir arada tutun. Ada veya etikete göre arayın, numara kopyalayın ve artık kullanmadığınız kartları arşivleyin.\n\nKart bilgilerini bu aygıta kaydedin ve internet bağlantısı olmadan da bulun.",
+      "keywords": "üyelik,sadakat,barkod,cüzdan,puan,indirim",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Kart bilgilerini bu aygıta kaydedin ve internet bağlantısı olmadan da bulun.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "uk": {
+    "iOS": {
+      "description": "Зберіть клубні й бонусні картки в одному місці. Шукайте за назвою чи тегом, копіюйте номери й архівуйте картки, якими більше не користуєтеся.\n\nСкануйте штрихкод, вибирайте фото або вводьте номер вручну. Показуйте код без інтернету. У вибраному місці торкніть нагадування, щоб відкрити картку. Підтримувані коди можна показати й на спареному Apple Watch.",
+      "keywords": "картки,штрихкод,гаманець,бонуси,знижки",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Скануйте штрихкод, вибирайте фото або вводьте номер вручну.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Зберіть клубні й бонусні картки в одному місці. Шукайте за назвою чи тегом, копіюйте номери й архівуйте картки, якими більше не користуєтеся.\n\nЗберігайте дані карток на цьому пристрої та знаходьте їх навіть без інтернету.",
+      "keywords": "картки,штрихкод,гаманець,бонуси,знижки",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Зберігайте дані карток на цьому пристрої та знаходьте їх навіть без інтернету.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Усі картки в одному місці",
+    "visionOS": {
+      "description": "Зберіть клубні й бонусні картки в одному місці. Шукайте за назвою чи тегом, копіюйте номери й архівуйте картки, якими більше не користуєтеся.\n\nЗберігайте дані карток на цьому пристрої та знаходьте їх навіть без інтернету.",
+      "keywords": "картки,штрихкод,гаманець,бонуси,знижки",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Зберігайте дані карток на цьому пристрої та знаходьте їх навіть без інтернету.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "ur-PK": {
+    "iOS": {
+      "description": "رکنیت اور لائلٹی کارڈ ایک جگہ رکھیں۔ نام یا ٹیگ سے تلاش کریں، نمبر کاپی کریں اور غیر استعمال شدہ کارڈ محفوظ خانے میں رکھیں۔\n\nبارکوڈ اسکین کریں، تصویر منتخب کریں یا نمبر خود درج کریں۔ انٹرنیٹ کے بغیر بھی بارکوڈ دکھائیں۔ منتخب جگہ پر پہنچ کر یاد دہانی پر ٹیپ کر کے کارڈ کھولیں۔ منسلک Apple Watch پر بھی معاون کوڈ دکھا سکتے ہیں۔",
+      "keywords": "رکنیت,بارکوڈ,بٹوا,پوائنٹس",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "بارکوڈ اسکین کریں، تصویر منتخب کریں یا نمبر خود درج کریں۔",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "رکنیت اور لائلٹی کارڈ ایک جگہ رکھیں۔ نام یا ٹیگ سے تلاش کریں، نمبر کاپی کریں اور غیر استعمال شدہ کارڈ محفوظ خانے میں رکھیں۔\n\nاس ڈیوائس پر کارڈ کی تفصیلات محفوظ کریں اور آف لائن بھی تلاش کریں۔",
+      "keywords": "رکنیت,بارکوڈ,بٹوا,پوائنٹس",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "اس ڈیوائس پر کارڈ کی تفصیلات محفوظ کریں اور آف لائن بھی تلاش کریں۔",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "تمام کارڈ ایک جگہ",
+    "visionOS": {
+      "description": "رکنیت اور لائلٹی کارڈ ایک جگہ رکھیں۔ نام یا ٹیگ سے تلاش کریں، نمبر کاپی کریں اور غیر استعمال شدہ کارڈ محفوظ خانے میں رکھیں۔\n\nاس ڈیوائس پر کارڈ کی تفصیلات محفوظ کریں اور آف لائن بھی تلاش کریں۔",
+      "keywords": "رکنیت,بارکوڈ,بٹوا,پوائنٹس",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "اس ڈیوائس پر کارڈ کی تفصیلات محفوظ کریں اور آف لائن بھی تلاش کریں۔",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "vi": {
+    "iOS": {
+      "description": "Lưu thẻ thành viên và thẻ tích điểm ở cùng một nơi. Tìm theo tên hoặc thẻ gắn, sao chép số và lưu trữ những thẻ không còn sử dụng.\n\nQuét mã vạch, chọn ảnh hoặc nhập số thẻ bằng tay. Hiển thị mã vạch khi ngoại tuyến. Chạm vào lời nhắc ở nơi bạn đã chọn để mở thẻ. Apple Watch đã ghép đôi cũng có thể hiển thị các mã được hỗ trợ.",
+      "keywords": "thành viên,tích điểm,mã vạch,khách hàng,thư viện",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Quét mã vạch, chọn ảnh hoặc nhập số thẻ bằng tay.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "Lưu thẻ thành viên và thẻ tích điểm ở cùng một nơi. Tìm theo tên hoặc thẻ gắn, sao chép số và lưu trữ những thẻ không còn sử dụng.\n\nLưu thông tin thẻ trên thiết bị này và tìm lại ngay cả khi không có mạng.",
+      "keywords": "thành viên,tích điểm,mã vạch,khách hàng,thư viện",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Lưu thông tin thẻ trên thiết bị này và tìm lại ngay cả khi không có mạng.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "Tất cả thẻ ở một nơi",
+    "visionOS": {
+      "description": "Lưu thẻ thành viên và thẻ tích điểm ở cùng một nơi. Tìm theo tên hoặc thẻ gắn, sao chép số và lưu trữ những thẻ không còn sử dụng.\n\nLưu thông tin thẻ trên thiết bị này và tìm lại ngay cả khi không có mạng.",
+      "keywords": "thành viên,tích điểm,mã vạch,khách hàng,thư viện",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "Lưu thông tin thẻ trên thiết bị này và tìm lại ngay cả khi không có mạng.",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "zh-Hans": {
+    "iOS": {
+      "description": "集中管理会员卡和积分卡。按名称或标签搜索，复制卡号，将不再使用的卡片归档。\n\n扫描条形码、选择照片，或手动输入卡号。 离线也能出示条形码。到达选定地点后，轻点提醒即可打开卡片。配对的 Apple Watch 也能显示支持的条码。",
+      "keywords": "会员卡,积分卡,条形码,优惠卡,借书证,电子钱包",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "扫描条形码、选择照片，或手动输入卡号。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "集中管理会员卡和积分卡。按名称或标签搜索，复制卡号，将不再使用的卡片归档。\n\n将卡片信息保存在这台设备上，离线也能随时查找。",
+      "keywords": "会员卡,积分卡,条形码,优惠卡,借书证,电子钱包",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "将卡片信息保存在这台设备上，离线也能随时查找。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "会员卡、积分卡集中管理",
+    "visionOS": {
+      "description": "集中管理会员卡和积分卡。按名称或标签搜索，复制卡号，将不再使用的卡片归档。\n\n将卡片信息保存在这台设备上，离线也能随时查找。",
+      "keywords": "会员卡,积分卡,条形码,优惠卡,借书证,电子钱包",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "将卡片信息保存在这台设备上，离线也能随时查找。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  },
+  "zh-Hant": {
+    "iOS": {
+      "description": "集中管理會員卡與集點卡。用名稱或標籤搜尋、複製卡號，並封存不再使用的卡片。\n\n掃描條碼、選取照片，或手動輸入卡號。 離線也能出示條碼。抵達所選地點後，點一下提醒事項即可開啟卡片。配對的 Apple Watch 也能顯示支援的條碼。",
+      "keywords": "會員卡,集點卡,條碼掃描,優惠卡,借書證,電子錢包",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "掃描條碼、選取照片，或手動輸入卡號。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "macOS": {
+      "description": "集中管理會員卡與集點卡。用名稱或標籤搜尋、複製卡號，並封存不再使用的卡片。\n\n將卡片資訊儲存在這部裝置上，離線時也能隨時查找。",
+      "keywords": "會員卡,集點卡,條碼掃描,優惠卡,借書證,電子錢包",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "將卡片資訊儲存在這部裝置上，離線時也能隨時查找。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    },
+    "name": "CardOnCue",
+    "privacyPolicyUrl": "https://cardoncue.nathanfennel.com/privacy",
+    "subtitle": "集中管理會員卡與集點卡",
+    "visionOS": {
+      "description": "集中管理會員卡與集點卡。用名稱或標籤搜尋、複製卡號，並封存不再使用的卡片。\n\n將卡片資訊儲存在這部裝置上，離線時也能隨時查找。",
+      "keywords": "會員卡,集點卡,條碼掃描,優惠卡,借書證,電子錢包",
+      "marketingUrl": "https://cardoncue.nathanfennel.com",
+      "promotionalText": "將卡片資訊儲存在這部裝置上，離線時也能隨時查找。",
+      "supportUrl": "https://cardoncue.nathanfennel.com/support"
+    }
+  }
+}

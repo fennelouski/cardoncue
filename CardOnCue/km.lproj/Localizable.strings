@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "សូមស្វាគមន៍មកកាន់ CardOnCue";
-"welcome_subtitle" = "កាបូបឌីជីថលរបស់អ្នកសម្រាប់កាតសមាជិក";
-"welcome_description" = "កុំភ្លេចកាតសមាជិករបស់អ្នកទៀតទេ។ CardOnCue រក្សាទុកកាតស្មោះត្រង់ទាំងអស់របស់អ្នកក្នុងកន្លែងមួយដែលមានសុវត្ថិភាព និងឯកជន។";
-
-"scan_store_title" = "សcan និងរក្សាទុក";
-"scan_store_subtitle" = "បន្ថែមកាតរបស់អ្នកបានងាយស្រួល";
-"scan_store_description" = "ប្រើកamera ដើម្បីសcan បាកូដពីកាតរូបវ័ន្ត ឬបញ្ចូលដោយដៃ។ ទិន្នន័យទាំងអស់ត្រូវបានអ៊ិនគ្រីប និងរក្សាទុកដោយសុវត្ថិភាពនៅលើឧបករណ៍របស់អ្នក។";
-
-"location_aware_title" = "ដឹងពីទីតាំង";
-"location_aware_subtitle" = "ការណែនាំកាតស្វ័យប្រវត្តិ";
-"location_aware_description" = "នៅពេលអ្នកមកដល់ហាង CardOnCue នឹងបង្ហាញកាតសមាជិកដែលពាក់ព័ន្ធដោយស្វ័យប្រវត្តិ។ មិនចាំបាច់រកក្នុងកាបូបទៀតទេ!";
-
-"privacy_first_title" = "ភាពឯកជនជាអាទិភាព";
-"privacy_first_subtitle" = "ទិន្នន័យរបស់អ្នកជារបស់អ្នក";
-"privacy_first_description" = "កាតត្រូវបានអ៊ិនគ្រីបក្នុងស្ថានីយឧបករណ៍របស់អ្នក។ ទិន្នន័យទីតាំងមិនត្រូវបានរក្សាទុក ឬតាមដានឡើយ។ អ្នកគ្រប់គ្រងទិន្នន័យរបស់អ្នកទាំងស្រុង។";
-
-/* Authentication */
-"sign_in_title" = "ចូល";
-"email_placeholder" = "បញ្ចូលអ៊ីមែលរបស់អ្នក";
-"send_code_button" = "ផ្ញើកូដចូល";
-"verification_title" = "បញ្ចូលកូដផ្ទៀងផ្ទាត់";
-"code_placeholder" = "បញ្ចូលកូដ 6 ខ្ទង់";
-"verify_button" = "ផ្ទៀងផ្ទាត់";
-"back_button" = "ត្រឡប់";
-
-/* Empty State */
-"no_cards_title" = "មិនទាន់មានកាត";
-"no_cards_subtitle" = "ចាប់ផ្តើមដោយសcan កាតសមាជិកដំបូងរបស់អ្នក";
-"scan_camera_title" = "សcan ដោយកamera";
-"scan_camera_description" = "ចង្អុលកamera ទៅបាកូដ ឬ QR code";
-"enter_manually_title" = "បញ្ចូលដោយដៃ";
-"enter_manually_description" = "វាយលេខកាតប្រសិនបើការសcan មិនដំណើរការ";
-"secure_private_title" = "មានសុវត្ថិភាព និងឯកជន";
-"secure_private_description" = "កាតរបស់អ្នកត្រូវបានអ៊ិនគ្រីប និងរក្សាទុកក្នុងស្ថានីយ";
-"scan_first_card" = "សcan កាតដំបូងរបស់អ្នក";
-"add_first_card" = "បន្ថែមកាតដំបូងរបស់អ្នក";
-"add_manually" = "បញ្ចូលកាតដោយដៃ";
-"camera_permission_required" = "ត្រូវការការអនុញ្ញាតកamera ដើម្បីសcan កាត";
-
-/* Navigation */
-"my_cards" = "កាតរបស់ខ្ញុំ";
-"scan_card" = "សcan កាត";
-"add_manually" = "បន្ថែមដោយដៃ";
-"import_photo" = "នាំចូលពីរូបថត";
-
-/* Photo Import */
-"import_photo_title" = "នាំចូលពីរូបថត";
-"import_photo_description" = "ជ្រើសរូបថតដែលមានបាកូដ";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "បន្ទាប់";
-"skip_button" = "រំលង";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "បន្ថែមកាតដំបូងរបស់អ្នក";
+"add_manually" = "បន្ថែមដោយដៃ";
+"back_button" = "ត្រឡប់";
+"camera_permission_required" = "ត្រូវការការអនុញ្ញាតកamera ដើម្បីសcan កាត";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "បញ្ចូលកូដ 6 ខ្ទង់";
+"email_placeholder" = "បញ្ចូលអ៊ីមែលរបស់អ្នក";
+"enter_manually_description" = "វាយលេខកាតប្រសិនបើការសcan មិនដំណើរការ";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "បញ្ចូលដោយដៃ";
 "get_started" = "ចាប់ផ្តើម";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "រូបសញ្ញាបណ្ណាល័យ";
+"import_photo" = "នាំចូលពីរូបថត";
+"import_photo_description" = "ជ្រើសរូបថតដែលមានបាកូដ";
+"import_photo_title" = "នាំចូលពីរូបថត";
 "library_artwork_change_icon" = "ប្ដូររូបតំណាងកាត";
-"library_artwork_unavailable" = "មិនអាចប្រើបាន";
 "library_artwork_full_logo" = "រូបសញ្ញាពេញ";
-"library_artwork_site_icon" = "រូបតំណាងគេហទំព័រ";
 "library_artwork_horizontal_logo" = "រូបសញ្ញាផ្ដេក";
+"library_artwork_section" = "រូបសញ្ញាបណ្ណាល័យ";
+"library_artwork_site_icon" = "រូបតំណាងគេហទំព័រ";
 "library_artwork_stacked_logo" = "រូបសញ្ញាបញ្ឈរ";
+"library_artwork_unavailable" = "មិនអាចប្រើបាន";
+"location_aware_description" = "នៅពេលអ្នកមកដល់ហាង CardOnCue នឹងបង្ហាញកាតសមាជិកដែលពាក់ព័ន្ធដោយស្វ័យប្រវត្តិ។ មិនចាំបាច់រកក្នុងកាបូបទៀតទេ!";
+"location_aware_subtitle" = "ការណែនាំកាតស្វ័យប្រវត្តិ";
+"location_aware_title" = "ដឹងពីទីតាំង";
+"my_cards" = "កាតរបស់ខ្ញុំ";
+"next_button" = "បន្ទាប់";
+"no_cards_subtitle" = "ចាប់ផ្តើមដោយសcan កាតសមាជិកដំបូងរបស់អ្នក";
+"no_cards_title" = "មិនទាន់មានកាត";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "កាតត្រូវបានអ៊ិនគ្រីបក្នុងស្ថានីយឧបករណ៍របស់អ្នក។ ទិន្នន័យទីតាំងមិនត្រូវបានរក្សាទុក ឬតាមដានឡើយ។ អ្នកគ្រប់គ្រងទិន្នន័យរបស់អ្នកទាំងស្រុង។";
+"privacy_first_subtitle" = "ទិន្នន័យរបស់អ្នកជារបស់អ្នក";
+"privacy_first_title" = "ភាពឯកជនជាអាទិភាព";
+"scan_camera_description" = "ចង្អុលកamera ទៅបាកូដ ឬ QR code";
+"scan_camera_title" = "សcan ដោយកamera";
+"scan_card" = "សcan កាត";
+"scan_first_card" = "សcan កាតដំបូងរបស់អ្នក";
+"scan_store_description" = "ប្រើកamera ដើម្បីសcan បាកូដពីកាតរូបវ័ន្ត ឬបញ្ចូលដោយដៃ។ ទិន្នន័យទាំងអស់ត្រូវបានអ៊ិនគ្រីប និងរក្សាទុកដោយសុវត្ថិភាពនៅលើឧបករណ៍របស់អ្នក។";
+"scan_store_subtitle" = "បន្ថែមកាតរបស់អ្នកបានងាយស្រួល";
+"scan_store_title" = "សcan និងរក្សាទុក";
+"secure_private_description" = "កាតរបស់អ្នកត្រូវបានអ៊ិនគ្រីប និងរក្សាទុកក្នុងស្ថានីយ";
+"secure_private_title" = "មានសុវត្ថិភាព និងឯកជន";
+"send_code_button" = "ផ្ញើកូដចូល";
+"sign_in_title" = "ចូល";
+"skip_button" = "រំលង";
+"verification_title" = "បញ្ចូលកូដផ្ទៀងផ្ទាត់";
+"verify_button" = "ផ្ទៀងផ្ទាត់";
+"welcome_description" = "កុំភ្លេចកាតសមាជិករបស់អ្នកទៀតទេ។ CardOnCue រក្សាទុកកាតស្មោះត្រង់ទាំងអស់របស់អ្នកក្នុងកន្លែងមួយដែលមានសុវត្ថិភាព និងឯកជន។";
+"welcome_subtitle" = "កាបូបឌីជីថលរបស់អ្នកសម្រាប់កាតសមាជិក";
+"welcome_title" = "សូមស្វាគមន៍មកកាន់ CardOnCue";

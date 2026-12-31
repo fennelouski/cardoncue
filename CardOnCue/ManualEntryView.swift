@@ -57,7 +57,7 @@ struct ManualEntryView: View {
                             }
 
                             // Barcode Type
-                            FormSection(title: "Barcode Type", icon: "barcode") {
+                            FormSection(title: "Barcode format", icon: "barcode") {
                                 Menu {
                                     ForEach(BarcodeType.allCases, id: \.self) { type in
                                         Button(action: {
@@ -88,7 +88,7 @@ struct ManualEntryView: View {
                             }
 
                             // Barcode Number
-                            FormSection(title: "Barcode Number", icon: "number") {
+                            FormSection(title: "Card code", icon: "number") {
                                 TextField("Enter card number or barcode", text: $barcodeNumber)
                                     .textFieldStyle(CustomTextFieldStyle())
                                     .keyboardType(.numbersAndPunctuation)
@@ -97,7 +97,7 @@ struct ManualEntryView: View {
                             }
 
                             // Cardholder Name (Optional)
-                            FormSection(title: "Cardholder Name (Optional)", icon: "person.fill") {
+                            FormSection(title: "Person Name (Optional)", icon: "person.fill") {
                                 TextField("e.g., John Smith", text: $personName)
                                     .textFieldStyle(CustomTextFieldStyle())
                                     .autocapitalization(.words)
@@ -307,7 +307,7 @@ struct ManualEntryView: View {
 // MARK: - Custom Components
 
 struct FormSection<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     let icon: String
     @ViewBuilder let content: Content
 

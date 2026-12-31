@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Welkom by CardOnCue";
-"welcome_subtitle" = "Jou digitale beursie vir lidmaatskapkaarte";
-"welcome_description" = "Moet nooit weer jou lidmaatskapkaarte vergeet nie. CardOnCue hou al jou lojaliteitskaarte op een veilige, private plek.";
-
-"scan_store_title" = "Skandeer en stoor";
-"scan_store_subtitle" = "Voeg jou kaarte maklik by";
-"scan_store_description" = "Gebruik jou kamera om strepieskodes van fisiese kaarte te skandeer, of voer hulle handmatig in. Alle data word geïnkripteer en veilig op jou toestel gestoor.";
-
-"location_aware_title" = "Liggingbewus";
-"location_aware_subtitle" = "Outomatiese kaartvoorstelle";
-"location_aware_description" = "Wanneer jy by 'n winkel aankom, wys CardOnCue outomaties die relevante lidmaatskapkaart. Nie meer in jou beursie soek nie!";
-
-"privacy_first_title" = "Privaatheid eerst";
-"privacy_first_subtitle" = "Jou data bly joune";
-"privacy_first_description" = "Kaarte word plaaslik op jou toestel geïnkripteer. Liggingdata word nooit gestoor of dopgehou nie. Jy het volle beheer.";
-
-/* Authentication */
-"sign_in_title" = "Meld aan";
-"email_placeholder" = "Voer jou e-pos in";
-"send_code_button" = "Stuur aanmeldkode";
-"verification_title" = "Voer verifikasiekode in";
-"code_placeholder" = "Voer 6-syfer kode in";
-"verify_button" = "Verifieer";
-"back_button" = "Terug";
-
-/* Empty State */
-"no_cards_title" = "Nog geen kaarte nie";
-"no_cards_subtitle" = "Begin deur jou eerste lidmaatskapkaart te skandeer";
-"scan_camera_title" = "Skandeer met kamera";
-"scan_camera_description" = "Rig jou kamera op enige strepieskode of QR-kode";
-"enter_manually_title" = "Voer handmatig in";
-"enter_manually_description" = "Tik die kaartnommer as skandering nie werk nie";
-"secure_private_title" = "Veilig en privaat";
-"secure_private_description" = "Jou kaarte word geïnkripteer en plaaslik gestoor";
-"scan_first_card" = "Skandeer jou eerste kaart";
-"add_first_card" = "Voeg jou eerste kaart by";
-"add_manually" = "Voer kaart handmatig in";
-"camera_permission_required" = "Kameratoestemming word benodig om kaarte te skandeer";
-
-/* Navigation */
-"my_cards" = "My kaarte";
-"scan_card" = "Skandeer kaart";
-"add_manually" = "Voeg handmatig by";
-"import_photo" = "Voer in uit Foto's";
-
-/* Photo Import */
-"import_photo_title" = "Voer in uit Foto's";
-"import_photo_description" = "Kies 'n bestaande foto met 'n strepieskode";
-"photo_import_multi_description" = "Kies een of meer foto's van jou lidmaatskapkaarte. Ons sal strepieskodes opspoor en dit vir jou invoer.";
-"choose_photos" = "Kies Foto's";
-"enter_manually_instead" = "Voer liewer handmatig in";
-"photo_import_loading" = "Laai gekose foto's...";
-"photo_import_processing" = "Verwerk %d van %d...";
-"photo_import_preparing_review" = "Berei kaarte vir hersiening voor...";
-"photo_import_review_progress" = "Hersien %d van %d";
-"photo_import_summary_title" = "Invoer voltooi";
-"photo_import_summary_auto_saved" = "Outomaties gestoor";
-"photo_import_summary_reviewed" = "Handmatig hersien";
-"photo_import_summary_failed" = "Geen strepieskode gevind nie";
-"photo_import_import_more" = "Voer meer foto's in";
-"photo_import_enter_failed_manually" = "Voer mislukte kaarte handmatig in";
-"photo_import_done" = "Klaar";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Kamera";
-"add_card_tab_photos" = "Foto's";
 "add_card_tab_manual" = "Handmatig";
-
-/* Common */
-"next_button" = "Volgende";
-"skip_button" = "Slaan oor";
+"add_card_tab_photos" = "Foto's";
+"add_first_card" = "Voeg jou eerste kaart by";
+"add_manually" = "Voeg handmatig by";
+"back_button" = "Terug";
+"camera_permission_required" = "Kameratoestemming word benodig om kaarte te skandeer";
+"choose_photos" = "Kies Foto's";
+"code_placeholder" = "Voer 6-syfer kode in";
+"email_placeholder" = "Voer jou e-pos in";
+"enter_manually_description" = "Tik die kaartnommer as skandering nie werk nie";
+"enter_manually_instead" = "Voer liewer handmatig in";
+"enter_manually_title" = "Voer handmatig in";
 "get_started" = "Begin";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Biblioteeklogo’s";
+"import_photo" = "Voer in uit Foto's";
+"import_photo_description" = "Kies 'n bestaande foto met 'n strepieskode";
+"import_photo_title" = "Voer in uit Foto's";
 "library_artwork_change_icon" = "Verander kaartikoon";
-"library_artwork_unavailable" = "Nie beskikbaar nie";
 "library_artwork_full_logo" = "Volledige logo";
-"library_artwork_site_icon" = "Webwerf-ikoon";
 "library_artwork_horizontal_logo" = "Horisontale logo";
+"library_artwork_section" = "Biblioteeklogo’s";
+"library_artwork_site_icon" = "Webwerf-ikoon";
 "library_artwork_stacked_logo" = "Gestapelde logo";
+"library_artwork_unavailable" = "Nie beskikbaar nie";
+"location_aware_description" = "Wanneer jy by 'n winkel aankom, wys CardOnCue outomaties die relevante lidmaatskapkaart. Nie meer in jou beursie soek nie!";
+"location_aware_subtitle" = "Outomatiese kaartvoorstelle";
+"location_aware_title" = "Liggingbewus";
+"my_cards" = "My kaarte";
+"next_button" = "Volgende";
+"no_cards_subtitle" = "Begin deur jou eerste lidmaatskapkaart te skandeer";
+"no_cards_title" = "Nog geen kaarte nie";
+"photo_import_done" = "Klaar";
+"photo_import_enter_failed_manually" = "Voer mislukte kaarte handmatig in";
+"photo_import_import_more" = "Voer meer foto's in";
+"photo_import_loading" = "Laai gekose foto's...";
+"photo_import_multi_description" = "Kies een of meer foto's van jou lidmaatskapkaarte. Ons sal strepieskodes opspoor en dit vir jou invoer.";
+"photo_import_preparing_review" = "Berei kaarte vir hersiening voor...";
+"photo_import_processing" = "Verwerk %d van %d...";
+"photo_import_review_progress" = "Hersien %d van %d";
+"photo_import_summary_auto_saved" = "Outomaties gestoor";
+"photo_import_summary_failed" = "Geen strepieskode gevind nie";
+"photo_import_summary_reviewed" = "Handmatig hersien";
+"photo_import_summary_title" = "Invoer voltooi";
+"privacy_first_description" = "Kaarte word plaaslik op jou toestel geïnkripteer. Liggingdata word nooit gestoor of dopgehou nie. Jy het volle beheer.";
+"privacy_first_subtitle" = "Jou data bly joune";
+"privacy_first_title" = "Privaatheid eerst";
+"scan_camera_description" = "Rig jou kamera op enige strepieskode of QR-kode";
+"scan_camera_title" = "Skandeer met kamera";
+"scan_card" = "Skandeer kaart";
+"scan_first_card" = "Skandeer jou eerste kaart";
+"scan_store_description" = "Gebruik jou kamera om strepieskodes van fisiese kaarte te skandeer, of voer hulle handmatig in. Alle data word geïnkripteer en veilig op jou toestel gestoor.";
+"scan_store_subtitle" = "Voeg jou kaarte maklik by";
+"scan_store_title" = "Skandeer en stoor";
+"secure_private_description" = "Jou kaarte word geïnkripteer en plaaslik gestoor";
+"secure_private_title" = "Veilig en privaat";
+"send_code_button" = "Stuur aanmeldkode";
+"sign_in_title" = "Meld aan";
+"skip_button" = "Slaan oor";
+"verification_title" = "Voer verifikasiekode in";
+"verify_button" = "Verifieer";
+"welcome_description" = "Moet nooit weer jou lidmaatskapkaarte vergeet nie. CardOnCue hou al jou lojaliteitskaarte op een veilige, private plek.";
+"welcome_subtitle" = "Jou digitale beursie vir lidmaatskapkaarte";
+"welcome_title" = "Welkom by CardOnCue";

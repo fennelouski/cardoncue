@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "CardOnCue ga xush kelibsiz";
-"welcome_subtitle" = "A'zolik kartalari uchun raqamli hamyoningiz";
-"welcome_description" = "A'zolik kartalaringizni yana hech qachon unutmang. CardOnCue barcha sadoqat kartalaringizni bir xavfsiz, shaxsiy joyda saqlaydi.";
-
-"scan_store_title" = "Skanerlash va saqlash";
-"scan_store_subtitle" = "Kartalaringizni oson qo'shing";
-"scan_store_description" = "Jismoniy kartalaringizdagi shtrix-kodlarni skanerlash uchun kameradan foydalaning yoki qo'lda kiriting. Barcha ma'lumotlar shifrlanadi va qurilmangizda xavfsiz saqlanadi.";
-
-"location_aware_title" = "Joylashuvni bilish";
-"location_aware_subtitle" = "Avtomatik karta takliflari";
-"location_aware_description" = "Do'konga yetganda CardOnCue tegishli a'zolik kartasini avtomatik ko'rsatadi. Hamyondan qidirish shart emas!";
-
-"privacy_first_title" = "Maxfiylik birinchi";
-"privacy_first_subtitle" = "Ma'lumotlaringiz sizniki";
-"privacy_first_description" = "Kartalar qurilmangizda mahalliy shifrlanadi. Joylashuv ma'lumotlari hech qachon saqlanmaydi yoki kuzatilmaydi. Ma'lumotlaringizni to'liq nazorat qilasiz.";
-
-/* Authentication */
-"sign_in_title" = "Kirish";
-"email_placeholder" = "Emailingizni kiriting";
-"send_code_button" = "Kirish kodini yuborish";
-"verification_title" = "Tasdiqlash kodini kiriting";
-"code_placeholder" = "6 xonali kodni kiriting";
-"verify_button" = "Tasdiqlash";
-"back_button" = "Orqaga";
-
-/* Empty State */
-"no_cards_title" = "Hali kartalar yo'q";
-"no_cards_subtitle" = "Birinchi a'zolik kartangizni skanerlab boshlang";
-"scan_camera_title" = "Kamera bilan skanerlash";
-"scan_camera_description" = "Kamerani istalgan shtrix-kod yoki QR kodga yo'naltiring";
-"enter_manually_title" = "Qo'lda kiritish";
-"enter_manually_description" = "Skanerlash ishlamasa karta raqamini yozing";
-"secure_private_title" = "Xavfsiz va shaxsiy";
-"secure_private_description" = "Kartalaringiz shifrlanadi va mahalliy saqlanadi";
-"scan_first_card" = "Birinchi kartangizni skanerlang";
-"add_first_card" = "Birinchi kartangizni qo'shing";
-"add_manually" = "Kartani qo'lda kiriting";
-"camera_permission_required" = "Kartalarni skanerlash uchun kamera ruxsati kerak";
-
-/* Navigation */
-"my_cards" = "Kartalarim";
-"scan_card" = "Kartani skanerlash";
-"add_manually" = "Qo'lda qo'shish";
-"import_photo" = "Fotosuratlardan import qilish";
-
-/* Photo Import */
-"import_photo_title" = "Fotosuratlardan import qilish";
-"import_photo_description" = "Shtrix-kodli mavjud fotosuratni tanlang";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Keyingi";
-"skip_button" = "O'tkazib yuborish";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Birinchi kartangizni qo'shing";
+"add_manually" = "Qo'lda qo'shish";
+"back_button" = "Orqaga";
+"camera_permission_required" = "Kartalarni skanerlash uchun kamera ruxsati kerak";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "6 xonali kodni kiriting";
+"email_placeholder" = "Emailingizni kiriting";
+"enter_manually_description" = "Skanerlash ishlamasa karta raqamini yozing";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Qo'lda kiritish";
 "get_started" = "Boshlash";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Kutubxona logotiplari";
+"import_photo" = "Fotosuratlardan import qilish";
+"import_photo_description" = "Shtrix-kodli mavjud fotosuratni tanlang";
+"import_photo_title" = "Fotosuratlardan import qilish";
 "library_artwork_change_icon" = "Karta belgisini o‘zgartirish";
-"library_artwork_unavailable" = "Mavjud emas";
 "library_artwork_full_logo" = "To‘liq logotip";
-"library_artwork_site_icon" = "Veb-sayt belgisi";
 "library_artwork_horizontal_logo" = "Gorizontal logotip";
+"library_artwork_section" = "Kutubxona logotiplari";
+"library_artwork_site_icon" = "Veb-sayt belgisi";
 "library_artwork_stacked_logo" = "Vertikal logotip";
+"library_artwork_unavailable" = "Mavjud emas";
+"location_aware_description" = "Do'konga yetganda CardOnCue tegishli a'zolik kartasini avtomatik ko'rsatadi. Hamyondan qidirish shart emas!";
+"location_aware_subtitle" = "Avtomatik karta takliflari";
+"location_aware_title" = "Joylashuvni bilish";
+"my_cards" = "Kartalarim";
+"next_button" = "Keyingi";
+"no_cards_subtitle" = "Birinchi a'zolik kartangizni skanerlab boshlang";
+"no_cards_title" = "Hali kartalar yo'q";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Kartalar qurilmangizda mahalliy shifrlanadi. Joylashuv ma'lumotlari hech qachon saqlanmaydi yoki kuzatilmaydi. Ma'lumotlaringizni to'liq nazorat qilasiz.";
+"privacy_first_subtitle" = "Ma'lumotlaringiz sizniki";
+"privacy_first_title" = "Maxfiylik birinchi";
+"scan_camera_description" = "Kamerani istalgan shtrix-kod yoki QR kodga yo'naltiring";
+"scan_camera_title" = "Kamera bilan skanerlash";
+"scan_card" = "Kartani skanerlash";
+"scan_first_card" = "Birinchi kartangizni skanerlang";
+"scan_store_description" = "Jismoniy kartalaringizdagi shtrix-kodlarni skanerlash uchun kameradan foydalaning yoki qo'lda kiriting. Barcha ma'lumotlar shifrlanadi va qurilmangizda xavfsiz saqlanadi.";
+"scan_store_subtitle" = "Kartalaringizni oson qo'shing";
+"scan_store_title" = "Skanerlash va saqlash";
+"secure_private_description" = "Kartalaringiz shifrlanadi va mahalliy saqlanadi";
+"secure_private_title" = "Xavfsiz va shaxsiy";
+"send_code_button" = "Kirish kodini yuborish";
+"sign_in_title" = "Kirish";
+"skip_button" = "O'tkazib yuborish";
+"verification_title" = "Tasdiqlash kodini kiriting";
+"verify_button" = "Tasdiqlash";
+"welcome_description" = "A'zolik kartalaringizni yana hech qachon unutmang. CardOnCue barcha sadoqat kartalaringizni bir xavfsiz, shaxsiy joyda saqlaydi.";
+"welcome_subtitle" = "A'zolik kartalari uchun raqamli hamyoningiz";
+"welcome_title" = "CardOnCue ga xush kelibsiz";

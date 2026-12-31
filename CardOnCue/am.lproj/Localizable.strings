@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "እንኳን ወደ CardOnCue በደህና መጡ";
-"welcome_subtitle" = "ለዕህደት ካርዶችዎ ዲጂታል ቦርሳ";
-"welcome_description" = "የዕህደት ካርዶችዎን እንደገና አትርሱ። CardOnCue ሁሉንም የታማኝነት ካርዶችዎን በአንድ ደህንነቱ የተጠበቀና ግላዊ ቦታ ይይዛል።";
-
-"scan_store_title" = "ቃኝ እና አስቀምጥ";
-"scan_store_subtitle" = "ካርዶችዎን በቀላሉ ያክሉ";
-"scan_store_description" = "ከአካላዊ ካርዶችዎ ባርኮዶችን ለመቃኘት ካሜራዎን ይጠቀሙ፣ ወይም በእጅ ያስገቡ። ሁሉም ውሂብ በመሣሪያዎ ላይ በደህንነት ይመሰጠራልና ይከማቻል።";
-
-"location_aware_title" = "ቦታ-ተኮር";
-"location_aware_subtitle" = "ራስ-ሰር የካርድ ምክሮች";
-"location_aware_description" = "ወደ ሱቅ ሲደርሱ CardOnCue ተዛማጅ የዕህደት ካርድን በራስ-ሰር ያሳይዎታል። በቦርሳዎ ውስጥ መፈለግ አያስፈልግም!";
-
-"privacy_first_title" = "ግላዊነት በቅድሚያ";
-"privacy_first_subtitle" = "ውሂብዎ የእርስዎ ነው";
-"privacy_first_description" = "ካርዶች በመሣሪያዎ ላይ በአካባቢው ይመሰጠራሉ። የቦታ ውሂብ አይከማቸም ወይም አይከታተልም። ውሂብዎን ሙሉ በሙሉ ይቆጣጠራሉ።";
-
-/* Authentication */
-"sign_in_title" = "ግባ";
-"email_placeholder" = "ኢሜልዎን ያስገቡ";
-"send_code_button" = "የመግቢያ ኮድ ላክ";
-"verification_title" = "የማረጋገጫ ኮድ ያስገቡ";
-"code_placeholder" = "6-አሃዝ ኮድ ያስገቡ";
-"verify_button" = "አረጋግጥ";
-"back_button" = "ተመለስ";
-
-/* Empty State */
-"no_cards_title" = "ገና ካርድ የለም";
-"no_cards_subtitle" = "የመጀመሪያውን የዕህደት ካርድዎን በመቃኘት ይጀምሩ";
-"scan_camera_title" = "በካሜራ ቃኝ";
-"scan_camera_description" = "ካሜራዎን ወደ ማንኛውም ባርኮድ ወይም QR ኮድ ያመልክቱ";
-"enter_manually_title" = "በእጅ አስገባ";
-"enter_manually_description" = "ቃኝት ካልሰራ የካርድ ቁጥሩን ይተይቡ";
-"secure_private_title" = "ደህንነቱ የተጠበቀ እና ግላዊ";
-"secure_private_description" = "ካርዶችዎ ይመሰጠራሉ እና በአካባቢው ይከማቻሉ";
-"scan_first_card" = "የመጀመሪያ ካርድዎን ቃኝ";
-"add_first_card" = "የመጀመሪያ ካርድዎን ጨምር";
-"add_manually" = "ካርድ በእጅ አስገባ";
-"camera_permission_required" = "ካርዶችን ለመቃኘት የካሜራ ፈቃድ ያስፈልጋል";
-
-/* Navigation */
-"my_cards" = "ካርዶቼ";
-"scan_card" = "ካርድ ቃኝ";
-"add_manually" = "በእጅ ጨምር";
-"import_photo" = "ከፎቶዎች አስመጣ";
-
-/* Photo Import */
-"import_photo_title" = "ከፎቶዎች አስመጣ";
-"import_photo_description" = "ባርኮድ ያለበትን ፎቶ ይምረጡ";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "ቀጣይ";
-"skip_button" = "ዝለል";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "የመጀመሪያ ካርድዎን ጨምር";
+"add_manually" = "በእጅ ጨምር";
+"back_button" = "ተመለስ";
+"camera_permission_required" = "ካርዶችን ለመቃኘት የካሜራ ፈቃድ ያስፈልጋል";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "6-አሃዝ ኮድ ያስገቡ";
+"email_placeholder" = "ኢሜልዎን ያስገቡ";
+"enter_manually_description" = "ቃኝት ካልሰራ የካርድ ቁጥሩን ይተይቡ";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "በእጅ አስገባ";
 "get_started" = "ጀምር";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "የቤተ መጻሕፍት አርማዎች";
+"import_photo" = "ከፎቶዎች አስመጣ";
+"import_photo_description" = "ባርኮድ ያለበትን ፎቶ ይምረጡ";
+"import_photo_title" = "ከፎቶዎች አስመጣ";
 "library_artwork_change_icon" = "የካርድ አዶ ቀይር";
-"library_artwork_unavailable" = "አይገኝም";
 "library_artwork_full_logo" = "ሙሉ አርማ";
-"library_artwork_site_icon" = "የድረ ገጽ አዶ";
 "library_artwork_horizontal_logo" = "አግድም አርማ";
+"library_artwork_section" = "የቤተ መጻሕፍት አርማዎች";
+"library_artwork_site_icon" = "የድረ ገጽ አዶ";
 "library_artwork_stacked_logo" = "ቁመታዊ አርማ";
+"library_artwork_unavailable" = "አይገኝም";
+"location_aware_description" = "ወደ ሱቅ ሲደርሱ CardOnCue ተዛማጅ የዕህደት ካርድን በራስ-ሰር ያሳይዎታል። በቦርሳዎ ውስጥ መፈለግ አያስፈልግም!";
+"location_aware_subtitle" = "ራስ-ሰር የካርድ ምክሮች";
+"location_aware_title" = "ቦታ-ተኮር";
+"my_cards" = "ካርዶቼ";
+"next_button" = "ቀጣይ";
+"no_cards_subtitle" = "የመጀመሪያውን የዕህደት ካርድዎን በመቃኘት ይጀምሩ";
+"no_cards_title" = "ገና ካርድ የለም";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "ካርዶች በመሣሪያዎ ላይ በአካባቢው ይመሰጠራሉ። የቦታ ውሂብ አይከማቸም ወይም አይከታተልም። ውሂብዎን ሙሉ በሙሉ ይቆጣጠራሉ።";
+"privacy_first_subtitle" = "ውሂብዎ የእርስዎ ነው";
+"privacy_first_title" = "ግላዊነት በቅድሚያ";
+"scan_camera_description" = "ካሜራዎን ወደ ማንኛውም ባርኮድ ወይም QR ኮድ ያመልክቱ";
+"scan_camera_title" = "በካሜራ ቃኝ";
+"scan_card" = "ካርድ ቃኝ";
+"scan_first_card" = "የመጀመሪያ ካርድዎን ቃኝ";
+"scan_store_description" = "ከአካላዊ ካርዶችዎ ባርኮዶችን ለመቃኘት ካሜራዎን ይጠቀሙ፣ ወይም በእጅ ያስገቡ። ሁሉም ውሂብ በመሣሪያዎ ላይ በደህንነት ይመሰጠራልና ይከማቻል።";
+"scan_store_subtitle" = "ካርዶችዎን በቀላሉ ያክሉ";
+"scan_store_title" = "ቃኝ እና አስቀምጥ";
+"secure_private_description" = "ካርዶችዎ ይመሰጠራሉ እና በአካባቢው ይከማቻሉ";
+"secure_private_title" = "ደህንነቱ የተጠበቀ እና ግላዊ";
+"send_code_button" = "የመግቢያ ኮድ ላክ";
+"sign_in_title" = "ግባ";
+"skip_button" = "ዝለል";
+"verification_title" = "የማረጋገጫ ኮድ ያስገቡ";
+"verify_button" = "አረጋግጥ";
+"welcome_description" = "የዕህደት ካርዶችዎን እንደገና አትርሱ። CardOnCue ሁሉንም የታማኝነት ካርዶችዎን በአንድ ደህንነቱ የተጠበቀና ግላዊ ቦታ ይይዛል።";
+"welcome_subtitle" = "ለዕህደት ካርዶችዎ ዲጂታል ቦርሳ";
+"welcome_title" = "እንኳን ወደ CardOnCue በደህና መጡ";

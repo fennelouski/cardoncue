@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Használd a kamerát a kártyák vonalkódjainak beolvasásához. A kártyával együtt fénykép is menthető.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "A háttérbeli helymeghatározással érkezéskor akkor is kap kártyaemlékeztetőt, ha a CardOnCue be van zárva.";
+"NSLocationWhenInUseUsageDescription" = "A helyzete alapján közeli üzleteket keresünk, és emlékeztetjük a kártyáira.";
+"NSPhotoLibraryUsageDescription" = "Kártyafotókat importálhat a fotókönyvtárból.";

@@ -57,7 +57,7 @@ struct WatchBarcodeImageView: View {
                             .font(.system(size: 11, weight: .medium))
                             .foregroundColor(.primary)
                             .multilineTextAlignment(.center)
-                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(12)
                 }
@@ -74,7 +74,7 @@ struct WatchBarcodeImageView: View {
             }.value
             guard !Task.isCancelled else { return }
             barcodeImage = image
-            error = image == nil ? "Unable to generate barcode" : nil
+            error = image == nil ? String(localized: "Unable to generate barcode") : nil
             completed = current
         }
     }

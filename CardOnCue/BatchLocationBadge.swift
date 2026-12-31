@@ -27,7 +27,7 @@ struct BatchLocationBadge: View {
 
             // Card count
             if cardCount > 0 {
-                Text("(\(cardCount) card\(cardCount == 1 ? "" : "s"))")
+                HStack(spacing: 4) { Text("Cards"); Text(cardCount.formatted()) }
                     .font(.caption)
                     .foregroundColor(.secondary)
             }

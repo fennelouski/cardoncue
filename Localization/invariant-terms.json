@@ -1,0 +1,282 @@
+{
+  "%lld": [
+    "*"
+  ],
+  "%lld%%": [
+    "*"
+  ],
+  "(%lld)": [
+    "*"
+  ],
+  "AH Bonuskaart": [
+    "*"
+  ],
+  "Barcode": [
+    "de"
+  ],
+  "Camera": [
+    "nl"
+  ],
+  "Card": [
+    "ro"
+  ],
+  "CardOnCue": [
+    "*"
+  ],
+  "CardOnCue %@": [
+    "*"
+  ],
+  "Color": [
+    "es",
+    "es-MX"
+  ],
+  "Details": [
+    "de",
+    "nl"
+  ],
+  "Email": [
+    "id",
+    "it"
+  ],
+  "Emoji": [
+    "id",
+    "it",
+    "ms",
+    "nl",
+    "pt-PT",
+    "ro",
+    "tr"
+  ],
+  "Error": [
+    "es",
+    "es-MX"
+  ],
+  "Fitness": [
+    "cs",
+    "da",
+    "de"
+  ],
+  "General": [
+    "ca",
+    "es",
+    "es-MX",
+    "ro"
+  ],
+  "Horizontal": [
+    "es",
+    "es-MX",
+    "fr",
+    "fr-CA",
+    "id",
+    "pt-BR",
+    "pt-PT"
+  ],
+  "Later": [
+    "nl"
+  ],
+  "Latitude": [
+    "fr",
+    "fr-CA",
+    "pt-BR",
+    "pt-PT"
+  ],
+  "Longitude": [
+    "fr",
+    "fr-CA",
+    "pt-BR",
+    "pt-PT"
+  ],
+  "MARKET CLUB": [
+    "*"
+  ],
+  "Marker": [
+    "de",
+    "ro"
+  ],
+  "Name": [
+    "de"
+  ],
+  "OK": [
+    "cs",
+    "da",
+    "fi",
+    "ms",
+    "no",
+    "pt-BR",
+    "pt-PT",
+    "sk",
+    "sv"
+  ],
+  "Original": [
+    "ca",
+    "de",
+    "es",
+    "es-MX",
+    "pt-BR",
+    "pt-PT",
+    "sv"
+  ],
+  "PIN": [
+    "*"
+  ],
+  "Pen": [
+    "da",
+    "ms",
+    "nl"
+  ],
+  "Rectangle": [
+    "ca",
+    "fr",
+    "fr-CA"
+  ],
+  "Shopping": [
+    "no",
+    "sv"
+  ],
+  "Status": [
+    "da"
+  ],
+  "Text": [
+    "ca",
+    "cs",
+    "de",
+    "ro",
+    "sk",
+    "sv"
+  ],
+  "Version": [
+    "da",
+    "de",
+    "fr",
+    "fr-CA",
+    "sv"
+  ],
+  "Vertical": [
+    "ca",
+    "es",
+    "es-MX",
+    "fr",
+    "fr-CA",
+    "pt-BR",
+    "pt-PT",
+    "ro"
+  ],
+  "Website": [
+    "nl"
+  ],
+  "add_card_tab_camera": [
+    "nl"
+  ],
+  "add_card_tab_manual": [
+    "ca",
+    "es",
+    "es-MX",
+    "id",
+    "ms",
+    "pt-BR",
+    "pt-PT",
+    "ro"
+  ],
+  "add_card_tab_photos": [
+    "fr",
+    "fr-CA"
+  ],
+  "category_card": [
+    "ro"
+  ],
+  "category_cinema": [
+    "ca",
+    "it",
+    "pt-BR",
+    "pt-PT",
+    "ro"
+  ],
+  "category_fitness": [
+    "cs",
+    "da",
+    "de"
+  ],
+  "category_hotel": [
+    "ca",
+    "cs",
+    "da",
+    "de",
+    "es",
+    "es-MX",
+    "hr",
+    "id",
+    "ms",
+    "nl",
+    "pl",
+    "pt-BR",
+    "pt-PT",
+    "ro",
+    "sk",
+    "sl"
+  ],
+  "category_museum": [
+    "da",
+    "de",
+    "id",
+    "nl",
+    "no",
+    "sv"
+  ],
+  "category_park": [
+    "cs",
+    "da",
+    "de",
+    "hr",
+    "hu",
+    "nl",
+    "no",
+    "pl",
+    "sk",
+    "sl",
+    "sv",
+    "tr"
+  ],
+  "category_restaurant": [
+    "ca",
+    "da",
+    "de",
+    "fr",
+    "fr-CA",
+    "nl",
+    "no",
+    "ro"
+  ],
+  "https://example.com": [
+    "*"
+  ],
+  "iCloud": [
+    "*"
+  ],
+  "layout": [
+    "da",
+    "de",
+    "sv"
+  ],
+  "layout_grid": [
+    "ms"
+  ],
+  "library_artwork_full_logo": [
+    "no"
+  ],
+  "scan_feedback_send": [
+    "da",
+    "no"
+  ],
+  "settings_ai_header": [
+    "*"
+  ],
+  "sort_name": [
+    "de"
+  ],
+  "•": [
+    "*"
+  ],
+  "• %@": [
+    "*"
+  ]
+}

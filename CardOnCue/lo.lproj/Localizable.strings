@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "ຍິນດີຕ້ອນຮັບສູ່ CardOnCue";
-"welcome_subtitle" = "ກະເປົາເງິນດິຈິຕອນຂອງທ່ານສຳລັບບັດສະມາຊິກ";
-"welcome_description" = "ຢ່າລືມບັດສະມາຊິກຂອງທ່ານອີກ. CardOnCue ເກັບບັດຄວາມພັກດີທັງໝົດຂອງທ່ານໄວ້ໃນບ່ອນທີ່ປອດໄພ ແລະ ເປັນສ່ວນຕົວ.";
-
-"scan_store_title" = "ສcan ແລະ ເກັບ";
-"scan_store_subtitle" = "ເພີ່ມບັດຂອງທ່ານໄດ້ງ່າຍ";
-"scan_store_description" = "ໃຊ້ກ້ອງຖ່າຍຮູບເພື່ອສcan ບາໂຄດຈາກບັດທາງກາຍະ, ຫຼື ປ້ອນດ້ວຍຕົນເອງ. ຂໍ້ມູນທັງໝົດຖືກເຂົ້າລະຫັດ ແລະ ເກັບໄວ້ຢ່າງປອດໄພໃນອຸປະກອນຂອງທ່ານ.";
-
-"location_aware_title" = "ຮັບຮູ້ສະຖານທີ່";
-"location_aware_subtitle" = "ຄຳແນະນຳບັດອັດຕະໂນມັດ";
-"location_aware_description" = "ເມື່ອທ່ານມາຮອດຮ້ານ CardOnCue ຈະສະແດງບັດສະມາຊິກທີ່ກ່ຽວຂ້ອງໂດຍອັດຕະໂນມັດ. ບໍ່ຕ້ອງຄົ້ນຫາໃນກະເປົາອີກ!";
-
-"privacy_first_title" = "ຄວາມເປັນສ່ວນຕົວກ່ອນ";
-"privacy_first_subtitle" = "ຂໍ້ມູນຂອງທ່ານເປັນຂອງທ່ານ";
-"privacy_first_description" = "ບັດຖືກເຂົ້າລະຫັດໃນອຸປະກອນຂອງທ່ານ. ຂໍ້ມູນສະຖານທີ່ບໍ່ເຄີຍຖືກເກັບ ຫຼື ຕິດຕາມ. ທ່ານຄວບຄຸມຂໍ້ມູນຂອງທ່ານຢ່างສົມບູນ.";
-
-/* Authentication */
-"sign_in_title" = "ເຂົ້າສູ່ລະບົບ";
-"email_placeholder" = "ປ້ອນອີເມວຂອງທ່ານ";
-"send_code_button" = "ສົ່ງລະຫັດເຂົ້າສູ່ລະບົບ";
-"verification_title" = "ປ້ອນລະຫັດຢືນຢັນ";
-"code_placeholder" = "ປ້ອນລະຫັດ 6 ຫຼັກ";
-"verify_button" = "ຢືນຢັນ";
-"back_button" = "ກັບຄືນ";
-
-/* Empty State */
-"no_cards_title" = "ຍັງບໍ່ມີບັດ";
-"no_cards_subtitle" = "ເລີ່ມຕົ້ນດ້ວຍການສcan ບັດສະມາຊິກໃບທຳອິດຂອງທ່ານ";
-"scan_camera_title" = "ສcan ດ້ວຍກ້ອງ";
-"scan_camera_description" = "ຊີ້ກ້ອງໄປທີ່ບາໂຄດ ຫຼື QR code";
-"enter_manually_title" = "ປ້ອນດ້ວຍຕົນເອງ";
-"enter_manually_description" = "ພິມເລກບັດຖ້າການສcan ບໍ່ເຮັດວຽກ";
-"secure_private_title" = "ປອດໄພ ແລະ ເປັນສ່ວນຕົວ";
-"secure_private_description" = "ບັດຂອງທ່ານຖືກເຂົ້າລະຫັດ ແລະ ເກັບໃນທ້ອງຖິ່ນ";
-"scan_first_card" = "ສcan ບັດໃບທຳອິດຂອງທ່ານ";
-"add_first_card" = "ເພີ່ມບັດໃບທຳອິດຂອງທ່ານ";
-"add_manually" = "ປ້ອນບັດດ້ວຍຕົນເອງ";
-"camera_permission_required" = "ຕ້ອງການອະນຸຍາດກ້ອງເພື່ອສcan ບັດ";
-
-/* Navigation */
-"my_cards" = "ບັດຂອງຂ້ອຍ";
-"scan_card" = "ສcan ບັດ";
-"add_manually" = "ເພີ່ມແບບດ້ວຍຕົນເອງ";
-"import_photo" = "ນຳເຂົ້າຈາກຮູບ";
-
-/* Photo Import */
-"import_photo_title" = "ນຳເຂົ້າຈາກຮູບ";
-"import_photo_description" = "ເລືອກຮູບທີ່ມີບາໂຄດ";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "ຕໍ່ໄປ";
-"skip_button" = "ຂ້າມ";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "ເພີ່ມບັດໃບທຳອິດຂອງທ່ານ";
+"add_manually" = "ເພີ່ມແບບດ້ວຍຕົນເອງ";
+"back_button" = "ກັບຄືນ";
+"camera_permission_required" = "ຕ້ອງການອະນຸຍາດກ້ອງເພື່ອສcan ບັດ";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "ປ້ອນລະຫັດ 6 ຫຼັກ";
+"email_placeholder" = "ປ້ອນອີເມວຂອງທ່ານ";
+"enter_manually_description" = "ພິມເລກບັດຖ້າການສcan ບໍ່ເຮັດວຽກ";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "ປ້ອນດ້ວຍຕົນເອງ";
 "get_started" = "ເລີ່ມ";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "ໂລໂກ້ຫໍສະໝຸດ";
+"import_photo" = "ນຳເຂົ້າຈາກຮູບ";
+"import_photo_description" = "ເລືອກຮູບທີ່ມີບາໂຄດ";
+"import_photo_title" = "ນຳເຂົ້າຈາກຮູບ";
 "library_artwork_change_icon" = "ປ່ຽນໄອຄອນບັດ";
-"library_artwork_unavailable" = "ບໍ່ພ້ອມໃຊ້";
 "library_artwork_full_logo" = "ໂລໂກ້ເຕັມ";
-"library_artwork_site_icon" = "ໄອຄອນເວັບໄຊ";
 "library_artwork_horizontal_logo" = "ໂລໂກ້ແນວນອນ";
+"library_artwork_section" = "ໂລໂກ້ຫໍສະໝຸດ";
+"library_artwork_site_icon" = "ໄອຄອນເວັບໄຊ";
 "library_artwork_stacked_logo" = "ໂລໂກ້ແນວຕັ້ງ";
+"library_artwork_unavailable" = "ບໍ່ພ້ອມໃຊ້";
+"location_aware_description" = "ເມື່ອທ່ານມາຮອດຮ້ານ CardOnCue ຈະສະແດງບັດສະມາຊິກທີ່ກ່ຽວຂ້ອງໂດຍອັດຕະໂນມັດ. ບໍ່ຕ້ອງຄົ້ນຫາໃນກະເປົາອີກ!";
+"location_aware_subtitle" = "ຄຳແນະນຳບັດອັດຕະໂນມັດ";
+"location_aware_title" = "ຮັບຮູ້ສະຖານທີ່";
+"my_cards" = "ບັດຂອງຂ້ອຍ";
+"next_button" = "ຕໍ່ໄປ";
+"no_cards_subtitle" = "ເລີ່ມຕົ້ນດ້ວຍການສcan ບັດສະມາຊິກໃບທຳອິດຂອງທ່ານ";
+"no_cards_title" = "ຍັງບໍ່ມີບັດ";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "ບັດຖືກເຂົ້າລະຫັດໃນອຸປະກອນຂອງທ່ານ. ຂໍ້ມູນສະຖານທີ່ບໍ່ເຄີຍຖືກເກັບ ຫຼື ຕິດຕາມ. ທ່ານຄວບຄຸມຂໍ້ມູນຂອງທ່ານຢ່างສົມບູນ.";
+"privacy_first_subtitle" = "ຂໍ້ມູນຂອງທ່ານເປັນຂອງທ່ານ";
+"privacy_first_title" = "ຄວາມເປັນສ່ວນຕົວກ່ອນ";
+"scan_camera_description" = "ຊີ້ກ້ອງໄປທີ່ບາໂຄດ ຫຼື QR code";
+"scan_camera_title" = "ສcan ດ້ວຍກ້ອງ";
+"scan_card" = "ສcan ບັດ";
+"scan_first_card" = "ສcan ບັດໃບທຳອິດຂອງທ່ານ";
+"scan_store_description" = "ໃຊ້ກ້ອງຖ່າຍຮູບເພື່ອສcan ບາໂຄດຈາກບັດທາງກາຍະ, ຫຼື ປ້ອນດ້ວຍຕົນເອງ. ຂໍ້ມູນທັງໝົດຖືກເຂົ້າລະຫັດ ແລະ ເກັບໄວ້ຢ່າງປອດໄພໃນອຸປະກອນຂອງທ່ານ.";
+"scan_store_subtitle" = "ເພີ່ມບັດຂອງທ່ານໄດ້ງ່າຍ";
+"scan_store_title" = "ສcan ແລະ ເກັບ";
+"secure_private_description" = "ບັດຂອງທ່ານຖືກເຂົ້າລະຫັດ ແລະ ເກັບໃນທ້ອງຖິ່ນ";
+"secure_private_title" = "ປອດໄພ ແລະ ເປັນສ່ວນຕົວ";
+"send_code_button" = "ສົ່ງລະຫັດເຂົ້າສູ່ລະບົບ";
+"sign_in_title" = "ເຂົ້າສູ່ລະບົບ";
+"skip_button" = "ຂ້າມ";
+"verification_title" = "ປ້ອນລະຫັດຢືນຢັນ";
+"verify_button" = "ຢືນຢັນ";
+"welcome_description" = "ຢ່າລືມບັດສະມາຊິກຂອງທ່ານອີກ. CardOnCue ເກັບບັດຄວາມພັກດີທັງໝົດຂອງທ່ານໄວ້ໃນບ່ອນທີ່ປອດໄພ ແລະ ເປັນສ່ວນຕົວ.";
+"welcome_subtitle" = "ກະເປົາເງິນດິຈິຕອນຂອງທ່ານສຳລັບບັດສະມາຊິກ";
+"welcome_title" = "ຍິນດີຕ້ອນຮັບສູ່ CardOnCue";

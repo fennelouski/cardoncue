@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "कार्डवरील बारकोड स्कॅन करण्यासाठी कॅमेरा वापरा. कार्डसोबत फोटो जतन केला जाऊ शकतो.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "पार्श्वभूमीत स्थान वापरू दिल्यास CardOnCue बंद असतानाही पोहोचल्यावर कार्डची आठवण करून दिली जाते.";
+"NSLocationWhenInUseUsageDescription" = "जवळची दुकाने शोधण्यासाठी आणि कार्डची आठवण करून देण्यासाठी तुमचे स्थान वापरले जाते.";
+"NSPhotoLibraryUsageDescription" = "फोटो लायब्ररीमधून कार्डचे फोटो आयात करा.";

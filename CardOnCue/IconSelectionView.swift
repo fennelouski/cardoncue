@@ -126,7 +126,7 @@ struct IconSelectionView: View {
 }
 
 struct TabButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let icon: String
     let isSelected: Bool
     let action: () -> Void
@@ -523,16 +523,16 @@ struct SFSymbolIconView: View {
     @State private var showingColorPicker = false
     
     private let iconCategories: [IconCategory] = [
-        IconCategory(name: "General", icons: ["creditcard.fill", "qrcode", "barcode", "wallet.pass.fill"]),
-        IconCategory(name: "Library", icons: ["book.closed.fill", "book.fill", "books.vertical.fill", "text.book.closed.fill"]),
-        IconCategory(name: "Fitness", icons: ["figure.run", "figure.walk", "dumbbell.fill", "sportscourt.fill"]),
-        IconCategory(name: "Shopping", icons: ["cart.fill", "basket.fill", "bag.fill", "bag.circle.fill"]),
-        IconCategory(name: "Food & Drink", icons: ["cup.and.saucer.fill", "fork.knife", "takeoutbag.and.cup.and.straw.fill"]),
-        IconCategory(name: "Healthcare", icons: ["cross.case.fill", "heart.fill", "cross.fill", "pills.fill"]),
-        IconCategory(name: "Travel", icons: ["fuelpump.fill", "airplane", "car.fill", "bed.double.fill"]),
-        IconCategory(name: "Entertainment", icons: ["film.fill", "tv.fill", "music.note", "gamecontroller.fill"]),
-        IconCategory(name: "Education", icons: ["building.columns.fill", "graduationcap.fill", "studentdesk"]),
-        IconCategory(name: "Recreation", icons: ["tree.fill", "leaf.fill", "figure.hiking"])
+        IconCategory(name: String(localized: "General"), icons: ["creditcard.fill", "qrcode", "barcode", "wallet.pass.fill"]),
+        IconCategory(name: String(localized: "Library"), icons: ["book.closed.fill", "book.fill", "books.vertical.fill", "text.book.closed.fill"]),
+        IconCategory(name: String(localized: "Fitness"), icons: ["figure.run", "figure.walk", "dumbbell.fill", "sportscourt.fill"]),
+        IconCategory(name: String(localized: "Shopping"), icons: ["cart.fill", "basket.fill", "bag.fill", "bag.circle.fill"]),
+        IconCategory(name: String(localized: "Food & Drink"), icons: ["cup.and.saucer.fill", "fork.knife", "takeoutbag.and.cup.and.straw.fill"]),
+        IconCategory(name: String(localized: "Healthcare"), icons: ["cross.case.fill", "heart.fill", "cross.fill", "pills.fill"]),
+        IconCategory(name: String(localized: "Travel"), icons: ["fuelpump.fill", "airplane", "car.fill", "bed.double.fill"]),
+        IconCategory(name: String(localized: "Entertainment"), icons: ["film.fill", "tv.fill", "music.note", "gamecontroller.fill"]),
+        IconCategory(name: String(localized: "Education"), icons: ["building.columns.fill", "graduationcap.fill", "studentdesk"]),
+        IconCategory(name: String(localized: "Recreation"), icons: ["tree.fill", "leaf.fill", "figure.hiking"])
     ]
     
     var body: some View {
@@ -618,7 +618,7 @@ struct SFSymbolIconView: View {
             // Category filter
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    CategoryChip(title: "All", isSelected: selectedCategory == nil) {
+                    CategoryChip(title: String(localized: "All"), isSelected: selectedCategory == nil) {
                         selectedCategory = nil
                     }
                     ForEach(iconCategories, id: \.name) { category in

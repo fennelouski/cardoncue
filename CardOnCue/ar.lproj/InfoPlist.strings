@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "استخدم الكاميرا لمسح رموز البطاقات الشريطية. قد تُحفظ صورة مع البطاقة.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يتيح الوصول إلى الموقع في الخلفية تذكيرك بالبطاقات عند وصولك حتى عندما يكون CardOnCue مغلقًا.";
+"NSLocationWhenInUseUsageDescription" = "يُستخدم موقعك للعثور على المتاجر القريبة وتذكيرك ببطاقاتك.";
+"NSPhotoLibraryUsageDescription" = "استورد صور البطاقات من مكتبة الصور.";

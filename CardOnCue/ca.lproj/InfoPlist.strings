@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Fes servir la càmera per escanejar els codis de barres de les targetes. Es pot desar una foto amb la targeta.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "La ubicació en segon pla permet rebre recordatoris de targetes en arribar, encara que CardOnCue estigui tancada.";
+"NSLocationWhenInUseUsageDescription" = "La ubicació permet trobar botigues properes i recordar-te les targetes.";
+"NSPhotoLibraryUsageDescription" = "Importa fotos de les targetes des de la fototeca.";

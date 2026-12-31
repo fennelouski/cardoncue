@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Pomocí fotoaparátu naskenujte čárové kódy karet. S kartou se může uložit fotografie.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Poloha na pozadí umožňuje připomenout karty po příchodu, i když je CardOnCue zavřená.";
+"NSLocationWhenInUseUsageDescription" = "Poloha slouží k hledání obchodů v okolí a připomínání karet.";
+"NSPhotoLibraryUsageDescription" = "Importujte fotky karet z knihovny fotek.";

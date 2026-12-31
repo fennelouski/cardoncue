@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Dùng camera để quét mã vạch trên thẻ. Ảnh có thể được lưu cùng thẻ.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Quyền truy cập vị trí trong nền cho phép nhắc bạn dùng thẻ khi đến nơi, ngay cả khi đã đóng CardOnCue.";
+"NSLocationWhenInUseUsageDescription" = "Vị trí của bạn được dùng để tìm cửa hàng gần đây và nhắc bạn dùng thẻ.";
+"NSPhotoLibraryUsageDescription" = "Nhập ảnh thẻ từ thư viện ảnh.";

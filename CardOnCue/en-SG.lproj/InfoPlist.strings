@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Use your camera to scan card barcodes. A photo may be saved with the card.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Allow location in the background to get card reminders when you arrive at a store, even when CardOnCue is closed.";
+"NSLocationWhenInUseUsageDescription" = "CardOnCue uses your location to find nearby stores for your cards and to remind you when a saved card is ready to use.";
+"NSPhotoLibraryUsageDescription" = "CardOnCue needs access to your photo library so you can import pictures of your membership and loyalty cards.";

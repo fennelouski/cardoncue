@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Brug kameraet til at scanne kortenes stregkoder. Et billede kan gemmes sammen med kortet.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Med lokalitet i baggrunden får du kortpåmindelser ved ankomst, selv når CardOnCue er lukket.";
+"NSLocationWhenInUseUsageDescription" = "Din lokalitet bruges til at finde butikker i nærheden og minde dig om dine kort.";
+"NSPhotoLibraryUsageDescription" = "Importér billeder af kort fra dit fotobibliotek.";

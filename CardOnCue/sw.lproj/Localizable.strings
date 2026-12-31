@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Karibu CardOnCue";
-"welcome_subtitle" = "Pochi yako ya kidijitali kwa kadi za uanachama";
-"welcome_description" = "Usisahau tena kadi zako za uanachama. CardOnCue huhifadhi kadi zako zote za uaminifu mahali salama na pa faragha.";
-
-"scan_store_title" = "Changanua na Hifadhi";
-"scan_store_subtitle" = "Ongeza kadi zako kwa urahisi";
-"scan_store_description" = "Tumia kamera kuchanganua misimbopau kutoka kwa kadi zako halisi, au uziweke mwenyewe. Data yote imesimbwa na kuhifadhiwa salama kwenye kifaa chako.";
-
-"location_aware_title" = "Inajua eneo";
-"location_aware_subtitle" = "Mapendekezo ya kadi kiotomatiki";
-"location_aware_description" = "Unapofika dukani, CardOnCue itaonyesha kiotomatiki kadi ya uanachama inayofaa. Hakuna tena kutafuta kwenye pochi!";
-
-"privacy_first_title" = "Faragha kwanza";
-"privacy_first_subtitle" = "Data yako ni yako";
-"privacy_first_description" = "Kadi zinasimbwa ndani ya kifaa chako. Data ya eneo haihifadhiwi wala kufuatiliwa kamwe. Unadhibiti data yako kikamilifu.";
-
-/* Authentication */
-"sign_in_title" = "Ingia";
-"email_placeholder" = "Weka barua pepe yako";
-"send_code_button" = "Tuma msimbo wa kuingia";
-"verification_title" = "Weka msimbo wa uthibitisho";
-"code_placeholder" = "Weka msimbo wa tarakimu 6";
-"verify_button" = "Thibitisha";
-"back_button" = "Rudi";
-
-/* Empty State */
-"no_cards_title" = "Bado hakuna kadi";
-"no_cards_subtitle" = "Anza kwa kuchanganua kadi yako ya kwanza ya uanachama";
-"scan_camera_title" = "Changanua kwa kamera";
-"scan_camera_description" = "Elekeza kamera kwenye msimbo wowote wa pau au QR";
-"enter_manually_title" = "Weka mwenyewe";
-"enter_manually_description" = "Andika nambari ya kadi ikiwa uchanganuzi haufanyi kazi";
-"secure_private_title" = "Salama na ya faragha";
-"secure_private_description" = "Kadi zako zinasimbwa na kuhifadhiwa ndani";
-"scan_first_card" = "Changanua kadi yako ya kwanza";
-"add_first_card" = "Ongeza kadi yako ya kwanza";
-"add_manually" = "Weka kadi mwenyewe";
-"camera_permission_required" = "Ruhusa ya kamera inahitajika kuchanganua kadi";
-
-/* Navigation */
-"my_cards" = "Kadi Zangu";
-"scan_card" = "Changanua Kadi";
-"add_manually" = "Ongeza mwenyewe";
-"import_photo" = "Ingiza kutoka Picha";
-
-/* Photo Import */
-"import_photo_title" = "Ingiza kutoka Picha";
-"import_photo_description" = "Chagua picha iliyopo yenye msimbo wa pau";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Ifuatayo";
-"skip_button" = "Ruka";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Ongeza kadi yako ya kwanza";
+"add_manually" = "Ongeza mwenyewe";
+"back_button" = "Rudi";
+"camera_permission_required" = "Ruhusa ya kamera inahitajika kuchanganua kadi";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "Weka msimbo wa tarakimu 6";
+"email_placeholder" = "Weka barua pepe yako";
+"enter_manually_description" = "Andika nambari ya kadi ikiwa uchanganuzi haufanyi kazi";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Weka mwenyewe";
 "get_started" = "Anza";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Nembo za maktaba";
+"import_photo" = "Ingiza kutoka Picha";
+"import_photo_description" = "Chagua picha iliyopo yenye msimbo wa pau";
+"import_photo_title" = "Ingiza kutoka Picha";
 "library_artwork_change_icon" = "Badili aikoni ya kadi";
-"library_artwork_unavailable" = "Haipatikani";
 "library_artwork_full_logo" = "Nembo kamili";
-"library_artwork_site_icon" = "Aikoni ya tovuti";
 "library_artwork_horizontal_logo" = "Nembo ya mlalo";
+"library_artwork_section" = "Nembo za maktaba";
+"library_artwork_site_icon" = "Aikoni ya tovuti";
 "library_artwork_stacked_logo" = "Nembo ya wima";
+"library_artwork_unavailable" = "Haipatikani";
+"location_aware_description" = "Unapofika dukani, CardOnCue itaonyesha kiotomatiki kadi ya uanachama inayofaa. Hakuna tena kutafuta kwenye pochi!";
+"location_aware_subtitle" = "Mapendekezo ya kadi kiotomatiki";
+"location_aware_title" = "Inajua eneo";
+"my_cards" = "Kadi Zangu";
+"next_button" = "Ifuatayo";
+"no_cards_subtitle" = "Anza kwa kuchanganua kadi yako ya kwanza ya uanachama";
+"no_cards_title" = "Bado hakuna kadi";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Kadi zinasimbwa ndani ya kifaa chako. Data ya eneo haihifadhiwi wala kufuatiliwa kamwe. Unadhibiti data yako kikamilifu.";
+"privacy_first_subtitle" = "Data yako ni yako";
+"privacy_first_title" = "Faragha kwanza";
+"scan_camera_description" = "Elekeza kamera kwenye msimbo wowote wa pau au QR";
+"scan_camera_title" = "Changanua kwa kamera";
+"scan_card" = "Changanua Kadi";
+"scan_first_card" = "Changanua kadi yako ya kwanza";
+"scan_store_description" = "Tumia kamera kuchanganua misimbopau kutoka kwa kadi zako halisi, au uziweke mwenyewe. Data yote imesimbwa na kuhifadhiwa salama kwenye kifaa chako.";
+"scan_store_subtitle" = "Ongeza kadi zako kwa urahisi";
+"scan_store_title" = "Changanua na Hifadhi";
+"secure_private_description" = "Kadi zako zinasimbwa na kuhifadhiwa ndani";
+"secure_private_title" = "Salama na ya faragha";
+"send_code_button" = "Tuma msimbo wa kuingia";
+"sign_in_title" = "Ingia";
+"skip_button" = "Ruka";
+"verification_title" = "Weka msimbo wa uthibitisho";
+"verify_button" = "Thibitisha";
+"welcome_description" = "Usisahau tena kadi zako za uanachama. CardOnCue huhifadhi kadi zako zote za uaminifu mahali salama na pa faragha.";
+"welcome_subtitle" = "Pochi yako ya kidijitali kwa kadi za uanachama";
+"welcome_title" = "Karibu CardOnCue";

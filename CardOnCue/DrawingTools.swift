@@ -14,13 +14,13 @@ enum DrawingTool: Equatable {
     var displayName: String {
         switch self {
         case .pen:
-            return "Pen"
+            return String(localized: "Pen")
         case .marker:
-            return "Marker"
+            return String(localized: "Marker")
         case .pencil:
-            return "Pencil"
+            return String(localized: "Pencil")
         case .eraser:
-            return "Eraser"
+            return String(localized: "Eraser")
         case .shape(let shapeType):
             return shapeType.displayName
         case .stamp(let stampType):
@@ -60,13 +60,13 @@ enum ShapeType: String, CaseIterable {
     var displayName: String {
         switch self {
         case .circle:
-            return "Circle"
+            return String(localized: "Circle")
         case .rectangle:
-            return "Rectangle"
+            return String(localized: "Rectangle")
         case .line:
-            return "Line"
+            return String(localized: "Line")
         case .curve:
-            return "Curve"
+            return String(localized: "Curve")
         }
     }
     
@@ -110,7 +110,7 @@ enum StampType: String, CaseIterable {
         case .minus:
             return "Minus"
         case .circle:
-            return "Circle"
+            return String(localized: "Circle")
         case .square:
             return "Square"
         }
@@ -148,13 +148,13 @@ enum SymmetryMode: Equatable {
     var displayName: String {
         switch self {
         case .none:
-            return "None"
+            return String(localized: "None")
         case .horizontal:
-            return "Horizontal"
+            return String(localized: "Horizontal")
         case .vertical:
-            return "Vertical"
+            return String(localized: "Vertical")
         case .radial(let segments):
-            return "Kaleidoscope (\(segments))"
+            return String(localized: "Kaleidoscope (\(segments))")
         }
     }
     

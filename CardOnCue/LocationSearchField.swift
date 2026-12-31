@@ -14,7 +14,7 @@ struct LocationSearchField: View {
     var email: Binding<String?>? = nil
 
     var userLocation: CLLocation? = nil
-    var placeholder: String = "Search for a location"
+    var placeholder: LocalizedStringKey = "Search for a location"
     var isAutoPopulated: Bool = false
     var modelContext: ModelContext? = nil
 
@@ -110,7 +110,7 @@ struct LocationSearchField: View {
                                                 .lineLimit(1)
                                         } else if location.coordinate != nil {
                                             if let distance = location.distance(from: userLocation?.coordinate) {
-                                                Text(String(format: "%.1f km away", distance / 1000))
+                                                Text(Location.formattedDistance(distance))
                                                     .font(.caption)
                                                     .foregroundColor(.secondary)
                                             }

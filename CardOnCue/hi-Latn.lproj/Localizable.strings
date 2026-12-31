@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "CardOnCue mein aapka swagat hai";
-"welcome_subtitle" = "Membership cards ke liye aapka digital wallet";
-"welcome_description" = "Apne membership cards kabhi mat bhooliye. CardOnCue aapke saare loyalty cards ko ek secure, private jagah par rakhta hai.";
-
-"scan_store_title" = "Scan aur Save";
-"scan_store_subtitle" = "Cards asaani se add karein";
-"scan_store_description" = "Physical cards ke barcode ko camera se scan karein ya manually enter karein. Saara data encrypted hota hai aur device par secure store hota hai.";
-
-"location_aware_title" = "Location aware";
-"location_aware_subtitle" = "Automatic card suggestions";
-"location_aware_description" = "Jab aap store par pahunchte hain, CardOnCue relevant membership card automatically dikhaata hai.";
-
-"privacy_first_title" = "Privacy pehle";
-"privacy_first_subtitle" = "Aapka data sirf aapka";
-"privacy_first_description" = "Cards aapke device par locally encrypted rehte hain. Location data kabhi store ya track nahin hota.";
-
-/* Authentication */
-"sign_in_title" = "Sign in";
-"email_placeholder" = "Apna email daalein";
-"send_code_button" = "Sign in code bhejein";
-"verification_title" = "Verification code daalein";
-"code_placeholder" = "6-digit code daalein";
-"verify_button" = "Verify";
-"back_button" = "Back";
-
-/* Empty State */
-"no_cards_title" = "Abhi koi card nahin";
-"no_cards_subtitle" = "Shuru karne ke liye apna pehla membership card scan karein";
-"scan_camera_title" = "Camera se scan karein";
-"scan_camera_description" = "Camera ko barcode ya QR code par point karein";
-"enter_manually_title" = "Manually enter karein";
-"enter_manually_description" = "Agar scan kaam na kare to card number type karein";
-"secure_private_title" = "Secure aur private";
-"secure_private_description" = "Aapke cards encrypted hote hain aur local store hote hain";
-"scan_first_card" = "Apna pehla card scan karein";
-"add_first_card" = "Apna pehla card add karein";
-"add_manually" = "Card manually enter karein";
-"camera_permission_required" = "Cards scan karne ke liye camera permission zaroori hai";
-
-/* Navigation */
-"my_cards" = "Mere Cards";
-"scan_card" = "Card Scan Karein";
-"add_manually" = "Manually add karein";
-"import_photo" = "Photos se import karein";
-
-/* Photo Import */
-"import_photo_title" = "Photos se import karein";
-"import_photo_description" = "Barcode wali photo select karein";
-"photo_import_multi_description" = "Apne membership cards ki ek ya zyada photos chunein. Hum barcodes detect karke unhe import karenge.";
-"choose_photos" = "Photos Chunein";
-"enter_manually_instead" = "Manual Entry Karen";
-"photo_import_loading" = "Chuni hui photos load ho rahi hain...";
-"photo_import_processing" = "Process ho raha hai %d of %d...";
-"photo_import_preparing_review" = "Cards review ke liye taiyar ho rahe hain...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Automatically save ho gaya";
-"photo_import_summary_reviewed" = "Manually review kiya gaya";
-"photo_import_summary_failed" = "Koi barcode nahi mila";
-"photo_import_import_more" = "Aur Photos Import Karen";
-"photo_import_enter_failed_manually" = "Failed Cards Manually Enter Karen";
-"photo_import_done" = "Ho gaya";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Next";
-"skip_button" = "Skip";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Apna pehla card add karein";
+"add_manually" = "Manually add karein";
+"back_button" = "Back";
+"camera_permission_required" = "Cards scan karne ke liye camera permission zaroori hai";
+"choose_photos" = "Photos Chunein";
+"code_placeholder" = "6-digit code daalein";
+"email_placeholder" = "Apna email daalein";
+"enter_manually_description" = "Agar scan kaam na kare to card number type karein";
+"enter_manually_instead" = "Manual Entry Karen";
+"enter_manually_title" = "Manually enter karein";
 "get_started" = "Shuru karein";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Library ke logo";
+"import_photo" = "Photos se import karein";
+"import_photo_description" = "Barcode wali photo select karein";
+"import_photo_title" = "Photos se import karein";
 "library_artwork_change_icon" = "Card ka icon badlein";
-"library_artwork_unavailable" = "Uplabdh nahin";
 "library_artwork_full_logo" = "Poora logo";
-"library_artwork_site_icon" = "Website ka icon";
 "library_artwork_horizontal_logo" = "Aada logo";
+"library_artwork_section" = "Library ke logo";
+"library_artwork_site_icon" = "Website ka icon";
 "library_artwork_stacked_logo" = "Khada logo";
+"library_artwork_unavailable" = "Uplabdh nahin";
+"location_aware_description" = "Jab aap store par pahunchte hain, CardOnCue relevant membership card automatically dikhaata hai.";
+"location_aware_subtitle" = "Automatic card suggestions";
+"location_aware_title" = "Location aware";
+"my_cards" = "Mere Cards";
+"next_button" = "Next";
+"no_cards_subtitle" = "Shuru karne ke liye apna pehla membership card scan karein";
+"no_cards_title" = "Abhi koi card nahin";
+"photo_import_done" = "Ho gaya";
+"photo_import_enter_failed_manually" = "Failed Cards Manually Enter Karen";
+"photo_import_import_more" = "Aur Photos Import Karen";
+"photo_import_loading" = "Chuni hui photos load ho rahi hain...";
+"photo_import_multi_description" = "Apne membership cards ki ek ya zyada photos chunein. Hum barcodes detect karke unhe import karenge.";
+"photo_import_preparing_review" = "Cards review ke liye taiyar ho rahe hain...";
+"photo_import_processing" = "Process ho raha hai %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Automatically save ho gaya";
+"photo_import_summary_failed" = "Koi barcode nahi mila";
+"photo_import_summary_reviewed" = "Manually review kiya gaya";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Cards aapke device par locally encrypted rehte hain. Location data kabhi store ya track nahin hota.";
+"privacy_first_subtitle" = "Aapka data sirf aapka";
+"privacy_first_title" = "Privacy pehle";
+"scan_camera_description" = "Camera ko barcode ya QR code par point karein";
+"scan_camera_title" = "Camera se scan karein";
+"scan_card" = "Card Scan Karein";
+"scan_first_card" = "Apna pehla card scan karein";
+"scan_store_description" = "Physical cards ke barcode ko camera se scan karein ya manually enter karein. Saara data encrypted hota hai aur device par secure store hota hai.";
+"scan_store_subtitle" = "Cards asaani se add karein";
+"scan_store_title" = "Scan aur Save";
+"secure_private_description" = "Aapke cards encrypted hote hain aur local store hote hain";
+"secure_private_title" = "Secure aur private";
+"send_code_button" = "Sign in code bhejein";
+"sign_in_title" = "Sign in";
+"skip_button" = "Skip";
+"verification_title" = "Verification code daalein";
+"verify_button" = "Verify";
+"welcome_description" = "Apne membership cards kabhi mat bhooliye. CardOnCue aapke saare loyalty cards ko ek secure, private jagah par rakhta hai.";
+"welcome_subtitle" = "Membership cards ke liye aapka digital wallet";
+"welcome_title" = "CardOnCue mein aapka swagat hai";

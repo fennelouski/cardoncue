@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Gunakan kamera untuk memindai kode batang kartu. Foto dapat disimpan bersama kartu.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Akses lokasi di latar belakang memungkinkan pengingat kartu saat Anda tiba, meski CardOnCue ditutup.";
+"NSLocationWhenInUseUsageDescription" = "Lokasi Anda digunakan untuk menemukan toko terdekat dan mengingatkan Anda tentang kartu.";
+"NSPhotoLibraryUsageDescription" = "Impor foto kartu dari perpustakaan foto.";

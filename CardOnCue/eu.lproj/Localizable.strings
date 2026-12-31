@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Ongi etorri CardOnCue-ra";
-"welcome_subtitle" = "Zure kide-txartelen zorro digitala";
-"welcome_description" = "Ez ahaztu inoiz zure kide-txartelak. CardOnCue-k zure leialtasun-txartel guztiak leku seguru eta pribatu batean gordetzen ditu.";
-
-"scan_store_title" = "Eskaneatu eta gorde";
-"scan_store_subtitle" = "Gehitu zure txartelak erraz";
-"scan_store_description" = "Erabili kamera zure txartel fisikoen barra-kodeak eskaneatzeko, edo sartu eskuz. Datu guztiak zifratu eta modu seguruan gordetzen dira zure gailuan.";
-
-"location_aware_title" = "Kokapen-kontziente";
-"location_aware_subtitle" = "Txartel-iradokizun automatikoak";
-"location_aware_description" = "Dendara iristean, CardOnCue-k dagokion kide-txartela automatikoki erakutsiko dizu. Ez da gehiago zorroan bilatu behar!";
-
-"privacy_first_title" = "Pribatutasuna lehenik";
-"privacy_first_subtitle" = "Zure datuak zureak dira";
-"privacy_first_description" = "Txartelak lokalki zifratzen dira zure gailuan. Kokapen-datuak ez dira inoiz gordetzen edo jarraitzen. Zuk kontrolatzen dituzu zure datuak.";
-
-/* Authentication */
-"sign_in_title" = "Hasi saioa";
-"email_placeholder" = "Sartu zure helbide elektronikoa";
-"send_code_button" = "Bidali saioa hasteko kodea";
-"verification_title" = "Sartu egiaztapen-kodea";
-"code_placeholder" = "Sartu 6 digituko kodea";
-"verify_button" = "Egiaztatu";
-"back_button" = "Atzera";
-
-/* Empty State */
-"no_cards_title" = "Oraindik ez dago txartelik";
-"no_cards_subtitle" = "Hasi zure lehen kide-txartela eskaneatuz";
-"scan_camera_title" = "Eskaneatu kamerarekin";
-"scan_camera_description" = "Apunta kamera edozein barra-kode edo QR koderako";
-"enter_manually_title" = "Sartu eskuz";
-"enter_manually_description" = "Idatzi txartel-zenbakia eskaneatzeak ez badu funtzionatzen";
-"secure_private_title" = "Segurua eta pribatua";
-"secure_private_description" = "Zure txartelak zifratu eta lokalki gordetzen dira";
-"scan_first_card" = "Eskaneatu zure lehen txartela";
-"add_first_card" = "Gehitu zure lehen txartela";
-"add_manually" = "Txartela eskuz sartu";
-"camera_permission_required" = "Txartelak eskaneatzeko kamera-baimena behar da";
-
-/* Navigation */
-"my_cards" = "Nire txartelak";
-"scan_card" = "Eskaneatu txartela";
-"add_manually" = "Gehitu eskuz";
-"import_photo" = "Inportatu Argazkiak-etik";
-
-/* Photo Import */
-"import_photo_title" = "Inportatu Argazkiak-etik";
-"import_photo_description" = "Hautatu barra-kodea duen argazki bat";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Hurrengoa";
-"skip_button" = "Saltatu";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Gehitu zure lehen txartela";
+"add_manually" = "Gehitu eskuz";
+"back_button" = "Atzera";
+"camera_permission_required" = "Txartelak eskaneatzeko kamera-baimena behar da";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "Sartu 6 digituko kodea";
+"email_placeholder" = "Sartu zure helbide elektronikoa";
+"enter_manually_description" = "Idatzi txartel-zenbakia eskaneatzeak ez badu funtzionatzen";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Sartu eskuz";
 "get_started" = "Hasi";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Liburutegiko logotipoak";
+"import_photo" = "Inportatu Argazkiak-etik";
+"import_photo_description" = "Hautatu barra-kodea duen argazki bat";
+"import_photo_title" = "Inportatu Argazkiak-etik";
 "library_artwork_change_icon" = "Aldatu txartelaren ikonoa";
-"library_artwork_unavailable" = "Ez dago erabilgarri";
 "library_artwork_full_logo" = "Logotipo osoa";
-"library_artwork_site_icon" = "Webgunearen ikonoa";
 "library_artwork_horizontal_logo" = "Logotipo horizontala";
+"library_artwork_section" = "Liburutegiko logotipoak";
+"library_artwork_site_icon" = "Webgunearen ikonoa";
 "library_artwork_stacked_logo" = "Logotipo bertikala";
+"library_artwork_unavailable" = "Ez dago erabilgarri";
+"location_aware_description" = "Dendara iristean, CardOnCue-k dagokion kide-txartela automatikoki erakutsiko dizu. Ez da gehiago zorroan bilatu behar!";
+"location_aware_subtitle" = "Txartel-iradokizun automatikoak";
+"location_aware_title" = "Kokapen-kontziente";
+"my_cards" = "Nire txartelak";
+"next_button" = "Hurrengoa";
+"no_cards_subtitle" = "Hasi zure lehen kide-txartela eskaneatuz";
+"no_cards_title" = "Oraindik ez dago txartelik";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Txartelak lokalki zifratzen dira zure gailuan. Kokapen-datuak ez dira inoiz gordetzen edo jarraitzen. Zuk kontrolatzen dituzu zure datuak.";
+"privacy_first_subtitle" = "Zure datuak zureak dira";
+"privacy_first_title" = "Pribatutasuna lehenik";
+"scan_camera_description" = "Apunta kamera edozein barra-kode edo QR koderako";
+"scan_camera_title" = "Eskaneatu kamerarekin";
+"scan_card" = "Eskaneatu txartela";
+"scan_first_card" = "Eskaneatu zure lehen txartela";
+"scan_store_description" = "Erabili kamera zure txartel fisikoen barra-kodeak eskaneatzeko, edo sartu eskuz. Datu guztiak zifratu eta modu seguruan gordetzen dira zure gailuan.";
+"scan_store_subtitle" = "Gehitu zure txartelak erraz";
+"scan_store_title" = "Eskaneatu eta gorde";
+"secure_private_description" = "Zure txartelak zifratu eta lokalki gordetzen dira";
+"secure_private_title" = "Segurua eta pribatua";
+"send_code_button" = "Bidali saioa hasteko kodea";
+"sign_in_title" = "Hasi saioa";
+"skip_button" = "Saltatu";
+"verification_title" = "Sartu egiaztapen-kodea";
+"verify_button" = "Egiaztatu";
+"welcome_description" = "Ez ahaztu inoiz zure kide-txartelak. CardOnCue-k zure leialtasun-txartel guztiak leku seguru eta pribatu batean gordetzen ditu.";
+"welcome_subtitle" = "Zure kide-txartelen zorro digitala";
+"welcome_title" = "Ongi etorri CardOnCue-ra";

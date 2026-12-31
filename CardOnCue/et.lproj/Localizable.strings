@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Tere tulemast CardOnCue'i";
-"welcome_subtitle" = "Teie digitaalne rahakott liikmekaartide jaoks";
-"welcome_description" = "Ärge kunagi unustage oma liikmekaarte. CardOnCue hoiab kõiki teie püsikliendikaarte ühes turvalises ja privaatses kohas.";
-
-"scan_store_title" = "Skaneeri ja salvesta";
-"scan_store_subtitle" = "Lisage kaarte lihtsalt";
-"scan_store_description" = "Kasutage kaamerat füüsiliste kaartide vöötkoodide skaneerimiseks või sisestage need käsitsi. Kõik andmed krüpteeritakse ja salvestatakse turvaliselt teie seadmesse.";
-
-"location_aware_title" = "Asukohateadlik";
-"location_aware_subtitle" = "Automaatsed kaardisoovitused";
-"location_aware_description" = "Kui jõuate poodi, näitab CardOnCue automaatselt asjakohast liikmekaarti. Enam ei pea rahakotis otsima!";
-
-"privacy_first_title" = "Privaatsus esikohal";
-"privacy_first_subtitle" = "Teie andmed jäävad teie omaks";
-"privacy_first_description" = "Kaardid krüpteeritakse kohapeal teie seadmes. Asukohaandmeid ei salvestata ega jälgita kunagi. Te kontrollite oma andmeid täielikult.";
-
-/* Authentication */
-"sign_in_title" = "Logi sisse";
-"email_placeholder" = "Sisestage oma e-post";
-"send_code_button" = "Saada sisselogimiskood";
-"verification_title" = "Sisestage kinnituskood";
-"code_placeholder" = "Sisestage 6-kohaline kood";
-"verify_button" = "Kinnita";
-"back_button" = "Tagasi";
-
-/* Empty State */
-"no_cards_title" = "Kaarte pole veel";
-"no_cards_subtitle" = "Alustage esimese liikmekaardi skaneerimisega";
-"scan_camera_title" = "Skaneeri kaameraga";
-"scan_camera_description" = "Suunake kaamera mis tahes vöötkoodi või QR-koodi poole";
-"enter_manually_title" = "Sisesta käsitsi";
-"enter_manually_description" = "Sisestage kaardinumber, kui skaneerimine ei tööta";
-"secure_private_title" = "Turvaline ja privaatne";
-"secure_private_description" = "Teie kaardid krüpteeritakse ja salvestatakse kohapeal";
-"scan_first_card" = "Skaneeri esimene kaart";
-"add_first_card" = "Lisa esimene kaart";
-"add_manually" = "Sisesta kaart käsitsi";
-"camera_permission_required" = "Kaartide skaneerimiseks on vaja kaamera luba";
-
-/* Navigation */
-"my_cards" = "Minu kaardid";
-"scan_card" = "Skaneeri kaart";
-"add_manually" = "Lisa käsitsi";
-"import_photo" = "Impordi fotodest";
-
-/* Photo Import */
-"import_photo_title" = "Impordi fotodest";
-"import_photo_description" = "Valige olemasolev foto vöötkoodiga";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Edasi";
-"skip_button" = "Jäta vahele";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Lisa esimene kaart";
+"add_manually" = "Lisa käsitsi";
+"back_button" = "Tagasi";
+"camera_permission_required" = "Kaartide skaneerimiseks on vaja kaamera luba";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "Sisestage 6-kohaline kood";
+"email_placeholder" = "Sisestage oma e-post";
+"enter_manually_description" = "Sisestage kaardinumber, kui skaneerimine ei tööta";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Sisesta käsitsi";
 "get_started" = "Alusta";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Raamatukogu logod";
+"import_photo" = "Impordi fotodest";
+"import_photo_description" = "Valige olemasolev foto vöötkoodiga";
+"import_photo_title" = "Impordi fotodest";
 "library_artwork_change_icon" = "Muuda kaardi ikooni";
-"library_artwork_unavailable" = "Pole saadaval";
 "library_artwork_full_logo" = "Täislogo";
-"library_artwork_site_icon" = "Veebisaidi ikoon";
 "library_artwork_horizontal_logo" = "Horisontaalne logo";
+"library_artwork_section" = "Raamatukogu logod";
+"library_artwork_site_icon" = "Veebisaidi ikoon";
 "library_artwork_stacked_logo" = "Vertikaalne logo";
+"library_artwork_unavailable" = "Pole saadaval";
+"location_aware_description" = "Kui jõuate poodi, näitab CardOnCue automaatselt asjakohast liikmekaarti. Enam ei pea rahakotis otsima!";
+"location_aware_subtitle" = "Automaatsed kaardisoovitused";
+"location_aware_title" = "Asukohateadlik";
+"my_cards" = "Minu kaardid";
+"next_button" = "Edasi";
+"no_cards_subtitle" = "Alustage esimese liikmekaardi skaneerimisega";
+"no_cards_title" = "Kaarte pole veel";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Kaardid krüpteeritakse kohapeal teie seadmes. Asukohaandmeid ei salvestata ega jälgita kunagi. Te kontrollite oma andmeid täielikult.";
+"privacy_first_subtitle" = "Teie andmed jäävad teie omaks";
+"privacy_first_title" = "Privaatsus esikohal";
+"scan_camera_description" = "Suunake kaamera mis tahes vöötkoodi või QR-koodi poole";
+"scan_camera_title" = "Skaneeri kaameraga";
+"scan_card" = "Skaneeri kaart";
+"scan_first_card" = "Skaneeri esimene kaart";
+"scan_store_description" = "Kasutage kaamerat füüsiliste kaartide vöötkoodide skaneerimiseks või sisestage need käsitsi. Kõik andmed krüpteeritakse ja salvestatakse turvaliselt teie seadmesse.";
+"scan_store_subtitle" = "Lisage kaarte lihtsalt";
+"scan_store_title" = "Skaneeri ja salvesta";
+"secure_private_description" = "Teie kaardid krüpteeritakse ja salvestatakse kohapeal";
+"secure_private_title" = "Turvaline ja privaatne";
+"send_code_button" = "Saada sisselogimiskood";
+"sign_in_title" = "Logi sisse";
+"skip_button" = "Jäta vahele";
+"verification_title" = "Sisestage kinnituskood";
+"verify_button" = "Kinnita";
+"welcome_description" = "Ärge kunagi unustage oma liikmekaarte. CardOnCue hoiab kõiki teie püsikliendikaarte ühes turvalises ja privaatses kohas.";
+"welcome_subtitle" = "Teie digitaalne rahakott liikmekaartide jaoks";
+"welcome_title" = "Tere tulemast CardOnCue'i";

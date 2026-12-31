@@ -51,18 +51,18 @@ enum OCRFieldType: String, Sendable, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .personName: return "Name"
-        case .address: return "Address"
-        case .memberId: return "ID/Member Number"
-        case .membershipLevel: return "Membership Level"
-        case .season: return "Season/Year"
-        case .expirationDate: return "Expiration Date"
-        case .phoneNumber: return "Phone"
-        case .email: return "Email"
-        case .website: return "Website"
+        case .personName: return String(localized: "Name")
+        case .address: return String(localized: "Address")
+        case .memberId: return String(localized: "Membership number")
+        case .membershipLevel: return String(localized: "Membership Level")
+        case .season: return String(localized: "Season/Year")
+        case .expirationDate: return String(localized: "Expires On")
+        case .phoneNumber: return String(localized: "Phone Number")
+        case .email: return String(localized: "Email")
+        case .website: return String(localized: "Website")
         case .pin: return "PIN"
-        case .cardType: return "Card Type"
-        case .other: return "Other"
+        case .cardType: return String(localized: "Card Type")
+        case .other: return String(localized: "Other")
         }
     }
 

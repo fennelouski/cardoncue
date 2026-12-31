@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "המצלמה משמשת לסריקת ברקודים בכרטיסים. ייתכן שתישמר תמונה עם הכרטיס.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "גישה למיקום ברקע מאפשרת לקבל תזכורות על כרטיסים בהגעה גם כאשר CardOnCue סגורה.";
+"NSLocationWhenInUseUsageDescription" = "המיקום משמש לאיתור חנויות קרובות ולתזכורות על כרטיסים.";
+"NSPhotoLibraryUsageDescription" = "ייבוא תמונות כרטיסים מספריית התמונות.";

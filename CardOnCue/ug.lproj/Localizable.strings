@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "CardOnCue غا خۇش كەپسىز";
-"welcome_subtitle" = "ئەزالىق كارتلىرىڭىز ئۈچۈن رەقەملىك ھەميانىڭىز";
-"welcome_description" = "ئەزالىق كارتلىرىڭىزنى يana بىر قېتىممۇ ئۇنتۇماڭ. CardOnCue بارلىق سادىقلىق كارتلىرىڭىزنى بىر بىخەتەر، شەخسىي جايدا ساقلايدۇ.";
-
-"scan_store_title" = "سкан قىلىش ۋە ساقلاش";
-"scan_store_subtitle" = "كارتلىرىڭىزنى ئاسانلا قوشۇڭ";
-"scan_store_description" = "جismەن كارتلىرىڭىزدىكى شىفىر كودلىرىنى سкан قىلىش ئۈچۈن كامېرانى ئىشلىتىڭ ياكى قولدا كىرگۈزۈڭ. بارلىق سانلىق مەلۇماتلار شىفىrlanىدۇ ۋە ئۈسكۈنىڭىزدە بىخەتەر ساقلىنىدۇ.";
-
-"location_aware_title" = "ئورۇن ھېس قىلىش";
-"location_aware_subtitle" = "ئاپتومatik كارت تەklifلىرى";
-"location_aware_description" = "دۇككىنىڭىزگە يەتكەندە CardOnCue مۇناسىۋەتلىك ئەزالىق كارتنى ئاپتومatik كۆرسىتىدۇ. ھەميانىڭىزدىن ئىزدەش كېرەك ئەمەس!";
-
-"privacy_first_title" = "شەخسىيلىك بىirinچى";
-"privacy_first_subtitle" = "سانلىق مەلۇماتلىرىڭىز سىزنiki";
-"privacy_first_description" = "كارتلار ئۈسكۈنىڭىزدە يەرلىكتە شىفىrlanىدۇ. ئورۇن سانلىق مەلۇماتلىرى hechقachan ساقlanmaydۇ ياكى kuzatilmaydۇ. سانلىق مەلۇماتلىرىڭىزنى تولۇق كونترول قىلىسىز.";
-
-/* Authentication */
-"sign_in_title" = "كىرىش";
-"email_placeholder" = "ئېلېktrونlux پochtangizni kiriting";
-"send_code_button" = "كىرىش كودىنى yuborish";
-"verification_title" = "دەلىللەش كودىنى كىرگۈزۈڭ";
-"code_placeholder" = "6 خانىلىق كودنى كىرگۈزۈڭ";
-"verify_button" = "دەلىللەش";
-"back_button" = "قايتىش";
-
-/* Empty State */
-"no_cards_title" = "ھali كارت yoq";
-"no_cards_subtitle" = "بirinchi a'zolik kartingizni skan qilib boshlang";
-"scan_camera_title" = "كامېرا bilan skan qilish";
-"scan_camera_description" = "كامېرانى har qanday shtrix-kod yoki QR kodga qarating";
-"enter_manually_title" = "قولدا كىرگۈزۈش";
-"enter_manually_description" = "Skan ishlamasa karta raqamini yozing";
-"secure_private_title" = "بىخەتەر ۋە شەخسىي";
-"secure_private_description" = "كارتلىرىڭىز شىفىrlanىدۇ ۋە yerdə saqlanadi";
-"scan_first_card" = "Birinchi kartingizni skan qiling";
-"add_first_card" = "Birinchi kartingizni qo'shing";
-"add_manually" = "كارتىنى قولدا كىرگۈزۈش";
-"camera_permission_required" = "Kartalarni skan qilish uchun kamera ruxsati kerak";
-
-/* Navigation */
-"my_cards" = "كارتلىرىم";
-"scan_card" = "كارتنى skan qilish";
-"add_manually" = "قولدا قوشۇش";
-"import_photo" = "رەسىملەrdan import qilish";
-
-/* Photo Import */
-"import_photo_title" = "رەسىملەrdan import qilish";
-"import_photo_description" = "Shtrix-kodli mavjud rasmni tanlang";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "كېيىنكى";
-"skip_button" = "ئاتلاش";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Birinchi kartingizni qo'shing";
+"add_manually" = "قولدا قوشۇش";
+"back_button" = "قايتىش";
+"camera_permission_required" = "Kartalarni skan qilish uchun kamera ruxsati kerak";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "6 خانىلىق كودنى كىرگۈزۈڭ";
+"email_placeholder" = "ئېلېktrونlux پochtangizni kiriting";
+"enter_manually_description" = "Skan ishlamasa karta raqamini yozing";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "قولدا كىرگۈزۈش";
 "get_started" = "باشlash";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "كۈتۈپخانا بەلگىلىرى";
+"import_photo" = "رەسىملەrdan import qilish";
+"import_photo_description" = "Shtrix-kodli mavjud rasmni tanlang";
+"import_photo_title" = "رەسىملەrdan import qilish";
 "library_artwork_change_icon" = "كارتا سىنبەلگىسىنى ئۆزگەرتىش";
-"library_artwork_unavailable" = "ئىشلەتكىلى بولمايدۇ";
 "library_artwork_full_logo" = "تولۇق بەلگە";
-"library_artwork_site_icon" = "توربېكەت سىنبەلگىسى";
 "library_artwork_horizontal_logo" = "توغرا يۆنىلىشلىك بەلگە";
+"library_artwork_section" = "كۈتۈپخانا بەلگىلىرى";
+"library_artwork_site_icon" = "توربېكەت سىنبەلگىسى";
 "library_artwork_stacked_logo" = "تىك يۆنىلىشلىك بەلگە";
+"library_artwork_unavailable" = "ئىشلەتكىلى بولمايدۇ";
+"location_aware_description" = "دۇككىنىڭىزگە يەتكەندە CardOnCue مۇناسىۋەتلىك ئەزالىق كارتنى ئاپتومatik كۆرسىتىدۇ. ھەميانىڭىزدىن ئىزدەش كېرەك ئەمەس!";
+"location_aware_subtitle" = "ئاپتومatik كارت تەklifلىرى";
+"location_aware_title" = "ئورۇن ھېس قىلىش";
+"my_cards" = "كارتلىرىم";
+"next_button" = "كېيىنكى";
+"no_cards_subtitle" = "بirinchi a'zolik kartingizni skan qilib boshlang";
+"no_cards_title" = "ھali كارت yoq";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "كارتلار ئۈسكۈنىڭىزدە يەرلىكتە شىفىrlanىدۇ. ئورۇن سانلىق مەلۇماتلىرى hechقachan ساقlanmaydۇ ياكى kuzatilmaydۇ. سانلىق مەلۇماتلىرىڭىزنى تولۇق كونترول قىلىسىز.";
+"privacy_first_subtitle" = "سانلىق مەلۇماتلىرىڭىز سىزنiki";
+"privacy_first_title" = "شەخسىيلىك بىirinچى";
+"scan_camera_description" = "كامېرانى har qanday shtrix-kod yoki QR kodga qarating";
+"scan_camera_title" = "كامېرا bilan skan qilish";
+"scan_card" = "كارتنى skan qilish";
+"scan_first_card" = "Birinchi kartingizni skan qiling";
+"scan_store_description" = "جismەن كارتلىرىڭىزدىكى شىفىر كودلىرىنى سкан قىلىش ئۈچۈن كامېرانى ئىشلىتىڭ ياكى قولدا كىرگۈزۈڭ. بارلىق سانلىق مەلۇماتلار شىفىrlanىدۇ ۋە ئۈسكۈنىڭىزدە بىخەتەر ساقلىنىدۇ.";
+"scan_store_subtitle" = "كارتلىرىڭىزنى ئاسانلا قوشۇڭ";
+"scan_store_title" = "سкан قىلىش ۋە ساقلاش";
+"secure_private_description" = "كارتلىرىڭىز شىفىrlanىدۇ ۋە yerdə saqlanadi";
+"secure_private_title" = "بىخەتەر ۋە شەخسىي";
+"send_code_button" = "كىرىش كودىنى yuborish";
+"sign_in_title" = "كىرىش";
+"skip_button" = "ئاتلاش";
+"verification_title" = "دەلىللەش كودىنى كىرگۈزۈڭ";
+"verify_button" = "دەلىللەش";
+"welcome_description" = "ئەزالىق كارتلىرىڭىزنى يana بىر قېتىممۇ ئۇنتۇماڭ. CardOnCue بارلىق سادىقلىق كارتلىرىڭىزنى بىر بىخەتەر، شەخسىي جايدا ساقلايدۇ.";
+"welcome_subtitle" = "ئەزالىق كارتلىرىڭىز ئۈچۈن رەقەملىك ھەميانىڭىز";
+"welcome_title" = "CardOnCue غا خۇش كەپسىز";

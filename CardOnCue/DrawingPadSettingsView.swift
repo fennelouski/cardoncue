@@ -185,7 +185,11 @@ struct DrawingPadSettingsView: View {
                             set: { haptics.updateIntensity($0) }
                         )) {
                             ForEach(DrawingPadHaptics.HapticIntensity.allCases, id: \.self) { intensity in
-                                Text(intensity.rawValue.capitalized).tag(intensity)
+                                switch intensity {
+                                case .light: Text("Light").tag(intensity)
+                                case .medium: Text("Medium").tag(intensity)
+                                case .heavy: Text("Heavy").tag(intensity)
+                                }
                             }
                         }
                     }
@@ -229,11 +233,11 @@ private enum DrawingSettingsSection: String, CaseIterable, Identifiable {
     case tools, canvas, feedback, about
     var id: Self { self }
 
-    var title: String {
+    var title: LocalizedStringKey {
         switch self {
         case .tools: "Tools"
         case .canvas: "Canvas"
-        case .feedback: "Feedback"
+        case .feedback: "Haptics"
         case .about: "About"
         }
     }

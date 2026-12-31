@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Камера нужна для сканирования штрихкодов. Фото может сохраниться вместе с картой.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Фоновый доступ к геопозиции позволяет напомнить о карте по прибытии, даже если CardOnCue закрыто.";
+"NSLocationWhenInUseUsageDescription" = "Геопозиция нужна для поиска магазинов поблизости и напоминаний о картах.";
+"NSPhotoLibraryUsageDescription" = "Импортируйте снимки карт из медиатеки.";

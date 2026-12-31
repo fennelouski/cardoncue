@@ -299,17 +299,26 @@ struct CardCueSyncSettings: View {
                     .accessibilityIdentifier("icloud.sync.toggle")
                 LabeledContent("Status") { status }
             } footer: {
+                #if DEBUG
                 if available {
                     Text("This preview syncs test cards. Turning sync off keeps them on this device.")
                 } else {
-                    Text("Cards are saved on this device. iCloud sync isn’t available in this build.")
+                    localStorageNotice
                 }
+                #else
+                localStorageNotice
+                #endif
             }
         }
         .navigationTitle("iCloud")
     }
 
+    private var localStorageNotice: Text {
+        Text("Cards are saved on this device. iCloud sync isn’t available in this build.")
+    }
+
     private var status: Text {
+        #if DEBUG
         if !available { return Text("Not available") }
         if !enabled { return Text("Off") }
         switch activity {
@@ -319,8 +328,11 @@ struct CardCueSyncSettings: View {
         case .waitingForKey: return Text("Waiting for the card key")
         case .waiting: return Text("Waiting for iCloud")
         case .accountChanged: return Text("Paused because your Apple Account changed")
-        case .conflicts(let count): return Text("\(count) conflicts kept on this device")
+        case .conflicts(let count): return Text("Conflicts on this device · \(count)")
         }
+        #else
+        return Text("Not available")
+        #endif
     }
 }
 

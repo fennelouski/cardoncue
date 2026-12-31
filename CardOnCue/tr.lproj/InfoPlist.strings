@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Kart barkodlarını taramak için kamerayı kullanın. Kartla birlikte bir fotoğraf kaydedilebilir.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Arka planda konum erişimi, CardOnCue kapalıyken bile vardığınızda kart hatırlatıcıları almanızı sağlar.";
+"NSLocationWhenInUseUsageDescription" = "Konumunuz yakındaki mağazaları bulmak ve kartlarınızı hatırlatmak için kullanılır.";
+"NSPhotoLibraryUsageDescription" = "Fotoğraf arşivinizden kart fotoğraflarını içe aktarın.";

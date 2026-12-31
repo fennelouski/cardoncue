@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "ਕਾਰਡਾਂ ਦੇ ਬਾਰਕੋਡ ਸਕੈਨ ਕਰਨ ਲਈ ਕੈਮਰਾ ਵਰਤੋ। ਕਾਰਡ ਦੇ ਨਾਲ ਇੱਕ ਫੋਟੋ ਸੰਭਾਲੀ ਜਾ ਸਕਦੀ ਹੈ।";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਟਿਕਾਣੇ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਨਾਲ CardOnCue ਬੰਦ ਹੋਣ ’ਤੇ ਵੀ ਪਹੁੰਚਣ ਵੇਲੇ ਕਾਰਡ ਯਾਦ ਕਰਵਾਏ ਜਾਂਦੇ ਹਨ।";
+"NSLocationWhenInUseUsageDescription" = "ਨੇੜਲੀਆਂ ਦੁਕਾਨਾਂ ਲੱਭਣ ਤੇ ਕਾਰਡ ਯਾਦ ਕਰਾਉਣ ਲਈ ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।";
+"NSPhotoLibraryUsageDescription" = "ਫ਼ੋਟੋ ਲਾਇਬ੍ਰੇਰੀ ਤੋਂ ਕਾਰਡਾਂ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਲਿਆਓ।";

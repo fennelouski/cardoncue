@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "CardOnCue သို့ ကြိုဆိုပါသည်";
-"welcome_subtitle" = "အဖွဲ့ဝင်ကတ်များအတွက် သင့်ဒစ်ဂျစ်တယ်ပိုက်ဆံအိတ်";
-"welcome_description" = "သင့်အဖွဲ့ဝင်ကတ်များကို ထပ်မံမေ့ပါနှင့်။ CardOnCue သည် သင့်ရင်းနှီးမှုကတ်အားလုံးကို လုံခြုံပြီး သီးသန့်နေရာတစ်ခုတွင် ထားရှိပေးသည်။";
-
-"scan_store_title" = "စကင်န်နှင့် သိမ်းဆည်းပါ";
-"scan_store_subtitle" = "သင့်ကတ်များကို လွယ်ကူစွာ ထည့်ပါ";
-"scan_store_description" = "ရုပ်ပိုင်းကတ်များမှ ဘားကုဒ်များကို စကင်န်ရန် ကင်မရာကို အသုံးပြုပါ၊ သို့မဟုတ် ကိုယ်တိုင်ထည့်ပါ။ ဒေတာအားလုံးကို ကုဒ်ဝှက်ပြီး သင့်စက်ပစ္စည်းတွင် လုံခြုံစွာ သိမ်းဆည်းထားသည်။";
-
-"location_aware_title" = "တည်နေရာသိ";
-"location_aware_subtitle" = "အလိုအလျောက် ကတ်အကြံပြုချက်များ";
-"location_aware_description" = "ဆိုင်သို့ ရောက်သောအခါ CardOnCue သည် သက်ဆိုင်ရာ အဖွဲ့ဝင်ကတ်ကို အလိုအလျောက် ပြသမည်။ ပိုက်ဆံအိတ်ထဲ ရှာဖွေရန် မလိုတော့!";
-
-"privacy_first_title" = "ကိုယ်ရေးကိုယ်တာ ဦးစားပေး";
-"privacy_first_subtitle" = "သင့်ဒေတာသည် သင့်ပိုင်ဖြစ်သည်";
-"privacy_first_description" = "ကတ်များကို သင့်စက်ပစ္စည်းတွင် ဒေသတွင်းကုဒ်ဝှက်ထားသည်။ တည်နေရာဒေတာကို ဘယ်တော့မှ မသိမ်းဆည်းပါ၊ မခြေရာခံပါ။ သင့်ဒေတာကို သင်အပြည့်အဝ ထိန်းချုပ်နိုင်သည်။";
-
-/* Authentication */
-"sign_in_title" = "ဝင်ရောက်ရန်";
-"email_placeholder" = "သင့်အီးမေးလ် ထည့်ပါ";
-"send_code_button" = "ဝင်ရောက်ကုဒ် ပို့ရန်";
-"verification_title" = "အတည်ပြုကုဒ် ထည့်ပါ";
-"code_placeholder" = "ဂဏန်း ၆ လုံးကုဒ် ထည့်ပါ";
-"verify_button" = "အတည်ပြုပါ";
-"back_button" = "နောက်သို့";
-
-/* Empty State */
-"no_cards_title" = "ကတ်များ မရှိသေးပါ";
-"no_cards_subtitle" = "ပထမအဖွဲ့ဝင်ကတ်ကို စကင်န်ဖြင့် စတင်ပါ";
-"scan_camera_title" = "ကင်မရာဖြင့် စကင်န်ပါ";
-"scan_camera_description" = "ဘားကုဒ် သို့မဟုတ် QR ကုဒ်ကို ကင်မရာဖြင့်ညွှန်ပါ";
-"enter_manually_title" = "ကိုယ်တိုင်ထည့်ပါ";
-"enter_manually_description" = "စကင်န်မအောင်မြင်ပါက ကတ်နံပါတ်ကို ရိုက်ထည့်ပါ";
-"secure_private_title" = "လုံခြုံပြီး သီးသန့်";
-"secure_private_description" = "သင့်ကတ်များကို ကုဒ်ဝှက်ပြီး ဒေသတွင်းတွင် သိမ်းဆည်းထားသည်";
-"scan_first_card" = "ပထမကတ်ကို စကင်န်ပါ";
-"add_first_card" = "ပထမကတ်ကို ထည့်ပါ";
-"add_manually" = "ကတ်ကို ကိုယ်တိုင်ထည့်ပါ";
-"camera_permission_required" = "ကတ်များကို စကင်န်ရန် ကင်မရာခွင့်ပြုချက် လိုအပ်သည်";
-
-/* Navigation */
-"my_cards" = "ကျွန်ုပ်၏ ကတ်များ";
-"scan_card" = "ကတ်ကို စကင်န်ပါ";
-"add_manually" = "ကိုယ်တိုင်ထည့်ပါ";
-"import_photo" = "ဓာတ်ပုံများမှ တင်သွင်းပါ";
-
-/* Photo Import */
-"import_photo_title" = "ဓာတ်ပုံများမှ တင်သွင်းပါ";
-"import_photo_description" = "ဘားကုဒ်ပါသော ရှိပြီးသား ဓာတ်ပုံ ရွေးပါ";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "ရှေ့သို့";
-"skip_button" = "ကျော်ပါ";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "ပထမကတ်ကို ထည့်ပါ";
+"add_manually" = "ကိုယ်တိုင်ထည့်ပါ";
+"back_button" = "နောက်သို့";
+"camera_permission_required" = "ကတ်များကို စကင်န်ရန် ကင်မရာခွင့်ပြုချက် လိုအပ်သည်";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "ဂဏန်း ၆ လုံးကုဒ် ထည့်ပါ";
+"email_placeholder" = "သင့်အီးမေးလ် ထည့်ပါ";
+"enter_manually_description" = "စကင်န်မအောင်မြင်ပါက ကတ်နံပါတ်ကို ရိုက်ထည့်ပါ";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "ကိုယ်တိုင်ထည့်ပါ";
 "get_started" = "စတင်ပါ";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "စာကြည့်တိုက်အမှတ်တံဆိပ်များ";
+"import_photo" = "ဓာတ်ပုံများမှ တင်သွင်းပါ";
+"import_photo_description" = "ဘားကုဒ်ပါသော ရှိပြီးသား ဓာတ်ပုံ ရွေးပါ";
+"import_photo_title" = "ဓာတ်ပုံများမှ တင်သွင်းပါ";
 "library_artwork_change_icon" = "ကတ်အိုင်ကွန် ပြောင်းရန်";
-"library_artwork_unavailable" = "မရနိုင်ပါ";
 "library_artwork_full_logo" = "အမှတ်တံဆိပ်အပြည့်";
-"library_artwork_site_icon" = "ဝဘ်ဆိုက်အိုင်ကွန်";
 "library_artwork_horizontal_logo" = "အလျားလိုက် အမှတ်တံဆိပ်";
+"library_artwork_section" = "စာကြည့်တိုက်အမှတ်တံဆိပ်များ";
+"library_artwork_site_icon" = "ဝဘ်ဆိုက်အိုင်ကွန်";
 "library_artwork_stacked_logo" = "ဒေါင်လိုက် အမှတ်တံဆိပ်";
+"library_artwork_unavailable" = "မရနိုင်ပါ";
+"location_aware_description" = "ဆိုင်သို့ ရောက်သောအခါ CardOnCue သည် သက်ဆိုင်ရာ အဖွဲ့ဝင်ကတ်ကို အလိုအလျောက် ပြသမည်။ ပိုက်ဆံအိတ်ထဲ ရှာဖွေရန် မလိုတော့!";
+"location_aware_subtitle" = "အလိုအလျောက် ကတ်အကြံပြုချက်များ";
+"location_aware_title" = "တည်နေရာသိ";
+"my_cards" = "ကျွန်ုပ်၏ ကတ်များ";
+"next_button" = "ရှေ့သို့";
+"no_cards_subtitle" = "ပထမအဖွဲ့ဝင်ကတ်ကို စကင်န်ဖြင့် စတင်ပါ";
+"no_cards_title" = "ကတ်များ မရှိသေးပါ";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "ကတ်များကို သင့်စက်ပစ္စည်းတွင် ဒေသတွင်းကုဒ်ဝှက်ထားသည်။ တည်နေရာဒေတာကို ဘယ်တော့မှ မသိမ်းဆည်းပါ၊ မခြေရာခံပါ။ သင့်ဒေတာကို သင်အပြည့်အဝ ထိန်းချုပ်နိုင်သည်။";
+"privacy_first_subtitle" = "သင့်ဒေတာသည် သင့်ပိုင်ဖြစ်သည်";
+"privacy_first_title" = "ကိုယ်ရေးကိုယ်တာ ဦးစားပေး";
+"scan_camera_description" = "ဘားကုဒ် သို့မဟုတ် QR ကုဒ်ကို ကင်မရာဖြင့်ညွှန်ပါ";
+"scan_camera_title" = "ကင်မရာဖြင့် စကင်န်ပါ";
+"scan_card" = "ကတ်ကို စကင်န်ပါ";
+"scan_first_card" = "ပထမကတ်ကို စကင်န်ပါ";
+"scan_store_description" = "ရုပ်ပိုင်းကတ်များမှ ဘားကုဒ်များကို စကင်န်ရန် ကင်မရာကို အသုံးပြုပါ၊ သို့မဟုတ် ကိုယ်တိုင်ထည့်ပါ။ ဒေတာအားလုံးကို ကုဒ်ဝှက်ပြီး သင့်စက်ပစ္စည်းတွင် လုံခြုံစွာ သိမ်းဆည်းထားသည်။";
+"scan_store_subtitle" = "သင့်ကတ်များကို လွယ်ကူစွာ ထည့်ပါ";
+"scan_store_title" = "စကင်န်နှင့် သိမ်းဆည်းပါ";
+"secure_private_description" = "သင့်ကတ်များကို ကုဒ်ဝှက်ပြီး ဒေသတွင်းတွင် သိမ်းဆည်းထားသည်";
+"secure_private_title" = "လုံခြုံပြီး သီးသန့်";
+"send_code_button" = "ဝင်ရောက်ကုဒ် ပို့ရန်";
+"sign_in_title" = "ဝင်ရောက်ရန်";
+"skip_button" = "ကျော်ပါ";
+"verification_title" = "အတည်ပြုကုဒ် ထည့်ပါ";
+"verify_button" = "အတည်ပြုပါ";
+"welcome_description" = "သင့်အဖွဲ့ဝင်ကတ်များကို ထပ်မံမေ့ပါနှင့်။ CardOnCue သည် သင့်ရင်းနှီးမှုကတ်အားလုံးကို လုံခြုံပြီး သီးသန့်နေရာတစ်ခုတွင် ထားရှိပေးသည်။";
+"welcome_subtitle" = "အဖွဲ့ဝင်ကတ်များအတွက် သင့်ဒစ်ဂျစ်တယ်ပိုက်ဆံအိတ်";
+"welcome_title" = "CardOnCue သို့ ကြိုဆိုပါသည်";

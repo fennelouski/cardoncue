@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "CardOnCue වෙත සාදරයෙන් පිළිගනිමු";
-"welcome_subtitle" = "සාමාජික කාඩ්පත් සඳහා ඔබේ ඩිජිටල් පurse";
-"welcome_description" = "ඔබේ සාමාජික කාඩ්පත් නැවත කිසිදා නොමතක වන්න. CardOnCue ඔබේ සියලුම loyalty කාඩ්පත් එක් ආරක්ෂිත, පෞද්ගලික ස්ථානයක තබයි.";
-
-"scan_store_title" = "ස්කෑන් කර ගබඩා කරන්න";
-"scan_store_subtitle" = "ඔබේ කාඩ්පත් පහසුවෙන් එක් කරන්න";
-"scan_store_description" = "ඔබේ ශාරීරික කාඩ්පත්වල බාර්කෝඩ් සcan කිරීමට කැමරාව භාවිතා කරන්න, නැතහොත් අතින් ඇතුළත් කරන්න. සියලු දත්ත encrypt කර ඔබේ උපකරණයේ ආරක්ෂිතව ගබඩා වේ.";
-
-"location_aware_title" = "ස්ථාන-දැනුවත්";
-"location_aware_subtitle" = "ස්වයංක්‍රීය කාඩ්පත් යෝජනා";
-"location_aware_description" = "ඔබ වෙළඳසැලට ළඟා වූ විට CardOnCue අදාළ සාමාජික කාඩ්පත ස්වයංක්‍රීයව පෙන්වයි. 钱包里找不需要了!";
-
-"privacy_first_title" = "පෞද්ගලිකත්වය පළමුව";
-"privacy_first_subtitle" = "ඔබේ දත්ත ඔබේමය";
-"privacy_first_description" = "කාඩ්පත් ඔබේ උපකරණයේ locally encrypt කර ඇත. ස්ථාන දත්ත කිසිදා ගබඩා හෝ track නොකෙරේ. ඔබ ඔබේ දත්ත සම්පූර්ණයෙන් පාලනය කරයි.";
-
-/* Authentication */
-"sign_in_title" = "පුරන්න";
-"email_placeholder" = "ඔබේ විද්‍යුත් තැපෑල ඇතුළත් කරන්න";
-"send_code_button" = "පිවිසුම් කේතය යවන්න";
-"verification_title" = "සත්‍යාපන කේතය ඇතුළත් කරන්න";
-"code_placeholder" = "ඉලක්කම් 6 කේතය ඇතුළත් කරන්න";
-"verify_button" = "සත්‍යාපනය";
-"back_button" = "ආපසු";
-
-/* Empty State */
-"no_cards_title" = "තවම කාඩ්පත් නැත";
-"no_cards_subtitle" = "ඔබේ පළමු සාමාජික කාඩ්පත scan කර ආරම්භ කරන්න";
-"scan_camera_title" = "කැමරාවෙන් scan කරන්න";
-"scan_camera_description" = "ඕනෑම බාර්කෝඩ් හෝ QR code කෙරෙහි කැමරාව යොමු කරන්න";
-"enter_manually_title" = "අතින් ඇතුළත් කරන්න";
-"enter_manually_description" = "scan ක්‍රියා නොකර면 කාඩ්පත් අංකය type කරන්න";
-"secure_private_title" = "ආරක්ෂිත සහ පෞද්ගලික";
-"secure_private_description" = "ඔබේ කාඩ්පත් encrypt කර locally ගබඩා වේ";
-"scan_first_card" = "ඔබේ පළමු කාඩ්පත scan කරන්න";
-"add_first_card" = "ඔබේ පළමු කාඩ්පත එක් කරන්න";
-"add_manually" = "කාඩ්පත අතින් ඇතුල් කරන්න";
-"camera_permission_required" = "කාඩ්පත් scan කිරීමට කැමරා අවසරය අවශ්‍යය";
-
-/* Navigation */
-"my_cards" = "මගේ කාඩ්පත්";
-"scan_card" = "කාඩ්පත scan කරන්න";
-"add_manually" = "අතින් එකතු කරන්න";
-"import_photo" = "ඡායාරූප වලින් ආනයනය";
-
-/* Photo Import */
-"import_photo_title" = "ඡායාරූප වලින් ආනයනය";
-"import_photo_description" = "බාර්කෝඩ් සහිත පවතින ඡායාරූපයක් තෝරන්න";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "ඊළඟ";
-"skip_button" = "මඟ හරින්න";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "ඔබේ පළමු කාඩ්පත එක් කරන්න";
+"add_manually" = "අතින් එකතු කරන්න";
+"back_button" = "ආපසු";
+"camera_permission_required" = "කාඩ්පත් scan කිරීමට කැමරා අවසරය අවශ්‍යය";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "ඉලක්කම් 6 කේතය ඇතුළත් කරන්න";
+"email_placeholder" = "ඔබේ විද්‍යුත් තැපෑල ඇතුළත් කරන්න";
+"enter_manually_description" = "scan ක්‍රියා නොකර면 කාඩ්පත් අංකය type කරන්න";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "අතින් ඇතුළත් කරන්න";
 "get_started" = "ආරම්භ කරන්න";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "පුස්තකාල ලාංඡන";
+"import_photo" = "ඡායාරූප වලින් ආනයනය";
+"import_photo_description" = "බාර්කෝඩ් සහිත පවතින ඡායාරූපයක් තෝරන්න";
+"import_photo_title" = "ඡායාරූප වලින් ආනයනය";
 "library_artwork_change_icon" = "කාඩ්පතේ නිරූපකය වෙනස් කරන්න";
-"library_artwork_unavailable" = "ලබා ගත නොහැක";
 "library_artwork_full_logo" = "සම්පූර්ණ ලාංඡනය";
-"library_artwork_site_icon" = "වෙබ් අඩවි නිරූපකය";
 "library_artwork_horizontal_logo" = "තිරස් ලාංඡනය";
+"library_artwork_section" = "පුස්තකාල ලාංඡන";
+"library_artwork_site_icon" = "වෙබ් අඩවි නිරූපකය";
 "library_artwork_stacked_logo" = "සිරස් ලාංඡනය";
+"library_artwork_unavailable" = "ලබා ගත නොහැක";
+"location_aware_description" = "ඔබ වෙළඳසැලට ළඟා වූ විට CardOnCue අදාළ සාමාජික කාඩ්පත ස්වයංක්‍රීයව පෙන්වයි. 钱包里找不需要了!";
+"location_aware_subtitle" = "ස්වයංක්‍රීය කාඩ්පත් යෝජනා";
+"location_aware_title" = "ස්ථාන-දැනුවත්";
+"my_cards" = "මගේ කාඩ්පත්";
+"next_button" = "ඊළඟ";
+"no_cards_subtitle" = "ඔබේ පළමු සාමාජික කාඩ්පත scan කර ආරම්භ කරන්න";
+"no_cards_title" = "තවම කාඩ්පත් නැත";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "කාඩ්පත් ඔබේ උපකරණයේ locally encrypt කර ඇත. ස්ථාන දත්ත කිසිදා ගබඩා හෝ track නොකෙරේ. ඔබ ඔබේ දත්ත සම්පූර්ණයෙන් පාලනය කරයි.";
+"privacy_first_subtitle" = "ඔබේ දත්ත ඔබේමය";
+"privacy_first_title" = "පෞද්ගලිකත්වය පළමුව";
+"scan_camera_description" = "ඕනෑම බාර්කෝඩ් හෝ QR code කෙරෙහි කැමරාව යොමු කරන්න";
+"scan_camera_title" = "කැමරාවෙන් scan කරන්න";
+"scan_card" = "කාඩ්පත scan කරන්න";
+"scan_first_card" = "ඔබේ පළමු කාඩ්පත scan කරන්න";
+"scan_store_description" = "ඔබේ ශාරීරික කාඩ්පත්වල බාර්කෝඩ් සcan කිරීමට කැමරාව භාවිතා කරන්න, නැතහොත් අතින් ඇතුළත් කරන්න. සියලු දත්ත encrypt කර ඔබේ උපකරණයේ ආරක්ෂිතව ගබඩා වේ.";
+"scan_store_subtitle" = "ඔබේ කාඩ්පත් පහසුවෙන් එක් කරන්න";
+"scan_store_title" = "ස්කෑන් කර ගබඩා කරන්න";
+"secure_private_description" = "ඔබේ කාඩ්පත් encrypt කර locally ගබඩා වේ";
+"secure_private_title" = "ආරක්ෂිත සහ පෞද්ගලික";
+"send_code_button" = "පිවිසුම් කේතය යවන්න";
+"sign_in_title" = "පුරන්න";
+"skip_button" = "මඟ හරින්න";
+"verification_title" = "සත්‍යාපන කේතය ඇතුළත් කරන්න";
+"verify_button" = "සත්‍යාපනය";
+"welcome_description" = "ඔබේ සාමාජික කාඩ්පත් නැවත කිසිදා නොමතක වන්න. CardOnCue ඔබේ සියලුම loyalty කාඩ්පත් එක් ආරක්ෂිත, පෞද්ගලික ස්ථානයක තබයි.";
+"welcome_subtitle" = "සාමාජික කාඩ්පත් සඳහා ඔබේ ඩිජිටල් පurse";
+"welcome_title" = "CardOnCue වෙත සාදරයෙන් පිළිගනිමු";

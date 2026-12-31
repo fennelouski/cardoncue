@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Skannaa korttien viivakoodit kameralla. Kortin yhteyteen voidaan tallentaa kuva.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Taustasijainnin avulla saat korttimuistutuksia perillä, vaikka CardOnCue olisi suljettu.";
+"NSLocationWhenInUseUsageDescription" = "Sijaintisi avulla löydetään lähikauppoja ja muistutetaan sinua korteistasi.";
+"NSPhotoLibraryUsageDescription" = "Tuo korttien kuvia kuvakirjastosta.";

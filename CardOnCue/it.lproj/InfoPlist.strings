@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Usa la fotocamera per scansionare i codici a barre delle carte. Una foto può essere salvata insieme alla carta.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "La posizione in background consente di ricevere promemoria per le tessere all’arrivo anche quando CardOnCue è chiusa.";
+"NSLocationWhenInUseUsageDescription" = "La posizione permette di trovare negozi vicini e ricordarti le tessere.";
+"NSPhotoLibraryUsageDescription" = "Importa le foto delle tessere dalla libreria foto.";

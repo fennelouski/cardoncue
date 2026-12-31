@@ -146,7 +146,7 @@ struct BarcodeDisplayView: View {
                     HStack(spacing: 5) {
                         Image(systemName: "square.stack.3d.up.fill")
                             .font(.system(size: 10))
-                        Text("\(card.availableCardsCount) cards available")
+                        HStack(spacing: 4) { Text("Cards"); Text(card.availableCardsCount.formatted()) }
                             .font(.system(size: 10, weight: .semibold))
                     }
                     .foregroundColor(.watchInfo)

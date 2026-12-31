@@ -80,7 +80,7 @@ struct CardLocationsView: View {
                                     .fontWeight(.bold)
                                     .foregroundColor(.appBlue)
 
-                                Text("\(locations.count) location\(locations.count == 1 ? "" : "s") found")
+                                HStack(spacing: 4) { Text("Search Results"); Text(locations.count.formatted()) }
                                     .font(.subheadline)
                                     .foregroundColor(.appLightGray)
                             }
@@ -397,12 +397,7 @@ struct NetworkLocationRow: View {
     }
 
     private func formatDistance(_ meters: Double) -> String {
-        if meters < 1000 {
-            return "\(Int(meters))m away"
-        } else {
-            let km = meters / 1000
-            return String(format: "%.1fkm away", km)
-        }
+        Location.formattedDistance(meters)
     }
 }
 

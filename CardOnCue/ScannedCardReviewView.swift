@@ -760,7 +760,7 @@ struct ScannedCardReviewView: View {
             } catch {
                 await MainActor.run {
                     isLoading = false
-                    errorMessage = error.localizedDescription
+                    errorMessage = String(localized: "Couldn’t save the card")
                     showingError = true
                 }
             }
@@ -917,7 +917,7 @@ struct CardImageComparisonView: View {
 }
 
 struct InfoRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
     
     var body: some View {

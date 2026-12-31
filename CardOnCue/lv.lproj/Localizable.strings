@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Laipni lūdzam CardOnCue";
-"welcome_subtitle" = "Jūsu digitālais maks nodaļu kartēm";
-"welcome_description" = "Nekad vairs neaizmirstiet savas dalības kartes. CardOnCue glabā visas jūsu lojalitātes kartes vienā drošā un privātā vietā.";
-
-"scan_store_title" = "Skenēt un saglabāt";
-"scan_store_subtitle" = "Viegli pievienojiet kartes";
-"scan_store_description" = "Izmantojiet kameru, lai skenētu svītrkodus no fiziskajām kartēm, vai ievadiet tās manuāli. Visi dati tiek šifrēti un droši glabāti jūsu ierīcē.";
-
-"location_aware_title" = "Ar atrašanās vietas informāciju";
-"location_aware_subtitle" = "Automātiski karšu ieteikumi";
-"location_aware_description" = "Kad ieradīsities veikalā, CardOnCue automātiski parādīs attiecīgo dalības karti. Vairs nav jāmeklē makā!";
-
-"privacy_first_title" = "Privātums vispirms";
-"privacy_first_subtitle" = "Jūsu dati paliek jūsu";
-"privacy_first_description" = "Kartes tiek šifrētas lokāli jūsu ierīcē. Atrašanās vietas dati netiek glabāti vai izsekoti. Jūs pilnībā kontrolējat savus datus.";
-
-/* Authentication */
-"sign_in_title" = "Pierakstīties";
-"email_placeholder" = "Ievadiet e-pastu";
-"send_code_button" = "Nosūtīt pierakstīšanās kodu";
-"verification_title" = "Ievadiet verifikācijas kodu";
-"code_placeholder" = "Ievadiet 6 ciparu kodu";
-"verify_button" = "Verificēt";
-"back_button" = "Atpakaļ";
-
-/* Empty State */
-"no_cards_title" = "Vēl nav karšu";
-"no_cards_subtitle" = "Sāciet, noskenējot savu pirmo dalības karti";
-"scan_camera_title" = "Skenēt ar kameru";
-"scan_camera_description" = "Vērsiet kameru uz svītrkodu vai QR kodu";
-"enter_manually_title" = "Ievadīt manuāli";
-"enter_manually_description" = "Ievadiet kartes numuru, ja skenēšana nedarbojas";
-"secure_private_title" = "Droši un privāti";
-"secure_private_description" = "Jūsu kartes tiek šifrētas un glabātas lokāli";
-"scan_first_card" = "Noskenējiet savu pirmo karti";
-"add_first_card" = "Pievienojiet savu pirmo karti";
-"add_manually" = "Ievadīt karti manuāli";
-"camera_permission_required" = "Kameru atļauja nepieciešama karšu skenēšanai";
-
-/* Navigation */
-"my_cards" = "Manas kartes";
-"scan_card" = "Skenēt karti";
-"add_manually" = "Pievienot manuāli";
-"import_photo" = "Importēt no Fotoattēliem";
-
-/* Photo Import */
-"import_photo_title" = "Importēt no Fotoattēliem";
-"import_photo_description" = "Izvēlieties esošu fotoattēlu ar svītrkodu";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Tālāk";
-"skip_button" = "Izlaist";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Pievienojiet savu pirmo karti";
+"add_manually" = "Pievienot manuāli";
+"back_button" = "Atpakaļ";
+"camera_permission_required" = "Kameru atļauja nepieciešama karšu skenēšanai";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "Ievadiet 6 ciparu kodu";
+"email_placeholder" = "Ievadiet e-pastu";
+"enter_manually_description" = "Ievadiet kartes numuru, ja skenēšana nedarbojas";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Ievadīt manuāli";
 "get_started" = "Sākt";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Bibliotēkas logotipi";
+"import_photo" = "Importēt no Fotoattēliem";
+"import_photo_description" = "Izvēlieties esošu fotoattēlu ar svītrkodu";
+"import_photo_title" = "Importēt no Fotoattēliem";
 "library_artwork_change_icon" = "Mainīt kartes ikonu";
-"library_artwork_unavailable" = "Nav pieejams";
 "library_artwork_full_logo" = "Pilnais logotips";
-"library_artwork_site_icon" = "Vietnes ikona";
 "library_artwork_horizontal_logo" = "Horizontāls logotips";
+"library_artwork_section" = "Bibliotēkas logotipi";
+"library_artwork_site_icon" = "Vietnes ikona";
 "library_artwork_stacked_logo" = "Vertikāls logotips";
+"library_artwork_unavailable" = "Nav pieejams";
+"location_aware_description" = "Kad ieradīsities veikalā, CardOnCue automātiski parādīs attiecīgo dalības karti. Vairs nav jāmeklē makā!";
+"location_aware_subtitle" = "Automātiski karšu ieteikumi";
+"location_aware_title" = "Ar atrašanās vietas informāciju";
+"my_cards" = "Manas kartes";
+"next_button" = "Tālāk";
+"no_cards_subtitle" = "Sāciet, noskenējot savu pirmo dalības karti";
+"no_cards_title" = "Vēl nav karšu";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Kartes tiek šifrētas lokāli jūsu ierīcē. Atrašanās vietas dati netiek glabāti vai izsekoti. Jūs pilnībā kontrolējat savus datus.";
+"privacy_first_subtitle" = "Jūsu dati paliek jūsu";
+"privacy_first_title" = "Privātums vispirms";
+"scan_camera_description" = "Vērsiet kameru uz svītrkodu vai QR kodu";
+"scan_camera_title" = "Skenēt ar kameru";
+"scan_card" = "Skenēt karti";
+"scan_first_card" = "Noskenējiet savu pirmo karti";
+"scan_store_description" = "Izmantojiet kameru, lai skenētu svītrkodus no fiziskajām kartēm, vai ievadiet tās manuāli. Visi dati tiek šifrēti un droši glabāti jūsu ierīcē.";
+"scan_store_subtitle" = "Viegli pievienojiet kartes";
+"scan_store_title" = "Skenēt un saglabāt";
+"secure_private_description" = "Jūsu kartes tiek šifrētas un glabātas lokāli";
+"secure_private_title" = "Droši un privāti";
+"send_code_button" = "Nosūtīt pierakstīšanās kodu";
+"sign_in_title" = "Pierakstīties";
+"skip_button" = "Izlaist";
+"verification_title" = "Ievadiet verifikācijas kodu";
+"verify_button" = "Verificēt";
+"welcome_description" = "Nekad vairs neaizmirstiet savas dalības kartes. CardOnCue glabā visas jūsu lojalitātes kartes vienā drošā un privātā vietā.";
+"welcome_subtitle" = "Jūsu digitālais maks nodaļu kartēm";
+"welcome_title" = "Laipni lūdzam CardOnCue";

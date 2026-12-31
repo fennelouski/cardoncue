@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "ใช้กล้องเพื่อสแกนบาร์โค้ดบนบัตร รูปถ่ายอาจถูกบันทึกไว้กับบัตร";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "การเข้าถึงตำแหน่งในเบื้องหลังช่วยเตือนให้ใช้บัตรเมื่อมาถึง แม้จะปิด CardOnCue อยู่";
+"NSLocationWhenInUseUsageDescription" = "ใช้ตำแหน่งของคุณเพื่อค้นหาร้านค้าใกล้เคียงและเตือนให้ใช้บัตร";
+"NSPhotoLibraryUsageDescription" = "นำเข้ารูปบัตรจากคลังรูปภาพ";

@@ -170,7 +170,7 @@ struct AddLocationsOnMapView: View {
                 }
             }
             HStack {
-                Text("\(pending.count) added")
+                HStack(spacing: 4) { Text("Added"); Text(pending.count.formatted()) }
                     .font(.subheadline).foregroundColor(.secondary)
                 Spacer()
                 Button {

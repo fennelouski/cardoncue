@@ -1,6 +1,6 @@
 # CardOnCue — App Store Connect Submission Guide
 
-Historical App Store listing copy and release checklist. For current native
+Local App Store copy and release checklist. For current native
 platform, signing, App Group, and sync boundaries, read
 [Offline Companion and Share](docs/OFFLINE-COMPANION-AND-SHARE.md). Use one
 CardOnCue record with iOS, macOS, and visionOS versions.
@@ -23,7 +23,7 @@ CardOnCue record with iOS, macOS, and visionOS versions.
 | Field | Value |
 |---|---|
 | **App name** | CardOnCue |
-| **Subtitle** (30 char max) | `Your cards, right on cue` (24) |
+| **Subtitle** (30 char max) | `Your cards in one place` (en-US) |
 | **Bundle ID** | `com.nathanfennel.CardOnCue` |
 | **Watch bundle ID** | `com.nathanfennel.CardOnCue.watchkitapp` |
 | **SKU** | `CARDONCUE001` (any unique string) |
@@ -33,7 +33,7 @@ CardOnCue record with iOS, macOS, and visionOS versions.
 | **Build** | 1 |
 | **Minimum iOS** | 17.0 |
 | **Minimum watchOS** | 10.0 |
-| **Devices** | iPhone + iPad (`TARGETED_DEVICE_FAMILY = 1,2`) + Apple Watch |
+| **Devices** | iPhone and iPad with embedded Watch and Share, Mac, and a separate visionOS version |
 | **Content rights** | Verify rights for catalog artwork, merchant information and map data before answering |
 
 > **Category note:** the app stores loyalty/membership cards and gift-card balances. *Utilities* is the safest primary. Avoid *Finance* as primary — it invites extra financial-services scrutiny during review.
@@ -42,58 +42,15 @@ CardOnCue record with iOS, macOS, and visionOS versions.
 
 ## 2. Localizations
 
-The app ships **85 localizations** (`CardOnCue/*.lproj`). You do **not** need App Store metadata for all 85 — App Store Connect only shows languages you explicitly add.
+The [locale map](Localization/apple-locales.json) links the 50 App Store locales to native resources. The [store copy](Localization/store.json) includes iOS, macOS and visionOS variants. The iOS entry covers iPad, the share extension and the paired Watch experience. Check the release product and its screenshots in each language before submission. The presence of a language folder alone does not establish translation coverage.
 
-- **Minimum:** English (U.S.) — the development language.
-- **Recommended:** add metadata for your top markets only (e.g. en-GB, es-MX, es-ES, fr-FR, de-DE, it, pt-BR, ja, ko, zh-Hans, zh-Hant). Every added locale needs its own description, keywords, **and screenshots**.
-- Localizations without App Store metadata still work in-app; they just show the English store listing.
+Run `python3 scripts/localization_audit.py` for the offline release check. Keep submission on hold if any required translation or resource is missing.
 
 ---
 
 ## 3. Store listing copy
 
-### Promotional text (170 max, editable without a new build)
-```
-Save your membership cards, show a barcode offline, and choose the places where you’d like a reminder.
-```
-
-### Description
-```
-CardOnCue is a location-aware wallet for the cards that aren't in Apple Wallet —
-warehouse club memberships, library cards, gym passes, loyalty programs and
-one-time passes.
-
-WALKS YOU THROUGH CHECKOUT
-Choose a place for a reminder. When you arrive, tap the alert to open your saved card.
-
-BUILT FOR REAL SCANNERS
-Show a high-contrast barcode at checkout, even when you’re offline.
-
-ADD CARDS IN SECONDS
-Scan a barcode with the camera, import an existing photo from your library, or
-type a number in by hand. Smart text recognition fills in the card name and
-details for you.
-
-PRIVATE BY DESIGN
-Your iPhone encrypts saved barcode values and checks for nearby reminders on the device. You choose which places to save and whether to receive alerts.
-
-ON YOUR WRIST
-Use your paired Apple Watch to show supported barcodes from your iPhone.
-
-ALSO INCLUDED
-• Organize cards with categories, icons and custom artwork
-• One-time passes with expiry dates
-• Gift-card balance tracking with receipt photos
-• Archive cards you no longer use
-• Full dark mode support
-• Open saved cards offline
-```
-
-### Keywords (100 char max, comma-separated, no spaces)
-```
-loyalty,membership,barcode,card,wallet,scanner,gym,library,costco,rewards,gift,QR,pass,store
-```
-(92 characters.)
+Use [store.json](Localization/store.json) as the source of truth. Each locale has one name, subtitle and privacy URL. Select the correct platform entry for description, promotional text, keywords, marketing URL and support URL. The keyword limit is 100 UTF-8 bytes. Only iOS describes camera scanning, reminders and paired Watch access. The Mac and visionOS versions describe their local libraries.
 
 ### URLs
 | Field | URL |
@@ -103,12 +60,7 @@ loyalty,membership,barcode,card,wallet,scanner,gym,library,costco,rewards,gift,Q
 | Privacy Policy URL *(required)* | `https://cardoncue.nathanfennel.com/privacy` |
 | Terms URL | `https://cardoncue.nathanfennel.com/terms` |
 
-All four pages (`/support`, `/privacy`, `/terms`, `/features`) exist and are public.
-
-### What's New in This Version (1.0)
-```
-The first release of CardOnCue.
-```
+Verify that each URL works in the release environment. Omit the update notes field for the initial release.
 
 ---
 

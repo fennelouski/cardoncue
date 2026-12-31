@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Utilisez l’appareil photo pour scanner les codes-barres des cartes. Une photo peut être enregistrée avec la carte.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "La localisation en arrière-plan permet de recevoir des rappels de carte à votre arrivée, même si CardOnCue est fermée.";
+"NSLocationWhenInUseUsageDescription" = "Votre position permet de trouver les magasins proches et de vous rappeler vos cartes.";
+"NSPhotoLibraryUsageDescription" = "Importez les photos de vos cartes depuis votre photothèque.";

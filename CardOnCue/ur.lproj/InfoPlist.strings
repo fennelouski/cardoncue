@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "کارڈ کے بارکوڈ اسکین کرنے کے لیے کیمرا استعمال کریں۔ کارڈ کے ساتھ تصویر محفوظ کی جا سکتی ہے۔";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "پس منظر میں مقام کی اجازت سے CardOnCue بند ہونے پر بھی پہنچتے ہی کارڈ کی یاد دہانی ملتی ہے۔";
+"NSLocationWhenInUseUsageDescription" = "قریبی دکانیں تلاش کرنے اور کارڈ یاد دلانے کے لیے آپ کا مقام استعمال ہوتا ہے۔";
+"NSPhotoLibraryUsageDescription" = "فوٹو لائبریری سے کارڈ کی تصاویر درآمد کریں۔";

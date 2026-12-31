@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Benvido a CardOnCue";
-"welcome_subtitle" = "A túa carteira dixital para tarxetas de socio";
-"welcome_description" = "Non esquezas nunca máis as túas tarxetas de socio. CardOnCue garda todas as túas tarxetas de fidelidade nun só lugar seguro e privado.";
-
-"scan_store_title" = "Escanear e gardar";
-"scan_store_subtitle" = "Engade as túas tarxetas facilmente";
-"scan_store_description" = "Usa a cámara para escanear códigos de barras das túas tarxetas físicas ou introdúcelas manualmente. Todos os datos cífranse e gárdanse de forma segura no teu dispositivo.";
-
-"location_aware_title" = "Consciente da localización";
-"location_aware_subtitle" = "Suxestións automáticas de tarxetas";
-"location_aware_description" = "Cando chegues a unha tenda, CardOnCue mostrarache automaticamente a tarxeta de socio relevante. Xa non tes que buscar na carteira!";
-
-"privacy_first_title" = "Privacidade primeiro";
-"privacy_first_subtitle" = "Os teus datos son teus";
-"privacy_first_description" = "As tarxetas cífranse localmente no teu dispositivo. Os datos de localización nunca se gardan nin se rastrexan. Ti controlas os teus datos por completo.";
-
-/* Authentication */
-"sign_in_title" = "Iniciar sesión";
-"email_placeholder" = "Introduce o teu correo electrónico";
-"send_code_button" = "Enviar código de inicio de sesión";
-"verification_title" = "Introduce o código de verificación";
-"code_placeholder" = "Introduce o código de 6 díxitos";
-"verify_button" = "Verificar";
-"back_button" = "Atrás";
-
-/* Empty State */
-"no_cards_title" = "Aínda non hai tarxetas";
-"no_cards_subtitle" = "Comeza escaneando a túa primeira tarxeta de socio";
-"scan_camera_title" = "Escanear coa cámara";
-"scan_camera_description" = "Apunta a cámara a calquera código de barras ou QR";
-"enter_manually_title" = "Introducir manualmente";
-"enter_manually_description" = "Escribe o número da tarxeta se o escaneo non funciona";
-"secure_private_title" = "Seguro e privado";
-"secure_private_description" = "As túas tarxetas cífranse e gárdanse localmente";
-"scan_first_card" = "Escanea a túa primeira tarxeta";
-"add_first_card" = "Engade a túa primeira tarxeta";
-"add_manually" = "Introducir tarxeta manualmente";
-"camera_permission_required" = "Requírese permiso de cámara para escanear tarxetas";
-
-/* Navigation */
-"my_cards" = "As miñas tarxetas";
-"scan_card" = "Escanear tarxeta";
-"add_manually" = "Engadir manualmente";
-"import_photo" = "Importar desde Fotos";
-
-/* Photo Import */
-"import_photo_title" = "Importar desde Fotos";
-"import_photo_description" = "Selecciona unha foto existente cun código de barras";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Seguinte";
-"skip_button" = "Omitir";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Engade a túa primeira tarxeta";
+"add_manually" = "Engadir manualmente";
+"back_button" = "Atrás";
+"camera_permission_required" = "Requírese permiso de cámara para escanear tarxetas";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "Introduce o código de 6 díxitos";
+"email_placeholder" = "Introduce o teu correo electrónico";
+"enter_manually_description" = "Escribe o número da tarxeta se o escaneo non funciona";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Introducir manualmente";
 "get_started" = "Comezar";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Logotipos da biblioteca";
+"import_photo" = "Importar desde Fotos";
+"import_photo_description" = "Selecciona unha foto existente cun código de barras";
+"import_photo_title" = "Importar desde Fotos";
 "library_artwork_change_icon" = "Cambiar a icona da tarxeta";
-"library_artwork_unavailable" = "Non dispoñible";
 "library_artwork_full_logo" = "Logotipo completo";
-"library_artwork_site_icon" = "Icona do sitio web";
 "library_artwork_horizontal_logo" = "Logotipo horizontal";
+"library_artwork_section" = "Logotipos da biblioteca";
+"library_artwork_site_icon" = "Icona do sitio web";
 "library_artwork_stacked_logo" = "Logotipo vertical";
+"library_artwork_unavailable" = "Non dispoñible";
+"location_aware_description" = "Cando chegues a unha tenda, CardOnCue mostrarache automaticamente a tarxeta de socio relevante. Xa non tes que buscar na carteira!";
+"location_aware_subtitle" = "Suxestións automáticas de tarxetas";
+"location_aware_title" = "Consciente da localización";
+"my_cards" = "As miñas tarxetas";
+"next_button" = "Seguinte";
+"no_cards_subtitle" = "Comeza escaneando a túa primeira tarxeta de socio";
+"no_cards_title" = "Aínda non hai tarxetas";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "As tarxetas cífranse localmente no teu dispositivo. Os datos de localización nunca se gardan nin se rastrexan. Ti controlas os teus datos por completo.";
+"privacy_first_subtitle" = "Os teus datos son teus";
+"privacy_first_title" = "Privacidade primeiro";
+"scan_camera_description" = "Apunta a cámara a calquera código de barras ou QR";
+"scan_camera_title" = "Escanear coa cámara";
+"scan_card" = "Escanear tarxeta";
+"scan_first_card" = "Escanea a túa primeira tarxeta";
+"scan_store_description" = "Usa a cámara para escanear códigos de barras das túas tarxetas físicas ou introdúcelas manualmente. Todos os datos cífranse e gárdanse de forma segura no teu dispositivo.";
+"scan_store_subtitle" = "Engade as túas tarxetas facilmente";
+"scan_store_title" = "Escanear e gardar";
+"secure_private_description" = "As túas tarxetas cífranse e gárdanse localmente";
+"secure_private_title" = "Seguro e privado";
+"send_code_button" = "Enviar código de inicio de sesión";
+"sign_in_title" = "Iniciar sesión";
+"skip_button" = "Omitir";
+"verification_title" = "Introduce o código de verificación";
+"verify_button" = "Verificar";
+"welcome_description" = "Non esquezas nunca máis as túas tarxetas de socio. CardOnCue garda todas as túas tarxetas de fidelidade nun só lugar seguro e privado.";
+"welcome_subtitle" = "A túa carteira dixital para tarxetas de socio";
+"welcome_title" = "Benvido a CardOnCue";

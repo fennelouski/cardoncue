@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Use a câmara para ler os códigos de barras. Pode ser guardada uma fotografia com o cartão.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "A localização em segundo plano permite receber lembretes de cartões à chegada, mesmo com a app CardOnCue fechada.";
+"NSLocationWhenInUseUsageDescription" = "A localização permite encontrar lojas próximas e enviar lembretes de cartões.";
+"NSPhotoLibraryUsageDescription" = "Importe fotografias dos cartões da fototeca.";

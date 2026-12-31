@@ -21,12 +21,12 @@ struct Network: Identifiable, Codable, Hashable {
 
         var displayName: String {
             switch self {
-            case .grocery: return "Grocery"
-            case .retail: return "Retail"
-            case .library: return "Library"
-            case .entertainment: return "Entertainment"
-            case .oneTime: return "One-Time"
-            case .other: return "Other"
+            case .grocery: return String(localized: "Grocery")
+            case .retail: return String(localized: "Retail")
+            case .library: return String(localized: "Library")
+            case .entertainment: return String(localized: "Entertainment")
+            case .oneTime: return String(localized: "One-Time Use Card")
+            case .other: return String(localized: "Other")
             }
         }
 

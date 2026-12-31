@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Sveiki atvykę į CardOnCue";
-"welcome_subtitle" = "Jūsų skaitmeninė piniginė narystės kortelėms";
-"welcome_description" = "Niekada daugiau nepamirškite narystės kortelių. CardOnCue saugo visas jūsų lojalumo korteles vienoje saugioje ir privačioje vietoje.";
-
-"scan_store_title" = "Skenuoti ir saugoti";
-"scan_store_subtitle" = "Lengvai pridėkite korteles";
-"scan_store_description" = "Naudokite kamerą brūkšniniams kodams iš fizinių kortelių nuskaityti arba įveskite rankiniu būdu. Visi duomenys šifruojami ir saugiai saugomi jūsų įrenginyje.";
-
-"location_aware_title" = "Su vietos duomenimis";
-"location_aware_subtitle" = "Automatiniai kortelių pasiūlymai";
-"location_aware_description" = "Atvykus į parduotuvę, CardOnCue automatiškai parodys atitinkamą narystės kortelę. Nebereikia ieškoti piniginėje!";
-
-"privacy_first_title" = "Privatumas pirmiausia";
-"privacy_first_subtitle" = "Jūsų duomenys lieka jūsų";
-"privacy_first_description" = "Kortelės šifruojamos vietoje jūsų įrenginyje. Vietos duomenys niekada nesaugomi ir nesekami. Visiškai kontroliuojate savo duomenis.";
-
-/* Authentication */
-"sign_in_title" = "Prisijungti";
-"email_placeholder" = "Įveskite el. paštą";
-"send_code_button" = "Siųsti prisijungimo kodą";
-"verification_title" = "Įveskite patvirtinimo kodą";
-"code_placeholder" = "Įveskite 6 skaitmenų kodą";
-"verify_button" = "Patvirtinti";
-"back_button" = "Atgal";
-
-/* Empty State */
-"no_cards_title" = "Kortelių dar nėra";
-"no_cards_subtitle" = "Pradėkite nuskaitydami pirmą narystės kortelę";
-"scan_camera_title" = "Skenuoti kamera";
-"scan_camera_description" = "Nukreipkite kamerą į brūkšninį ar QR kodą";
-"enter_manually_title" = "Įvesti rankiniu būdu";
-"enter_manually_description" = "Įveskite kortelės numerį, jei nuskaitymas neveikia";
-"secure_private_title" = "Saugu ir privatu";
-"secure_private_description" = "Jūsų kortelės šifruojamos ir saugomos vietoje";
-"scan_first_card" = "Nuskaitykite pirmą kortelę";
-"add_first_card" = "Pridėkite pirmą kortelę";
-"add_manually" = "Įvesti kortelę rankiniu būdu";
-"camera_permission_required" = "Kortelių skenavimui reikalingas kameros leidimas";
-
-/* Navigation */
-"my_cards" = "Mano kortelės";
-"scan_card" = "Skenuoti kortelę";
-"add_manually" = "Pridėti rankiniu būdu";
-"import_photo" = "Importuoti iš Nuotraukų";
-
-/* Photo Import */
-"import_photo_title" = "Importuoti iš Nuotraukų";
-"import_photo_description" = "Pasirinkite esamą nuotrauką su brūkšniniu kodu";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Kitas";
-"skip_button" = "Praleisti";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Pridėkite pirmą kortelę";
+"add_manually" = "Pridėti rankiniu būdu";
+"back_button" = "Atgal";
+"camera_permission_required" = "Kortelių skenavimui reikalingas kameros leidimas";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "Įveskite 6 skaitmenų kodą";
+"email_placeholder" = "Įveskite el. paštą";
+"enter_manually_description" = "Įveskite kortelės numerį, jei nuskaitymas neveikia";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Įvesti rankiniu būdu";
 "get_started" = "Pradėti";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Bibliotekos logotipai";
+"import_photo" = "Importuoti iš Nuotraukų";
+"import_photo_description" = "Pasirinkite esamą nuotrauką su brūkšniniu kodu";
+"import_photo_title" = "Importuoti iš Nuotraukų";
 "library_artwork_change_icon" = "Keisti kortelės piktogramą";
-"library_artwork_unavailable" = "Nepasiekiama";
 "library_artwork_full_logo" = "Visas logotipas";
-"library_artwork_site_icon" = "Svetainės piktograma";
 "library_artwork_horizontal_logo" = "Horizontalus logotipas";
+"library_artwork_section" = "Bibliotekos logotipai";
+"library_artwork_site_icon" = "Svetainės piktograma";
 "library_artwork_stacked_logo" = "Vertikalus logotipas";
+"library_artwork_unavailable" = "Nepasiekiama";
+"location_aware_description" = "Atvykus į parduotuvę, CardOnCue automatiškai parodys atitinkamą narystės kortelę. Nebereikia ieškoti piniginėje!";
+"location_aware_subtitle" = "Automatiniai kortelių pasiūlymai";
+"location_aware_title" = "Su vietos duomenimis";
+"my_cards" = "Mano kortelės";
+"next_button" = "Kitas";
+"no_cards_subtitle" = "Pradėkite nuskaitydami pirmą narystės kortelę";
+"no_cards_title" = "Kortelių dar nėra";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Kortelės šifruojamos vietoje jūsų įrenginyje. Vietos duomenys niekada nesaugomi ir nesekami. Visiškai kontroliuojate savo duomenis.";
+"privacy_first_subtitle" = "Jūsų duomenys lieka jūsų";
+"privacy_first_title" = "Privatumas pirmiausia";
+"scan_camera_description" = "Nukreipkite kamerą į brūkšninį ar QR kodą";
+"scan_camera_title" = "Skenuoti kamera";
+"scan_card" = "Skenuoti kortelę";
+"scan_first_card" = "Nuskaitykite pirmą kortelę";
+"scan_store_description" = "Naudokite kamerą brūkšniniams kodams iš fizinių kortelių nuskaityti arba įveskite rankiniu būdu. Visi duomenys šifruojami ir saugiai saugomi jūsų įrenginyje.";
+"scan_store_subtitle" = "Lengvai pridėkite korteles";
+"scan_store_title" = "Skenuoti ir saugoti";
+"secure_private_description" = "Jūsų kortelės šifruojamos ir saugomos vietoje";
+"secure_private_title" = "Saugu ir privatu";
+"send_code_button" = "Siųsti prisijungimo kodą";
+"sign_in_title" = "Prisijungti";
+"skip_button" = "Praleisti";
+"verification_title" = "Įveskite patvirtinimo kodą";
+"verify_button" = "Patvirtinti";
+"welcome_description" = "Niekada daugiau nepamirškite narystės kortelių. CardOnCue saugo visas jūsų lojalumo korteles vienoje saugioje ir privačioje vietoje.";
+"welcome_subtitle" = "Jūsų skaitmeninė piniginė narystės kortelėms";
+"welcome_title" = "Sveiki atvykę į CardOnCue";

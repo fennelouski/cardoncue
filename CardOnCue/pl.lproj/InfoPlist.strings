@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Aparat służy do skanowania kodów kreskowych na kartach. Zdjęcie może zostać zapisane z kartą.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Dostęp do lokalizacji w tle pozwala przypomnieć o karcie po przybyciu na miejsce, nawet gdy aplikacja CardOnCue jest zamknięta.";
+"NSLocationWhenInUseUsageDescription" = "Lokalizacja służy do wyszukiwania pobliskich sklepów i przypominania o kartach.";
+"NSPhotoLibraryUsageDescription" = "Importuj zdjęcia kart z biblioteki zdjęć.";

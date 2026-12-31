@@ -94,7 +94,7 @@ is authorized by this checklist.
   GPX location simulation) and confirm the entry notification fires, including
   after the app is backgrounded/relaunched.
 - [x] Camera permission source copy explains that a photo may be saved with
-  the card, in all 85 existing iOS locale variants. Run
+  the card, in all 101 native variants. The 50 App Store locales also include photo and both location prompts. Run
   `python3 scripts/check-camera-permission-copy.py` to validate packaging.
   A captured/imported image is retained with a successfully saved scanned card
   when available; manual entry does not require the camera. There is no separate

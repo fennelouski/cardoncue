@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "ಕಾರ್ಡ್ ಬಾರ್‌ಕೋಡ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕ್ಯಾಮೆರಾವನ್ನು ಬಳಸಿ. ಕಾರ್ಡ್‌ನೊಂದಿಗೆ ಫೋಟೋ ಉಳಿಸಬಹುದು.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸ್ಥಳಕ್ಕೆ ಅನುಮತಿ ನೀಡಿದರೆ CardOnCue ಮುಚ್ಚಿದ್ದರೂ ನೀವು ತಲುಪಿದಾಗ ಕಾರ್ಡ್ ನೆನಪನ್ನು ಪಡೆಯಬಹುದು.";
+"NSLocationWhenInUseUsageDescription" = "ಹತ್ತಿರದ ಅಂಗಡಿಗಳನ್ನು ಹುಡುಕಲು ಮತ್ತು ಕಾರ್ಡ್‌ಗಳನ್ನು ನೆನಪಿಸಲು ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.";
+"NSPhotoLibraryUsageDescription" = "ಫೋಟೋ ಲೈಬ್ರರಿಯಿಂದ ಕಾರ್ಡ್ ಫೋಟೋಗಳನ್ನು ಆಮದು ಮಾಡಿ.";

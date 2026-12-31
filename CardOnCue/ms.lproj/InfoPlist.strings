@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Gunakan kamera untuk mengimbas kod bar kad. Foto boleh disimpan bersama kad.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Akses lokasi di latar belakang membolehkan anda menerima peringatan kad apabila tiba, walaupun CardOnCue ditutup.";
+"NSLocationWhenInUseUsageDescription" = "Lokasi anda digunakan untuk mencari kedai berdekatan dan memberi peringatan kad.";
+"NSPhotoLibraryUsageDescription" = "Import foto kad daripada pustaka foto.";

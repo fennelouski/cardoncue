@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "Dobrodošli u CardOnCue";
-"welcome_subtitle" = "Vaš digitalni novčanik za članske kartice";
-"welcome_description" = "Nikada više ne zaboravite svoje članske kartice. CardOnCue čuva sve vaše kartice lojalnosti na jednom sigurnom i privatnom mestu.";
-
-"scan_store_title" = "Skeniraj i sačuvaj";
-"scan_store_subtitle" = "Lako dodajte svoje kartice";
-"scan_store_description" = "Koristite kameru za skeniranje barkodova sa fizičkih kartica ili ih unesite ručno. Svi podaci su šifrovani i bezbedno sačuvani na vašem uređaju.";
-
-"location_aware_title" = "Svestan lokacije";
-"location_aware_subtitle" = "Automatski predlozi kartica";
-"location_aware_description" = "Kada stignete u prodavnicu, CardOnCue će automatski prikazati relevantnu člansku karticu. Nema više pretraživanja novčanika!";
-
-"privacy_first_title" = "Privatnost na prvom mestu";
-"privacy_first_subtitle" = "Vaši podaci ostaju vaši";
-"privacy_first_description" = "Kartice su lokalno šifrovane na vašem uređaju. Podaci o lokaciji se nikada ne čuvaju niti prate. Vi imate potpunu kontrolu nad podacima.";
-
-/* Authentication */
-"sign_in_title" = "Prijava";
-"email_placeholder" = "Unesite svoj email";
-"send_code_button" = "Pošalji kod za prijavu";
-"verification_title" = "Unesite verifikacioni kod";
-"code_placeholder" = "Unesite 6-cifreni kod";
-"verify_button" = "Potvrdi";
-"back_button" = "Nazad";
-
-/* Empty State */
-"no_cards_title" = "Još nema kartica";
-"no_cards_subtitle" = "Počnite skeniranjem prve članske kartice";
-"scan_camera_title" = "Skeniraj kamerom";
-"scan_camera_description" = "Usmerite kameru na bilo koji barkod ili QR kod";
-"enter_manually_title" = "Unesi ručno";
-"enter_manually_description" = "Upišite broj kartice ako skeniranje ne radi";
-"secure_private_title" = "Sigurno i privatno";
-"secure_private_description" = "Vaše kartice su šifrovane i lokalno sačuvane";
-"scan_first_card" = "Skenirajte prvu karticu";
-"add_first_card" = "Dodajte prvu karticu";
-"add_manually" = "Унесите картицу ручно";
-"camera_permission_required" = "Potrebna je dozvola kamere za skeniranje kartica";
-
-/* Navigation */
-"my_cards" = "Moje kartice";
-"scan_card" = "Skeniraj karticu";
-"add_manually" = "Додај ручно";
-"import_photo" = "Uvezi iz Fotografija";
-
-/* Photo Import */
-"import_photo_title" = "Uvezi iz Fotografija";
-"import_photo_description" = "Odaberite postojeću fotografiju sa barkodom";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Dalje";
-"skip_button" = "Preskoči";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Dodajte prvu karticu";
+"add_manually" = "Додај ручно";
+"back_button" = "Nazad";
+"camera_permission_required" = "Potrebna je dozvola kamere za skeniranje kartica";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "Unesite 6-cifreni kod";
+"email_placeholder" = "Unesite svoj email";
+"enter_manually_description" = "Upišite broj kartice ako skeniranje ne radi";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Unesi ručno";
 "get_started" = "Započni";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Логотипи библиотеке";
+"import_photo" = "Uvezi iz Fotografija";
+"import_photo_description" = "Odaberite postojeću fotografiju sa barkodom";
+"import_photo_title" = "Uvezi iz Fotografija";
 "library_artwork_change_icon" = "Промени икону картице";
-"library_artwork_unavailable" = "Недоступно";
 "library_artwork_full_logo" = "Пун логотип";
-"library_artwork_site_icon" = "Икона веб-сајта";
 "library_artwork_horizontal_logo" = "Водоравни логотип";
+"library_artwork_section" = "Логотипи библиотеке";
+"library_artwork_site_icon" = "Икона веб-сајта";
 "library_artwork_stacked_logo" = "Усправни логотип";
+"library_artwork_unavailable" = "Недоступно";
+"location_aware_description" = "Kada stignete u prodavnicu, CardOnCue će automatski prikazati relevantnu člansku karticu. Nema više pretraživanja novčanika!";
+"location_aware_subtitle" = "Automatski predlozi kartica";
+"location_aware_title" = "Svestan lokacije";
+"my_cards" = "Moje kartice";
+"next_button" = "Dalje";
+"no_cards_subtitle" = "Počnite skeniranjem prve članske kartice";
+"no_cards_title" = "Još nema kartica";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Kartice su lokalno šifrovane na vašem uređaju. Podaci o lokaciji se nikada ne čuvaju niti prate. Vi imate potpunu kontrolu nad podacima.";
+"privacy_first_subtitle" = "Vaši podaci ostaju vaši";
+"privacy_first_title" = "Privatnost na prvom mestu";
+"scan_camera_description" = "Usmerite kameru na bilo koji barkod ili QR kod";
+"scan_camera_title" = "Skeniraj kamerom";
+"scan_card" = "Skeniraj karticu";
+"scan_first_card" = "Skenirajte prvu karticu";
+"scan_store_description" = "Koristite kameru za skeniranje barkodova sa fizičkih kartica ili ih unesite ručno. Svi podaci su šifrovani i bezbedno sačuvani na vašem uređaju.";
+"scan_store_subtitle" = "Lako dodajte svoje kartice";
+"scan_store_title" = "Skeniraj i sačuvaj";
+"secure_private_description" = "Vaše kartice su šifrovane i lokalno sačuvane";
+"secure_private_title" = "Sigurno i privatno";
+"send_code_button" = "Pošalji kod za prijavu";
+"sign_in_title" = "Prijava";
+"skip_button" = "Preskoči";
+"verification_title" = "Unesite verifikacioni kod";
+"verify_button" = "Potvrdi";
+"welcome_description" = "Nikada više ne zaboravite svoje članske kartice. CardOnCue čuva sve vaše kartice lojalnosti na jednom sigurnom i privatnom mestu.";
+"welcome_subtitle" = "Vaš digitalni novčanik za članske kartice";
+"welcome_title" = "Dobrodošli u CardOnCue";

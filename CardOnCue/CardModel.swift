@@ -340,16 +340,9 @@ extension CardModel {
     }
 
     var expiryInfo: String? {
-        if let daysUntilExpiration = daysUntilExpiration {
-            if daysUntilExpiration <= 0 {
-                return "Expired"
-            } else if daysUntilExpiration <= 7 {
-                return "Expires in \(daysUntilExpiration) days"
-            } else if daysUntilExpiration <= 30 {
-                return "Expires in \(daysUntilExpiration) days"
-            }
-        }
-        return nil
+        guard let validTo, let daysUntilExpiration, daysUntilExpiration <= 30 else { return nil }
+        // Foundation supplies the locale's relative time grammar, including plural forms.
+        return validTo.formatted(.relative(presentation: .named, unitsStyle: .wide))
     }
 }
 

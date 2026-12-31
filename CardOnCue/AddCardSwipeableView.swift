@@ -182,15 +182,19 @@ struct AddCardSwipeableView: View {
                         currentPage = segment.pageIndex
                     }
                 } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: segment.icon)
-                            .font(.caption)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 4) {
+                            Image(systemName: segment.icon)
+                                .accessibilityHidden(true)
+                            Text(segment.title)
+                        }
+                        .fixedSize(horizontal: true, vertical: false)
                         Text(segment.title)
-                            .font(.caption)
-                            .fontWeight(.medium)
-                            .lineLimit(1)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
                             .minimumScaleFactor(0.8)
                     }
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(segmentForegroundColor(isSelected: currentPage == segment.pageIndex))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(

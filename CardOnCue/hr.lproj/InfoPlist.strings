@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Koristite kameru za skeniranje crtičnih kodova kartica. Fotografija se može spremiti uz karticu.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Lokacija u pozadini omogućuje podsjetnike za kartice pri dolasku čak i kad je CardOnCue zatvoren.";
+"NSLocationWhenInUseUsageDescription" = "Lokacija služi za pronalaženje obližnjih trgovina i podsjetnike za kartice.";
+"NSPhotoLibraryUsageDescription" = "Uvezite fotografije kartica iz medijateke fotografija.";

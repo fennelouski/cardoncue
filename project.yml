@@ -68,10 +68,19 @@ targets:
       testTargets:
         - CardOnCueTests
         - CardOnCueUITests
-    preBuildScripts: []
+    preBuildScripts: &localeChecks
+      - name: Check prepared localizations
+        path: scripts/check-prepared-localizations.sh
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/Localization/Resources.xcfilelist
+          - $(SRCROOT)/scripts/check-prepared-localizations.sh
+        inputFileLists:
+          - $(SRCROOT)/Localization/Resources.xcfilelist
     postBuildScripts: []
 
   CardOnCue Watch App:
+    preBuildScripts: *localeChecks
     type: application
     platform: watchOS
     sources:
@@ -80,6 +89,9 @@ targets:
           - "*.md"
       - path: CardOnCue/LinearBarcodeRenderer.swift
       - path: CardOnCue/WatchCardSnapshot.swift
+      - path: CardOnCue
+        includes: ["*.lproj/Localizable.strings"]
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.CardOnCue.watchkitapp
@@ -107,6 +119,7 @@ targets:
     scheme: {}
 
   CardOnCue Share:
+    preBuildScripts: *localeChecks
     type: app-extension
     platform: iOS
     sources:
@@ -114,6 +127,9 @@ targets:
         excludes:
           - Info.plist
       - path: CardOnCue/SharedCardInbox.swift
+      - path: CardOnCue
+        includes: ["*.lproj/Localizable.strings"]
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.CardOnCue.Share
@@ -127,6 +143,7 @@ targets:
         SKIP_INSTALL: YES
 
   CardOnCue Mac:
+    preBuildScripts: *localeChecks
     type: application
     platform: macOS
     sources: &companionSources
@@ -142,6 +159,9 @@ targets:
       - path: CardOnCue/KeychainService.swift
       - path: CardOnCue/CardCopyField.swift
       - path: CardOnCue/EmptyStateView.swift
+      - path: CardOnCue
+        includes: ["*.lproj/Localizable.strings"]
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.CardOnCue$(CARDONCUE_COMPANION_BUNDLE_SUFFIX)
@@ -159,6 +179,7 @@ targets:
     scheme: {}
 
   CardOnCue Vision:
+    preBuildScripts: *localeChecks
     type: application
     platform: visionOS
     sources: *companionSources

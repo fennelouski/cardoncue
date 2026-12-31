@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "カメラでカードのバーコードを読み取ります。カードと一緒に写真が保存される場合があります。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "バックグラウンドでの位置情報の使用を許可すると、CardOnCueを閉じていても到着時にカードの通知を受け取れます。";
+"NSLocationWhenInUseUsageDescription" = "近くの店舗の検索やカードのリマインダーに位置情報を使用します。";
+"NSPhotoLibraryUsageDescription" = "写真ライブラリからカードの写真を読み込みます。";

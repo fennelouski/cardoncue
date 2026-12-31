@@ -1,98 +1,63 @@
-/* Onboarding */
-"welcome_title" = "CardOnCue-ға қош келдіңіз";
-"welcome_subtitle" = "Мүшелік карталарға арналған цифрлық әмияныңыз";
-"welcome_description" = "Мүшелік карталарыңызды ешқашан ұмытпаңыз. CardOnCue барлық адалдық карталарыңызды бір қауіпсіз, жеке орында сақтайды.";
-
-"scan_store_title" = "Сканерлеу және сақтау";
-"scan_store_subtitle" = "Карталарыңызды оңай қосыңыз";
-"scan_store_description" = "Физикалық карталардағы штрих-кодтарды сканерлеу үшін камераны пайдаланыңыз немесе қолмен енгізіңіз. Барлық деректер шифрланады және құрылғыда қауіпсіз сақталады.";
-
-"location_aware_title" = "Орынға сезімтал";
-"location_aware_subtitle" = "Автоматты карталар ұсыныстары";
-"location_aware_description" = "Дүкенге келгенде CardOnCue сәйкес мүшелік картаны автоматты түрде көрсетеді. Әмияннан іздеудің қажеті жоқ!";
-
-"privacy_first_title" = "Құпиялылық бірінші";
-"privacy_first_subtitle" = "Деректеріңіз сіздікі";
-"privacy_first_description" = "Карталар құрылғыда локалды шифрланады. Орын деректері ешқашан сақталмайды немесе бақыланбайды. Сіз деректеріңізді толық бақылатасыз.";
-
-/* Authentication */
-"sign_in_title" = "Кіру";
-"email_placeholder" = "Электрондық поштаңызды енгізіңіз";
-"send_code_button" = "Кіру кодын жіберу";
-"verification_title" = "Растау кодын енгізіңіз";
-"code_placeholder" = "6 таңбалы кодты енгізіңіз";
-"verify_button" = "Растау";
-"back_button" = "Артқа";
-
-/* Empty State */
-"no_cards_title" = "Әлі карталар жоқ";
-"no_cards_subtitle" = "Алғашқы мүшелік картаңызды сканерлеуден бастаңыз";
-"scan_camera_title" = "Камерамен сканерлеу";
-"scan_camera_description" = "Камераны кез келген штрих-код немесе QR кодқа бағыттаңыз";
-"enter_manually_title" = "Қолмен енгізу";
-"enter_manually_description" = "Сканерлеу жұмыс істемесе карта нөмірін енгізіңіз";
-"secure_private_title" = "Қауіпсіз және жеке";
-"secure_private_description" = "Карталарыңыз шифрланады және локалды сақталады";
-"scan_first_card" = "Алғашқы картаңызды сканерлеңіз";
-"add_first_card" = "Алғашқы картаңызды қосыңыз";
-"add_manually" = "Картаны қолмен енгізу";
-"camera_permission_required" = "Карталарды сканерлеу үшін камера рұқсаты қажет";
-
-/* Navigation */
-"my_cards" = "Менің карталарым";
-"scan_card" = "Картаны сканерлеу";
-"add_manually" = "Қолмен қосу";
-"import_photo" = "Фотолardan импорттау";
-
-/* Photo Import */
-"import_photo_title" = "Фотолardan импорттау";
-"import_photo_description" = "Штрих-коды бар фото таңдаңыз";
-"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
-"choose_photos" = "Choose Photos";
-"enter_manually_instead" = "Enter Manually Instead";
-"photo_import_loading" = "Loading selected photos...";
-"photo_import_processing" = "Processing %d of %d...";
-"photo_import_preparing_review" = "Preparing cards for review...";
-"photo_import_review_progress" = "Review %d of %d";
-"photo_import_summary_title" = "Import Complete";
-"photo_import_summary_auto_saved" = "Saved automatically";
-"photo_import_summary_reviewed" = "Reviewed manually";
-"photo_import_summary_failed" = "No barcode found";
-"photo_import_import_more" = "Import More Photos";
-"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
-"photo_import_done" = "Done";
-
-/* Add Card Tabs */
 "add_card_tab_camera" = "Camera";
-"add_card_tab_photos" = "Photos";
 "add_card_tab_manual" = "Manual";
-
-/* Common */
-"next_button" = "Келесі";
-"skip_button" = "Өткізу";
+"add_card_tab_photos" = "Photos";
+"add_first_card" = "Алғашқы картаңызды қосыңыз";
+"add_manually" = "Қолмен қосу";
+"back_button" = "Артқа";
+"camera_permission_required" = "Карталарды сканерлеу үшін камера рұқсаты қажет";
+"choose_photos" = "Choose Photos";
+"code_placeholder" = "6 таңбалы кодты енгізіңіз";
+"email_placeholder" = "Электрондық поштаңызды енгізіңіз";
+"enter_manually_description" = "Сканерлеу жұмыс істемесе карта нөмірін енгізіңіз";
+"enter_manually_instead" = "Enter Manually Instead";
+"enter_manually_title" = "Қолмен енгізу";
 "get_started" = "Бастау";
-
-
-/* Card usage feedback */
-"scan_feedback_prompt" = "Did it scan?";
-"scan_feedback_yes" = "It scanned";
-"scan_feedback_no" = "It didn't scan";
-"scan_feedback_thanks" = "Thanks for the feedback!";
-"scan_feedback_more" = "Tell us more";
-"scan_feedback_note_placeholder" = "What happened?";
-"scan_feedback_send" = "Send";
-"scan_feedback_submit_failed" = "Couldn't submit — try again";
-"card_works_here" = "This card works here";
-"card_works_here_done" = "Reported";
-"card_works_here_toast" = "Added “%@” — thanks!";
-"location_unavailable" = "Location unavailable right now";
-"nearby_location" = "Nearby location";
-
-/* Library artwork */
-"library_artwork_section" = "Кітапхана логотиптері";
+"import_photo" = "Фотолardan импорттау";
+"import_photo_description" = "Штрих-коды бар фото таңдаңыз";
+"import_photo_title" = "Фотолardan импорттау";
 "library_artwork_change_icon" = "Карта белгішесін өзгерту";
-"library_artwork_unavailable" = "Қолжетімсіз";
 "library_artwork_full_logo" = "Толық логотип";
-"library_artwork_site_icon" = "Сайт белгішесі";
 "library_artwork_horizontal_logo" = "Көлденең логотип";
+"library_artwork_section" = "Кітапхана логотиптері";
+"library_artwork_site_icon" = "Сайт белгішесі";
 "library_artwork_stacked_logo" = "Тік логотип";
+"library_artwork_unavailable" = "Қолжетімсіз";
+"location_aware_description" = "Дүкенге келгенде CardOnCue сәйкес мүшелік картаны автоматты түрде көрсетеді. Әмияннан іздеудің қажеті жоқ!";
+"location_aware_subtitle" = "Автоматты карталар ұсыныстары";
+"location_aware_title" = "Орынға сезімтал";
+"my_cards" = "Менің карталарым";
+"next_button" = "Келесі";
+"no_cards_subtitle" = "Алғашқы мүшелік картаңызды сканерлеуден бастаңыз";
+"no_cards_title" = "Әлі карталар жоқ";
+"photo_import_done" = "Done";
+"photo_import_enter_failed_manually" = "Enter Failed Cards Manually";
+"photo_import_import_more" = "Import More Photos";
+"photo_import_loading" = "Loading selected photos...";
+"photo_import_multi_description" = "Select one or more photos of your membership cards. We'll detect barcodes and import them for you.";
+"photo_import_preparing_review" = "Preparing cards for review...";
+"photo_import_processing" = "Processing %d of %d...";
+"photo_import_review_progress" = "Review %d of %d";
+"photo_import_summary_auto_saved" = "Saved automatically";
+"photo_import_summary_failed" = "No barcode found";
+"photo_import_summary_reviewed" = "Reviewed manually";
+"photo_import_summary_title" = "Import Complete";
+"privacy_first_description" = "Карталар құрылғыда локалды шифрланады. Орын деректері ешқашан сақталмайды немесе бақыланбайды. Сіз деректеріңізді толық бақылатасыз.";
+"privacy_first_subtitle" = "Деректеріңіз сіздікі";
+"privacy_first_title" = "Құпиялылық бірінші";
+"scan_camera_description" = "Камераны кез келген штрих-код немесе QR кодқа бағыттаңыз";
+"scan_camera_title" = "Камерамен сканерлеу";
+"scan_card" = "Картаны сканерлеу";
+"scan_first_card" = "Алғашқы картаңызды сканерлеңіз";
+"scan_store_description" = "Физикалық карталардағы штрих-кодтарды сканерлеу үшін камераны пайдаланыңыз немесе қолмен енгізіңіз. Барлық деректер шифрланады және құрылғыда қауіпсіз сақталады.";
+"scan_store_subtitle" = "Карталарыңызды оңай қосыңыз";
+"scan_store_title" = "Сканерлеу және сақтау";
+"secure_private_description" = "Карталарыңыз шифрланады және локалды сақталады";
+"secure_private_title" = "Қауіпсіз және жеке";
+"send_code_button" = "Кіру кодын жіберу";
+"sign_in_title" = "Кіру";
+"skip_button" = "Өткізу";
+"verification_title" = "Растау кодын енгізіңіз";
+"verify_button" = "Растау";
+"welcome_description" = "Мүшелік карталарыңызды ешқашан ұмытпаңыз. CardOnCue барлық адалдық карталарыңызды бір қауіпсіз, жеке орында сақтайды.";
+"welcome_subtitle" = "Мүшелік карталарға арналған цифрлық әмияныңыз";
+"welcome_title" = "CardOnCue-ға қош келдіңіз";

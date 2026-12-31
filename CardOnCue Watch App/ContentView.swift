@@ -7,7 +7,7 @@ struct ContentView: View {
         NavigationStack(path: $notificationManager.path) {
             Group {
                 if notificationManager.cards.isEmpty {
-                    EmptyStateView()
+                    ScrollView { EmptyStateView() }
                 } else {
                     List(notificationManager.cards) { card in
                         NavigationLink(value: card.id) {
@@ -37,7 +37,7 @@ struct ContentView: View {
                 if let card = notificationManager.cards.first(where: { $0.id == cardId }) {
                     BarcodeDisplayView(card: card)
                 } else {
-                    EmptyStateView()
+                    ScrollView { EmptyStateView() }
                 }
             }
         }
@@ -49,7 +49,7 @@ struct EmptyStateView: View {
     @State private var animatePulse = false
     
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 12) {
             // Animated icon with improved design
             ZStack {
                 // Outer pulse ring
@@ -94,13 +94,13 @@ struct EmptyStateView: View {
                     .font(.system(size: 13, weight: .regular, design: .default))
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
-                    .lineLimit(3)
-                    .padding(.horizontal, 20)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
                     .lineSpacing(2)
             }
             
         }
-        .padding(.vertical, 24)
+        .padding(.vertical, 10)
         .padding(.horizontal, 12)
     }
 }

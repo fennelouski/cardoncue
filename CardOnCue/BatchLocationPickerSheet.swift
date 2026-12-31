@@ -281,7 +281,7 @@ struct CachedLocationRow: View {
                                 .font(.caption)
                                 .foregroundColor(.secondary)
 
-                            Text("\(location.usageCount) cards")
+                            HStack(spacing: 4) { Text("Cards"); Text(location.usageCount.formatted()) }
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                         }

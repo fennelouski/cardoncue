@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "କାର୍ଡର ବାରକୋଡ୍ ସ୍କାନ୍ କରିବାକୁ କ୍ୟାମେରା ବ୍ୟବହାର କରନ୍ତୁ। କାର୍ଡ ସହ ଏକ ଫଟୋ ସେଭ୍ ହୋଇପାରେ।";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "ପୃଷ୍ଠଭୂମିରେ ଅବସ୍ଥାନ ଅନୁମତି ଦେଲେ CardOnCue ବନ୍ଦ ଥିଲେ ବି ପହଞ୍ଚିବା ସମୟରେ କାର୍ଡ ମନେ ପକାଇ ଦିଆଯାଏ।";
+"NSLocationWhenInUseUsageDescription" = "ପାଖ ଦୋକାନ ଖୋଜିବାକୁ ଓ କାର୍ଡ ମନେ ପକାଇବାକୁ ଆପଣଙ୍କ ଅବସ୍ଥାନ ବ୍ୟବହାର ହୁଏ।";
+"NSPhotoLibraryUsageDescription" = "ଫଟୋ ଲାଇବ୍ରେରୀରୁ କାର୍ଡର ଫଟୋ ଆଣନ୍ତୁ।";

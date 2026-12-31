@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "Folosește camera pentru a scana codurile de bare ale cardurilor. O fotografie poate fi salvată împreună cu cardul.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Accesul la locație în fundal permite primirea mementourilor pentru carduri la sosire, chiar și când CardOnCue este închisă.";
+"NSLocationWhenInUseUsageDescription" = "Locația permite găsirea magazinelor din apropiere și trimiterea mementourilor pentru carduri.";
+"NSPhotoLibraryUsageDescription" = "Importă poze cu cardurile din biblioteca foto.";

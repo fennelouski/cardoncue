@@ -1,1 +1,4 @@
 "NSCameraUsageDescription" = "S kamero skenirajte črtne kode kartic. Fotografija se lahko shrani skupaj s kartico.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Dostop do lokacije v ozadju omogoča opomnike za kartice ob prihodu, tudi ko je CardOnCue zaprt.";
+"NSLocationWhenInUseUsageDescription" = "Lokacija omogoča iskanje bližnjih trgovin in opomnike za kartice.";
+"NSPhotoLibraryUsageDescription" = "Uvozite slike kartic iz knjižnice fotografij.";

@@ -43,12 +43,12 @@ struct Location: Identifiable, Codable, Hashable {
     var distanceString: String? {
         guard let meters = distanceMeters else { return nil }
 
-        if meters < 1000 {
-            return "\(Int(meters))m"
-        } else {
-            let km = meters / 1000
-            return String(format: "%.1fkm", km)
-        }
+        return Self.formattedDistance(meters)
+    }
+
+    static func formattedDistance(_ meters: Double) -> String {
+        Measurement(value: meters, unit: UnitLength.meters)
+            .formatted(.measurement(width: .abbreviated, usage: .road))
     }
 
     /// Hours for today
