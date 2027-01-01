@@ -1,0 +1,97 @@
+{
+  "reviewedCandidateIDs": [
+    "us-opengolfapi-0025f00f-c6a4-4b88-9d9b-80989af19af3",
+    "us-opengolfapi-0083efec-fd37-4e86-a2dd-37f7ed3a4242",
+    "us-opengolfapi-015f35d3-61a4-47c9-af6c-5e5b3d933c38",
+    "us-opengolfapi-0170a72a-fd51-43b6-9ead-f6c935618391",
+    "us-opengolfapi-01afac9b-d011-4744-b9e7-d1ff8ccff293",
+    "us-opengolfapi-03749c9e-42fc-48a4-b570-6fc12b466fce",
+    "us-opengolfapi-0499cb75-4778-415c-9921-7392cc56faec",
+    "us-opengolfapi-06304156-fbc6-4614-9133-821872b2a05a",
+    "us-opengolfapi-09638e51-597a-4a42-aba4-ea57e8ad37fa",
+    "us-opengolfapi-09b5658a-c78d-4126-b289-76754ef76173",
+    "us-opengolfapi-09c60ed5-f243-4737-a447-f7b200f8987b",
+    "us-opengolfapi-0b2b2725-a1a4-43bf-8280-7a8dcd7d15ae",
+    "us-opengolfapi-0d71b002-de71-4780-ad4b-6ebf78ae125b",
+    "us-opengolfapi-0df22d66-3dd4-4157-a21e-1ad83b649f73",
+    "us-opengolfapi-0ecc80d1-8629-4fec-8041-f16a9ca9bc0f",
+    "us-opengolfapi-11a22b95-e9ac-4a61-b702-7c8781cb2caa",
+    "us-opengolfapi-11bce9bb-47cb-45ac-9012-7b746554fac2",
+    "us-opengolfapi-11e30658-1fda-4056-8216-24c887b951ee",
+    "us-opengolfapi-122915e6-ce32-47f4-bab1-3994a9651447",
+    "us-opengolfapi-13083bb8-2d06-4149-8cc2-c086167bad2c",
+    "us-opengolfapi-15a1d16f-5758-4192-b90d-bbdb95ec984a",
+    "us-opengolfapi-1718d31c-2344-4d5e-95fe-767adf179879",
+    "us-opengolfapi-175936c2-c4b7-4a70-ba12-d652e718e9a1",
+    "us-opengolfapi-1836937d-6f15-4146-9959-13a4ed056c08",
+    "us-opengolfapi-194c5a01-31e7-41fc-8343-79123343c137",
+    "us-opengolfapi-1a763a78-57ee-4b4f-9637-76d30e3fdef1",
+    "us-opengolfapi-1d4b6283-0b1b-4f44-99ce-3961fd795e98",
+    "us-opengolfapi-1d57d69f-25ac-43a2-a943-9675bf25c056",
+    "us-opengolfapi-1f2386ba-442b-4bf7-97e4-4bf647628e1e",
+    "us-opengolfapi-1f950b39-52eb-45ea-aaf7-47cf7c25d03d",
+    "us-opengolfapi-1fdac415-b2d7-4073-819a-ba7a153352d0",
+    "us-opengolfapi-1ff035c7-c30d-465a-92cd-a4b041397a06",
+    "us-opengolfapi-20e97101-ac3a-4a45-98ad-2c67401cb281",
+    "us-opengolfapi-240cc09d-3856-470b-9823-d601bd4f9b73",
+    "us-opengolfapi-2763596e-92e3-40ab-a0ce-39dafc3b5e52",
+    "us-opengolfapi-28982b9f-9555-4568-b9fd-38bb0f191bb2",
+    "us-opengolfapi-29353585-ec84-4c89-9ec6-0b5f059a0d4c",
+    "us-opengolfapi-2a656d6c-0749-4c74-bba5-4f0c25398fcf",
+    "us-opengolfapi-2ae55fce-fbbf-4e45-a04f-bfd65f687f05",
+    "us-opengolfapi-2b03b203-a423-4844-a092-952a2193acc7",
+    "us-opengolfapi-2b55b405-43a3-4824-aaf4-ff705b90e4a9",
+    "us-opengolfapi-2bdba2eb-fe3e-4a3e-83ba-b728328c7cea",
+    "us-opengolfapi-2cbc054a-b7a6-40e1-8c8e-100e7be1b970",
+    "us-opengolfapi-2e3ba955-1951-4d9c-8065-32c352f36b59",
+    "us-opengolfapi-3017bb8c-bd76-4167-8603-409526cc9596",
+    "us-opengolfapi-30ea2658-8a49-4127-b241-70d030ae275e",
+    "us-opengolfapi-3159f37f-321a-4b35-b55f-a3d6c0f4bf6f",
+    "us-opengolfapi-33090c1d-9754-4a1d-91c8-7e589020adbb",
+    "us-opengolfapi-33834f16-e16d-475f-8645-179babc54344",
+    "us-opengolfapi-37fb8eac-1945-4cab-9eba-9de4297a1d4e",
+    "us-opengolfapi-397711bf-8453-4c03-a341-a03f7ec8f406",
+    "us-opengolfapi-3ab9d072-1599-4362-8730-76399afc7816",
+    "us-opengolfapi-3bde4a2a-2217-47b0-9fcb-1c028b4b2321",
+    "us-opengolfapi-3be21675-10a9-4c31-8d0b-7936f08cefd0",
+    "us-opengolfapi-3c1ba722-fd3b-42a1-a0df-08d60c9430eb",
+    "us-opengolfapi-3cf3ad1c-a930-4a1c-8225-9a28a20463ab",
+    "us-opengolfapi-3e1084ef-fc0a-4fdd-9103-44a131325360",
+    "us-opengolfapi-3e5e6e93-df96-4476-9f16-5358d1426a63",
+    "us-opengolfapi-3eb0c530-d380-4b7a-82eb-0d7fb7a4fcec"
+  ],
+  "held": [
+    {
+      "id": "us-opengolfapi-0321b73b-d570-4491-8a15-7bd2ee4cab9a",
+      "reason": "managed-by graphic ambiguous"
+    },
+    {
+      "id": "us-opengolfapi-0be1b218-06a8-4bd8-bdb4-27a15b1454de",
+      "reason": "pub/grill image not course"
+    },
+    {
+      "id": "us-opengolfapi-0fa54d2c-0384-4222-91d7-410d02bcd2da",
+      "reason": "university parent logo"
+    },
+    {
+      "id": "us-opengolfapi-242c3e97-d9c0-4587-996c-18150b851c99",
+      "reason": "title has regional geography; verify exact course"
+    },
+    {
+      "id": "us-opengolfapi-2eb685d5-4964-4f74-b3a3-7b183fab22aa",
+      "reason": "membership banner"
+    },
+    {
+      "id": "us-opengolfapi-2fc02d61-fa83-43ee-9a14-5ec60dff62cc",
+      "reason": "CMS production host, verify canonical operator URL"
+    }
+  ],
+  "reviewCriteria": "Direct exact source title/location, venue-specific named image or logo, public verified role contact; origin link only; not a licensed portable image. No generated placeholders.",
+  "counts": {
+    "images": 758,
+    "sites": 1403,
+    "contacts": 614,
+    "allThree": 357
+  },
+  "sha256": "ed5f576a9e46f77358f797ffb72ecd0d823036706173393fbe399bcde1549b2a"
+}
