@@ -1,0 +1,1571 @@
+{
+  "baseSHA": "19ee017fc416e60634680f887a80a0c12aabe4735872bd403ffeed561ed3277b",
+  "candidateSHA": "f8894ca4ccdb378b05a6b258612120825bb5cc50a60298649b75e0efe1e781df",
+  "positions": [
+    145,
+    235
+  ],
+  "reviewed": 91,
+  "admitted": 81,
+  "held": 10,
+  "records": [
+    {
+      "position": 145,
+      "courseID": "us-opengolfapi-a9fa1813-1d3e-48e9-93b3-9006c479ccb0",
+      "name": "Oneka Ridge Golf Course",
+      "city": "White Bear Lake",
+      "sourceURL": "https://onekaridgegc.com/",
+      "sourceTitle": "Oneka Ridge Golf Course - Unleash Your Drive, Unwind Your Mind Oneka Ridge Golf Course - Unleash Your Drive, Unwind Your Mind Oneka Ridge Golf Course",
+      "imageURL": "https://lightspeedweb.site/onekaridge/wp-content/uploads/sites/189/2023/01/Oneka-Ridge-Golf-Course-logo.png",
+      "imageAlt": "Oneka Ridge Golf Course",
+      "contact": {
+        "sourceURL": "https://onekaridgegc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6514292390"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 146,
+      "courseID": "us-opengolfapi-aaf3ad92-0db3-468f-8c06-fa30201eb591",
+      "name": "Lincoln Hills Golf Club",
+      "city": "Upper Sandusky",
+      "sourceURL": "https://golflincolnhills.com/",
+      "sourceTitle": "Golf - Lincoln Hills Golf Club Lincoln Hills Golf Club Lincoln Hills Golf Club Lincoln Hills Golf Club",
+      "imageURL": "https://img1.wsimg.com/isteam/ip/61b5293d-a8eb-4c34-a4c4-a1b00d44cd94/logo/e3957c6b-0ed6-4f60-b7f3-25232eb7335e.png/:/rs=h:80,cg:true,m/qt=q:95",
+      "imageAlt": "Lincoln Hills Golf Club",
+      "contact": {
+        "sourceURL": "https://golflincolnhills.com/",
+        "observedDate": "2027-01-01",
+        "phone": "4192943037",
+        "email": "info@golflincolnhills.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 147,
+      "courseID": "us-opengolfapi-af8a1ff9-d70e-4f85-9099-0397022bb700",
+      "name": "Krooked Kreek Golf Course",
+      "city": "Osceola",
+      "sourceURL": "https://krookedkreek.com/",
+      "sourceTitle": "Krooked Kreek Golf Course | Osceola, WI",
+      "imageURL": "https://krookedkreek.com/wp-content/uploads/2024/12/Krooked-Kreek-Logo-Option-2-1.jpg",
+      "imageAlt": "",
+      "contact": {
+        "sourceURL": "https://krookedkreek.com/",
+        "observedDate": "2027-01-01",
+        "email": "golf@krookedkreek.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 148,
+      "courseID": "us-opengolfapi-aff45294-59ac-4e7b-96c3-c733fdd22536",
+      "name": "Fowler's Mill Golf Course",
+      "city": "Chesterland",
+      "sourceURL": "https://fowlersmillgc.com/",
+      "sourceTitle": "Fowler's Mill Golf Course",
+      "imageURL": "https://fowlersmillgc.com/wp-content/uploads/2025/04/FowlersMillLogo.png",
+      "imageAlt": "",
+      "contact": {
+        "sourceURL": "https://fowlersmillgc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "440207297569"
+      },
+      "decision": "held",
+      "reason": "Malformed 12-digit concatenated telephone"
+    },
+    {
+      "position": 149,
+      "courseID": "us-opengolfapi-b15ac3bc-5f0b-4a45-b719-6a9edea291c7",
+      "name": "Brooke Hills Park Golf Course",
+      "city": "Wellsburg",
+      "sourceURL": "https://brookehillspark.com/",
+      "sourceTitle": "Brooke Hill Park Brooke Hills Park Brooke Hills Park Brooke Hills Park",
+      "imageURL": "https://img1.wsimg.com/isteam/ip/3a89016b-3032-429c-b823-3eb2828a4369/LOGO-NEW%202025.png",
+      "imageAlt": "Brooke Hills Park",
+      "contact": {
+        "sourceURL": "https://brookehillspark.com/",
+        "observedDate": "2027-01-01",
+        "phone": "3047371236"
+      },
+      "decision": "held",
+      "reason": "Park brand/contact rather than course-specific"
+    },
+    {
+      "position": 150,
+      "courseID": "us-opengolfapi-b2906755-d65e-4050-91ec-796317cabc6c",
+      "name": "Forest Hills Golf Course",
+      "city": "La Crosse",
+      "sourceURL": "https://foresthillsgolf.org/",
+      "sourceTitle": "Forest Hills Golf Course - Golf Course in La Crosse, WI Forest Hills Golf Course - Golf Course in La Crosse, WI Forest Hills Golf Course",
+      "imageURL": "https://foresthillsgolf.org/wp-content/uploads/sites/22/2023/03/Forest_Hills_Color_Logo-jpg.webp",
+      "imageAlt": "Forest Hills Golf Course",
+      "contact": {
+        "sourceURL": "https://foresthillsgolf.org/",
+        "observedDate": "2027-01-01",
+        "phone": "16087794653"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 151,
+      "courseID": "us-opengolfapi-b4697dbc-b175-4fe9-acf9-86013bc30dd5",
+      "name": "Valley View Golf Course",
+      "city": "Floyds Knobs",
+      "sourceURL": "https://www.valleyviewgolfclub.org/",
+      "sourceTitle": "Valley View Golf Club - Floyds Knobs, IN",
+      "imageURL": "https://www.valleyviewgolfclub.org/images/default/logo.png",
+      "imageAlt": "Valley View Golf Club Logo",
+      "contact": {
+        "sourceURL": "https://www.valleyviewgolfclub.org/",
+        "observedDate": "2027-01-01",
+        "phone": "8129239280"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 152,
+      "courseID": "us-opengolfapi-b4d02bc2-ffb1-4c83-9b63-413afc0ffb2c",
+      "name": "Mines Golf Course",
+      "city": "Grand Rapids",
+      "sourceURL": "https://minesgc.com/",
+      "sourceTitle": "Mines Golf Club - Michigan Golf Courses Mines Golf Club - Michigan Golf Courses Mines Golf Club",
+      "imageURL": "https://lightspeedweb.site/theminesgolfclub/wp-content/uploads/sites/125/2020/11/Mines_GOLD_noTAG.jpg",
+      "imageAlt": "Mines Golf Club",
+      "contact": {
+        "sourceURL": "https://minesgc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6167917544"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 153,
+      "courseID": "us-opengolfapi-b56582e1-9f08-4324-8f95-a095c496ca7a",
+      "name": "Westfield Golf Club",
+      "city": "Winona",
+      "sourceURL": "https://www.westfieldgolfclub.com",
+      "sourceTitle": "Westfield Golf Club Westfield Golf Club Westfield Golf Club Westfield Golf Club",
+      "imageURL": "https://www.westfieldgolfclub.com/wp-content/uploads/westfield-golf-course-header-logo.png",
+      "imageAlt": "Westfield Golf Course Header Logo",
+      "contact": {
+        "sourceURL": "https://www.westfieldgolfclub.com",
+        "observedDate": "2027-01-01",
+        "phone": "5074526901"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 154,
+      "courseID": "us-opengolfapi-b71a528d-6394-437b-889d-121845cbb2a1",
+      "name": "Autumn Ridge Golf",
+      "city": "Fort Wayne",
+      "sourceURL": "https://www.autumnridgegc.com/",
+      "sourceTitle": "Autumn Ridge Golf Course - Fort Wayne, IN",
+      "imageURL": "https://www.autumnridgegc.com/images/default/logo.png",
+      "imageAlt": "Autumn Ridge Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://www.autumnridgegc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "2606378727"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 155,
+      "courseID": "us-opengolfapi-b71c4e3a-5f8b-4d30-aa34-b313f1fb885e",
+      "name": "Red Hawk Golf Club",
+      "city": "East Tawas",
+      "sourceURL": "https://www.redhawkgolf.net/",
+      "sourceTitle": "Golf Course | Red Hawk Golf Club | East Tawas Golf Course | Red Hawk Golf Club | East Tawas Red Hawk Golf Club Golf Course | Red Hawk Golf Club | East Tawas",
+      "imageURL": "https://static.wixstatic.com/media/1b9db7_cd40897672244cd5afd45f9c140fb664~mv2.png/v1/fill/w_105,h_106,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Red%20Hawk%20Logo.png",
+      "imageAlt": "Red Hawk Logo.png",
+      "contact": {
+        "sourceURL": "https://www.redhawkgolf.net/",
+        "observedDate": "2027-01-01",
+        "email": "proshop@redhawkgolf.net"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 156,
+      "courseID": "us-opengolfapi-b8022edb-0fa7-4845-9a39-a2093a45a603",
+      "name": "Birch Pointe Golf Club",
+      "city": "Saint Helen",
+      "sourceURL": "https://birchpointegolfclub.com/",
+      "sourceTitle": "Birch Pointe Golf Club | Saint Helen Michigan | Pure Michigan Golf Birch Pointe Golf Club | Saint Helen Michigan | Pure Michigan Golf Birch Pointe Golf Club",
+      "imageURL": "https://birchpointegolfclub.com/wp-content/themes/birch_pointe/assets/img/birch_logo.png",
+      "imageAlt": "Birch Pointe Golf Club | St Helen | West Branch",
+      "contact": {
+        "sourceURL": "https://birchpointegolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "19893897009"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 157,
+      "courseID": "us-opengolfapi-b815b410-36e6-4bc6-ae31-2e514555705d",
+      "name": "Hiawatha Golf Club",
+      "city": "Tomah",
+      "sourceURL": "https://golfhiawatha.com/",
+      "sourceTitle": "Hiawatha Golf Club | Wisconsin Golf Courses | Wisconsin Public GolfScroll to top Hiawatha Golf Club | Wisconsin Golf Courses | Wisconsin Public Golf Hiawatha GC",
+      "imageURL": "https://golfhiawatha.com/wp-content/uploads/2021/10/logo.png",
+      "imageAlt": "Hiawatha GC",
+      "contact": {
+        "sourceURL": "https://golfhiawatha.com/",
+        "observedDate": "2027-01-01",
+        "phone": "16083725589"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 158,
+      "courseID": "us-opengolfapi-b930f09a-414d-425d-8ac0-89af98e3ffd8",
+      "name": "Arrowhead Heights Golf Course",
+      "city": "Camp Point",
+      "sourceURL": "https://www.arrowheadheights.com/",
+      "sourceTitle": "Arrowhead Heights Golf Course - Golf Course in Quincy, IL Arrowhead Heights Golf Course - Golf Course in Quincy, IL Arrowhead Heights Golf Course",
+      "imageURL": "https://www.arrowheadheights.com/wp-content/uploads/2021/04/Arrowhead_Heights_LOGO-trans.png",
+      "imageAlt": "Arrowhead Heights Golf Course",
+      "contact": {
+        "sourceURL": "https://www.arrowheadheights.com/",
+        "observedDate": "2027-01-01",
+        "phone": "2175936619"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 159,
+      "courseID": "us-opengolfapi-bd33883c-d425-4f42-9fde-f5288feb7cdf",
+      "name": "Red Carpet Golf Course",
+      "city": "Waterloo",
+      "sourceURL": "https://redcarpetgolf.com/",
+      "sourceTitle": "Red Carpet Golf Red Carpet Golf Red Carpet Golf Red Carpet Golf",
+      "imageURL": "https://img1.wsimg.com/isteam/ip/c3b4aff8-7f20-4b25-9776-94aea434210a/blob-08d7023.png",
+      "imageAlt": "Red Carpet Golf",
+      "contact": {
+        "sourceURL": "https://redcarpetgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "3192351242"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 160,
+      "courseID": "us-opengolfapi-be952e1e-b2cf-4969-9007-ecd4b01c2f46",
+      "name": "Alpena Golf Club",
+      "city": "Alpena",
+      "sourceURL": "https://alpenagolfclub.com/",
+      "sourceTitle": "Alpena Golf Club – Alpena, MI – Public Golf Course",
+      "imageURL": "https://alpenagolfclub.com/wp-content/uploads/2024/04/logo.png",
+      "imageAlt": "Alpena Golf Club – Alpena, MI",
+      "contact": {
+        "sourceURL": "https://alpenagolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "9893545052"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 161,
+      "courseID": "us-opengolfapi-bf2fa74d-b378-4184-9189-83a0fff0f6a9",
+      "name": "North Kent Golf Course",
+      "city": "Rockford",
+      "sourceURL": "https://www.northkentgolf.com/",
+      "sourceTitle": "North Kent Golf Course | Rockford, MI Golf and Driving Range North Kent Golf Course | Rockford, MI Golf and Driving Range North Kent Golf Course",
+      "imageURL": "https://ofc.jcr.mybluehost.me/website_d7025e50/wp-content/uploads/2024/02/A-New-Design-2-2-e1707498905371.png",
+      "imageAlt": "North Kent Golf Course",
+      "contact": {
+        "sourceURL": "https://www.northkentgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6168662659"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 162,
+      "courseID": "us-opengolfapi-c16989b5-69b9-46d5-bdd9-6e75bba9f7ea",
+      "name": "Gleneagles Golf Club",
+      "city": "Twinsburg",
+      "sourceURL": "https://gleneaglesgc.com/",
+      "sourceTitle": "Classic Home - Gleneagles Golf Course Gleneagles Golf Club & Events - Twinsburg, OH Gleneagles Golf Course",
+      "imageURL": "https://i0.wp.com/gleneaglesgc.com/wp-content/uploads/2022/11/gleneagles-logo-events-x-63-1.png?resize=189%2C63&ssl=1",
+      "imageAlt": "Gleneagles Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://gleneaglesgc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "18889999876",
+        "email": "info@your-domain.com"
+      },
+      "decision": "held",
+      "reason": "Template placeholder phone/email"
+    },
+    {
+      "position": 163,
+      "courseID": "us-opengolfapi-c1f2d5e7-3fbe-49a6-bbcb-365b7f03bc02",
+      "name": "Northwood Golf Club",
+      "city": "Rhinelander",
+      "sourceURL": "https://northwoodgolfclub.com/",
+      "sourceTitle": "Northwood Golf Club – Rhinelander, WI – A golf course carved of ancient rock and timber in Rhinelander, Wisconsin.",
+      "imageURL": "https://northwoodgolfclub.com/wp-content/uploads/2025/03/logo.png",
+      "imageAlt": "Northwood Golf Club – Rhinelander, WI",
+      "contact": {
+        "sourceURL": "https://northwoodgolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "7152826565"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 164,
+      "courseID": "us-opengolfapi-c207a363-b2ca-4b40-9569-60c3d178d030",
+      "name": "Tippecanoe Country Club",
+      "city": "Monticello",
+      "sourceURL": "https://www.tippecanoecc.com",
+      "sourceTitle": "Tippecanoe Country Club | Monticello, IN Tippecanoe Country Club | Monticello, IN Tippecanoe Country Club | Monticello, IN Tippecanoe Country Club | Monticello, IN",
+      "imageURL": "https://www.tippecanoecc.com/images/logos/tippecanoe-logo-golf-course-indiana-1715190583.webp",
+      "imageAlt": "Tippecanoe Country Club | Monticello, IN",
+      "contact": {
+        "sourceURL": "https://www.tippecanoecc.com",
+        "observedDate": "2027-01-01",
+        "phone": "5745839977"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 165,
+      "courseID": "us-opengolfapi-c35d1061-6004-4172-849a-5ee2285ae1ae",
+      "name": "Crystal Lake Golf Club",
+      "city": "Lakeville",
+      "sourceURL": "https://crystallakegolfcourse.com/",
+      "sourceTitle": "Home - Crystal Lake Golf Club - Lakeville, MN Home - Crystal Lake Golf Club - Lakeville, MN Crystal Lake Golf Club - Lakeville, MN Home - Crystal Lake Golf Club - Lakeville, MN",
+      "imageURL": "https://crystallakegolfcourse.com/wp-content/uploads/2025/03/logo.png",
+      "imageAlt": "Crystal Lake Golf Club – Lakeville, MN",
+      "contact": {
+        "sourceURL": "https://crystallakegolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "9524326566"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 166,
+      "courseID": "us-opengolfapi-c584b848-b060-4b6e-8bab-5788cc4181ba",
+      "name": "Wapsi Oaks Country Club",
+      "city": "Calamus",
+      "sourceURL": "https://wapsioaks.com/",
+      "sourceTitle": "Wapsi Oaks Golf & Social - Where small-town charm meets big-time fun. Wapsi Oaks Golf & Social - Where small-town charm meets big-time fun. Wapsi Oaks Golf & Social",
+      "imageURL": "https://wapsioaks.com/wp-content/uploads/sites/179/2025/10/Asset-59@4x.png",
+      "imageAlt": "Wapsi Oaks Golf & Social",
+      "contact": {
+        "sourceURL": "https://wapsioaks.com/",
+        "observedDate": "2027-01-01",
+        "phone": "5632462216"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 167,
+      "courseID": "us-opengolfapi-c656142f-060a-4810-b790-b048b5d14483",
+      "name": "Cantigny Golf",
+      "city": "Wheaton",
+      "sourceURL": "https://www.cantignygolf.com",
+      "sourceTitle": "Cantigny Golf Club - Wheaton, IL",
+      "imageURL": "https://www.cantignygolf.com/images/default/cantignylogo021220.png",
+      "imageAlt": "Cantigny Golf logo",
+      "contact": {
+        "sourceURL": "https://www.cantignygolf.com",
+        "observedDate": "2027-01-01",
+        "phone": "6306688463"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 168,
+      "courseID": "us-opengolfapi-c7ba917b-1d91-4887-866c-bb3aa8ce9e8d",
+      "name": "Robert A. Black Golf Course",
+      "city": "Chicago",
+      "sourceURL": "https://robertblack.cpdgolf.com/",
+      "sourceTitle": "Robert A. Black Golf Course | Chicago, Illinois | Chicago Park District Robert A. Black Golf Course | Chicago, Illinois | Chicago Park District Robert A. Black Golf Course",
+      "imageURL": "https://robertblack.cpdgolf.com/wp-content/uploads/sites/9684/2025/08/90-5.png",
+      "imageAlt": "Robert A Black Logo",
+      "contact": {
+        "sourceURL": "https://robertblack.cpdgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "7735962581"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 169,
+      "courseID": "us-opengolfapi-c7f2126f-829c-45f9-a8e0-1eebd45717c1",
+      "name": "Scherwood Golf",
+      "city": "Schererville",
+      "sourceURL": "https://scherwood.com/",
+      "sourceTitle": "Home - Scherwood Golf Course Home - Scherwood Golf Course Scherwood Golf Course",
+      "imageURL": "https://scherwood.com/wp-content/uploads/2023/04/greenlogo.png",
+      "imageAlt": "Scherwood Golf Course",
+      "contact": {
+        "sourceURL": "https://scherwood.com/",
+        "observedDate": "2027-01-01",
+        "phone": "2198652554"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 170,
+      "courseID": "us-opengolfapi-c83391e0-5aba-4044-84ff-17e0df167fe1",
+      "name": "Bent Tree Golf Club",
+      "city": "Council Bluffs",
+      "sourceURL": "https://www.benttreegolfcb.com/",
+      "sourceTitle": "Bent Tree Golf Club - Council Bluffs, IA",
+      "imageURL": "https://www.benttreegolfcb.com/images/default/logo.png",
+      "imageAlt": "Bent Tree Golf Club Logo",
+      "contact": {
+        "sourceURL": "https://www.benttreegolfcb.com/",
+        "observedDate": "2027-01-01",
+        "phone": "7125669441"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 171,
+      "courseID": "us-opengolfapi-c84d31e4-9f9a-4d44-b9bf-241e6e10365f",
+      "name": "Bristol Oaks Golf Club",
+      "city": "Bristol",
+      "sourceURL": "https://www.bristoloaks.com/",
+      "sourceTitle": "Bristol Oaks Golf Club | Public Golf in Bristol, WI Bristol Oaks Golf Club | Public Golf in Bristol, WI Bristol Oaks Golf Club Bristol Oaks Golf Club | Public Golf in Bristol, WI",
+      "imageURL": "https://www.bristoloaks.com/wp-content/uploads/2025/11/logo.png",
+      "imageAlt": "Bristol Oaks Golf Club – Bristol, WI",
+      "contact": {
+        "sourceURL": "https://www.bristoloaks.com/",
+        "observedDate": "2027-01-01",
+        "phone": "2628572302"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 172,
+      "courseID": "us-opengolfapi-c9251abc-0e08-4f5f-851e-50cd5a272094",
+      "name": "Devils Lake Golf Course",
+      "city": "Manitou Beach",
+      "sourceURL": "https://www.devilslakegolfcourse.com/",
+      "sourceTitle": "Devils Lake Golf Course - Manitou Beach, MI",
+      "imageURL": "https://www.devilslakegolfcourse.com/images/default/logo.png",
+      "imageAlt": "Devils Lake Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://www.devilslakegolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "5175473653"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 173,
+      "courseID": "us-opengolfapi-c9582a67-3321-414e-895f-0f1b9b18810c",
+      "name": "Quig's Maplewood Golf Course",
+      "city": "Pickerel",
+      "sourceURL": "https://maplewoodgolfcourse.com/",
+      "sourceTitle": "Quig's Maplewood Golf Course | 9-Hole Golf & Bar Pickerel WI Quig's Maplewood Golf Course | 9-Hole Golf & Bar Pickerel WI Quig's Maplewood Golf Course - Family owned and operated 9-hole golf course in Pickerel, WI Quig's Maplewood Golf Cour",
+      "imageURL": "https://maplewoodgolfcourse.com/wp-content/uploads/2019/10/cropped-Maplewood-Logo.png",
+      "imageAlt": "Quig's Maplewood Golf Course",
+      "contact": {
+        "sourceURL": "https://maplewoodgolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "7154844653"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 174,
+      "courseID": "us-opengolfapi-c9a0ba67-d24a-4cfc-ad67-44bc0e48727f",
+      "name": "Grande Golf Club",
+      "city": "Jackson",
+      "sourceURL": "https://www.grandegolfclub.com/",
+      "sourceTitle": "The Grande Golf Club: 18 Holes of Championship Golf in the Heart of Michigan",
+      "imageURL": "https://www.grandegolfclub.com/_themes/grande/images/grande_golf_logo.png",
+      "imageAlt": "Grande Golf Club",
+      "contact": {
+        "sourceURL": "https://www.grandegolfclub.com/",
+        "observedDate": "2027-01-01",
+        "email": "info@grandegolfclub.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 175,
+      "courseID": "us-opengolfapi-cccfddf5-7e31-407c-979e-d146702689c8",
+      "name": "Cedar Pointe Golf Course",
+      "city": "Boone",
+      "sourceURL": "https://cedarpointegolfcourse.com/",
+      "sourceTitle": "Cedar Pointe Golf Course | Iowa Golf Courses | Boone Iowa Public GolfShopping CartScroll to next sectionScroll to top Cedar Pointe Golf Course | Iowa Golf Courses | Boone Iowa Public Golf Cedar Pointe Golf Course",
+      "imageURL": "https://cedarpointegolfcourse.com/wp-content/uploads/2018/04/cedar-pointe-new-logo-17-300x116.png",
+      "imageAlt": "Cedar Pointe Golf Course",
+      "contact": {
+        "sourceURL": "https://cedarpointegolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "15154326002"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 176,
+      "courseID": "us-opengolfapi-cd3d20f0-0b29-490b-87bc-cefe7a142b2f",
+      "name": "Cedars Edge Golf Course",
+      "city": "West Branch",
+      "sourceURL": "https://cedarsedgegolf.com/",
+      "sourceTitle": "Cedars Edge Golf Course",
+      "imageURL": "https://cedarsedgegolf.com/wp-content/themes/cedarsedge/images/logo.png",
+      "imageAlt": "Cedars Edge Golf Course",
+      "contact": {
+        "sourceURL": "https://cedarsedgegolf.com/",
+        "observedDate": "2027-01-01",
+        "email": "contact@cedarsedgegolf.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 177,
+      "courseID": "us-opengolfapi-cd668d28-65dc-4dd0-9e0d-b0e0c10e39f3",
+      "name": "Mission Hills Country Club",
+      "city": "Northbrook",
+      "sourceURL": "https://www.missionhillsclub.com/",
+      "sourceTitle": "Mission Hills Club Mission Hills Club Mission Hills Club Mission Hills Club",
+      "imageURL": "https://www.missionhillsclub.com/brand/mhc/stacked.svg",
+      "imageAlt": "Mission Hills Club",
+      "contact": {
+        "sourceURL": "https://www.missionhillsclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+18477480660"
+      },
+      "decision": "held",
+      "reason": "Club name and city do not establish active golf course"
+    },
+    {
+      "position": 178,
+      "courseID": "us-opengolfapi-cd8d893c-40a0-40e7-a538-fb32982be1a7",
+      "name": "Vinton Country Club",
+      "city": "Vinton",
+      "sourceURL": "https://vintoncountryclub.com/",
+      "sourceTitle": "Vinton Country Club & Event Center in Vinton, IA Vinton Country Club Vinton Country Club Vinton Country Club",
+      "imageURL": "https://img1.wsimg.com/isteam/ip/4bc94636-f2ef-441c-8159-a320b5650a9c/VCC%20logo%202022%20(1).JPG/:/rs=h:197,cg:true,m/qt=q:95",
+      "imageAlt": "Vinton Country Club                                              ",
+      "contact": {
+        "sourceURL": "https://vintoncountryclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "3194724052"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 179,
+      "courseID": "us-opengolfapi-ce2983fb-70bc-4bed-bb13-7a98c0ec60ff",
+      "name": "Minibel Golf Course",
+      "city": "Vienna",
+      "sourceURL": "https://minibelpar3.com",
+      "sourceTitle": "Minibel Par 3 Golf Course | Vienna, WV",
+      "imageURL": "https://minibelpar3.com/gallery/golfing-greater-parkersburg-cvb-510f067fa2.jpg",
+      "imageAlt": "Fairways at Minibel Par 3 Golf Course in Vienna, West Virginia",
+      "contact": {
+        "sourceURL": "https://minibelpar3.com",
+        "observedDate": "2027-01-01",
+        "phone": "+13042957711"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 180,
+      "courseID": "us-opengolfapi-cf0253ba-a00f-433b-80d1-eaeaaae149fd",
+      "name": "Maple Heights Golf and Country Club",
+      "city": "Elma",
+      "sourceURL": "https://golfelma.com/",
+      "sourceTitle": "Maple Heights Golf & Country Club Maple Heights Golf & Country Club Maple Heights Golf & Country Club",
+      "imageURL": "https://golfelma.com/wp-content/uploads/2014/05/mh_logo.png",
+      "imageAlt": "Maple Heights Golf & Country Club",
+      "contact": {
+        "sourceURL": "https://golfelma.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6413932120",
+        "email": "golf@golfelma.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 181,
+      "courseID": "us-opengolfapi-cf79b1c2-9867-491e-ad95-fe166efcd499",
+      "name": "Bloomfield Country Club",
+      "city": "Bloomfield",
+      "sourceURL": "https://bloomfieldcountryclub.com/",
+      "sourceTitle": "Bloomfield Country Club - Golfing, Lunch With Outdoor Seating Bloomfield Country Club Bloomfield Country Club Bloomfield Country Club",
+      "imageURL": "https://img1.wsimg.com/isteam/ip/0866184e-ec23-4d0a-b397-e0ce764f1f12/BCC-logo.png/:/rs=h:106,cg:true,m/qt=q:95",
+      "imageAlt": "Bloomfield Country Club",
+      "contact": {
+        "sourceURL": "https://bloomfieldcountryclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6416642089"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 182,
+      "courseID": "us-opengolfapi-d04dd190-54b6-4dd9-b683-d2d53e1b0a95",
+      "name": "Lake of the Woods Golf Course",
+      "city": "Mahomet",
+      "sourceURL": "https://www.golfthelake.com/",
+      "sourceTitle": "Lake of the Woods Golf Course - Mahomet, IL",
+      "imageURL": "https://www.golfthelake.com/images/default/logo.png",
+      "imageAlt": "Lake of the Woods Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://www.golfthelake.com/",
+        "observedDate": "2027-01-01",
+        "phone": "2175862183"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 183,
+      "courseID": "us-opengolfapi-d1402066-3136-4188-b02b-fde630e5c694",
+      "name": "Inkster Valley Golf Course",
+      "city": "Inkster",
+      "sourceURL": "https://www.inkstervalleygolf.com/",
+      "sourceTitle": "Inkster Valley Golf Club - Inkster, MI",
+      "imageURL": "https://www.inkstervalleygolf.com/images/default/logo.jpg",
+      "imageAlt": "Inkster Valley Golf Club Logo",
+      "contact": {
+        "sourceURL": "https://www.inkstervalleygolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "7347228020"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 184,
+      "courseID": "us-opengolfapi-d1ca6200-f4a0-4d98-b463-7e78f83be895",
+      "name": "Eagles Nest Golf Course",
+      "city": "Loveland",
+      "sourceURL": "https://eaglesnestgolfcourse.com/",
+      "sourceTitle": "Eagles Nest Golf Course | Loveland Golf Courses | OH Public GolfScroll to top Eagles Nest Golf Course | Loveland Golf Courses | OH Public Golf Eagles Nest",
+      "imageURL": "https://eaglesnestgolfcourse.com/wp-content/uploads/2019/04/logo21-229x300.png",
+      "imageAlt": "Eagles Nest",
+      "contact": {
+        "sourceURL": "https://eaglesnestgolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "15137221241"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 185,
+      "courseID": "us-opengolfapi-d1d614e7-16fd-4de9-9b8f-4b16b2f61127",
+      "name": "Missaukee Golf Club",
+      "city": "Lake City",
+      "sourceURL": "https://www.missaukeegolfclub.com/",
+      "sourceTitle": "Homepage - Missaukee Golf ClubFacebook Homepage - Missaukee Golf Club Missaukee Golf Club",
+      "imageURL": "https://www.missaukeegolfclub.com/wp-content/uploads/sites/7483/2026/05/Missaukee-New-Logo-2.png",
+      "imageAlt": "Missaukee New Logo",
+      "contact": {
+        "sourceURL": "https://www.missaukeegolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "12318392901"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 186,
+      "courseID": "us-opengolfapi-d426f654-2ef0-4628-a282-3ab9cb763972",
+      "name": "Lacoma Golf Course",
+      "city": "East Dubuque",
+      "sourceURL": "https://www.lacomagolf.com/",
+      "sourceTitle": "Home Home Lacoma Golf Club - Premium 45-hole public golf course located in the Dubuque, Iowa area Home",
+      "imageURL": "https://www.lacomagolf.com/images/logos/lacoma-logo-70.webp",
+      "imageAlt": "Lacoma Golf Club - Premium 45-hole public golf course located in the Dubuque, Iowa area",
+      "contact": {
+        "sourceURL": "https://www.lacomagolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "8157473874"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 187,
+      "courseID": "us-opengolfapi-d5f4504e-687d-4f4e-8377-69798129bdb8",
+      "name": "Mississippi National Golf Links",
+      "city": "Red Wing",
+      "sourceURL": "https://www.golfredwing.com",
+      "sourceTitle": "Mississippi National Golf Links in Red Wing Minnesota Mississippi National Golf Links in Red Wing Minnesota Mississippi National Golf Links in Red Wing Minnesota Mississippi National Golf Links in Red Wing Minnesota",
+      "imageURL": "https://images.squarespace-cdn.com/content/v1/674c918b8f2ea012420176a7/24023dc2-eca0-44d0-87d7-28c2be09b014/logo+Miss+National.jpeg?format=1500w",
+      "imageAlt": "Mississippi National Golf Links in Red Wing Minnesota",
+      "contact": {
+        "sourceURL": "https://www.golfredwing.com",
+        "observedDate": "2027-01-01",
+        "phone": "6513881874",
+        "email": "info@golfredwing.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 188,
+      "courseID": "us-opengolfapi-d62e9747-9b87-46bf-9faa-b39735e326ef",
+      "name": "Territory Golf Club",
+      "city": "St. Cloud",
+      "sourceURL": "https://www.territorygc.com",
+      "sourceTitle": "Territory Golf Club | Minnesota Golf Courses | St. Cloud MN Public GolfShopping CartPreviousNextScroll to top Territory Golf Club | Minnesota Golf Courses | St. Cloud MN Public Golf Territory",
+      "imageURL": "https://www.territorygc.com/wp-content/uploads/2019/02/logo2.png",
+      "imageAlt": "Territory",
+      "contact": {
+        "sourceURL": "https://www.territorygc.com",
+        "observedDate": "2027-01-01",
+        "phone": "13202584653"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 189,
+      "courseID": "us-opengolfapi-d6c35734-5adf-47c7-b13a-7f7e79f516cd",
+      "name": "Mid Vallee Golf Course",
+      "city": "De Pere",
+      "sourceURL": "https://www.midvallee.com",
+      "sourceTitle": "Mid Vallee Golf Course - De Pere, WI",
+      "imageURL": "https://www.midvallee.com/images/default/logo.png",
+      "imageAlt": "Mid Vallee Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://www.midvallee.com",
+        "observedDate": "2027-01-01",
+        "phone": "9205326644"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 190,
+      "courseID": "us-opengolfapi-d7cae0e0-900d-4e4a-90f1-2d9f2127660c",
+      "name": "Three Elms Golf Course",
+      "city": "Independence",
+      "sourceURL": "https://www.threeelmsgolf.com/",
+      "sourceTitle": "Three Elms Golf – Independence, Iowa",
+      "imageURL": "https://www.threeelmsgolf.com/wp-content/uploads/2023/02/three-elms-logo-header.svg",
+      "imageAlt": "Three Elms Logo. Three elm trees and a flag blowing in the wind.",
+      "contact": {
+        "sourceURL": "https://www.threeelmsgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "13193344235",
+        "email": "info@threeelmsgolf.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 191,
+      "courseID": "us-opengolfapi-d896587c-6472-4c46-aa5f-2b6aea47976c",
+      "name": "Hampshire Country Club",
+      "city": "Dowagiac",
+      "sourceURL": "https://www.hampshire36.com/",
+      "sourceTitle": "Hampshire Country Club Golf Courses in Dowagiac, Michigan :: Come golf our 36 Holes!",
+      "imageURL": "https://www.hampshire36.com/facebook_page.gif",
+      "imageAlt": "Hampshire Country Club :: Like us on Facebook!",
+      "contact": {
+        "sourceURL": "https://www.hampshire36.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+12697827476"
+      },
+      "decision": "held",
+      "reason": "Facebook button graphic, not course imagery"
+    },
+    {
+      "position": 192,
+      "courseID": "us-opengolfapi-d9e0ab24-5de4-4d48-b7a5-a8b9ecc07b80",
+      "name": "Green Bay Country Club",
+      "city": "Green Bay",
+      "sourceURL": "https://www.greenbaycountryclub.com/",
+      "sourceTitle": "Home - Green Bay Country Club",
+      "imageURL": "https://static.clubessential.com/CEFED/_Axis-Website/Sites/GreenBayCC2022/images/LogoWhite.svg",
+      "imageAlt": "Green Bay GC Go Back Home",
+      "contact": {
+        "sourceURL": "https://www.greenbaycountryclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+19203394222"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 193,
+      "courseID": "us-opengolfapi-d9e49d7a-17e4-4a5e-8191-e8de1cd30d9f",
+      "name": "Verona Hills Golf Club",
+      "city": "Bad Axe",
+      "sourceURL": "https://www.veronahillsgolf.com/",
+      "sourceTitle": "Verona Hills Golf Club | Bad Axe Golf Courses | Huron Public GolfShopping CartScroll to next sectionPreviousNextScroll to top Verona Hills Golf Club | Bad Axe Golf Courses | Huron Public Golf Verona Hills Golf Club",
+      "imageURL": "https://www.veronahillsgolf.com/wp-content/uploads/2018/02/logo.png",
+      "imageAlt": "Verona Hills Golf Club",
+      "contact": {
+        "sourceURL": "https://www.veronahillsgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "19892698132"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 194,
+      "courseID": "us-opengolfapi-da823d8d-d3c2-4f11-ac73-267a802a5b88",
+      "name": "Bluff Creek Golf Course",
+      "city": "Greenwood",
+      "sourceURL": "https://www.bluffcreekgolf.com/",
+      "sourceTitle": "Bluff Creek Golf Course - Greenwood, IN",
+      "imageURL": "https://www.bluffcreekgolf.com/images/default/horizontal_style_logo_1.png",
+      "imageAlt": "Bluff Creek Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://www.bluffcreekgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "3174224736"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 195,
+      "courseID": "us-opengolfapi-db851e35-efde-4522-9772-b941d7618bc1",
+      "name": "Hawk's View Golf Club",
+      "city": "Lake Geneva",
+      "sourceURL": "https://www.hawksviewgolfclub.com/",
+      "sourceTitle": "Hawk’s View Golf Club | Lake Geneva, WI - Lake Geneva's Best Golf Course 7 Years Running",
+      "imageURL": "https://www.hawksviewgolfclub.com/templates/yootheme/cache/f6/logo-web-f61b853e.png",
+      "imageAlt": "Hawk's View Golf Club | Lake Geneva, WI",
+      "contact": {
+        "sourceURL": "https://www.hawksviewgolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "2623489900"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 196,
+      "courseID": "us-opengolfapi-db8ff370-d975-4b2c-af24-de569f43615a",
+      "name": "Whitefish Golf club",
+      "city": "Pequot Lakes",
+      "sourceURL": "https://whitefishgolf.com",
+      "sourceTitle": "Whitefish Golf Club – Pequot Lakes, MN – A Minnesota Must Play",
+      "imageURL": "https://whitefishgolf.com/wp-content/uploads/2026/12/cropped-whitefish-old-logo-4-01-1-1.png",
+      "imageAlt": "Whitefish Golf Club – Pequot Lakes, MN",
+      "contact": {
+        "sourceURL": "https://whitefishgolf.com",
+        "observedDate": "2027-01-01",
+        "phone": "2185434900"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 197,
+      "courseID": "us-opengolfapi-dcec1e66-8664-4189-9e73-885b177d1c70",
+      "name": "Flint Hills Golf Course",
+      "city": "Burlington",
+      "sourceURL": "https://www.flinthillsgolf.com/",
+      "sourceTitle": "Flint Hills Golf Course - Home",
+      "imageURL": "https://www.flinthillsgolf.com/images/logo.jpg",
+      "imageAlt": "Flint Hills Golf Course",
+      "contact": {
+        "sourceURL": "https://www.flinthillsgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "3197522018"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 198,
+      "courseID": "us-opengolfapi-df381212-2ee5-4f22-af6e-7fff4792d304",
+      "name": "Balmoral Woods Country Club",
+      "city": "Crete",
+      "sourceURL": "https://balmoralwoods.com/",
+      "sourceTitle": "Balmoral Woods Golf Club Chicago Il - Public golf in Chicagoland Balmoral Woods Golf Club Chicago Il - Public golf in Chicagoland Balmoral Woods Golf Club Balmoral Woods Golf Club Chicago Il - Public golf in Chicagoland",
+      "imageURL": "https://balmoralwoods.com/wp-content/uploads/2022/03/balmoral-woods-logo.png",
+      "imageAlt": "Logo Balmoral Woods Golf Club Chicago",
+      "contact": {
+        "sourceURL": "https://balmoralwoods.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+17086727448"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 199,
+      "courseID": "us-opengolfapi-df9b23b7-6342-430d-b98b-4472488b7b1e",
+      "name": "Songbird Hills Golf Club",
+      "city": "Hartland",
+      "sourceURL": "https://golfsongbird.com/",
+      "sourceTitle": "Songbird Hills Golf Club - Welcome!",
+      "imageURL": "https://golfsongbird.com/images/shgctl.jpg",
+      "imageAlt": "Songbird Hills Golf Club",
+      "contact": {
+        "sourceURL": "https://golfsongbird.com/",
+        "observedDate": "2027-01-01",
+        "email": "info@golfsongbird.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 200,
+      "courseID": "us-opengolfapi-e0d6b2da-d0c3-4d04-9593-39acee68babf",
+      "name": "The Links At Rolling Meadows",
+      "city": "Holland",
+      "sourceURL": "https://www.thelinksatrollingmeadows.com/",
+      "sourceTitle": "Home - The Links At Rolling Meadows - 9 Holes Home - The Links At Rolling Meadows - 9 Holes The Links At Rolling Meadows - 9 Holes",
+      "imageURL": "https://www.thelinksatrollingmeadows.com/wp-content/uploads/sites/9111/2023/07/logo-white.png",
+      "imageAlt": "The Links At Rolling Meadows – 9 Holes logo",
+      "contact": {
+        "sourceURL": "https://www.thelinksatrollingmeadows.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+16163955926"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 201,
+      "courseID": "us-opengolfapi-e1e13a08-5dd7-4947-91b8-742bb8d7b957",
+      "name": "River Valley Golf Course",
+      "city": "Adel",
+      "sourceURL": "https://rivervalleygolf.com/",
+      "sourceTitle": "River Valley Golf Course | Iowa Golf Courses | Iowa Public GolfShopping CartPreviousNextScroll to top River Valley Golf Course | Iowa Golf Courses | Iowa Public Golf River Valley Golf Course",
+      "imageURL": "https://rivervalleygolf.com/wp-content/uploads/2021/02/logo1-300x200.png",
+      "imageAlt": "River Valley Golf Course",
+      "contact": {
+        "sourceURL": "https://rivervalleygolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "15159934029"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 202,
+      "courseID": "us-opengolfapi-e4ac013a-6160-412e-8e82-c6593c173984",
+      "name": "Brookshire Golf Club",
+      "city": "Williamston",
+      "sourceURL": "https://brookshiregolfclub.com/",
+      "sourceTitle": "Brookshire Inn & Golf Club - Lansing’s area wedding receptions, banquet venues, restaurant and golf facilities Brookshire Inn & Golf Club - Lansing’s area wedding receptions, banquet venues, restaurant and golf facilities Brookshire Inn & G",
+      "imageURL": "https://brookshiregolfclub.com/wp-content/uploads/sites/37/2024/04/Brookshire-Golf-and-Inn-Logo-1.png",
+      "imageAlt": "Brookshire Inn & Golf Club",
+      "contact": {
+        "sourceURL": "https://brookshiregolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "5176554694"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 203,
+      "courseID": "us-opengolfapi-e4b0fbbc-4fd0-4288-be2e-2c0ec065e018",
+      "name": "Winding Creek Golf Club",
+      "city": "Holland",
+      "sourceURL": "https://windingcreekgolfclub.com/",
+      "sourceTitle": "Winding Creek Golf Club | Holland Golf Courses | Holland Public GolfShopping CartScroll to next sectionPreviousNextScroll to top Winding Creek Golf Club | Holland Golf Courses | Holland Public Golf Winding Creek Golf Club",
+      "imageURL": "https://windingcreekgolfclub.com/wp-content/uploads/2020/02/Jeff-VandenBeldt-Logo-Transparent-278x300.png",
+      "imageAlt": "Winding Creek Golf Club",
+      "contact": {
+        "sourceURL": "https://windingcreekgolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "16163964516"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 204,
+      "courseID": "us-opengolfapi-e521ce96-d132-4c5a-8f87-576924322795",
+      "name": "Airport National Golf Course",
+      "city": "Cedar Rapids",
+      "sourceURL": "https://www.airportnationalpublicgolf.com/",
+      "sourceTitle": "Airport National Public Golf Course & Range - Cedar Rapids, IA",
+      "imageURL": "https://www.airportnationalpublicgolf.com/images/default/Airport_Windsock_Logo.png",
+      "imageAlt": "Airport National Public Golf Complex Logo",
+      "contact": {
+        "sourceURL": "https://www.airportnationalpublicgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "3198484500"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 205,
+      "courseID": "us-opengolfapi-e5223772-93b4-4ba1-917b-533471a3a293",
+      "name": "Rock Hollow Golf Course",
+      "city": "Peru",
+      "sourceURL": "https://rockhollowgolf.com/",
+      "sourceTitle": "Rock Hollow Golf Club - Golf Course in Peru, IN Rock Hollow Golf Club - Golf Course in Peru, IN Rock Hollow Golf Club",
+      "imageURL": "https://rockhollowgolf.com/wp-content/uploads/sites/204/2023/02/logo.png",
+      "imageAlt": "Rock Hollow Golf Club",
+      "contact": {
+        "sourceURL": "https://rockhollowgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "7654736100"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 206,
+      "courseID": "us-opengolfapi-e680a45d-fc9d-4d0b-a29b-bea4f48c09bf",
+      "name": "Reserve Run Golf Course",
+      "city": "Poland",
+      "sourceURL": "https://www.reserverungolf.com",
+      "sourceTitle": "Reserve Run - Poland, OH Reserve Run - Poland, OH  Reserve Run - Poland, OH",
+      "imageURL": "https://irp.cdn-website.com/85098ed9/dms3rep/multi/opt/Contact+Logo-180w.png",
+      "imageAlt": "Reserve Run Golf Course logo with a green bird-like symbol and text.",
+      "contact": {
+        "sourceURL": "https://www.reserverungolf.com",
+        "observedDate": "2027-01-01",
+        "phone": "3307581017"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 207,
+      "courseID": "us-opengolfapi-e94aaaa1-6aad-49e2-ae5f-450dfa863fbd",
+      "name": "Willow Run Country Club",
+      "city": "Denver",
+      "sourceURL": "https://willowruncountryclub.com/",
+      "sourceTitle": "Willow Run Country Club",
+      "imageURL": "https://willowruncountryclub.com/wp-content/uploads/2025/05/WWCC-Logox4-104x80.png",
+      "imageAlt": "Willow Run Country Club",
+      "contact": {
+        "sourceURL": "https://willowruncountryclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "3199845762"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 208,
+      "courseID": "us-opengolfapi-e98b392d-f731-44c1-a243-c7da398f86cb",
+      "name": "Pine Island Golf Course",
+      "city": "Pine Island",
+      "sourceURL": "https://pineislandgolf.com/",
+      "sourceTitle": "Pine Island Golf Course – Pine Island, MN – PIGC “Golfing At Its Best.”",
+      "imageURL": "https://pineislandgolf.com/wp-content/uploads/2025/03/logo.png",
+      "imageAlt": "Pine Island Golf Course – Pine Island, MN",
+      "contact": {
+        "sourceURL": "https://pineislandgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "5073568252"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 209,
+      "courseID": "us-opengolfapi-ea7d6302-c58c-4862-afa8-3cb8d9b2ba35",
+      "name": "Prairie Woods Golf Course",
+      "city": "Avalon",
+      "sourceURL": "https://prairiewoodsgolfcourse.com/",
+      "sourceTitle": "Prairie Woods Golf Course | 18-Hole Golf in Avalon, WICredit-cardFlagLeafUsersTrophyHeartPreviousNextScroll to top Prairie Woods Golf Course | 18-Hole Golf in Avalon, WI Prairie Woods Golf Course",
+      "imageURL": "https://prairiewoodsgolfcourse.com/wp-content/uploads/2026/12/pw-logo-white-header.png",
+      "imageAlt": "Prairie Woods Golf Course",
+      "contact": {
+        "sourceURL": "https://prairiewoodsgolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6088836500"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 210,
+      "courseID": "us-opengolfapi-eace56c3-146d-4758-8e64-a52cef60ab33",
+      "name": "Rogers City Country Club",
+      "city": "Rogers City",
+      "sourceURL": "https://www.rogerscitygolfclub.com/",
+      "sourceTitle": "Welcome to Rogers City Country Club",
+      "imageURL": "https://www.rogerscitygolfclub.com/images/rcgolf-logo1.png",
+      "imageAlt": "Rogers City Country Club",
+      "contact": {
+        "sourceURL": "https://www.rogerscitygolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+19897344909"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 211,
+      "courseID": "us-opengolfapi-ec09e1dd-4303-4cc5-857e-8ec8123e6683",
+      "name": "Prairie View Golf Club",
+      "city": "Waynesfield",
+      "sourceURL": "https://prairieviewgolfclub.com/",
+      "sourceTitle": "Prairie View Golf Club",
+      "imageURL": "https://prairieviewgolfclub.com/wp-content/uploads/2019/05/logo-81x46.png",
+      "imageAlt": "Prairie View Golf Club",
+      "contact": {
+        "sourceURL": "https://prairieviewgolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "4195687888"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 212,
+      "courseID": "us-opengolfapi-ec9f7071-466d-46b1-ba5d-83e582e69e51",
+      "name": "Eagle Ridge Golf Course",
+      "city": "Paris",
+      "sourceURL": "https://eagleridgeparis.com/",
+      "sourceTitle": "Eagle Ridge Golf Course | Clinton Road Course | Golf CoursePreviousNextScroll to top Eagle Ridge Golf Course | Clinton Road Course | Golf Course Eagle Ridge Golf Course",
+      "imageURL": "https://eagleridgeparis.com/wp-content/uploads/2023/03/logo2.png",
+      "imageAlt": "Eagle Ridge Golf Course",
+      "contact": {
+        "sourceURL": "https://eagleridgeparis.com/",
+        "observedDate": "2027-01-01",
+        "phone": "12174633434"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 213,
+      "courseID": "us-opengolfapi-ecbe64b7-82de-4c69-93b4-c524e0fc4efc",
+      "name": "Escanaba Country Club",
+      "city": "Escanaba",
+      "sourceURL": "https://www.escanabacc.com/",
+      "sourceTitle": "Home - Escanaba Country ClubFacebookTripadvisor Home - Escanaba Country Club Escanaba Country Club",
+      "imageURL": "https://www.escanabacc.com/wp-content/uploads/sites/6297/2017/03/logo_white.png",
+      "imageAlt": "Escanaba Logo - font in white",
+      "contact": {
+        "sourceURL": "https://www.escanabacc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+19067864430"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 214,
+      "courseID": "us-opengolfapi-eda3314e-fa1b-4915-b788-f6fa1c6ee6a1",
+      "name": "Eagle Creek Golf Club",
+      "city": "Indianapolis",
+      "sourceURL": "https://eaglecreekgolfclub.com/",
+      "sourceTitle": "Eagle Creek Golf Club | Indianapolis Golf Courses | Indiana Public GolfShopping CartScroll to top Eagle Creek Golf Club | Indianapolis Golf Courses | Indiana Public Golf Eagle Creek",
+      "imageURL": "https://eaglecreekgolfclub.com/wp-content/uploads/2020/01/Eagle-Creek-Logo.png",
+      "imageAlt": "Eagle Creek",
+      "contact": {
+        "sourceURL": "https://eaglecreekgolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "13172973366"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 215,
+      "courseID": "us-opengolfapi-edc6fe18-ae28-4ae6-898a-959d231bb038",
+      "name": "Crane Meadows Golf Course",
+      "city": "Weston",
+      "sourceURL": "https://www.golfcranemeadows.com/",
+      "sourceTitle": "Crane Meadows Golf – (715) 355-1264",
+      "imageURL": "https://www.golfcranemeadows.com/wp-content/uploads/2018/05/cm-logo-orange.png",
+      "imageAlt": "Crane Meadows Golf",
+      "contact": {
+        "sourceURL": "https://www.golfcranemeadows.com/",
+        "observedDate": "2027-01-01",
+        "phone": "17153551264"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 216,
+      "courseID": "us-opengolfapi-ef96db42-2d55-49eb-a117-974ff1c6738d",
+      "name": "Willow Wood Golf Course",
+      "city": "Portland",
+      "sourceURL": "https://www.willowwoodgc.com/",
+      "sourceTitle": "Home | Willow Wood Golf Club Home | Willow Wood Golf Club Willow Wood Golf Clu Home | Willow Wood Golf Club",
+      "imageURL": "https://static.wixstatic.com/media/ac86d7_52398df448674037b0b4b03a9b2c5c3c~mv2.jpg/v1/fill/w_101,h_67,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/ac86d7_52398df448674037b0b4b03a9b2c5c3c~mv2.jpg",
+      "imageAlt": "-Willow Wood_Web.jpg",
+      "contact": {
+        "sourceURL": "https://www.willowwoodgc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "5176471984",
+        "email": "info@willowwoodgc.com"
+      },
+      "decision": "held",
+      "reason": "Tiny blurred generic image; specific logo not established"
+    },
+    {
+      "position": 217,
+      "courseID": "us-opengolfapi-efbdf3b1-d60d-4f89-9680-62575f60f49e",
+      "name": "Manitou Passage Golf Club",
+      "city": "Cedar",
+      "sourceURL": "https://www.manitoupassagegolfclub.com/",
+      "sourceTitle": "Manitou Passage Golf Club | Cedar, MI - Home",
+      "imageURL": "https://www.manitoupassagegolfclub.com/images/template/home-photo.jpg",
+      "imageAlt": "Welcome to Manitou Passage Golf Club",
+      "contact": {
+        "sourceURL": "https://www.manitoupassagegolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "2312286000"
+      },
+      "decision": "held",
+      "reason": "Generic home-photo label; course subject not established"
+    },
+    {
+      "position": 218,
+      "courseID": "us-opengolfapi-efe86f20-2f56-4a77-a526-83619e05f0c2",
+      "name": "Valleywood Golf Club",
+      "city": "Swanton",
+      "sourceURL": "https://valleywoodgc.com/",
+      "sourceTitle": "Valleywood Golf Club | Swanton Golf Courses | Toledo Public Golf Valleywood Golf Club | Swanton Golf Courses | Toledo Public Golf Valleywood Golf Club",
+      "imageURL": "https://valleywoodgc.com/wp-content/uploads/2019/04/valleywood-1-300x133.jpg",
+      "imageAlt": "Valleywood Golf Club",
+      "contact": {
+        "sourceURL": "https://valleywoodgc.com/",
+        "observedDate": "2027-01-01",
+        "phone": "14198263991"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 219,
+      "courseID": "us-opengolfapi-f0c7f17e-f70a-46bc-b745-874756a89863",
+      "name": "Mallard Golf Club",
+      "city": "East Jordan",
+      "sourceURL": "https://mallardgolf.com/",
+      "sourceTitle": "Golf Course | East Jordan, MI - Mallard Golf Club And Driving Range Golf Course | East Jordan, MI - Mallard Golf Club And Driving Range Mallard Golf Club And Driving Range - Golf Course | East Jordan, MI - Mallard Golf Club And Driving Rang",
+      "imageURL": "https://mallardgolf.com/wp-content/uploads/2022/04/Logo-1-1.png",
+      "imageAlt": "Mallard Golf Club And Driving Range",
+      "contact": {
+        "sourceURL": "https://mallardgolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+12315363636"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 220,
+      "courseID": "us-opengolfapi-f197ce2f-363f-4d46-9413-90507dc28ead",
+      "name": "The Links at Bowen Lake",
+      "city": "Gowen",
+      "sourceURL": "https://linksatbowenlake.com/",
+      "sourceTitle": "The Links at Bowen Lake | Golf Course in Gowen, MI",
+      "imageURL": "https://linksatbowenlake.com/wp-content/uploads/sites/255/2023/02/GolfCourse.png",
+      "imageAlt": "The Links at Bowen Lake",
+      "contact": {
+        "sourceURL": "https://linksatbowenlake.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6169849916",
+        "email": "info@linksatbowenlake.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 221,
+      "courseID": "us-opengolfapi-f2ba2c69-4906-4cc6-b795-3802a3785a97",
+      "name": "Westchester Golf Course",
+      "city": "Canal Winchester",
+      "sourceURL": "https://westchestergolfcourse.com/",
+      "sourceTitle": "Westchester Golf Course | Ohio Golf Courses | Ohio Public Golf Westchester Golf Course | Ohio Golf Courses | Ohio Public Golf Westchester Golf Course",
+      "imageURL": "https://westchestergolfcourse.com/wp-content/uploads/2021/06/logo-1-1.png",
+      "imageAlt": "Westchester Golf Course",
+      "contact": {
+        "sourceURL": "https://westchestergolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "16148344653",
+        "email": "info@westchestergolfcourse.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 222,
+      "courseID": "us-opengolfapi-f2ef4684-1faf-4024-aa31-c4db9e823079",
+      "name": "Cherokee Hills Golf Course",
+      "city": "Bellefontaine",
+      "sourceURL": "https://cherokeehillsgolfclub.com/",
+      "sourceTitle": "Cherokeehillsgolfclub - Golf Course - Bellefontaine, Ohio Cherokee Hills Golf Course Cherokee Hills Golf Course Cherokee Hills Golf Course",
+      "imageURL": "https://img1.wsimg.com/isteam/ip/74ac4356-e148-4293-9e82-23077e6c8746/IMG_6814.jpg",
+      "imageAlt": "Cherokee Hills Golf Course",
+      "contact": {
+        "sourceURL": "https://cherokeehillsgolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "9375993221"
+      },
+      "decision": "held",
+      "reason": "Generic phone image filename, subject unclear"
+    },
+    {
+      "position": 223,
+      "courseID": "us-opengolfapi-f3332fea-d74a-46c4-85f4-6c3077d9616e",
+      "name": "Cloverleaf Golf Course",
+      "city": "Alton",
+      "sourceURL": "https://cloverleafgolfcourse.com/",
+      "sourceTitle": "Cloverleaf Golf Course  Cloverleaf Golf Course",
+      "imageURL": "https://cloverleafgolfcourse.com/wp-content/uploads/2024/07/logo.png",
+      "imageAlt": "Cloverleaf Golf Course",
+      "contact": {
+        "sourceURL": "https://cloverleafgolfcourse.com/",
+        "observedDate": "2027-01-01",
+        "phone": "6184623022",
+        "email": "info@cloverleafgolfcourse.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 224,
+      "courseID": "us-opengolfapi-f4d6dcf9-f02f-4e3f-b32e-4f7a103d20a5",
+      "name": "Pine Valley Golf Club",
+      "city": "Wadsworth",
+      "sourceURL": "https://pinevalleyohio.com/",
+      "sourceTitle": "Pine Valley Golf Club | Ohio Golf Courses | Wadsworth OH Public GolfScroll to next sectionPreviousNextScroll to top Pine Valley Golf Club | Ohio Golf Courses | Wadsworth OH Public Golf Pine Valley Golf Club",
+      "imageURL": "https://pinevalleyohio.com/wp-content/uploads/2018/06/PVLogoOutlineWhite.png",
+      "imageAlt": "Pine Valley Golf Club",
+      "contact": {
+        "sourceURL": "https://pinevalleyohio.com/",
+        "observedDate": "2027-01-01",
+        "phone": "13303353375"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 225,
+      "courseID": "us-opengolfapi-f571362b-aecc-4814-8333-06ffa8b62bdb",
+      "name": "Kernoustie Golf Club",
+      "city": "Mount Vernon",
+      "sourceURL": "https://kernoustiegolf.com/",
+      "sourceTitle": "Kernoustie Golf Club — Mount Vernon, Iowa Kernoustie Golf Club — Mount Vernon, Iowa",
+      "imageURL": "https://kernoustiegolf.com/airo-assets/images/logo/horizontal",
+      "imageAlt": "Kernoustie Golf Club",
+      "contact": {
+        "sourceURL": "https://kernoustiegolf.com/",
+        "observedDate": "2027-01-01",
+        "phone": "+13198958193",
+        "email": "info@kernoustiegolf.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 226,
+      "courseID": "us-opengolfapi-f71f0d7d-2fc4-4498-a024-befba56c30b0",
+      "name": "Ashland Golf Club",
+      "city": "Ashland",
+      "sourceURL": "https://www.ashlandgolfclubohio.com/",
+      "sourceTitle": "Ashland Golf Club - Ashland, OH",
+      "imageURL": "https://www.ashlandgolfclubohio.com/images/default/logo_1.png",
+      "imageAlt": "Ashland Golf Club Logo",
+      "contact": {
+        "sourceURL": "https://www.ashlandgolfclubohio.com/",
+        "observedDate": "2027-01-01",
+        "phone": "4192893767"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 227,
+      "courseID": "us-opengolfapi-f79f0f3b-3980-4d00-9708-8a1b22e5b4a0",
+      "name": "Shawano Lake Golf Course",
+      "city": "Shawano",
+      "sourceURL": "https://www.shawanolake.com",
+      "sourceTitle": "Shawano Lake Golf Course - Shawano, WI",
+      "imageURL": "https://www.shawanolake.com/images/default/logo.png",
+      "imageAlt": "Shawano Lake Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://www.shawanolake.com",
+        "observedDate": "2027-01-01",
+        "phone": "7155244890"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 228,
+      "courseID": "us-opengolfapi-f844a04d-05e3-4dbb-9345-dbfde68fb3dd",
+      "name": "Denison Golf Club",
+      "city": "Granville",
+      "sourceURL": "https://www.denisongolfclub.com/",
+      "sourceTitle": "Denison Golf Club | Ohio Golf Courses | Ohio Public Golf Denison Golf Club | Ohio Golf Courses | Ohio Public Golf Denison Golf Club",
+      "imageURL": "https://www.denisongolfclub.com/wp-content/uploads/2026/02/Denison-Golf-Club-Icon-With-Clubs.png",
+      "imageAlt": "Denison Golf Club",
+      "contact": {
+        "sourceURL": "https://www.denisongolfclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "17405874653"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 229,
+      "courseID": "us-opengolfapi-f84c9bad-ba88-4455-81ed-ef432d84a9bd",
+      "name": "Hickory Point Golf Course",
+      "city": "Decatur",
+      "sourceURL": "https://decatur-parks.org/location-details/hickory-point-golf-club-banquet-facility/",
+      "sourceTitle": "Hickory Point Banquet Facility – Decatur Park District",
+      "imageURL": "https://decaturparks.b-cdn.net/app/uploads/2024/03/Hickory-Point-5.jpg",
+      "imageAlt": "Hickory Point 5",
+      "contact": {
+        "sourceURL": "https://decatur-parks.org/location-details/hickory-point-golf-club-banquet-facility/",
+        "observedDate": "2027-01-01",
+        "phone": "2174225911"
+      },
+      "decision": "held",
+      "reason": "Banquet facility page and contact, not confirmed golf-course-specific"
+    },
+    {
+      "position": 230,
+      "courseID": "us-opengolfapi-f8fde3c9-307d-4f7b-a7b9-10ac459880c3",
+      "name": "Carroll Meadows golf course",
+      "city": "Carrollton",
+      "sourceURL": "https://www.carrollmeadows.com",
+      "sourceTitle": "Home - Carroll Meadows Golf CourseFacebook Home - Carroll Meadows Golf Course Carroll Meadows Golf Course",
+      "imageURL": "https://www.carrollmeadows.com/wp-content/uploads/sites/9976/2026/09/Carrol_Meadows_Golf_Logo-transparent.png",
+      "imageAlt": "Carroll Meadows Logo",
+      "contact": {
+        "sourceURL": "https://www.carrollmeadows.com",
+        "observedDate": "2027-01-01",
+        "phone": "+13306272663",
+        "email": "info@carrollmeadowsgolf.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 231,
+      "courseID": "us-opengolfapi-fb86bf40-85ca-4df6-8c7f-a55587eb4aae",
+      "name": "Boone Valley Golf Club",
+      "city": "Augusta",
+      "sourceURL": "https://www.boonevalley.org/",
+      "sourceTitle": "Home - Boone Valley Golf Club, Augusta, MO",
+      "imageURL": "https://www.boonevalley.org/getmedia/304c5991-f13e-458b-840c-22f62b5b0202/Boone_Valley_Full_Logo.aspx?width=300&height=147&ext=.png",
+      "imageAlt": "",
+      "contact": {
+        "sourceURL": "https://www.boonevalley.org/",
+        "observedDate": "2027-01-01",
+        "phone": "6369285200"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 232,
+      "courseID": "us-opengolfapi-fbc80b3f-6b6f-4d5f-b015-cfd3f96a6ff9",
+      "name": "Homestead Springs Golf Course",
+      "city": "Groveport",
+      "sourceURL": "https://www.homesteadsprings.com",
+      "sourceTitle": "Homestead Springs Golf Course - Groveport, OH",
+      "imageURL": "https://www.homesteadsprings.com/images/default/logo.png",
+      "imageAlt": "Homestead Springs Golf Course Logo",
+      "contact": {
+        "sourceURL": "https://www.homesteadsprings.com",
+        "observedDate": "2027-01-01",
+        "phone": "6148365872"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 233,
+      "courseID": "us-opengolfapi-fc636327-3042-47cf-b27c-6b97b1f9e8da",
+      "name": "Ellsworth Country Club",
+      "city": "Ellsworth",
+      "sourceURL": "https://www.ellsworthcountryclub.com/",
+      "sourceTitle": "Ellsworth Country Club | 9 Hole Golf Course in Ellsworth, WI Ellsworth Country Club | 9 Hole Golf Course in Ellsworth, WI",
+      "imageURL": "https://www.ellsworthcountryclub.com/assets/images/usa-proud-ellsworth-golf-club.jpg",
+      "imageAlt": "",
+      "contact": {
+        "sourceURL": "https://www.ellsworthcountryclub.com/",
+        "observedDate": "2027-01-01",
+        "phone": "17152734438"
+      },
+      "decision": "held",
+      "reason": "USA-proud marketing image, actual course graphic unclear"
+    },
+    {
+      "position": 234,
+      "courseID": "us-opengolfapi-fd94deab-7d82-43c9-a140-5a374e4a1435",
+      "name": "The Woodlands Golf Club",
+      "city": "Alton",
+      "sourceURL": "https://thewoodlandsgolfclub.com/",
+      "sourceTitle": "HOME - The Woodlands Golf Club The Woodlands Golf Club The Woodlands Golf Club",
+      "imageURL": "https://thewoodlandsgolfclub.com/wp-content/uploads/2020/06/woodlandslogo1.png",
+      "imageAlt": "The Woodlands Golf Club",
+      "contact": {
+        "sourceURL": "https://thewoodlandsgolfclub.com/",
+        "observedDate": "2027-01-01",
+        "email": "info@thewoodlandsgolfclub.com"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    },
+    {
+      "position": 235,
+      "courseID": "us-opengolfapi-fec44596-38a1-4918-b91e-103cf0c69f1d",
+      "name": "Echo HIlls Golf Course",
+      "city": "Piqua",
+      "sourceURL": "https://www.echohillsgolf.com",
+      "sourceTitle": "Public Golf Courses near Dayton | Echo Hills Golf Club, Piqua OH",
+      "imageURL": "https://www.echohillsgolf.com/images/slideshows/Echo_Hills_Drone_Photos_edited_Clubhouse.jpg",
+      "imageAlt": "golf clubhouse at echo hills in piqua, ohio",
+      "contact": {
+        "sourceURL": "https://www.echohillsgolf.com",
+        "observedDate": "2027-01-01",
+        "phone": "9376156690"
+      },
+      "decision": "admitted",
+      "reason": "Venue identity matches official site title/name, venue-specific graphic source/alt and sourced public business contact; source observation Jan 1."
+    }
+  ]
+}
