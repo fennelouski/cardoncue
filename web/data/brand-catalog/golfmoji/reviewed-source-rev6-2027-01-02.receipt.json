@@ -1,0 +1,489 @@
+{
+  "baseSHA": "ed5f576a9e46f77358f797ffb72ecd0d823036706173393fbe399bcde1549b2a",
+  "stageSHA": "19ee017fc416e60634680f887a80a0c12aabe4735872bd403ffeed561ed3277b",
+  "reviewed": [
+    {
+      "position": 65,
+      "courseID": "us-opengolfapi-3f5673a9-3871-401c-89dd-5bf77a1a6e50",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 66,
+      "courseID": "us-opengolfapi-4055f56b-ce33-479f-bc8a-52df8bea65fa",
+      "status": "held",
+      "reason": "malformed +517 US phone prefix; verify direct contact"
+    },
+    {
+      "position": 67,
+      "courseID": "us-opengolfapi-410528a7-ab69-46db-bdc3-8a15c420a8ba",
+      "status": "held",
+      "reason": "municipal homepage graphic/contact not course-specific"
+    },
+    {
+      "position": 68,
+      "courseID": "us-opengolfapi-41ae4c55-2691-46a2-a75c-c24154d2c205",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 69,
+      "courseID": "us-opengolfapi-42cc11ba-05e7-4e4b-980f-91c7a122d607",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 70,
+      "courseID": "us-opengolfapi-42e96af2-5dfd-4ef5-82e0-945fa7c9c8ee",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 71,
+      "courseID": "us-opengolfapi-43950e41-5b1a-49d1-926d-fdd11baa4188",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 72,
+      "courseID": "us-opengolfapi-4aa6e85a-c3de-403a-8926-3959eb463ab4",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 73,
+      "courseID": "us-opengolfapi-4b1f6c03-6e3e-4a3f-a4ce-4e50b2882cd5",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 74,
+      "courseID": "us-opengolfapi-4ba07a5e-cc94-4d9a-94b5-0f2839df04d6",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 75,
+      "courseID": "us-opengolfapi-4e6ae1e1-09c3-4b19-beb7-acc4a0120541",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 76,
+      "courseID": "us-opengolfapi-4f595eab-b97b-4cd2-ab7a-8e93671e2ebf",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 77,
+      "courseID": "us-opengolfapi-4fce7db1-85b2-4a62-ac47-3511631c241e",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 78,
+      "courseID": "us-opengolfapi-502bf54b-9a42-4fec-9607-e137c22513f7",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 79,
+      "courseID": "us-opengolfapi-51dd990e-e9da-4b8e-b9e2-2e2cf8389845",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 80,
+      "courseID": "us-opengolfapi-53304ee7-9a17-422e-889e-07f396b2e592",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 81,
+      "courseID": "us-opengolfapi-5451534e-7bab-4b94-988d-8d6e7e339185",
+      "status": "held",
+      "reason": "venue-specific logo/page but parent compound contact uncertain"
+    },
+    {
+      "position": 82,
+      "courseID": "us-opengolfapi-5453dfe5-00ba-4834-ab8c-ec419b30df30",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 83,
+      "courseID": "us-opengolfapi-579fe00b-ee50-4c9c-83e8-7a4c1fa56055",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 84,
+      "courseID": "us-opengolfapi-58f7a985-cc76-46a6-aa49-67750e2174ae",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 85,
+      "courseID": "us-opengolfapi-5a5f70bf-c6f2-443a-9a27-c3462d158647",
+      "status": "held",
+      "reason": "park brand and malformed contact; not golf-specific"
+    },
+    {
+      "position": 86,
+      "courseID": "us-opengolfapi-5a778caa-9adc-4f75-a614-ce53c1120be3",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 87,
+      "courseID": "us-opengolfapi-5bd9c22d-4553-4514-b424-a33f0febe63a",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 88,
+      "courseID": "us-opengolfapi-5d269441-afa7-4c42-8d56-8607d47227dc",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 89,
+      "courseID": "us-opengolfapi-5d89661f-8cf1-45bd-91fb-d193d3d7dc0e",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 90,
+      "courseID": "us-opengolfapi-5f770588-646d-40f1-a53c-9ca596151b08",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 91,
+      "courseID": "us-opengolfapi-642ba03a-cffa-4e1d-b11c-5d7a95bb4cd7",
+      "status": "held",
+      "reason": "malformed likely truncated phone; winter promotional art"
+    },
+    {
+      "position": 92,
+      "courseID": "us-opengolfapi-645efff1-b837-472f-adb1-835b6aac4d96",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 93,
+      "courseID": "us-opengolfapi-65a41511-4237-404f-8219-4837caac447b",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 94,
+      "courseID": "us-opengolfapi-68d5d0c1-0d00-4811-9f4e-3cff4bf61b4c",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 95,
+      "courseID": "us-opengolfapi-6ab3c350-e3a1-4822-b794-d44f89ee2826",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 96,
+      "courseID": "us-opengolfapi-6cf3e072-bbe9-4f31-bdd3-60498944f7b1",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 97,
+      "courseID": "us-opengolfapi-6d88e004-5793-4ba0-8794-49eac845da3b",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 98,
+      "courseID": "us-opengolfapi-6f4fbcf7-0000-4caf-80c1-d8e6d4f64169",
+      "status": "held",
+      "reason": "template image alt Client Logo Here; inspect graphic and verify"
+    },
+    {
+      "position": 99,
+      "courseID": "us-opengolfapi-708ead09-a8c8-4bb6-9023-74b6be66d520",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 100,
+      "courseID": "us-opengolfapi-736bb77e-0ca6-4f39-aaaa-6a9fddef24ef",
+      "status": "held",
+      "reason": "public golf & grill branding differs from course catalog name; verify identity"
+    },
+    {
+      "position": 101,
+      "courseID": "us-opengolfapi-73ce73ba-d717-4cc4-970d-75589238cabc",
+      "status": "held",
+      "reason": "Shelby Crossing rebrand and course identity need confirmation"
+    },
+    {
+      "position": 102,
+      "courseID": "us-opengolfapi-74495cae-94ea-430c-9d84-1b97daa6f20d",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 103,
+      "courseID": "us-opengolfapi-744e6973-ec08-471a-b1af-4552749e313e",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 104,
+      "courseID": "us-opengolfapi-746fce9f-1673-494b-8fed-2c37369cb298",
+      "status": "approved_for_stage",
+      "reason": "Exact named venue/logo or course-specific graphic at official page; published public business contact passes format; source-linked only; not licensed to mirror"
+    },
+    {
+      "position": 105,
+      "courseID": "us-opengolfapi-74c2161a-cc0e-437b-b1f1-e3f1bbc1f15e",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 106,
+      "courseID": "us-opengolfapi-75a9ef89-8927-47e6-8628-b02ba8bc10ef",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 107,
+      "courseID": "us-opengolfapi-75f71fce-2424-459c-a1cf-4c97c94e3cec",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 108,
+      "courseID": "us-opengolfapi-762a82cb-272c-45f2-b9c4-7351e0978e29",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 109,
+      "courseID": "us-opengolfapi-76e62c1f-57bc-4c88-808d-a425f9207561",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 110,
+      "courseID": "us-opengolfapi-7943d32b-4218-4849-8650-c5f458feb125",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 111,
+      "courseID": "us-opengolfapi-79945d04-c812-4d42-975c-9e1fff92f45f",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 112,
+      "courseID": "us-opengolfapi-79dd3859-110d-4fbe-9d7b-f3a0a3ea2c68",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 113,
+      "courseID": "us-opengolfapi-7a05a230-025c-4f2f-b003-1c9488a56a45",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 114,
+      "courseID": "us-opengolfapi-7a21bada-febf-4e83-a765-259aa05d8a81",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 115,
+      "courseID": "us-opengolfapi-7c23fb7c-7e5a-45e7-90ea-1439b8bb43ff",
+      "status": "held",
+      "reason": "municipal homepage graphic and generic contact not course-specific"
+    },
+    {
+      "position": 116,
+      "courseID": "us-opengolfapi-7c92ff96-fc7d-4fb1-8a51-0c3febe95857",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 117,
+      "courseID": "us-opengolfapi-819b0bff-0336-4624-b97e-7254ae869d4c",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 118,
+      "courseID": "us-opengolfapi-839fc75f-f5b9-462f-928c-29e0445f1a12",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 119,
+      "courseID": "us-opengolfapi-84f55eb2-154b-4fed-a442-f058acd8bf5e",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 120,
+      "courseID": "us-opengolfapi-84ff25dc-97fd-466e-8c69-7d5d89184fd3",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 121,
+      "courseID": "us-opengolfapi-85c32a99-dd3a-4c2e-b66b-b4b22b9cd42f",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 122,
+      "courseID": "us-opengolfapi-862d1002-9a9d-4ba0-8ca3-756d107f38a4",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 123,
+      "courseID": "us-opengolfapi-866e3e1c-b54e-4a48-91e6-f3212ec08205",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 124,
+      "courseID": "us-opengolfapi-87968a05-5578-4301-aaf5-ffc5bff21ec9",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 125,
+      "courseID": "us-opengolfapi-8799b0fe-4b23-40a4-bd6b-43472e4171de",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 126,
+      "courseID": "us-opengolfapi-87d50b3d-a59d-43c5-bf7f-58066ae26e8b",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 127,
+      "courseID": "us-opengolfapi-8890c7db-f49b-4cd8-ab4c-a4e9bd612f40",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 128,
+      "courseID": "us-opengolfapi-8a9304ba-034c-45cc-aaad-dc7e6425644e",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 129,
+      "courseID": "us-opengolfapi-8c295734-57b8-4a3c-b4ba-47cdbfec47ee",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 130,
+      "courseID": "us-opengolfapi-8d282d58-88b7-443e-b12f-8e18ac07c0f1",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 131,
+      "courseID": "us-opengolfapi-92706da9-366e-4ba7-879d-22d7f4ca1ff5",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 132,
+      "courseID": "us-opengolfapi-9848e95a-b2ee-4d2a-a36b-d9ce38df7235",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 133,
+      "courseID": "us-opengolfapi-98fa3b54-8235-4f5d-947b-db17b537e390",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 134,
+      "courseID": "us-opengolfapi-999f4559-afca-4bfc-828e-17290db8d34d",
+      "status": "held",
+      "reason": "American Legion parent organization graphic/contact, not golf-specific"
+    },
+    {
+      "position": 135,
+      "courseID": "us-opengolfapi-99ebb7ed-c194-4b8f-a078-890c30e2d2a1",
+      "status": "held",
+      "reason": "international prefix +847 malformed for US phone"
+    },
+    {
+      "position": 136,
+      "courseID": "us-opengolfapi-9a0a07f1-f979-4f29-99e4-dba96832244d",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 137,
+      "courseID": "us-opengolfapi-9bef3b8c-c938-4a08-8e02-8613052a03c5",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 138,
+      "courseID": "us-opengolfapi-9de6541c-c5ab-4306-be3e-0786693ea01c",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 139,
+      "courseID": "us-opengolfapi-a0bc675e-6c73-4442-875b-e712388964cf",
+      "status": "held",
+      "reason": "12-digit merged phone string not valid NANP"
+    },
+    {
+      "position": 140,
+      "courseID": "us-opengolfapi-a47d314f-5a44-4410-8632-6a3e9658682e",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 141,
+      "courseID": "us-opengolfapi-a5507c65-2ccb-462c-88c5-ea2cce79ebc2",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 142,
+      "courseID": "us-opengolfapi-a8d987d3-65b8-403c-ab81-7fc75668a835",
+      "status": "approved_for_stage",
+      "reason": "Verified exact named venue source, venue graphic evidence and public business contact format; source-linked only, not licensed to mirror"
+    },
+    {
+      "position": 143,
+      "courseID": "us-opengolfapi-a990a072-ee2e-410a-9d53-272653e7437a",
+      "status": "held",
+      "reason": "suspicious +800 generic/incomplete US phone, verify"
+    },
+    {
+      "position": 144,
+      "courseID": "us-opengolfapi-a9c4f444-1c42-4e24-b012-a9c7dcbd91c7",
+      "status": "held",
+      "reason": "municipal homepage logo/contact not golf-specific"
+    }
+  ],
+  "approved": 66,
+  "held": 14,
+  "scope": "Reviewed source-linked publisher graphics and public business contacts only. No portable artwork rights asserted."
+}
